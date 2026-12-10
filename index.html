@@ -223,11 +223,42 @@
   .subhead { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; padding: 14px 4px 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; cursor: default !important; }
   .subhead b { font-family: var(--display); font-size: 21px; font-weight: 800; } .subhead span { color: var(--dim); font-size: 13px; font-weight: 700; }
   .subhead::before { content: "ᛟ"; color: var(--red); font-size: 15px; } .subhead::after { content: ""; flex: 1; height: 2px; align-self: center; background: repeating-linear-gradient(90deg, var(--line2) 0 6px, transparent 6px 10px); }
-  .subhead.kid { padding-top: 10px !important; }
+  .subhead.kid { padding-top: 10px !important; flex-wrap: wrap; row-gap: 0; } .subhead.kid::after { display: none; }
+
+  /* ---- dark mode (night fjord): same layout, only colors change; text contrast kept at WCAG AA or better ---- */
+  [data-theme="dark"] { color-scheme: dark;
+    --bg: #10161f; --s1: #1a2230; --s2: #222c3b; --line: #2e3a4c; --line2: #080c12; --ink: #eee8dc; --dim: #aba395;
+    --red: #e0283f; --red-d: #8f0b21; --teal: #2f8f9a; --teal-d: #1b5a61; --green: #36b06c; --green-d: #1f7346; --amber: #e8ad35; --amber-d: #a97412; }
+  [data-theme="dark"] body { background-image: radial-gradient(circle at 1px 1px, rgba(180, 200, 230, .05) 1px, transparent 0); }
+  [data-theme="dark"] .hero { box-shadow: 0 6px 0 #05080d; }
+  [data-theme="dark"] .en, [data-theme="dark"] .say .se { color: #6fdc9c; }
+  [data-theme="dark"] .node .cnt { color: #8fe3b2; background: #173226; }
+  [data-theme="dark"] .sayit { color: #6cc8d2; }
+  [data-theme="dark"] .stone > span, [data-theme="dark"] #wordList .dot { border-color: var(--s1); box-shadow: 0 0 0 3px var(--s1); }
+  [data-theme="dark"] .stone > span { box-shadow: none; }
+  [data-theme="dark"] .note.warn { background: #2e2512; border-color: #5b4515; box-shadow: 0 4px 0 #080c12; }
+  [data-theme="dark"] .note.info { background: #13282a; border-color: #24484c; box-shadow: 0 4px 0 #080c12; }
+  [data-theme="dark"] .note.spice { background: #2f1519; border-color: #5c242c; }
+  [data-theme="dark"] .tag.new { background: #3a2c0c; color: #f1c35e; } [data-theme="dark"] .tag.review { background: #12303a; color: #7fd0da; }
+  [data-theme="dark"] .tabs button.on { color: #ff5a6e; } [data-theme="dark"] .tabs button.on .pill { background: #3a1820; }
+  [data-theme="dark"] .mode.child .e, [data-theme="dark"] .btn.orange { color: #241804; }
+  [data-theme="dark"] .runes { color: var(--amber); } [data-theme="dark"] .brand::after { color: var(--amber); }
+  [data-theme="dark"] .tile, [data-theme="dark"] #catGrid .cb, [data-theme="dark"] .be, [data-theme="dark"] #wordList .e, [data-theme="dark"] .card .e { background: #253042; }
+  [data-theme="dark"] .say { background: var(--s1); }
+  [data-theme="dark"] select { color: var(--ink); }
+  .theme-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .theme-pick button { padding: 12px 6px; border-radius: 14px; background: var(--s2); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); font-weight: 800; }
+  .theme-pick button.on { border-color: var(--red); color: var(--red); }
+  [data-theme="dark"] .theme-pick button.on { color: #ff5a6e; border-color: #ff5a6e; }
 </style>
 
 
 
+<script>
+(function () { var s = {}; try { s = JSON.parse(localStorage.getItem("norsk.v1")) || {}; } catch (e) {}
+  var m = s.theme || "auto", d = m === "dark" || (m === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = d ? "dark" : "light"; })();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -429,6 +460,8 @@
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1>Voice &amp; settings</h1><p>Saved on this phone only</p></div></div>
     <div class="panel">
+      <label>Look<small>Auto follows your phone's light or dark setting.</small></label>
+      <div class="theme-pick" id="themePick"><button onclick="setTheme('auto')" data-t="auto">Auto</button><button onclick="setTheme('light')" data-t="light">Light</button><button onclick="setTheme('dark')" data-t="dark">Dark</button></div>
       <label for="voiceSel">Norwegian voice<small>The phone's own text-to-speech voice for Norsk bokmål.</small></label>
       <select id="voiceSel" onchange="saveVoice()"></select>
       <label for="rate">Adult mode speed: <span id="rateVal"></span><small>Child mode always speaks a bit slower.</small></label>
@@ -535,6 +568,16 @@ function speak(text, rate) {
   speechSynthesis.speak(u);
 }
 function saveVoice() { store.voice = $("voiceSel").value; save(); }
+// ---------- THEME: auto / light / dark ----------
+const darkQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+function applyTheme() {
+  const m = store.theme || "auto", dark = m === "dark" || (m === "auto" && darkQ && darkQ.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#10161f" : "#c8102e");
+  document.querySelectorAll("#themePick button").forEach(b => b.classList.toggle("on", b.dataset.t === m));
+}
+function setTheme(m) { store.theme = m; save(); applyTheme(); }
+if (darkQ) (darkQ.addEventListener ? darkQ.addEventListener("change", applyTheme) : darkQ.addListener(applyTheme));
 function saveRate() { store.rate = +$("rate").value; $("rateVal").textContent = store.rate + "×"; save(); }
 function resetProgress() { if (confirm("Reset all progress on this phone?")) { store.progress = {}; save(); show("home"); } }
 
@@ -729,7 +772,7 @@ function tapWord(el, i) {
 
 // ---------- START ----------
 load();
-$("rate").value = store.rate; $("rateVal").textContent = store.rate + "×";
+applyTheme(); $("rate").value = store.rate; $("rateVal").textContent = store.rate + "×";
 if ("speechSynthesis" in window) { refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; } else refreshVoices();
 show("home");
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
