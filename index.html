@@ -560,7 +560,7 @@ function goBack() {
 window.addEventListener("popstate", goBack);
 function drawHome() {
   const hr = new Date().getHours();
-  const g = hr < 5 ? ["God natt", "Good night"] : hr < 10 ? ["God morgen", "Good morning"] : hr < 18 ? ["God dag", "Good day"] : ["God kveld", "Good evening"];
+  const g = hr < 5 ? ["God kveld", "Good evening"] : hr < 10 ? ["God morgen", "Good morning"] : hr < 18 ? ["God dag", "Good day"] : ["God kveld", "Good evening"];
   $("greetNo").textContent = g[0] + "!";
   $("greetEn").textContent = `${g[1]}. Ready for five words?`;
   const k = known(), total = WORDS.length;
