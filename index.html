@@ -241,6 +241,26 @@
   .card .sayit { font-size: 17px; margin: 2px 0 4px; }
   .say .sayit { font-size: 15px; margin-top: 2px; }
   .wl .sayit { display: block; font-size: 13px; font-weight: 600; margin: 0 0 1px; }
+  /* ---- v15 glass layer: frosted panels over a soft northern-lights glow ---- */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 40% at 15% 10%, rgba(63,207,127,.16), transparent 70%),
+                radial-gradient(50% 40% at 90% 30%, rgba(160,132,255,.14), transparent 70%),
+                radial-gradient(60% 40% at 50% 100%, rgba(212,42,60,.12), transparent 70%), var(--bg); }
+  html, body { background: transparent; } html { background: var(--bg); }
+  .panel, .hero, .mode, .set, details, .note, .banner, .card, .back {
+    background: linear-gradient(155deg, rgba(255,255,255,.09), rgba(255,255,255,.025)) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid rgba(255,255,255,.12) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 28px rgba(0,0,0,.28); }
+  .note.spice { background: linear-gradient(155deg, rgba(212,42,60,.18), rgba(212,42,60,.05)) !important; }
+  .banner { border-top: 3px solid var(--c, rgba(255,255,255,.12)) !important; }
+  .set:active, .mode:active { background: rgba(255,255,255,.12) !important; }
+  .btn.pink { background: linear-gradient(180deg, #e44a5d, #c01f33); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(212,42,60,.35); }
+  .btn.green { background: linear-gradient(180deg, #5ee09a, #2fb86c); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+  .btn.orange, .btn.ghost { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .tabs { background: rgba(20,26,23,.55); border-top: 1px solid rgba(255,255,255,.1); }
+  .say { background: rgba(15,20,18,.6); }
+  .chip, .banner .count, .speak { background: rgba(255,255,255,.08); }
 </style>
 </head>
 <body>
