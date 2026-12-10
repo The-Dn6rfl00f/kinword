@@ -105,7 +105,7 @@
     let el = sec.querySelector(":scope > .mag-spot");
     if (!el) { el = document.createElement("div"); el.className = "mag-spot"; el.setAttribute("role", "button"); el.tabIndex = 0;
       const top = sec.querySelector(":scope > .top"); (top ? top.nextSibling : sec.firstChild) ? sec.insertBefore(el, top ? top.nextSibling : sec.firstChild) : sec.appendChild(el);
-      el.onclick = () => { const C = CHEERS[curLang()], c = C && C[Math.floor(Math.random() * C.length)]; el.querySelector(".mag-say").innerHTML = (c ? `<b class="mag-cheer">${c[0]}</b> <i>(${c[1]})</i> ` : "") + lineFor(spot, el); if (c && typeof speak === "function") speak(c[0]); el.querySelector(".mag-pic").innerHTML = mascot("cheer", 64, propFor(spot)); setTimeout(() => el.querySelector(".mag-pic").innerHTML = mascot(spot[0], 64, propFor(spot)), 1400); }; }
+      el.onclick = () => { if (id === "home" && window.magnusTrick) return magnusTrick(el.querySelector(".mag-pic"), t => el.querySelector(".mag-say").textContent = t, propFor(spot), 64); const C = CHEERS[curLang()], c = C && C[Math.floor(Math.random() * C.length)]; el.querySelector(".mag-say").innerHTML = (c ? `<b class="mag-cheer">${c[0]}</b> <i>(${c[1]})</i> ` : "") + lineFor(spot, el); if (c && typeof speak === "function") speak(c[0]); el.querySelector(".mag-pic").innerHTML = mascot("cheer", 64, propFor(spot)); setTimeout(() => el.querySelector(".mag-pic").innerHTML = mascot(spot[0], 64, propFor(spot)), 1400); }; }
     el.innerHTML = `<span class="mag-pic" aria-hidden="true">${mascot(spot[0], 64, propFor(spot))}</span><span class="mag-say">${spot[2] === true ? (PRIDE[curLang()] && Math.random() < .5 ? PRIDE[curLang()] : magnusTip()) : spot[2][0]}</span>`;
   };
   const watch = () => Object.keys(SPOTS).forEach(id => { const s = document.getElementById(id); if (s) new MutationObserver(() => place(id)).observe(s, { attributes: true, attributeFilter: ["class"] }); place(id); });
@@ -124,3 +124,52 @@
     setTimeout(() => { p.classList.remove(mv); delete p.dataset.moving; }, 2600);
   }, 14000);
 })();
+// Home-page tricks: each tap does the next of 5 tricks; every 6th tap is the special one.
+(function () {
+  const calm = () => document.documentElement.dataset.motion === "calm" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const L = () => (typeof LANG !== "undefined" && document.getElementById("hub") && document.getElementById("hub").classList.contains("hidden")) ? LANG : "";
+  const HELLO = { "": "Hi!", no: "Hei!", fr: "Coucou !", es: "¡Hola!", de: "Hallo!", it: "Ciao!", ja: "やあ！" };
+  const WORDS = { "": ["Hi!", "Hei", "Hola", "Bonjour", "Hallo", "Ciao", "こんにちは", "Olá", "Hej"],
+    no: ["Hei", "ÆØÅ", "Heia!", "Takk", "Kos", "Ja!"], fr: ["Bonjour", "Merci", "Bravo", "Oui !", "Super"], es: ["¡Hola!", "Gracias", "¡Olé!", "Sí", "Ñ"],
+    de: ["Hallo", "Danke", "Super", "Ja!", "ÄÖÜ"], it: ["Ciao", "Grazie", "Bravo", "Sì", "Bello"], ja: ["こんにちは", "ありがとう", "すごい", "はい", "あいう"] };
+  const TRICKS = [
+    { pose: "hi", cls: "m-wiggle", say: () => `${HELLO[L()] || "Hi!"} Nice to see you!`, ms: 1800 },
+    { pose: "cheer", cls: "m-hop", say: () => "Jumping for joy!", ms: 1800 },
+    { pose: "cheer", cls: "m-spin", say: () => "Wheee! A big spin!", ms: 1600 },
+    { pose: "sleep", cls: "", say: () => "Zzz… oh! I was just resting my eyes.", ms: 2400 },
+    { pose: "cheer", cls: "m-dance", say: () => "This is my happy dance!", ms: 2400 },
+  ];
+  function bubble(target, text) {
+    let b = target.querySelector(".mag-pop"); if (!b) { b = document.createElement("span"); b.className = "mag-pop"; target.appendChild(b); }
+    b.textContent = text; b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+    clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("on"), 2600);
+  }
+  function burst(target, words) {
+    if (calm()) return;
+    const r = target.getBoundingClientRect();
+    words.concat(["ᛗ"]).forEach((w, i) => {
+      const e = document.createElement("span"); e.className = "mag-word" + (w === "ᛗ" ? " rune" : ""); e.textContent = w;
+      const a = (Math.PI * 2 * i) / (words.length + 1);
+      e.style.left = r.left + r.width / 2 + "px"; e.style.top = r.top + r.height / 2 + "px";
+      e.style.setProperty("--dx", Math.cos(a) * 110 + "px"); e.style.setProperty("--dy", Math.sin(a) * 90 - 30 + "px");
+      document.body.appendChild(e); setTimeout(() => e.remove(), 1900);
+    });
+  }
+  window.magnusPop = bubble;
+  // pic = element holding the SVG; say(text) shows his words; prop = what he holds
+  window.magnusTrick = (pic, say, prop, size) => {
+    const n = (+pic.dataset.taps || 0) + 1; pic.dataset.taps = n;
+    const special = n % 6 === 0;
+    const t = special ? { pose: "cheer", cls: "m-flip", ms: 2600 } : TRICKS[(n - 1) % 6];
+    pic.innerHTML = mascot(t.pose, size, prop);
+    pic.classList.remove("m-wiggle", "m-hop", "m-spin", "m-dance", "m-flip", "m-stroll", "m-peek");
+    if (t.cls && !calm()) { pic.classList.remove(t.cls); void pic.offsetWidth; pic.classList.add(t.cls); setTimeout(() => pic.classList.remove(t.cls), t.ms); }
+    if (special) {
+      say("🎉 You found my secret trick! Look for my rune ᛗ, it means family.");
+      burst(pic, WORDS[L()] || WORDS[""]);
+      if (typeof speak === "function" && L()) speak((({ no: "Hurra!", fr: "Hourra !", es: "¡Hurra!", de: "Hurra!", it: "Evviva!", ja: "ばんざい！" })[L()]));
+    } else say(t.say());
+    clearTimeout(pic._back); pic._back = setTimeout(() => { pic.innerHTML = mascot("hi", size, prop); }, t.ms + 200);
+  };
+})();
+
