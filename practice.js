@@ -30,6 +30,7 @@
 
   // ---------- hub ----------
   window.openPractice = function () {
+    stopTimer();
     const p = P(), L = lvl();
     $("lvlPick").innerHTML = LEVELS.map(l => `<button class="lvl ${l.id === p.level ? "on" : ""}" onclick="setLevel('${l.id}')"><span class="li">${l.icon}</span><b>${l.no}</b><small>${l.en}</small><span class="ld">${l.desc}</span></button>`).join("");
     const sets = CATS.filter(c => !c.adultOnly || p.sets.includes(c.id) || true);
@@ -50,6 +51,7 @@
     $("pTitle").textContent = title; show("pplay"); next();
   }
   function next() {
+    stopTimer();
     if (S.i >= S.rounds.length) return finish();
     $("pSub").textContent = `${S.i + 1} of ${S.rounds.length} · ${lvl().icon} ${lvl().no}`;
     $("pDots").innerHTML = S.rounds.map((_, k) => `<i class="${k < S.i ? "on" : k === S.i ? "cur" : ""}"></i>`).join("");
@@ -86,25 +88,51 @@
     const L = lvl();
     if (id === "cards") return startAdult(null, pool(), `${L.icon} ${L.no} flashcards`);
     if (id === "match") return startMatch();
+    if (id.startsWith("match:")) return startMatch(id.slice(6));
     if (id === "quiz") return startQuiz(10, false);
     if (id === "build") return startBuild();
     if (id === "test") return startQuiz(15, true);
   };
 
   // Picture match: 1 picture, 3 words (1 right + 2 random). Drag a word onto the picture (or tap it).
-  function startMatch() {
+  const DIFF = {
+    easy: { no: "Easy", en: "Lett", icon: "🐢", rounds: 8, choices: 3, secs: 0, desc: "8 pictures · 3 words · no timer" },
+    medium: { no: "Medium", en: "Middels", icon: "🦊", rounds: 12, choices: 4, secs: 10, desc: "12 pictures · 4 words · 10 seconds each" },
+    hard: { no: "Hard", en: "Vanskelig", icon: "🐺", rounds: 20, choices: 5, secs: 6, desc: "20 pictures · 5 words · 6 seconds each" },
+  };
+  let timer = null;
+  const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
+  function startMatch(d) {
+    stopTimer();
+    if (!d) {
+      S = null; $("pTitle").textContent = "Picture match"; $("pSub").textContent = "Pick a speed"; $("pDots").innerHTML = ""; $("pFeed").className = "pfeed"; $("pFeed").innerHTML = "";
+      $("pArea").innerHTML = `<p class="qq">How fast do you want to go?</p><div class="qopts">${Object.entries(DIFF).map(([k, v]) =>
+        `<button class="qopt diff" onclick="startAct('match:${k}')"><span class="di">${v.icon}</span><span><b>${v.no}</b> <small>${v.en}</small><br><small>${v.desc}</small></span></button>`).join("")}</div>`;
+      return show("pplay");
+    }
+    const D = DIFF[d];
     let src = pool(w => hasPicture(w) && words1(w));
-    if (src.length < 6) src = WORDS.filter(w => chosenSets().includes(w.cat) && hasPicture(w) && words1(w));
+    if (src.length < D.rounds) src = WORDS.filter(w => chosenSets().includes(w.cat) && hasPicture(w) && words1(w));
     if (src.length < 3) return alert("These sets have too few pictures. Pick more sets.");
-    begin("Picture match", shuffle(src).slice(0, 8), w => {
+    begin(`Picture match · ${D.no}`, shuffle(src).slice(0, D.rounds), w => {
       S.firstTry = true;
-      const choices = opts(w, 3, src, "no");
-      $("pArea").innerHTML = `<p class="phint">Drag the right word onto the picture</p>
+      const choices = opts(w, D.choices, src, "no");
+      $("pArea").innerHTML = (D.secs ? `<div class="tbar"><i id="tFill"></i><span id="tNum">${D.secs}</span></div>` : "") + `<p class="phint">Drag the right word onto the picture</p>
         <div class="drop" id="dropZone">${pic(w)}</div>
         <div class="dragrow">${choices.map(c => `<button class="dchip" data-id="${esc(c.id)}">${c.no}</button>`).join("")}</div>`;
       armDrag(w, choices);
+      if (D.secs) {
+        const t0 = Date.now();
+        timer = setInterval(() => {
+          const left = Math.max(0, D.secs - (Date.now() - t0) / 1000);
+          const f = $("tFill"); if (!f) return stopTimer();
+          f.style.width = (100 * left / D.secs) + "%"; f.classList.toggle("low", left < D.secs * .34); $("tNum").textContent = Math.ceil(left);
+          if (left <= 0) { stopTimer(); document.querySelectorAll(".dchip").forEach(c => { c.disabled = true; if (c.dataset.id === w.id) c.classList.add("right"); });
+            result(false, w, `Time's up! It's <b>${w.no}</b> = ${w.en}.`); }
+        }, 100);
+      }
     });
-    S.act = "match";
+    S.act = "match:" + d;
   }
   function armDrag(w, choices) {
     const zone = $("dropZone");
@@ -131,7 +159,7 @@
   function choose(chip, w) {
     if (chip.disabled || $("pFeed").classList.contains("good")) return;
     const ok = chip.dataset.id === w.id;
-    if (ok) { chip.classList.add("right"); $("dropZone").classList.add("hit"); document.querySelectorAll(".dchip").forEach(c => c.disabled = true);
+    if (ok) { stopTimer(); chip.classList.add("right"); $("dropZone").classList.add("hit"); document.querySelectorAll(".dchip").forEach(c => c.disabled = true);
       result(S.firstTry, w, S.firstTry ? `<b>${w.no}</b> = ${w.en}` : `It's <b>${w.no}</b> = ${w.en}. Added to your flashcards.`); }
     else { chip.classList.add("wrong"); chip.disabled = true; S.firstTry = false; speak(chip.textContent); }
   }
