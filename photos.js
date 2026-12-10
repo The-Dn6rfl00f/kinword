@@ -8183,5 +8183,917 @@ const PHOTOS = {
 "w": "commons",
 "l": "Public domain",
 "a": "Dukedestiny01.jpg: \"Janneke Vreugdenhil\" derivative work: An"
+},
+"Frammuseet": {
+"u": "img/k-3c8f046851-sq.jpg",
+"t": "Fram Museum",
+"f": "Fram_Museum_building,_February_2018.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Tore Storm Halvorsen"
+},
+"Munchmuseet": {
+"u": "img/k-25ae741dc7-sq.jpg",
+"t": "Munch Museum",
+"f": "The_new_Munch_Museum_(white_color_sign).jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Premeditated"
+},
+"Nasjonalmuseet": {
+"u": "img/k-8f22b71996-sq.jpg",
+"t": "National Museum of Norway",
+"f": "Nye_Nasjonalmuseet_(2022)_(2).jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Premeditated"
+},
+"advent": {
+"u": "img/k-93ac51287d-sq.jpg",
+"t": "Advent wreath",
+"f": "Adventskranz_Dettelbach3.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Medusahead"
+},
+"aubergine": {
+"u": "img/k-de068d43d7-sq.jpg",
+"t": "Eggplant",
+"f": "Solanum_melongena_24_08_2012_(1).JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Joydeep"
+},
+"baguette": {
+"u": "img/k-cd44cd7cf0-sq.jpg",
+"t": "Baguette",
+"f": "Baguettes,_Paris,_France_-_panoramio.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Nick Thweatt"
+},
+"barberhøvel": {
+"u": "img/k-5910f0d728-sq.jpg",
+"t": "Razor",
+"f": "Quattro_Titanium_Energy.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Marcus Wengenroth"
+},
+"bass": {
+"u": "img/k-09a1e58112-sq.jpg",
+"t": "Bass guitar",
+"f": "Fender_Precision_Bass.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Unknown"
+},
+"bensinpumpe": {
+"u": "img/k-18af4ea037-sq.jpg",
+"t": "Fuel dispenser",
+"f": "WaynePump-sm.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Aaron Lawrence at English Wikipedia"
+},
+"bestikk": {
+"u": "img/k-28b3b07405-sq.jpg",
+"t": "Cutlery",
+"f": "Besteck_WMF_Stockholm_ca_1960er.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Phrontis"
+},
+"blokkfløyte": {
+"u": "img/k-f272b49ffa-sq.jpg",
+"t": "Recorder (musical instrument)",
+"f": "VariousRecorderFlutes.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Mussklprozz"
+},
+"blomsterpotte": {
+"u": "img/k-cea8e6a8f4-sq.jpg",
+"t": "Flowerpot",
+"f": "\"Meillandine\"_Rose_in_clay_pot.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Arch. Attilio Mileto - attilio.mileto@florero.net"
+},
+"brannhydrant": {
+"u": "img/k-c888ea8c65-sq.jpg",
+"t": "Fire hydrant",
+"f": "Downtown_Charlottesville_fire_hydrant.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.5",
+"a": "Ben Schumin"
+},
+"brunost": {
+"u": "img/k-e98862c149-sq.jpg",
+"t": "Brunost",
+"f": "Brunost.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Unknown"
+},
+"bryllupskake": {
+"u": "img/k-04f4964424-sq.jpg",
+"t": "Wedding cake",
+"f": "Wedding_cake_with_pillar_supports,_2009.jpg",
+"w": "commons",
+"l": "CC BY 2.0",
+"a": "shine oa"
+},
+"brødrister": {
+"u": "img/k-f1c96b05dd-sq.jpg",
+"t": "Toaster",
+"f": "Consumer_Reports_-_Hamilton_Beach_Digital_toaster.tiff",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Consumer Reports"
+},
+"bybane": {
+"u": "img/k-d2f3f61a8b-sq.jpg",
+"t": "Light rail",
+"f": "Gold_Line_train_on_East_1st_Street,_July_2017.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Pi.1415926535"
+},
+"bålplass": {
+"u": "img/k-48f553b74a-sq.jpg",
+"t": "Fire pit",
+"f": "Kindling_for_starting_a_campfire_IMG_2454.JPG",
+"w": "commons",
+"l": "CC BY 3.0",
+"a": "Billy Hathorn"
+},
+"campingvogn": {
+"u": "img/k-c5ab5ecf08-sq.jpg",
+"t": "Caravan (towed trailer)",
+"f": "Caravan.jpg",
+"w": "commons",
+"l": "CC BY 2.5",
+"a": "Unknown"
+},
+"cello": {
+"u": "img/k-0fc9342142-sq.jpg",
+"t": "Cello",
+"f": "Cello_front_side.png",
+"w": "commons",
+"l": "CC BY 3.0",
+"a": "Georg Feitscher"
+},
+"deodorant": {
+"u": "img/k-42344ba9e0-sq.jpg",
+"t": "Deodorant",
+"f": "Old_spice_deodorant_body_spray.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Armbrust"
+},
+"dinosaur": {
+"u": "img/k-38973c79f7-sq.jpg",
+"t": "Dinosaur",
+"f": "Brontosaurus_excelsus_remount_in_the_Peabody_Museum.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.0",
+"a": "Matthew Bellemare"
+},
+"domino": {
+"u": "img/k-ba2cceb728-sq.jpg",
+"t": "Dominoes",
+"f": "Dominospiel.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "No machine-readable author provided. Peng assumed (based on copyright claims)."
+},
+"drikkeflaske": {
+"u": "img/k-9a71f8b88a-sq.jpg",
+"t": "Water bottle",
+"f": "Multi-use_water_bottle.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Amraepowell"
+},
+"dør": {
+"u": "img/k-bdd1457287-sq.jpg",
+"t": "Door",
+"f": "L-door.png",
+"w": "commons",
+"l": "Public domain",
+"a": "Unknown"
+},
+"dørhåndtak": {
+"u": "img/k-774e9cb704-sq.jpg",
+"t": "Door handle",
+"f": "Paris_4e_Hôtel_Lambert_Heurtoir_313.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "GFreihalter"
+},
+"dørslag": {
+"u": "img/k-8e7a4c49dc-sq.jpg",
+"t": "Colander",
+"f": "Geëmailleerd_vergiet_-_INDUS_V08877.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Unknown"
+},
+"eggerøre": {
+"u": "img/k-bc78b77f2f-sq.jpg",
+"t": "Scrambled eggs",
+"f": "Scrambed_eggs.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Takeaway"
+},
+"elsparkesykkel": {
+"u": "img/k-88e0152dbe-sq.jpg",
+"t": "Electric kick scooter",
+"f": "Xiaomi_M365_blanche.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Axel.206"
+},
+"fartsdump": {
+"u": "img/k-341a6f578a-sq.jpg",
+"t": "Speed bump",
+"f": "SpeedBump.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Vitaly Barsov"
+},
+"fetaost": {
+"u": "img/k-dd251bbc66-sq.jpg",
+"t": "Feta",
+"f": "Feta_Cheese.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.5",
+"a": "JJ Harrison (https://www.jjharrison.com.au/)"
+},
+"fiolin": {
+"u": "img/k-da44c96d30-sq.jpg",
+"t": "Violin",
+"f": "Violin_VL100.png",
+"w": "commons",
+"l": "CC0",
+"a": "Just plain Bill"
+},
+"fjord": {
+"u": "img/k-8259f96e5a-sq.jpg",
+"t": "Fjord",
+"f": "Geirangerfjord_(6-2007).jpg",
+"w": "commons",
+"l": "CC BY 2.5",
+"a": "Frédéric de Goldschmidt www.frederic.net"
+},
+"fløyte": {
+"u": "img/k-c3ea097bf0-sq.jpg",
+"t": "Flute",
+"f": "Shinobue_and_other_flutes-3.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Photos by Yasuhiko Sano, Nov 2005, Buffet Crampon and Yamaha; Editing + Collage "
+},
+"foss": {
+"u": "img/k-af6b0f009b-sq.jpg",
+"t": "Waterfall",
+"f": "Cascada_Dynjandi,_Vestfirðir,_Islandia,_2014-08-14,_DD_136-138_HDR.JPG",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Diego Delso"
+},
+"fossil": {
+"u": "img/k-998e38df9d-sq.jpg",
+"t": "Fossil",
+"f": "Fossil_Diversity.png",
+"w": "commons",
+"l": "CC BY 4.0",
+"a": "PaleoNeolitic (montage creator)"
+},
+"fyrtårn": {
+"u": "img/k-cd97ead990-sq.jpg",
+"t": "Lighthouse",
+"f": "Aerial_photograph_60D_2012_05_13_8760_DxO_retusche.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Walter Rademacher, derivative work Lämpel"
+},
+"garn": {
+"u": "img/k-ae6415ddb4-sq.jpg",
+"t": "Yarn",
+"f": "Yarn_at_Folklife_-_Stierch.jpg",
+"w": "commons",
+"l": "CC BY 4.0",
+"a": "Sarah Stierch"
+},
+"gatelykt": {
+"u": "img/k-1c27e85148-sq.jpg",
+"t": "Street light",
+"f": "Paris,_Notre_Dame_--_2014_--_1479.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Dietmar Rabich"
+},
+"graffiti": {
+"u": "img/k-a60451055d-sq.jpg",
+"t": "Graffiti",
+"f": "Former_roof_felt_factory_in_Tampere_Jun2012_003.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Methem (Mikko J. Putkonen)"
+},
+"grøt": {
+"u": "img/k-c30b6bee98-sq.jpg",
+"t": "Porridge",
+"f": "Oatmeal_(1).jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Renee Comet (Photographer)"
+},
+"harmonika": {
+"u": "img/k-8a960af44a-sq.jpg",
+"t": "Accordion",
+"f": "A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Necz0r"
+},
+"hekk": {
+"u": "img/k-46c2b02070-sq.jpg",
+"t": "Hedge",
+"f": "Rotbuchenhecke_in_der_Eifel.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Caronna (Fotograf: Steffen Heinz; Digikam Minolta DiMage X31)"
+},
+"hermetikkåpner": {
+"u": "img/k-722b17c57d-sq.jpg",
+"t": "Can opener",
+"f": "Kitchen-Modern-Can-Opener.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Evan-Amos"
+},
+"hullemaskin": {
+"u": "img/k-272a074581-sq.jpg",
+"t": "Hole punch",
+"f": "3_perforators.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Flominator"
+},
+"julekule": {
+"u": "img/k-6db114a366-sq.jpg",
+"t": "Christmas ornament",
+"f": "Christmas_market,_Strasbourg_(5226808667).jpg",
+"w": "commons",
+"l": "CC BY 2.0",
+"a": "francois from Strasbourg, France"
+},
+"kam": {
+"u": "img/k-6ecab54ac1-sq.jpg",
+"t": "Comb",
+"f": "Plastic_comb,_2015-06-07.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Crisco 1492"
+},
+"kamin": {
+"u": "img/k-362bfbba7c-sq.jpg",
+"t": "Fireplace",
+"f": "Open_fireplace_with_icon.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.0 de",
+"a": "Klaus Mueller"
+},
+"kasserolle": {
+"u": "img/k-793f3e7349-sq.jpg",
+"t": "Saucepan",
+"f": "Kupferkasserolle_Stielkasserolle_16_cm_Casserole.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Erik Streb"
+},
+"katedral": {
+"u": "img/k-dd8d07f376-sq.jpg",
+"t": "Cathedral",
+"f": "Catedral_da_Sé_em_São_Paulo.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Wilfredo Rodríguez (Wilfredor)"
+},
+"kjole": {
+"u": "img/k-7ed773c3ef-sq.jpg",
+"t": "Dress",
+"f": "Afternoon_ensemble_MET_63.212a-b_CP4.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Unknown"
+},
+"kjøttboller": {
+"u": "img/k-87065fe2fd-sq.jpg",
+"t": "Meatball",
+"f": "Soup_with_meatballs-01.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.0",
+"a": "ralphhogaboom"
+},
+"klarinett": {
+"u": "img/k-48b522a4ba-sq.jpg",
+"t": "Clarinet",
+"f": "Leitner+Kraus_410_320.png",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Leitner &amp; Kraus GmbH, Neustadt/Aisch, Editor/Bearbeiter User:Gisbert K"
+},
+"kortstokk": {
+"u": "img/k-694d59bbd3-sq.jpg",
+"t": "Playing card",
+"f": "AcetoFive.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Ron Maijen"
+},
+"kvarg": {
+"u": "img/k-2308284c33-sq.jpg",
+"t": "Quark (dairy product)",
+"f": "Skimmed_milk_quark_on_spoon.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "SKopp"
+},
+"kålrot": {
+"u": "img/k-5f3f3484e2-sq.jpg",
+"t": "Rutabaga",
+"f": "Rutabaga,_variety_nadmorska.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Picasa user Seedambassadors"
+},
+"køyeseng": {
+"u": "img/k-d3c233f1da-sq.jpg",
+"t": "Bunk bed",
+"f": "Bunk_bed.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "No machine-readable author provided. Miguel Andrade assumed (based on copyright "
+},
+"lasagne": {
+"u": "img/k-6ca4faf843-sq.jpg",
+"t": "Lasagne",
+"f": "Lasagne_-_stonesoup.jpg",
+"w": "commons",
+"l": "CC BY 2.0",
+"a": "jules / stonesoup"
+},
+"lommetørkle": {
+"u": "img/k-f7674916e9-sq.jpg",
+"t": "Handkerchief",
+"f": "Handkerchief.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "No machine-readable author provided. PKM assumed (based on copyright claims)."
+},
+"makaroni": {
+"u": "img/k-f8ee3cf9e0-sq.jpg",
+"t": "Macaroni",
+"f": "Macaroni2.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Popo le Chien"
+},
+"malebok": {
+"u": "img/k-b4f99501e9-sq.jpg",
+"t": "Coloring book",
+"f": "Fish_Coloring_Pages_PDF.pdf",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Peaksel"
+},
+"mikrofon": {
+"u": "img/k-5e68e53edc-sq.jpg",
+"t": "Microphone",
+"f": "Shure_mikrofon_55S.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Holger.Ellgaard"
+},
+"morter": {
+"u": "img/k-a3cd84bae8-sq.jpg",
+"t": "Mortar and pestle",
+"f": "White-Mortar-and-Pestle.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Evan-Amos"
+},
+"mosaikk": {
+"u": "img/k-c58e480b92-sq.jpg",
+"t": "Mosaic",
+"f": "MosaicEpiphany-of-Dionysus.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "AnonymousUnknown author"
+},
+"mozzarella": {
+"u": "img/k-2c69157932-sq.jpg",
+"t": "Mozzarella",
+"f": "Mozzarella_di_bufala3.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Popo le Chien"
+},
+"munnspill": {
+"u": "img/k-61333edb7f-sq.jpg",
+"t": "Harmonica",
+"f": "16-hole_chrom_10-hole_diatonic.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "George Leung"
+},
+"målebeger": {
+"u": "img/k-782c7902cf-sq.jpg",
+"t": "Measuring cup",
+"f": "Simple_Measuring_Cup.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "No machine-readable author provided. Batty~commonswiki assumed (based on copyrig"
+},
+"måleskje": {
+"u": "img/k-13d9a2f45f-sq.jpg",
+"t": "Measuring spoon",
+"f": "Metric_Volume_Measuring_Vessels_Frontsides-In_use.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "carol"
+},
+"nettbrett": {
+"u": "img/k-80dc3228df-sq.jpg",
+"t": "Tablet computer",
+"f": "12.9_iPad_Pro_1st_Gen_And_Galaxy_Tab_S8_Ultra_Size_Comparison.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Dylan240"
+},
+"offentlig toalett": {
+"u": "img/k-61bb439aa1-sq.jpg",
+"t": "Public toilet",
+"f": "FloralRestroomMosaic.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Kencf0618"
+},
+"operahuset": {
+"u": "img/k-a079dd45ea-sq.jpg",
+"t": "Oslo Opera House",
+"f": "Oslo_Opera_House_-_2025.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Pierre Blaché"
+},
+"origami": {
+"u": "img/k-9bd05b7ae5-sq.jpg",
+"t": "Origami",
+"f": "Cranes_made_by_Origami_paper.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Laitche"
+},
+"ostehøvel": {
+"u": "img/k-32dffff9b3-sq.jpg",
+"t": "Cheese slicer",
+"f": "Cheese_planes.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "ChrisPsi"
+},
+"palett": {
+"u": "img/k-a1cc2a3678-sq.jpg",
+"t": "Palette (painting)",
+"f": "Oil_painting_palette.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Mlaoxve"
+},
+"panteautomat": {
+"u": "img/k-702731cd21-sq.jpg",
+"t": "Reverse vending machine",
+"f": "Aldi-Pfandrückgabeautomat.JPG",
+"w": "commons",
+"l": "Public domain",
+"a": "User:Mattes"
+},
+"parmesan": {
+"u": "img/k-56a90ff745-sq.jpg",
+"t": "Parmigiano-Reggiano",
+"f": "Parmigiano_Reggiano,_Italien,_Europäische_Union.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Naturpuur"
+},
+"perle": {
+"u": "img/k-cbedbdd71c-sq.jpg",
+"t": "Bead",
+"f": "Beads.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "user:pschemp"
+},
+"piano": {
+"u": "img/k-fa512bbf51-sq.jpg",
+"t": "Piano",
+"f": "Steinway_Vienna_002.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Gryffindor"
+},
+"pizzakutter": {
+"u": "img/k-fe7c4087db-sq.jpg",
+"t": "Pizza cutter",
+"f": "Pizza-slicer.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Evan-Amos"
+},
+"plate": {
+"u": "img/k-255dccdf1a-sq.jpg",
+"t": "Phonograph record",
+"f": "Vinilos_distintos_tamaños.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Banfield"
+},
+"popkorn": {
+"u": "img/k-39a35c2538-sq.jpg",
+"t": "Popcorn",
+"f": "Popcorn_-_Studio_-_2011.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Bill Ebbesen"
+},
+"potetstamper": {
+"u": "img/k-c42b9e87af-sq.jpg",
+"t": "Potato masher",
+"f": "Potatisstöt.JPG",
+"w": "commons",
+"l": "Public domain",
+"a": "Dnor"
+},
+"purre": {
+"u": "img/k-c83c7f8bf3-sq.jpg",
+"t": "Leek",
+"f": "Leek_on_white_background_-_0947.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Amada44"
+},
+"påskeegg": {
+"u": "img/k-cfe3caffdb-sq.jpg",
+"t": "Easter egg",
+"f": "Bg-easter-eggs.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Ikonact"
+},
+"påskeharen": {
+"u": "img/k-b72ad34191-sq.jpg",
+"t": "Easter Bunny",
+"f": "Easter_Bunny_Postcard_1907.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "ItsLassieTime"
+},
+"påskelilje": {
+"u": "img/k-291e0c313e-sq.jpg",
+"t": "Narcissus (plant)",
+"f": "Narcissus_poeticus_subsp._radiiflorus.1658.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Unknown"
+},
+"reddik": {
+"u": "img/k-371404b9c8-sq.jpg",
+"t": "Radish",
+"f": "Radish_3371103037_4ab07db0bf_o.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Self, en:User:Jengod"
+},
+"rips": {
+"u": "img/k-d48d679a2c-sq.jpg",
+"t": "Redcurrant",
+"f": "Ribes_rubrum_1.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Unknown"
+},
+"rødbete": {
+"u": "img/k-3998f16b43-sq.jpg",
+"t": "Beetroot",
+"f": "Detroitdarkredbeets.png",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "BriannaWalther"
+},
+"saksofon": {
+"u": "img/k-a2afcff8b4-sq.jpg",
+"t": "Saxophone",
+"f": "Eight_saxophone_sizes_smaller.png",
+"w": "commons",
+"l": "CC BY 4.0",
+"a": "Jonathanischoice"
+},
+"silo": {
+"u": "img/k-1934c09569-sq.jpg",
+"t": "Silo",
+"f": "Grain_bins_in_Cashton,_Wisconsin.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Wikideas1"
+},
+"sjakk": {
+"u": "img/k-fb9ae509fc-sq.jpg",
+"t": "Chess",
+"f": "ChessSet.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Alan Light"
+},
+"skjell": {
+"u": "img/k-7c13fb275a-sq.jpg",
+"t": "Seashell",
+"f": "Conchiglie_Seashells_01.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.5",
+"a": "Alessio Sbarbaro User_talk:Yoggysot"
+},
+"skyr": {
+"u": "img/k-8451cbf183-sq.jpg",
+"t": "Skyr",
+"f": "Skyr.is_með_vanillu.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Schnee (talk)"
+},
+"smultringer": {
+"u": "img/k-8247eefea6-sq.jpg",
+"t": "Doughnut",
+"f": "Glazed-Donut.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Evan-Amos"
+},
+"solbær": {
+"u": "img/k-c727e469cb-sq.jpg",
+"t": "Blackcurrant",
+"f": "Ribes_nigrum_a1.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Jerzy Opioła"
+},
+"spillkontroller": {
+"u": "img/k-4e83845b6e-sq.jpg",
+"t": "Game controller",
+"f": "SNES-Controller-in-Hand.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Evan-Amos"
+},
+"squash": {
+"u": "img/k-de2f7b48fa-sq.jpg",
+"t": "Zucchini",
+"f": "CSA-Striped-Zucchini.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Evan-Amos"
+},
+"stikkelsbær": {
+"u": "img/k-69376db51d-sq.jpg",
+"t": "Gooseberry",
+"f": "Stachelbeeren.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Unknown"
+},
+"storfekjøtt": {
+"u": "img/k-888b8f41e4-sq.jpg",
+"t": "Beef",
+"f": "Standing-rib-roast.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.5",
+"a": "Michael C. Berch, aka MCB at en.wikipedia"
+},
+"strikkepinne": {
+"u": "img/k-f491b39ae3-sq.jpg",
+"t": "Knitting needle",
+"f": "Knitting_needles_2.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.0",
+"a": "redjar (Jared C. Benedict.)"
+},
+"surdeig": {
+"u": "img/k-438563d281-sq.jpg",
+"t": "Sourdough",
+"f": "Sourdough_Bread_Loaf.jpg",
+"w": "commons",
+"l": "CC BY 4.0",
+"a": "Agelaia"
+},
+"surfebrett": {
+"u": "img/k-f79dac17c0-sq.jpg",
+"t": "Surfboard",
+"f": "WaikikiSurfboards.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "MercolaOverMerck"
+},
+"taxi": {
+"u": "img/k-136f0df391-sq.jpg",
+"t": "Taxi",
+"f": "TAXI.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Petar Milošević"
+},
+"tortilla": {
+"u": "img/k-6a0c39a1c2-sq.jpg",
+"t": "Tortilla",
+"f": "Stacks_of_corn_tortillas_and_flour_tortillas,_with_the_top_one_rolled,_side_view_(2).jpg",
+"w": "commons",
+"l": "CC BY 4.0",
+"a": "Vigilantcosmicpenguin"
+},
+"trakt": {
+"u": "img/k-7996de6e18-sq.jpg",
+"t": "Funnel",
+"f": "Kitchen_Funnel.jpg",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Donovan Govan."
+},
+"tromme": {
+"u": "img/k-5a38d73f6b-sq.jpg",
+"t": "Drum",
+"f": "DrumMozartRegiment.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "NPS"
+},
+"trompet": {
+"u": "img/k-7c5e0139f1-sq.jpg",
+"t": "Trumpet",
+"f": "Yamaha_Trumpet_YTR-8335LA_crop.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Yamaha Corporation"
+},
+"tunfisk": {
+"u": "img/k-c7fce1e495-sq.jpg",
+"t": "Tuna",
+"f": "Tuna_assortment.png",
+"w": "commons",
+"l": "Public domain",
+"a": "NOAA"
+},
+"tusjer": {
+"u": "img/k-654cf0c9ef-sq.jpg",
+"t": "Marker pen",
+"f": "Felt_Tip.jpg",
+"w": "commons",
+"l": "CC BY-SA 4.0",
+"a": "Prosthetic Head"
+},
+"tyttebær": {
+"u": "img/k-3065b25dda-sq.jpg",
+"t": "Lingonberry",
+"f": "Vaccinium_vitis-idaea_20060824_003.jpg",
+"w": "commons",
+"l": "Public domain",
+"a": "Jonas Bergsten"
+},
+"tårn": {
+"u": "img/k-5de9e27f53-sq.jpg",
+"t": "Tower",
+"f": "Tokyo_Sky_Tree_2012.JPG",
+"w": "commons",
+"l": "CC BY-SA 3.0",
+"a": "Kakidai"
+},
+"vaffeljern": {
+"u": "img/k-52ca04bcfd-sq.jpg",
+"t": "Waffle iron",
+"f": "Un_appareil_électrique_à_gaufres_en_France_en_décembre_2021.jpg",
+"w": "commons",
+"l": "CC0",
+"a": "Benoît Prieur"
+},
+"vanningskanne": {
+"u": "img/k-759a98b4d5-sq.jpg",
+"t": "Watering can",
+"f": "MetalwateringcansDec08.jpg",
+"w": "commons",
+"l": "CC BY-SA 2.0",
+"a": "Bas Leenders at https://www.flickr.com/photos/basl/"
 }
 };
