@@ -23,7 +23,67 @@
     combo++; const gain = 10 * Math.min(3, 1 + Math.floor(combo / 5));
     const before = rankOf(g.xp); g.xp += gain; g.best = Math.max(g.best, combo); save();
     toast(`+${gain}` + (combo >= 5 ? ` · combo ×${Math.min(3, 1 + Math.floor(combo / 5))} 🔥` : ""));
-    if (rankOf(g.xp) > before) { setTimeout(() => toast(`New rank: ${RANKS[rankOf(g.xp)]} (${RANK_EN[rankOf(g.xp)]})!`, true), 700); confetti(); }
+    if (rankOf(g.xp) > before) setTimeout(() => rankUp(rankOf(g.xp)), 600);
+    checkStickers(); gameEvent("combo", combo);
+  };
+  // ---------- rank-up: a full moment with Magnus ----------
+  function rankUp(r) {
+    const o = document.createElement("div"); o.className = "celebrate";
+    o.innerHTML = `<div class="cel-card"><div class="cel-mag">${window.mascot ? mascot("cheer", 150) : "🎉"}</div><p class="cel-k">New rank</p><h2>${RANKS[r]}</h2><p class="cel-en">${RANK_EN[r]} · ${STEP[r].toLocaleString()}+ points</p>${STEP[r + 1] ? `<p class="cel-next">Next: ${RANKS[r + 1]} at ${STEP[r + 1].toLocaleString()}</p>` : `<p class="cel-next">The top rank. Legendary!</p>`}<button class="btn pink">🎉 Hurra!</button></div>`;
+    o.onclick = e => { if (e.target === o || e.target.closest("button")) o.remove(); };
+    document.body.appendChild(o); confetti();
+    if (r >= 2) award("rank3");
+  }
+  // ---------- sticker book: things to collect; nothing can be lost ----------
+  const STICKERS = [
+    ["first", "🌱", "First word", "Know your first word"],
+    ["w10", "🔟", "Ten words", "Know 10 words"],
+    ["w50", "📗", "Fifty words", "Know 50 words"],
+    ["w100", "💯", "Hundred club", "Know 100 words"],
+    ["w500", "📚", "Word hoard", "Know 500 words"],
+    ["w1000", "🏛️", "Word keeper", "Know 1,000 words"],
+    ["combo10", "🔥", "On fire", "10 right in a row"],
+    ["combo25", "☄️", "Unstoppable", "25 right in a row"],
+    ["perfect", "🎯", "Perfect round", "Get every answer right in a quiz, test or picture match"],
+    ["set1", "⭐", "Set star", "Know every word in one set"],
+    ["set5", "🌟", "Constellation", "Know every word in 5 sets"],
+    ["sent10", "🧩", "Sentence builder", "Build 10 sentences right"],
+    ["explorer", "🧭", "Explorer", "Try all 5 practice games"],
+    ["duel", "⚔️", "Duel winner", "Win a Duel"],
+    ["goal3", "☀️", "Good days", "Reach the daily goal on 3 different days"],
+    ["rank3", "👑", "Rising", "Reach the third rank"],
+  ];
+  const ST = () => (store.stickers = store.stickers || {});
+  function award(id) {
+    if (ST()[id]) return; const s = STICKERS.find(x => x[0] === id); if (!s) return;
+    ST()[id] = today(); save();
+    setTimeout(() => { toast(`${s[1]} New sticker: ${s[2]}!`, true); confetti(); }, 900);
+    const b = document.getElementById("xpBox"); if (b) b.innerHTML = gameBar();
+  }
+  window.award = award;
+  function checkStickers() {
+    const k = typeof known === "function" ? known() : 0;
+    [[1, "first"], [10, "w10"], [50, "w50"], [100, "w100"], [500, "w500"], [1000, "w1000"]].forEach(([n, id]) => { if (k >= n) award(id); });
+    const full = CATS.filter(c => { const ws = WORDS.filter(w => w.cat === c.id); return ws.length && ws.every(isKnown); }).length;
+    if (full >= 1) award("set1"); if (full >= 5) award("set5");
+    try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"); if (T.n >= 20) { const g = store.goalDays = store.goalDays || []; if (!g.includes(T.d)) { g.push(T.d); save(); } if (g.length >= 3) award("goal3"); } } catch (e) {}
+  }
+  window.gameEvent = function (type, v) {
+    const s = (store.gstat = store.gstat || {});
+    if (type === "combo") { if (v >= 10) award("combo10"); if (v >= 25) award("combo25"); }
+    if (type === "perfect") award("perfect");
+    if (type === "sentence") { s.sent = (s.sent || 0) + 1; save(); if (s.sent >= 10) award("sent10"); }
+    if (type === "played") { s.played = [...new Set([...(s.played || []), v])]; save(); if (["cards", "match", "quiz", "build", "test"].every(x => s.played.includes(x))) award("explorer"); }
+    if (type === "duel") award("duel");
+  };
+  window.openStickers = function () {
+    const got = ST(), n = STICKERS.filter(s => got[s[0]]).length;
+    const o = document.createElement("div"); o.className = "celebrate";
+    o.innerHTML = `<div class="cel-card book"><h2>Sticker book</h2><p class="cel-en">${n} of ${STICKERS.length} collected · stickers never go away</p>
+      <div class="stk-grid">${STICKERS.map(s => `<div class="stk ${got[s[0]] ? "got" : ""}"><span>${got[s[0]] ? s[1] : "🔒"}</span><b>${s[2]}</b><small>${s[3]}</small></div>`).join("")}</div>
+      <button class="btn pink">Close</button></div>`;
+    o.onclick = e => { if (e.target === o || e.target.closest("button")) o.remove(); };
+    document.body.appendChild(o);
   };
   function toast(msg, big) {
     const t = document.createElement("div"); t.className = "xp-toast" + (big ? " big" : ""); t.textContent = msg;
@@ -32,7 +92,8 @@
   window.gameBar = function () {
     const g = G(), r = rankOf(g.xp), lo = STEP[r], hi = STEP[r + 1] || lo + 5000, pct = Math.round(100 * (g.xp - lo) / (hi - lo));
     return `<div class="xpbar"><div class="xp-r"><b>${RANKS[r]}</b><small>${RANK_EN[r]} · ${g.xp} points</small></div>
-      <div class="xp-track"><i style="width:${pct}%"></i></div><small class="xp-next">${STEP[r + 1] ? (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : "Top rank!"} · <u>how points work</u></small></div>`;
+      <div class="xp-track"><i style="width:${pct}%"></i></div><small class="xp-next">${STEP[r + 1] ? (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : "Top rank!"} · <u>how points work</u></small></div>
+      <button class="stk-strip" onclick="openStickers()"><span>${STICKERS.filter(s => ST()[s[0]]).slice(-5).map(s => s[1]).join("") || "🔒"}</span><b>Sticker book</b><small>${STICKERS.filter(s => ST()[s[0]]).length}/${STICKERS.length}</small><i>›</i></button>`;
   };
 
   // ---------- the breakdown shown under Home > How points and ranks work ----------
@@ -43,6 +104,7 @@
       <li><b>Combo ×2</b> after 5 right in a row (20 each). <b>Combo ×3</b> after 10 in a row (30 each). One miss resets the combo.</li>
       <li>Wrong answers never take points away. Skipped cards score nothing.</li>
       <li><b>Duel</b> keeps its own score: 1 per right answer, 2 when a player is on a streak of 3 or more. Pick Family, Classic or Hard; a tie goes to a sudden-death tiebreaker.</li>
+      <li><b>Stickers</b>: 16 to collect in the Sticker book (first word, 100 words, a perfect round, a Duel win…). They never go away.</li>
       <li>Points are saved per language, on this phone. Your best combo so far: <b>${g.best || 0}</b>.</li></ul>
       <table class="ranks">${RANKS.map((n, i) => `<tr class="${i === r ? "me" : ""}"><td>${i + 1}</td><td><b>${n}</b> <small>${RANK_EN[i]}</small></td><td>${STEP[i].toLocaleString()}+ pts</td></tr>`).join("")}</table>
       <p class="hint">You: <b>${RANKS[r]}</b> with ${g.xp} points${STEP[r + 1] ? ", " + (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : ""}.</p>`;
@@ -151,7 +213,7 @@
       <h2>${win < 0 ? "A tie!" : esc(D.names[win]) + " wins!"}</h2><p>${esc(D.names[0])} ${a} · ${esc(D.names[1])} ${b}</p>
       <div class="dreview"><h3>Words to practice</h3>${[0, 1].map(k => `<div><h4>${esc(D.names[k])}</h4>${missList(k)}</div>`).join("")}</div>
       <div class="row"><button class="btn ghost" onclick="openDuel()">New duel</button><button class="btn pink" onclick="startDuel()">Rematch</button></div></div>`;
-    if (win >= 0) confetti();
+    if (win >= 0) { confetti(); gameEvent("duel"); }
   }
   // game.js loads after Home is first drawn, so fill the points bar now
   const xb = document.getElementById("xpBox"); if (xb) xb.innerHTML = gameBar();

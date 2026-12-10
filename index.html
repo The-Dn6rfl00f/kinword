@@ -1002,6 +1002,22 @@
   .say-mini { border: 0; background: none; font-size: 16px; cursor: pointer; padding: 0; } .dperfect { margin: 2px 0; font-size: 14px; }
 
   .kana-r { display: block; font-size: 12px; font-weight: 600; opacity: .7; margin-top: 2px; letter-spacing: .02em; }
+
+  /* ---- v98 gamification: set stars, sticker book, rank-up ---- */
+  .node .stars { display: block; font-size: 11px; letter-spacing: 1px; color: #f5b301; line-height: 1; margin-top: 1px; } .node .stars i { font-style: normal; color: var(--dim, #999); opacity: .35; }
+  .stk-strip { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line, rgba(0,0,0,.1)); background: var(--glass, rgba(255,255,255,.6)); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+  .stk-strip span { font-size: 20px; letter-spacing: 2px; } .stk-strip b { flex: 1; font-size: 14px; } .stk-strip small { opacity: .7; font-weight: 700; } .stk-strip i { font-style: normal; opacity: .5; font-size: 20px; }
+  .celebrate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(8,12,28,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: celIn .25s ease; }
+  .cel-card { width: min(380px, 100%); max-height: 88vh; overflow: auto; text-align: center; padding: 22px 18px 18px; border-radius: 26px; background: var(--card-solid, #fffaf2); color: var(--ink, #1b1b1b); box-shadow: 0 20px 60px rgba(0,0,0,.35); animation: celPop .45s cubic-bezier(.2,1.4,.4,1); }
+  [data-theme="dark"] .cel-card { background: #17213a; color: #f3ead8; }
+  .cel-card h2 { margin: 2px 0 4px; font-size: 30px; } .cel-k { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 800; opacity: .7; } .cel-en, .cel-next { margin: 2px 0 10px; opacity: .8; font-size: 14px; }
+  .cel-mag { display: flex; justify-content: center; animation: celHop 1s ease 2; }
+  .stk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 14px; text-align: left; }
+  .stk { display: grid; grid-template-columns: 36px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 8px; border-radius: 14px; background: rgba(127,127,127,.1); opacity: .55; }
+  .stk span { grid-row: 1 / 3; font-size: 26px; text-align: center; } .stk b { font-size: 13px; line-height: 1.15; } .stk small { font-size: 11px; opacity: .75; line-height: 1.2; }
+  .stk.got { opacity: 1; background: color-mix(in srgb, #f5b301 18%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #f5b301 55%, transparent); }
+  @keyframes celIn { from { opacity: 0; } } @keyframes celPop { from { transform: scale(.7); opacity: 0; } } @keyframes celHop { 50% { transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .celebrate, .cel-card, .cel-mag { animation: none; } }
 </style>
 
 
@@ -1495,6 +1511,7 @@ const $ = id => document.getElementById(id);
 const cat = id => CATS.find(c => c.id === id);
 const prog = w => store.progress[w.id];
 const isKnown = w => prog(w) && prog(w).box >= 1;
+const starsOf = pct => pct >= 100 ? 3 : pct >= 50 ? 2 : pct >= 10 ? 1 : 0; // set stars: 10% / 50% / 100% known
 const isDue = w => prog(w) && prog(w).due <= today();
 const status = w => !prog(w) ? "new" : prog(w).box >= 1 ? "known" : "learn";
 const heat = w => w.level ? "🌶️".repeat(w.level) : "";
@@ -1812,7 +1829,7 @@ function openAdultHub() {
       <div class="path" style="height:${H}px"><svg class="trail" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#d8c9b0" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
       cs.map((c, i) => { const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length, pct = Math.round(100 * k / Math.max(1, ws.length));
         let cls = pct >= 100 ? "done" : ""; if (!nextMarked && pct < 100 && !c.adultOnly) { cls += " next"; nextMarked = true; }
-        return `<button class="node ${cls}" style="left:${pts[i][0]}%;top:${pts[i][1] - 50}px" onclick="openSet('${c.id}')"><span class="stone" style="--p:${pct}"><span>${catIcon(c)}</span></span><b>${c.no}</b><small>${c.en}</small><span class="cnt">${k}/${ws.length}</span></button>`; }).join("") + `</div></div>`;
+        return `<button class="node ${cls}" style="left:${pts[i][0]}%;top:${pts[i][1] - 50}px" onclick="openSet('${c.id}')"><span class="stone" style="--p:${pct}"><span>${catIcon(c)}</span></span><b>${c.no}</b><small>${c.en}</small><span class="cnt">${k}/${ws.length}</span><span class="stars" aria-label="${starsOf(pct)} of 3 stars">${"★".repeat(starsOf(pct))}<i>${"★".repeat(3 - starsOf(pct))}</i></span></button>`; }).join("") + `</div></div>`;
   });
   $("setList").innerHTML = html;
   $("setList").classList.toggle("grid-view", (store.hubView || "map") === "grid");

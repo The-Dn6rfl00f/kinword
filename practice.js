@@ -69,6 +69,7 @@
   }
   function result(ok, w, msg) {
     if (window.gameHit) gameHit(ok);
+    if (ok && S.act === "build" && window.gameEvent) gameEvent("sentence");
     if (ok) S.right++; else if (w) { S.missed.push(w); const p = prog(w) || { box: 0 }; p.box = 0; p.due = today(); store.progress[w.id] = p; save(); }
     $("pFeed").className = "pfeed " + (ok ? "good" : "bad");
     $("pFeed").innerHTML = (window.mascot ? `<span class="pf-mag" aria-hidden="true">${mascot(ok ? "cheer" : "think", 54)}</span>` : "") + `<span class="pf-txt"><span>${ok ? "✓ " + LM.right + "!" : "✗ " + LM.notquite + "."} ${msg || ""}</span>${w && window.sayChip ? `<span><b>${w.no}</b> · ${w.en}</span>` + sayChip(w) : ""}</span>` + `<button class="btn ${ok ? "green" : "orange"}" onclick="pNext()">${S.i + 1 < S.rounds.length ? "Next" : "See result"}</button>`;
@@ -77,6 +78,7 @@
   window.pNext = () => { S.i++; next(); };
   function finish() {
     const pct = Math.round(100 * S.right / S.rounds.length), pass = pct >= 80;
+    if (window.gameEvent && S.right === S.rounds.length && S.rounds.length >= 6) gameEvent("perfect");
     $("pDots").innerHTML = S.rounds.map(() => `<i class="on"></i>`).join(""); $("pSub").textContent = "Done";
     $("pArea").innerHTML = `<div class="done"><div class="mascot-spot">${window.mascot ? mascot(pass ? "cheer" : "think", 110) : ""}</div><h2>${S.right} / ${S.rounds.length}</h2>
       <p>${pct}% · ${pass ? LM.passed + "! (Passed)" : LM.goodjob[0] + "! (" + LM.goodjob[1] + ".) Keep practicing."}</p>
@@ -103,6 +105,7 @@
   // ---------- activities ----------
   window.startAct = function (id) {
     const L = lvl();
+    if (window.gameEvent) gameEvent("played", id.split(":")[0]);
     if (id === "cards") return startAdult(null, pool(), `${L.icon} ${L.no} flashcards`);
     if (id === "match") return startMatch();
     if (id.startsWith("match:")) return startMatch(id.slice(6));
