@@ -1,7 +1,7 @@
 {
   "name": "Wordstead · A home for words",
   "short_name": "Wordstead",
-  "description": "Languages for Parent & Child: Norwegian, French and Spanish. Hear it, tap it, say it together.",
+  "description": "Wordstead: a home for words. Every word is a little magic. Discover it together, parent and child.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
