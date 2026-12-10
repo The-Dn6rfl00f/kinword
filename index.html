@@ -250,6 +250,19 @@
   .theme-pick button { padding: 12px 6px; border-radius: 14px; background: var(--s2); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); font-weight: 800; }
   .theme-pick button.on { border-color: var(--red); color: var(--red); }
   [data-theme="dark"] .theme-pick button.on { color: #ff5a6e; border-color: #ff5a6e; }
+
+  /* ---- collapsible subsections ---- */
+  .subhead { flex-direction: column; align-items: stretch !important; gap: 2px; cursor: pointer !important; user-select: none; }
+  .subhead::before, .subhead::after { display: none !important; }
+  .sh-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .sh-top::before { content: "ᛟ"; color: var(--red); font-size: 15px; }
+  .sh-top b { font-family: var(--display); font-size: 21px; font-weight: 800; } .sh-top > span { color: var(--dim); font-size: 13px; font-weight: 700; }
+  .chev { margin-left: auto; font-style: normal; font-size: 20px; font-weight: 900; line-height: 1; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 2px 0 var(--line2); color: var(--dim); transition: transform .2s; align-self: center; }
+  .subhead.closed .chev { transform: rotate(-90deg); }
+  .peek { display: none; color: var(--dim); font-size: 13.5px; padding: 8px 12px; margin-top: 4px; border-radius: 12px; background: var(--s1); border: 2px dashed var(--line); overflow-wrap: anywhere; }
+  .subhead.closed .peek { display: block; }
+  .folded { display: none !important; }
+  .subchip.fold { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 </style>
 
 
@@ -646,7 +659,22 @@ function groups(id, ws) {
   if (rest.length) out.push([{ id: "more", no: out.length ? "Mer" : cat(id).no, en: out.length ? "More" : cat(id).en }, rest]);
   return out;
 }
-function jumpSub(elId) { const el = $(elId); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); }
+function subHead(tag, s, list, info, extra = "") {
+  const peek = list.slice(0, 4).map(w => w.no).join(" · ") + (list.length > 4 ? ` · +${list.length - 4} more` : "");
+  return `<${tag} class="subhead ${extra}" id="sub-${s.id}" data-s="${s.id}" role="button" tabindex="0" aria-expanded="true" onclick="toggleSub(this)">
+    <span class="sh-top"><b>${s.no}</b><span>${info}</span><i class="chev" aria-hidden="true">▾</i></span><small class="peek">${peek}</small></${tag}>`;
+}
+function toggleSub(h, force) {
+  const closed = force !== undefined ? force : !h.classList.contains("closed");
+  h.classList.toggle("closed", closed); h.setAttribute("aria-expanded", String(!closed));
+  h.parentElement.querySelectorAll(`[data-g="${h.dataset.s}"]`).forEach(el => el.classList.toggle("folded", closed));
+}
+function foldAll(listId, btn) {
+  const hs = [...$(listId).querySelectorAll(".subhead")], close = !hs.every(h => h.classList.contains("closed"));
+  hs.forEach(h => toggleSub(h, close)); btn.textContent = close ? "Open all" : "Fold all";
+}
+function jumpSub(elId) { const el = $(elId); if (!el) return; if (el.classList.contains("closed")) toggleSub(el, false);
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); }
 function openSet(id) {
   const c = cat(id), ws = WORDS.filter(w => w.cat === id);
   $("setTitle").textContent = c.no;
@@ -655,8 +683,8 @@ function openSet(id) {
   $("setDesc").innerHTML = banner(c, `${ws.length} words inside · ${ws.filter(isKnown).length} known`);
   $("setGo").onclick = () => startAdult(id);
   const gs = groups(id, ws);
-  $("subChips").innerHTML = gs.length > 1 ? gs.map(([s, list]) => `<button class="subchip" onclick="jumpSub('sub-${s.id}')">${s.no} <span>${list.length}</span></button>`).join("") : "";
-  $("wordList").innerHTML = gs.map(([s, list]) => (gs.length > 1 ? `<li class="subhead" id="sub-${s.id}"><b>${s.no}</b><span>${s.en} · ${list.filter(isKnown).length}/${list.length}</span></li>` : "") + list.map(w => `<li onclick="speak(WORDS[${WORDS.indexOf(w)}].no)">
+  $("subChips").innerHTML = gs.length > 1 ? `<button class="subchip fold" onclick="foldAll('wordList', this)">Fold all</button>` + gs.map(([s, list]) => `<button class="subchip" onclick="jumpSub('sub-${s.id}')">${s.no} <span>${list.length}</span></button>`).join("") : "";
+  $("wordList").innerHTML = gs.map(([s, list]) => (gs.length > 1 ? subHead("li", s, list, `${s.en} · ${list.filter(isKnown).length}/${list.length}`) : "") + list.map(w => `<li data-g="${s.id}" onclick="speak(WORDS[${WORDS.indexOf(w)}].no)">
       <span class="e">${pic(w)}</span><span class="t"><b>${w.no} <span class="heat">${heat(w)}</span></b><span class="sayit">${sayOf(w)}</span><small>${w.en}${w.note ? " · " + w.note : ""}</small></span>
       <i class="dot ${status(w)}"></i></li>`).join("")).join("");
   show("setView");
@@ -755,8 +783,8 @@ function openCat(id) {
   const kidWords = WORDS.filter(w => w.cat === id && forChild(w));
   $("mwBanner").style.setProperty("--c", tone(id)); $("mwBanner").innerHTML = banner(c, `${kidWords.length} pictures inside`);
   const kg = groups(id, kidWords); let n = 0;
-  $("wordGrid").innerHTML = kg.map(([s, list]) => (kg.length > 1 ? `<div class="subhead kid"><b>${s.no}</b><span>${s.en}</span></div>` : "") + list.map(w =>
-    `<div class="tile" style="animation-delay:${Math.min(n++, 12) * 30}ms" onclick="tapWord(this, ${WORDS.indexOf(w)})">${pic(w)}</div>`).join("")).join("");
+  $("wordGrid").innerHTML = kg.map(([s, list]) => (kg.length > 1 ? subHead("div", s, list, s.en, "kid") : "") + list.map(w =>
+    `<div class="tile" data-g="${s.id}" style="animation-delay:${Math.min(n++, 12) * 30}ms" onclick="tapWord(this, ${WORDS.indexOf(w)})">${pic(w)}</div>`).join("")).join("");
   show("childWords");
 }
 function tapWord(el, i) {
