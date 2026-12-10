@@ -114,6 +114,7 @@ const ppl = (str) => {
   } else { const [a, b, c] = os; s = g(draw(a), -12, 30, .7) + g(draw(b), 42, 30, .7) + g(draw(c), 26, 50, .5); }
   extra.forEach(e => { if (e === "heart") s += `<path d="M50 20c-4-7-15-4-12 4 1 5 12 12 12 12s11-7 12-12c3-8-8-11-12-4z" fill="#d42a3c"/>`;
     if (e === "hearts") s += `<path d="M50 14c-3-5-11-3-9 3 1 4 9 9 9 9s8-5 9-9c2-6-6-8-9-3z" fill="#d42a3c"/><path d="M30 22c-2-3-7-2-6 2 1 2 6 6 6 6s5-4 6-6c1-4-4-5-6-2z" fill="#e85d75"/><path d="M70 22c-2-3-7-2-6 2 1 2 6 6 6 6s5-4 6-6c1-4-4-5-6-2z" fill="#e85d75"/>`;
+    if (e === "shake") s += `<path d="M30 92Q40 82 48 84" stroke="#9a2a1a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M72 92Q62 82 54 84" stroke="${NAVY}" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="51" cy="84" rx="7" ry="5" fill="${SK}" stroke="${SK2}" stroke-width="1.5"/><path d="M47 82v4M51 81v5M55 82v4" stroke="${SK2}" stroke-width="1"/>`;
     if (e === "hands") s += `<circle cx="50" cy="86" r="5" fill="${SK}" stroke="${SK2}"/>`;
     if (e === "house") s += `<path d="M38 30l12-12 12 12v14H38z" fill="${RED}" opacity=".95"/><path d="M35 31l15-15 15 15" fill="none" stroke="#5a3a2a" stroke-width="3"/>`; });
   return S(s, "#e8f1ec");
@@ -351,7 +352,7 @@ const T = {
   // love
   klem: "p:mom+girl!hearts", "god klem": "p:dad+boy!hearts", kyss: "p:mom+baby!heart", "holde hender": "p:boy+girl!hands", bryllup: "p:dad.tophat+mom.bride!heart",
   "pappa elsker deg": "p:dad+boy!heart", "mamma elsker deg": "p:mom+girl!heart", "gutten min": "p:dad+boy", "jenta mi": "p:mom+girl", kose: "p:mom+baby!hearts",
-  smil: "f:happy,big,no", "jeg er glad i deg": "p:mom+boy!heart", sammen: "p:dad+mom+girl!heart",
+  smil: "f:happy,big,no", "hyggelig å møte deg": "p:gpa.nisse.noprop+dad!shake", "jeg er glad i deg": "p:mom+boy!heart", sammen: "p:dad+mom+girl!heart",
   // kids & daily actions
   leke: "p:boy.ball", hoppe: "p:girl.motion", løpe: "p:boy.motion", tegne: "p:girl.crayon", synge: "p:girl.note", danse: "p:girl2.note.motion", klatre: "o:ladder",
   gjemsel: "f:dot,smile,no,cover", sove: "p:man.sleep", spise: "p:boy.plate", drikke: "p:girl.cup", gå: "p:man.backpack.motion", "stå opp": "k:morning", våkne: "k:morning",
@@ -412,4 +413,5 @@ const render = (code, w) => { const [t, a, b] = code.split(":");
 window.toonFor = (w, toneColor) => { if (KEEP_PHOTO.has(w.no)) return null; const code = T[w.no]; if (code) return render(code, w); return null; };
 window.wordCard = (w, toneColor) => bubble(gist(w.en), w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
+window.coverToon = { phrases: () => ppl("gpa.nisse.noprop+dad!shake") };
 })();
