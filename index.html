@@ -601,7 +601,7 @@
 
 
 <script>
-(function () { var s = {}; try { var L = localStorage.getItem("hjem.lang") || "no"; s = JSON.parse(localStorage.getItem(L === "no" ? "norsk.v1" : "hjem." + L + ".v1")) || {}; } catch (e) {}
+(function () { var s = {}; try { var L = localStorage.getItem("hjem.lang") || "no"; s = JSON.parse(localStorage.getItem(L === "no" ? "norsk.v1" : "hjem." + L + ".v1")) || {}; var sh = JSON.parse(localStorage.getItem("hjem.shared") || "null"); if (sh) { s.theme = sh.theme; s.prefs = sh.prefs; } } catch (e) {}
   var m = s.theme || "auto", d = m === "dark" || (m === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = d ? "dark" : "light"; })();
 </script>
@@ -963,8 +963,14 @@
 const KEY = LANG === "no" ? "norsk.v1" : "hjem." + LANG + ".v1";
 const DAYS = [0, 1, 3, 7, 14];
 let store = { progress: {}, voice: "", rate: 0.9 };
-function load() { try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {} }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// Speed, look and display settings are shared by every language; progress, points and voice stay per language.
+const SHARED = ["rate", "theme", "prefs"];
+function load() { try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}"));
+  const sh = JSON.parse(localStorage.getItem("hjem.shared") || "null");
+  if (sh) SHARED.forEach(k => { if (sh[k] !== undefined) store[k] = sh[k]; });
+  else localStorage.setItem("hjem.shared", JSON.stringify(Object.fromEntries(SHARED.map(k => [k, store[k]])))); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store));
+  localStorage.setItem("hjem.shared", JSON.stringify(Object.fromEntries(SHARED.map(k => [k, store[k]])))); } catch (e) {} }
 const today = () => Math.floor(Date.now() / 86400000);
 const $ = id => document.getElementById(id);
 const cat = id => CATS.find(c => c.id === id);
