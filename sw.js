@@ -2,7 +2,7 @@
 // Bump VERSION when files change so phones pick up the new copy.
 // Security: only same-origin GET requests are handled or cached; nothing from other sites.
 const PHOTOS = "norsk-img";   // photos (img/) are kept across updates
-const VERSION = "norsk-v73";
+const VERSION = "norsk-v74";
 const FILES = ["./", "index.html", "words.js", "photos.js", "say.js", "toons.js", "lang.js", "lang/fr.js", "lang/es.js", "lang/de.js", "lang/it.js", "lang/ja.js", "alphabet.js", "practice.js", "game.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-512-maskable.png", "icons/share.png", "icons/logo/winter-night.png", "icons/logo/winter-dusk.png", "icons/logo/jul.png", "icons/logo/spring-day.png", "icons/logo/spring-dusk.png", "icons/logo/summer-midnight-sun.png", "icons/logo/summer-day.png", "icons/logo/autumn-dusk.png", "icons/logo/autumn-night.png"];
 
 self.addEventListener("install", e => {

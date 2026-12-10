@@ -784,6 +784,28 @@
   [data-lang="ja"] .logo { background: linear-gradient(160deg, #d7263d, #bc002d) !important; } [data-lang="ja"] .logo text { fill: #bc002d; }
   [data-lang="ja"] body::before { filter: hue-rotate(-25deg) saturate(.9); }
   [data-lang="ja"] { --display: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", Georgia, serif; }
+
+  /* ===== v74 LANDSCAPE: phone turned sideways (short and wide) ===== */
+  @media (orientation: landscape) and (max-height: 540px) {
+    .wrap { max-width: 920px; padding: 8px 20px 16px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    #catGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .card .e { max-width: none; width: auto; height: 38vh; aspect-ratio: 4 / 3; }
+    .drop, .qpic { width: auto; height: 40vh; max-width: none; margin-bottom: 8px; }
+    .hero .scene, #hub .hub-art { height: 70px !important; }
+    #hub .hub-grid, .hub-quick { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .back.float, .fab, #fab { bottom: 10px; }
+    h1 { font-size: 22px; }
+    .top p, .banner p, .banner .be, #setDesc .be { display: none; }
+    .banner { padding: 8px 12px !important; min-height: 0 !important; margin-bottom: 8px; }
+    #sayBox { padding: 6px 12px !important; margin-bottom: 8px; } #sayBox .sn { font-size: 24px !important; }
+    .top { margin-bottom: 6px; }
+    #wordGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (orientation: landscape) and (min-height: 541px) and (min-width: 900px) {
+    .wrap { max-width: 760px; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
 </style>
 
 
@@ -1252,7 +1274,7 @@ const catIcon = c => { const w = WORDS.find(x => (x.src || x.no) === COVER[c.id]
     if (p) return `<img class="ph cov" src="${p.u}" alt="" loading="lazy" onerror="this.remove()">`; }
   return `<span class="emo">${c.e}</span>`; };
 const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${catIcon(c)}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
-const forChild = w => !w.noChild && !cat(w.cat).adultOnly && !cat(w.cat).noChild && hasPicture(w);
+const forChild = w => (!w.noChild || (window.KID_OK && KID_OK.has(w.src || w.no))) && !cat(w.cat).adultOnly && !cat(w.cat).noChild && hasPicture(w);
 const known = () => WORDS.filter(isKnown).length;
 
 // ---------- SPEECH (the phone's own Norwegian voice) ----------

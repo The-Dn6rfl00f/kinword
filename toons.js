@@ -445,6 +445,26 @@ const SCENE = {
 };
 const wakeUp = () => S(`<rect x="62" y="8" width="30" height="26" rx="3" fill="#bfe3ff" stroke="${WH}" stroke-width="3"/>` + sun(77, 24, 6) + kid("girl", 18, 22, .62) + arm("M30 72L18 46", GRN, 7) + arm("M70 72L82 46", GRN, 7) + hand(17, 44) + hand(83, 44) + `<rect x="4" y="74" width="92" height="22" rx="6" fill="#e9b949"/><path d="M4 80h92" stroke="#c99a2e" stroke-width="2"/><rect x="0" y="62" width="8" height="38" rx="2" fill="${BR}"/>`, "#fbeee0");
 const sitScene = () => S(`<rect x="22" y="22" width="8" height="74" rx="2" fill="${BR}"/><rect x="70" y="58" width="8" height="38" rx="2" fill="${BR}"/>` + kid("boy", 24, 16, .56) + `<rect x="16" y="72" width="66" height="9" rx="3" fill="#a8743a"/><rect x="22" y="80" width="7" height="18" fill="${BR}"/><rect x="70" y="80" width="7" height="18" fill="${BR}"/><path d="M34 76h14v18h-6v-12h-8z" fill="${NAVY}"/>`, "#fbeee0");
+
+// ---- Number cards + time-of-day scenes (2026-12-10): a big numeral and counting dots, so a child can count along ----
+(() => {
+  const DOT = ["#c8102e", "#1f6b3a", "#e0a526", "#2b6cb0", "#8a4fbf"];
+  const card = n => {
+    let dots = "";
+    if (n <= 20) for (let i = 0; i < n; i++) { const r = Math.floor(i / 5), c = i % 5; dots += `<circle cx="${22 + c * 14}" cy="${66 + r * 9}" r="4.2" fill="${DOT[Math.floor(i / 5) % 5]}"/>`; }
+    const fs = n >= 100 ? 34 : n >= 10 ? 44 : 52, y = n <= 20 ? (n > 10 ? 50 : 56) : 66;
+    return S(`<text x="50" y="${y}" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="${fs}" fill="#1d2b44">${n}</text>` + dots, "#fbf3e2");
+  };
+  const NUM = { en: 1, ett: 1, to: 2, tre: 3, fire: 4, fem: 5, seks: 6, syv: 7, sju: 7, "åtte": 8, ni: 9, ti: 10, elleve: 11, tolv: 12, tretten: 13, fjorten: 14, femten: 15, seksten: 16, sytten: 17, atten: 18, nitten: 19, tjue: 20, tretti: 30, hundre: 100 };
+  Object.entries(NUM).forEach(([k, n]) => { if (!SCENE[k]) SCENE[k] = () => card(n); });
+  window.KID_OK = new Set([...Object.keys(NUM), "morgen", "kveld", "natt"]);
+  const sky = (top, bot, body) => S(`<defs><linearGradient id="tg${top.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="100" height="100" rx="16" fill="url(#tg${top.slice(1)})"/>` + body, top);
+  const hills = c => `<path d="M0 78 Q25 66 50 74 T100 70 V100 H0Z" fill="${c}"/>`;
+  if (!SCENE.morgen) SCENE.morgen = () => sky("#ffd59a", "#fff3d6", `<circle cx="50" cy="74" r="16" fill="#f59e0b"/>` + [0, 1, 2, 3, 4].map(i => { const a = Math.PI * (0.15 + i * 0.175); return `<line x1="${50 - Math.cos(a) * 20}" y1="${74 - Math.sin(a) * 20}" x2="${50 - Math.cos(a) * 28}" y2="${74 - Math.sin(a) * 28}" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>`; }).join("") + hills("#7aa86a"));
+  if (!SCENE.kveld) SCENE.kveld = () => sky("#e56b4e", "#f7b267", `<circle cx="62" cy="70" r="15" fill="#fde68a"/>` + hills("#4a5d3a"));
+  if (!SCENE.natt) SCENE.natt = () => sky("#0e1a3a", "#24365f", `<path d="M66 20a14 14 0 1 0 10 24a11 11 0 1 1 -10 -24z" fill="#fde68a"/>` + [[20, 22], [34, 38], [18, 52], [48, 16], [84, 56], [40, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join("") + hills("#1b2a1f"));
+})();
+
 window.toonFor = (w, toneColor) => { const k = w.src || w.no; if (KEEP_PHOTO.has(k)) return null; if (SCENE[k]) return SCENE[k](); const code = T[k]; if (code) return render(code, w); return null; };
 window.wordCard = (w, toneColor) => bubble(w.no, w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
