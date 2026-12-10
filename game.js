@@ -2,6 +2,8 @@
 (function () {
   const RANKS = LANG === "no" ? ["Lærling", "Speider", "Skald", "Høvding", "Jarl", "Konge"]
     : LANG === "fr" ? ["Apprenti", "Voyageur", "Poète", "Chevalier", "Duc", "Roi"]
+    : LANG === "de" ? ["Lehrling", "Wanderer", "Dichter", "Ritter", "Herzog", "König"]
+    : LANG === "it" ? ["Apprendista", "Viandante", "Poeta", "Cavaliere", "Duca", "Re"]
     : ["Aprendiz", "Viajero", "Poeta", "Caballero", "Duque", "Rey"];
   const RANK_EN = ["Apprentice", "Scout", "Poet", "Chief", "Noble", "Royal"];
   const STEP = [0, 200, 600, 1500, 3500, 7000];

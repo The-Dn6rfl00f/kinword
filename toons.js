@@ -19,7 +19,7 @@ const P = {
 // French and Spanish families get their own look: darker hair, home-country colours (Norway stays blond with bunad red)
 if (typeof LANG !== "undefined" && LANG !== "no") {
   const DK = "#3b2416", CH = "#5a3a22";
-  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : [RED, GOLD, RED, "#1f6b3a"];
+  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : LANG === "de" ? ["#2b2b2b", "#dd0000", "#ffce00", "#2b2b2b"] : LANG === "it" ? ["#009246", "#f4f5f0", "#ce2b37", "#009246"] : [RED, GOLD, RED, "#1f6b3a"];
   Object.values(P).forEach((o, i) => { if (o.hc === BL || o.hc === RH) o.hc = i % 2 ? DK : CH; if (o.sw && o.hc !== GR) o.sw = SW[i % SW.length]; });
 }
 const band = sw => { if (typeof LANG !== "undefined" && LANG !== "no") return ""; const d = sw === RED ? NAVY : RED; let s = `<path d="M20 80H80L82 87H18Z" fill="${WH}"/>`;
@@ -446,5 +446,5 @@ const sitScene = () => S(`<rect x="22" y="22" width="8" height="74" rx="2" fill=
 window.toonFor = (w, toneColor) => { const k = w.src || w.no; if (KEEP_PHOTO.has(k)) return null; if (SCENE[k]) return SCENE[k](); const code = T[k]; if (code) return render(code, w); return null; };
 window.wordCard = (w, toneColor) => bubble(w.no, w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
-window.coverToon = { phrases: () => ppl(LANG === "fr" ? "gpa.beret.noprop+dad!shake" : LANG === "es" ? "gpa.hat.noprop+woman!shake" : "gpa.nisse.noprop+dad!shake"), business: () => ppl("dad.tie.suitcase+woman.tie.clip") };
+window.coverToon = { phrases: () => ppl(LANG === "fr" ? "gpa.beret.noprop+dad!shake" : LANG === "es" ? "gpa.hat.noprop+woman!shake" : LANG === "de" || LANG === "it" ? "gpa.hat.noprop+dad!shake" : "gpa.nisse.noprop+dad!shake"), business: () => ppl("dad.tie.suitcase+woman.tie.clip") };
 })();

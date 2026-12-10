@@ -472,7 +472,7 @@
   .hub-note { color: var(--dim); font-size: 13.5px; line-height: 1.45; margin: 22px 4px 8px; text-align: center; }
   .logo[role="button"] { cursor: pointer; }
   /* ---- per-language looks ---- */
-  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es { display: block; }
+  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it { display: block; }
   [data-lang="fr"] .brand::after { content: " ⚜"; letter-spacing: 0; font-size: 14px; } [data-lang="es"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; }
   [data-lang="fr"] .bunad { background: linear-gradient(90deg, #1f3a8a 0 33.3%, #fff 33.3% 66.6%, #e1262d 66.6%); }
   [data-lang="es"] .bunad { background: repeating-linear-gradient(90deg, #c60b1e 0 12px, #f1bf00 12px 24px); height: 12px; }
@@ -482,6 +482,13 @@
   [data-lang="es"] .logo { background: linear-gradient(160deg, #e3263a, #c60b1e) !important; }
   [data-lang="es"] .logo text { fill: #c60b1e; }
   [data-lang="fr"] body::before { filter: hue-rotate(160deg) saturate(.7); }
+  [data-lang="de"] .brand::after { content: " ✠"; letter-spacing: 0; font-size: 14px; } [data-lang="it"] .brand::after { content: " ❦"; letter-spacing: 0; font-size: 14px; }
+  [data-lang="de"] .bunad { background: linear-gradient(180deg, #111 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%); }
+  [data-lang="it"] .bunad { background: linear-gradient(90deg, #009246 0 33.3%, #f4f5f0 33.3% 66.6%, #ce2b37 66.6%); }
+  [data-lang="de"] .runes, [data-lang="it"] .runes { letter-spacing: .06em; font-family: var(--display); }
+  [data-lang="de"] .logo { background: linear-gradient(160deg, #3a3a3a, #111) !important; } [data-lang="de"] .logo text { fill: #111; }
+  [data-lang="it"] .logo { background: linear-gradient(160deg, #1aa35a, #009246) !important; } [data-lang="it"] .logo text { fill: #009246; }
+  [data-lang="de"] body::before { filter: hue-rotate(200deg) saturate(.6); } [data-lang="it"] body::before { filter: hue-rotate(-60deg) saturate(1); }
   [data-lang="es"] body::before { filter: hue-rotate(-40deg) saturate(1.1); }
 
   /* ---- hub tools ---- */
@@ -519,7 +526,7 @@
   @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* ---- each language's own decorative motif (no runes) ---- */
-  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "⚜"; } [data-lang="es"] { --motif: "✺"; }
+  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "⚜"; } [data-lang="es"] { --motif: "✺"; } [data-lang="de"] { --motif: "✠"; } [data-lang="it"] { --motif: "❦"; }
   .dedic { text-align: center; margin: 40px 0 24px; line-height: 1.7; font-family: "Segoe UI Historic", "Noto Sans Runic", var(--font); font-size: 18px; color: var(--amber-d); letter-spacing: .14em; text-shadow: 0 0 12px rgba(233,185,73,.35); }
   .dedic span { display: block; font-family: var(--font); font-size: 12.5px; color: var(--dim); letter-spacing: .12em; }
   [data-theme="dark"] .dedic { color: var(--amber); }
@@ -596,6 +603,26 @@
   .ranks { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; } .ranks td { padding: 7px 6px; border-bottom: 1px solid var(--glass-line); }
   .ranks td:first-child { width: 26px; color: var(--dim); font-weight: 900; } .ranks td:last-child { text-align: right; color: var(--dim); font-weight: 800; white-space: nowrap; }
   .ranks small { color: var(--dim); } .ranks tr.me td { background: color-mix(in srgb, var(--amber) 22%, transparent); } .xpbar { cursor: pointer; }
+
+  /* ---- Settings v58: grouped cards, switches, check boxes ---- */
+  #settings .sgroup { background: var(--glass); border: 1px solid var(--glass-line); border-radius: 22px; padding: 14px 16px; margin: 0 0 14px; box-shadow: var(--glass-sh); }
+  #settings .sgroup h3 { margin: 0 0 10px; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  #settings .shint { margin: 8px 2px 0; font-size: 12.5px; color: var(--dim); }
+  #settings .srow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 11px 0; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; }
+  #settings .srow + .srow { border-top: 1px solid var(--glass-line); }
+  #settings .srow > span { font-weight: 800; font-size: 15px; display: grid; gap: 2px; } #settings .srow small { font-weight: 600; font-size: 12.5px; color: var(--dim); }
+  #settings .srow.col { flex-direction: column; align-items: stretch; gap: 8px; }
+  .checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .checks button { display: flex; align-items: center; gap: 8px; padding: 10px 10px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--glass-line); color: var(--ink); font-weight: 800; font-size: 14px; box-shadow: none; min-width: 0; }
+  .checks button i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--dim); display: grid; place-items: center; font-style: normal; font-size: 12px; line-height: 1; color: #fff; }
+  .checks button.on { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, var(--glass-2)); }
+  .checks button.on i { background: var(--red); border-color: var(--red); } .checks button.on i::before { content: "✓"; font-weight: 900; }
+  .tg { flex: none; width: 50px; height: 30px; border-radius: 99px; background: var(--s2); border: 1px solid var(--glass-line); position: relative; transition: background .2s; }
+  .tg::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .2s; }
+  .tgrow[aria-checked="true"] .tg { background: #2e9e5b; border-color: #2e9e5b; } .tgrow[aria-checked="true"] .tg::after { transform: translateX(20px); }
+  #settings .slabel { display: grid; gap: 2px; font-weight: 800; font-size: 15px; margin: 4px 0 6px; } #settings .slabel small { font-weight: 600; font-size: 12.5px; color: var(--dim); }
+  #settings .sgroup select, #settings .sgroup input[type=range] { width: 100%; margin-bottom: 12px; }
+  #settings .sgroup .btn { width: 100%; }
 </style>
 
 
@@ -695,6 +722,29 @@
         <g fill="#f4ead8"><path d="M156 150 L156 120 Q166 106 176 120 L176 150Z"/><path d="M198 150 L198 120 Q208 106 218 120 L218 150Z"/><path d="M240 150 L240 120 Q250 106 260 120 L260 150Z"/></g>
         <g fill="#1f5aa6" opacity=".85"><rect x="0" y="140" width="10" height="10"/><rect x="20" y="140" width="10" height="10"/><rect x="40" y="140" width="10" height="10"/><rect x="60" y="140" width="10" height="10"/><rect x="80" y="140" width="10" height="10"/><rect x="100" y="140" width="10" height="10"/><rect x="120" y="140" width="10" height="10"/><rect x="280" y="140" width="10" height="10"/><rect x="300" y="140" width="10" height="10"/><rect x="320" y="140" width="10" height="10"/><rect x="340" y="140" width="10" height="10"/></g>
         <g fill="#f1bf00"><rect x="10" y="140" width="10" height="10"/><rect x="30" y="140" width="10" height="10"/><rect x="50" y="140" width="10" height="10"/><rect x="70" y="140" width="10" height="10"/><rect x="90" y="140" width="10" height="10"/><rect x="110" y="140" width="10" height="10"/><rect x="270" y="140" width="10" height="10"/><rect x="290" y="140" width="10" height="10"/><rect x="310" y="140" width="10" height="10"/><rect x="330" y="140" width="10" height="10"/></g>
+      </svg>
+      <svg class="scene sc-de" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="desky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7fb8"/><stop offset=".6" stop-color="#a9c3e0"/><stop offset="1" stop-color="#e7eef4"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#desky)"/>
+        <path d="M0 112 L60 70 L110 100 L170 58 L230 96 L290 64 L360 104 V150 H0Z" fill="#7f97ad" opacity=".55"/>
+        <path d="M0 126 Q90 104 180 120 T360 116 V150 H0Z" fill="#2f5a3a"/>
+        <g fill="#24472d"><path d="M18 128 l10 -26 l10 26Z"/><path d="M34 130 l9 -22 l9 22Z"/><path d="M300 126 l10 -28 l10 28Z"/><path d="M318 128 l9 -22 l9 22Z"/><path d="M336 127 l8 -20 l8 20Z"/></g>
+        <g fill="#f2efe8"><rect x="150" y="70" width="62" height="46"/><rect x="170" y="44" width="14" height="72"/><rect x="198" y="56" width="12" height="60"/><rect x="140" y="84" width="12" height="32"/></g>
+        <g fill="#5b6f8f"><path d="M168 46 l9 -20 l9 20Z"/><path d="M196 58 l8 -16 l8 16Z"/><path d="M138 86 l8 -14 l8 14Z"/><path d="M150 72 h62 l-6 -8 h-50Z"/></g>
+        <g fill="#e9b949"><rect x="174" y="60" width="5" height="8" rx="2"/><rect x="158" y="86" width="5" height="8" rx="2"/><rect x="186" y="86" width="5" height="8" rx="2"/><rect x="200" y="74" width="5" height="8" rx="2"/></g>
+        <rect y="146" width="120" height="4" fill="#111"/><rect x="120" y="146" width="120" height="4" fill="#dd0000"/><rect x="240" y="146" width="120" height="4" fill="#ffce00"/>
+      </svg>
+      <svg class="scene sc-it" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="itsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a5c"/><stop offset=".55" stop-color="#f5c27a"/><stop offset="1" stop-color="#fbe7c2"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#itsky)"/>
+        <circle cx="86" cy="62" r="22" fill="#fff1c9" opacity=".9"/>
+        <path d="M0 116 Q70 88 140 108 T280 98 T360 106 V150 H0Z" fill="#9aa860"/>
+        <path d="M0 130 Q90 110 190 126 T360 120 V150 H0Z" fill="#6f8a3f"/>
+        <g fill="#2f4a26"><ellipse cx="226" cy="104" rx="4" ry="20"/><ellipse cx="238" cy="108" rx="3.5" ry="17"/><ellipse cx="40" cy="118" rx="3.5" ry="16"/><ellipse cx="312" cy="110" rx="4" ry="19"/></g>
+        <g fill="#e7c9a1"><rect x="250" y="78" width="40" height="34"/><rect x="262" y="56" width="12" height="56"/></g>
+        <g fill="#b8553a"><path d="M248 80 h44 l-22 -10Z"/><path d="M260 58 h16 l-8 -8Z"/></g>
+        <g fill="#8a5a3a"><rect x="258" y="92" width="6" height="9" rx="3"/><rect x="276" y="92" width="6" height="9" rx="3"/><rect x="266" y="66" width="4" height="6" rx="2"/></g>
+        <rect y="146" width="120" height="4" fill="#009246"/><rect x="120" y="146" width="120" height="4" fill="#f4f5f0"/><rect x="240" y="146" width="120" height="4" fill="#ce2b37"/>
       </svg>
       <div class="stats">
         <div class="ring">
@@ -912,26 +962,32 @@
   <section id="settings" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1>Voice &amp; settings</h1><p>Saved on this phone only</p></div></div>
-    <div class="panel">
-      <label>Look<small>Auto follows your phone's light or dark setting.</small></label>
-      <div class="theme-pick" id="themePick"><button onclick="setTheme('auto')" data-t="auto">Auto</button><button onclick="setTheme('light')" data-t="light">Light</button><button onclick="setTheme('dark')" data-t="dark">Dark</button></div>
-      <label>Cards per session<small>How many cards one practice round has.</small></label>
-      <div class="theme-pick" data-pref="size"><button data-v="5">5</button><button data-v="10">10</button><button data-v="20">20</button></div>
-      <label>Card direction<small>Which side you see first. English first is harder and builds speaking.</small></label>
-      <div class="theme-pick" data-pref="dir"><button data-v="no"><span class="L-name">Norsk</span> first</button><button data-v="en">English first</button><button data-v="mix">Mix</button></div>
-      <label>Play the word out loud<small>Say each new card automatically.</small></label>
-      <div class="theme-pick" data-pref="auto"><button data-v="on">On</button><button data-v="off">Off</button></div>
-      <label>Sound guide<small>Show "say: SKROO-trek-er" under words.</small></label>
-      <div class="theme-pick" data-pref="guide"><button data-v="on">Show</button><button data-v="off">Hide</button></div>
-      <label>Text size</label>
-      <div class="theme-pick" data-pref="text"><button data-v="normal">Normal</button><button data-v="large">Large</button></div>
-      <label>Motion<small>Calm turns off bounces, flips and confetti.</small></label>
-      <div class="theme-pick" data-pref="motion"><button data-v="full">Full</button><button data-v="calm">Calm</button></div>
-      <label for="voiceSel"><span class="L-en">Norwegian</span> voice<small>The phone's own text-to-speech voice for <span class="L-name">Norsk</span>.</small></label>
+    <div class="sgroup">
+      <h3>Look</h3>
+      <div class="checks" id="themePick"><button onclick="setTheme('auto')" data-t="auto"><i></i>Auto</button><button onclick="setTheme('light')" data-t="light"><i></i>Light</button><button onclick="setTheme('dark')" data-t="dark"><i></i>Dark</button></div>
+      <p class="shint">Auto follows your phone's light or dark setting.</p>
+    </div>
+    <div class="sgroup">
+      <h3>Practice</h3>
+      <div class="srow col"><span>Cards per session</span>
+        <div class="checks" data-pref="size"><button data-v="5"><i></i>5</button><button data-v="10"><i></i>10</button><button data-v="20"><i></i>20</button></div></div>
+      <div class="srow col"><span>Card direction<small>English first is harder and builds speaking.</small></span>
+        <div class="checks" data-pref="dir"><button data-v="no"><i></i><span class="L-name">Norsk</span></button><button data-v="en"><i></i>English</button><button data-v="mix"><i></i>Mix</button></div></div>
+    </div>
+    <div class="sgroup">
+      <h3>Sound &amp; display</h3>
+      <button class="srow tgrow" data-tg="auto" data-on="on" data-off="off" role="switch"><span>Play words out loud<small>Say each new card automatically.</small></span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="guide" data-on="on" data-off="off" role="switch"><span>Sound guide<small>Shows "say: SKROO-trek-er" under words.</small></span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="text" data-on="large" data-off="normal" role="switch"><span>Large text</span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="motion" data-on="calm" data-off="full" role="switch"><span>Calm motion<small>Turns off bounces, flips and confetti.</small></span><b class="tg"></b></button>
+    </div>
+    <div class="sgroup">
+      <h3>Voice</h3>
+      <label for="voiceSel" class="slabel"><span class="L-en">Norwegian</span> voice</label>
       <select id="voiceSel" onchange="saveVoice()"></select>
-      <label for="rate">Adult mode speed: <span id="rateVal"></span><small>Child mode always speaks a bit slower.</small></label>
+      <label for="rate" class="slabel">Speed <b id="rateVal"></b><small>Child mode always speaks a bit slower.</small></label>
       <input type="range" id="rate" min="0.5" max="1.2" step="0.1" oninput="saveRate()">
-      <div class="row"><button class="btn pink" onclick="speak(LM.sample)">Test the voice<small id="sampleTxt"></small></button></div>
+      <button class="btn pink" onclick="speak(LM.sample)">Test the voice<small id="sampleTxt"></small></button>
     </div>
     <div class="note warn"><b>No <span class="L-en">Norwegian</span> voice?</b> On Android (Samsung): <span id="voiceFix"></span></div>
     <div class="note info"><b>Photo credits.</b> Photos are the lead images of English Wikipedia articles, from Wikimedia Commons under their own free licenses (mostly CC BY-SA). Tap the credit under a photo in Adult mode to see its source. Photos load once, then work offline.</div>
@@ -1105,7 +1161,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Spain & Mexico: tiles, tacos & fiestas", "#c60b1e"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Spain & Mexico: tiles, tacos & fiestas", "#c60b1e"], de: ["Castles, forests & Brezeln", "#1d1d1d"], it: ["Piazzas, pasta & Tuscan hills", "#009246"] };
 function openHub() {
   try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
   const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
@@ -1171,6 +1227,7 @@ function setTheme(m) { store.theme = m; save(); applyTheme(); }
 const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female" };
 const pref = k => (store.prefs && store.prefs[k]) || PREF_DEFAULT[k];
 function applyPrefs() {
+  document.querySelectorAll("[data-tg]").forEach(b => b.setAttribute("aria-checked", String(pref(b.dataset.tg) === b.dataset.on)));
   const d = document.documentElement;
   d.dataset.text = pref("text"); d.dataset.motion = pref("motion"); d.dataset.guide = pref("guide");
   document.querySelectorAll("[data-pref]").forEach(g => g.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === pref(g.dataset.pref))));
@@ -1178,7 +1235,7 @@ function applyPrefs() {
   const sb = document.querySelector(".btn.start"); if (sb) sb.innerHTML = `Start today's ${n}<small>Mixed session · about ${Math.round(n * 0.8) + 1} minutes</small>`;
 }
 function setPref(k, v) { store.prefs = Object.assign({}, store.prefs, { [k]: v }); save(); applyPrefs(); if (k === "size") drawHome(); if (k === "gender") { store.voice = ""; save(); refreshVoices(); speak(LM.sample); } }
-document.addEventListener("click", e => { const b = e.target.closest("[data-pref] button"); if (b) setPref(b.closest("[data-pref]").dataset.pref, b.dataset.v); });
+document.addEventListener("click", e => { const g = e.target.closest("[data-tg]"); if (g) { setPref(g.dataset.tg, pref(g.dataset.tg) === g.dataset.on ? g.dataset.off : g.dataset.on); return; } const b = e.target.closest("[data-pref] button"); if (b) setPref(b.closest("[data-pref]").dataset.pref, b.dataset.v); });
 if (darkQ) (darkQ.addEventListener ? darkQ.addEventListener("change", applyTheme) : darkQ.addListener(applyTheme));
 function saveRate() { store.rate = +$("rate").value; $("rateVal").textContent = store.rate + "×"; save(); }
 function resetProgress() { if (confirm("Reset all progress on this phone?")) { store.progress = {}; save(); show("home"); } }
