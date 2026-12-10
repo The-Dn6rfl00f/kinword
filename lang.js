@@ -49,7 +49,7 @@ document.documentElement.dataset.lang = LANG;
 
 function setLang(id) {
   if (!LANG_META[id] || id === LANG) return;
-  try { localStorage.setItem("hjem.lang", id); } catch (e) {}
+  try { localStorage.setItem("hjem.lang", id); sessionStorage.setItem("hjem.go", "home"); } catch (e) {}
   location.reload();
 }
 

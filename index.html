@@ -1175,6 +1175,7 @@ function resetProgress() { if (confirm("Reset all progress on this phone?")) { s
 const SCROLL = {}; let curScreen = "home", popping = false;
 function show(id) {
   const prev = curScreen;
+  document.title = id === "hub" ? "Wordstead" : LM.title;
   if (prev && prev !== id) SCROLL[prev] = scrollY;
   document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
   if (id === "home") drawHome();
@@ -1183,14 +1184,15 @@ function show(id) {
   if (sec && pref("motion") !== "calm") { sec.classList.remove("enter"); void sec.offsetWidth; sec.classList.add("enter"); }
   const back = popping && SCROLL[id] != null && ["adultHub", "childCats", "practice", "setView", "hub"].includes(id);
   window.scrollTo(0, back ? SCROLL[id] : 0);
-  $("fab").classList.toggle("hidden", id === "home" || id === "hub");
-  if (!popping && id !== prev && id !== "home") history.pushState({ nh: id }, "");
+  $("fab").classList.toggle("hidden", id === "hub");
+  if (!popping && id !== prev && id !== "hub") history.pushState({ nh: id }, "");
   curScreen = id;
 }
 // Back: the on-screen button and the phone's own back gesture both go one step up
 function goBack(fromPop) {
   const cur = [...document.querySelectorAll("section")].find(s => !s.classList.contains("hidden"));
-  if (!cur || cur.id === "home") return;
+  if (!cur || cur.id === "hub") return;
+  if (cur.id === "home") { popping = true; try { openHub(); } finally { popping = false; } return; }
   popping = true;
   try {
     if (cur.id === "adultDone") openAdultHub();
@@ -1439,7 +1441,11 @@ function tapWord(el, i) {
 load();
 applyTheme(); applyPrefs(); $("rate").value = store.rate; $("rateVal").textContent = store.rate + "×";
 if ("speechSynthesis" in window) { refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; } else refreshVoices();
-(function () { let seen = null; try { seen = localStorage.getItem("hjem.lang"); } catch (e) {} if (seen) show("home"); else { try { localStorage.setItem("hjem.lang", LANG); } catch (e) {} openHub(); } })();
+(function () {
+  // The app always opens on the Wordstead homepage. Picking a language (which reloads) goes straight into that language.
+  let go = null; try { go = sessionStorage.getItem("hjem.go"); sessionStorage.removeItem("hjem.go"); localStorage.setItem("hjem.lang", LANG); } catch (e) {}
+  if (go === "home") show("home"); else openHub();
+})();
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
