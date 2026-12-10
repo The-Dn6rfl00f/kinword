@@ -285,6 +285,51 @@
   [data-motion="calm"] *, [data-motion="calm"] *::before, [data-motion="calm"] *::after { animation: none !important; transition: none !important; }
   [data-guide="off"] .sayit { display: none !important; }
   .theme-pick button { font-size: 14px; }
+
+  /* ---- Øving (practice) ---- */
+  .mode.practice .e { background: var(--green); box-shadow: 0 4px 0 var(--green-d); font-size: 26px; }
+  .mode h2 small { font-family: var(--font); font-size: 13px; color: var(--dim); font-weight: 700; }
+  .lvls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lvl { text-align: left; padding: 12px; border-radius: 18px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line2); display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
+  .lvl .li { font-size: 26px; grid-row: span 2; } .lvl b { font-family: var(--display); font-size: 19px; } .lvl small { color: var(--dim); font-weight: 700; font-size: 12px; }
+  .lvl .ld { grid-column: 1 / -1; font-size: 12.5px; color: var(--dim); margin-top: 6px; line-height: 1.3; }
+  .lvl.on { border-color: var(--green); box-shadow: 0 4px 0 var(--green-d); background: color-mix(in srgb, var(--green) 10%, var(--s1)); }
+  .lvl:active, .pchip:active, .qopt:active, .btile:active { transform: translateY(3px); box-shadow: none; }
+  .pchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pchip { padding: 8px 12px; border-radius: 99px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); font-weight: 800; font-size: 13.5px; }
+  .pchip.on { background: var(--teal); border-color: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--teal-d); }
+  .pchip.spicy.on { background: #7a1a24; border-color: #7a1a24; }
+  .pinfo { color: var(--dim); font-weight: 700; font-size: 14px; margin: 12px 2px 0; }
+  .mode.act .e { background: var(--s2); border: 2px solid var(--line); font-size: 26px; box-shadow: none; }
+  .parea { min-height: 300px; }
+  .phint, .qq { color: var(--dim); font-weight: 800; margin-bottom: 10px; }
+  .drop { width: 70%; max-width: 260px; aspect-ratio: 1; margin: 0 auto 18px; border-radius: 22px; overflow: hidden; border: 4px dashed var(--line2); display: grid; place-items: center; background: var(--s2); transition: transform .12s; }
+  .drop .ph { width: 100%; height: 100%; object-fit: cover; } .drop.over { border-color: var(--teal); transform: scale(1.03); } .drop.hit { border: 4px solid var(--green); }
+  .dragrow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .dchip { touch-action: none; padding: 14px 18px; border-radius: 16px; font-weight: 900; font-size: 19px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line2); cursor: grab; }
+  .dchip.lift { opacity: .35; } .dchip.ghost { position: fixed; z-index: 80; pointer-events: none; transform: translate(-50%, -60%) rotate(-3deg); box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+  .dchip.right, .qopt.right, .bline.right { background: var(--green); color: #fff; border-color: var(--green-d); box-shadow: 0 4px 0 var(--green-d); }
+  .dchip.wrong, .qopt.wrong, .bline.wrong { background: #fde2e4; color: #8f0b21; border-color: #f0b4bb; animation: shake .35s; }
+  [data-theme="dark"] .dchip.wrong, [data-theme="dark"] .qopt.wrong, [data-theme="dark"] .bline.wrong { background: #3a1820; color: #ff9aa6; border-color: #5c242c; }
+  @keyframes shake { 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+  .qpic { width: 60%; max-width: 230px; aspect-ratio: 1; margin: 0 auto 12px; border-radius: 18px; overflow: hidden; background: var(--s2); display: grid; place-items: center; }
+  .qpic .ph { width: 100%; height: 100%; object-fit: cover; }
+  .qword { font-family: var(--display); font-size: 38px; font-weight: 800; line-height: 1.1; margin: 4px 0; overflow-wrap: anywhere; } .qword.en { font-family: var(--font); font-size: 26px; color: var(--green-d); }
+  [data-theme="dark"] .qword.en { color: #6fdc9c; }
+  .speak.big { width: 84px; height: 84px; font-size: 34px; margin: 8px auto 14px; display: grid; }
+  .qopts { display: grid; gap: 10px; margin-top: 14px; text-align: left; }
+  .qopt { padding: 15px 16px; border-radius: 16px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line2); font-weight: 800; font-size: 17px; text-align: left; }
+  .bline { min-height: 62px; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; margin: 14px 0; border-radius: 16px; border: 2px dashed var(--line2); background: var(--s2); }
+  .btiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .btile { padding: 10px 14px; border-radius: 14px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); font-weight: 900; font-size: 17px; }
+  .btile.used { opacity: .25; pointer-events: none; } .btile.in { background: var(--teal); color: #fff; border-color: var(--teal-d); box-shadow: 0 3px 0 var(--teal-d); }
+  .pfeed { margin-top: -4px; } .pfeed:empty { display: none; }
+  .pfeed.good, .pfeed.bad { padding: 14px; border-radius: 18px; font-weight: 800; font-size: 16px; display: grid; gap: 10px; }
+  .pfeed.good { background: #e4f3ea; color: #1f7346; } .pfeed.bad { background: #fff1d1; color: #8a5a00; }
+  [data-theme="dark"] .pfeed.good { background: #173226; color: #8fe3b2; } [data-theme="dark"] .pfeed.bad { background: #2e2512; color: #f1c35e; }
+  .pfeed .btn { margin: 0; }
+  .parea .done { border: 0; box-shadow: none; margin: 0; padding: 8px 0; background: none; }
+  .miss-h { font-weight: 800; color: var(--ink) !important; } .miss { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
 </style>
 
 
@@ -377,6 +422,11 @@
       <span><h2>Adult mode</h2><p>Flashcards that come back right before you forget. 5 cards, about 5 minutes.</p></span>
       <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
     </button>
+    <button class="mode practice" onclick="openPractice()">
+      <span class="e">🌳</span>
+      <span><h2>Øving <small>· Practice</small></h2><p>Quizzes, picture match, build sentences and tests. 4 levels from Frø to Yggdrasil.</p></span>
+      <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
+    </button>
     <button class="mode child" onclick="show('childCats')">
       <span class="e"><svg class="ic"><use href="#i-play"/></svg></span>
       <span><h2>Child mode</h2><p>Big pictures. Tap one and the phone says it in Norwegian. No reading needed.</p></span>
@@ -464,6 +514,24 @@
   </section>
 
   <!-- ============ ADULT: done ============ -->
+  <section id="practice" class="hidden">
+    <div class="top"><button class="back" onclick="show('home')" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div><h1>Øving</h1><p>Practice · pick a level, your sets, then an activity</p></div></div>
+    <div class="label">Level</div>
+    <div class="lvls" id="lvlPick"></div>
+    <div class="label">Words from</div>
+    <div class="pchips" id="setPick"></div>
+    <p class="pinfo" id="poolInfo"></p>
+    <div class="label">Activity</div>
+    <div id="actList"></div>
+  </section>
+  <section id="pplay" class="hidden">
+    <div class="top"><button class="back" onclick="openPractice()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div><h1 id="pTitle">Øving</h1><p id="pSub"></p></div></div>
+    <div class="progress" id="pDots"></div>
+    <div class="card parea" id="pArea"></div>
+    <div class="pfeed" id="pFeed"></div>
+  </section>
   <section id="adultDone" class="hidden">
     <div class="done">
       <svg class="orn done-orn" aria-hidden="true"><use href="#orn"/></svg>
@@ -533,6 +601,7 @@
 <script src="photos.js"></script>
 <script src="say.js"></script>
 <script src="toons.js"></script>
+<script src="practice.js" defer></script>
 <script>
 // ---------- SAVED PROGRESS (on this phone only) ----------
 // Each word has a "box" 0-4. Higher box = you know it better = it comes back later.
@@ -741,9 +810,9 @@ function openSet(id) {
 
 // ---------- ADULT: flashcards (5 cards, spaced repetition) ----------
 let enFirst = false, queue = [], qi = 0, current = null, sessionGot = 0, lastSet = null;
-function startAdult(setId) {
+function startAdult(setId, customPool, customTitle) {
   lastSet = setId;
-  const pool = setId ? WORDS.filter(w => w.cat === setId) : WORDS.filter(w => !cat(w.cat).adultOnly);
+  const pool = customPool || (setId ? WORDS.filter(w => w.cat === setId) : WORDS.filter(w => !cat(w.cat).adultOnly));
   const due = pool.filter(isDue).sort((a, b) => prog(a).box - prog(b).box);
   // New words rotate through the sets (1st tool word, 1st space word…) so a session isn't one topic.
   const rank = {}, count = {};
@@ -754,7 +823,7 @@ function startAdult(setId) {
   if (!queue.length) queue = pool.slice().sort((a, b) => prog(a).due - prog(b).due).slice(0, N); // all learned: review the soonest
   qi = 0; sessionGot = 0;
   const c = setId ? cat(setId) : null;
-  $("sessTitle").textContent = c ? c.no : "Mixed session";
+  $("sessTitle").textContent = customTitle || (c ? c.no : "Mixed session");
   $("prog").innerHTML = queue.map(() => "<i></i>").join("");
   show("adult"); showCard();
 }
