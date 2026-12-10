@@ -15,7 +15,7 @@ const LANG_META = {
     goodjob: ["Bra jobba", "Good job"], right: "Riktig", notquite: "Ikke helt", passed: "Bestått", practice: "Øving",
     levels: [["🌱", "Frø", "Seed"], ["🌿", "Spire", "Sprout"], ["🌳", "Tre", "Tree"], ["🌌", "Yggdrasil", "World Tree"]],
     chapters: { first: ["Første steg", "First steps"], home: ["Hjemme", "At home"], out: ["Ute i verden", "Out & about"], nature: ["Naturen", "Nature & seasons"], saga: ["Sagaen", "The saga"], adult: ["Bare voksne", "Adults only"] },
-    motto: ["ᚺᛖᛁ · ᚾᛟᚱᛊᚲ ᚺᛃᛖᛗ", "Hei · Norsk Hjem"], runic: true, sample: "Hei! Jeg snakker norsk.",
+    motto: ["✶ Hei · Norsk Hjem ✶", "Hello · Norwegian Home"], sample: "Hei! Jeg snakker norsk.",
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Norsk bokmål</b>.",
     soundGuide: "<li><b>uh</b> is Norwegian ø (like \"fur\" without the r) · <b>ew</b> is Norwegian y (say \"ee\" with rounded lips)</li>",
     theme: "nordic",

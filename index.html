@@ -34,7 +34,7 @@
   .top h1 { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: .2px; }
   .top p { color: var(--dim); font-size: 14px; }
   .logo { width: 44px; height: 44px; border-radius: 14px; background: var(--red); display: grid; place-items: center; box-shadow: 0 4px 0 var(--red-d); flex: none; }
-  .brand::after { content: " ᚾᛟᚱᛊᚲ"; font-family: var(--font); font-size: 12px; color: var(--amber-d); letter-spacing: 2px; vertical-align: middle; }
+  .brand::after { content: " " var(--motif); font-family: var(--font); font-size: 12px; color: var(--amber-d); letter-spacing: 2px; vertical-align: middle; }
   .back { width: 44px; height: 44px; border-radius: 14px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); display: grid; place-items: center; flex: none; }
   .back:active { transform: translateY(3px); box-shadow: none; }
 
@@ -73,7 +73,7 @@
 
   /* ---- section labels ---- */
   .label { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.4px; color: var(--dim); margin: 22px 0 10px; }
-  .label::before { content: "ᛟ"; color: var(--red); font-size: 15px; }
+  .label::before { content: var(--motif); color: var(--red); font-size: 15px; }
   .label::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--line2) 0 6px, transparent 6px 10px); }
 
   /* ---- cards & surfaces (solid, carved-wood edge) ---- */
@@ -120,7 +120,7 @@
   @keyframes glow { 0%, 100% { box-shadow: 0 5px 0 var(--line2), 0 0 0 0 rgba(46, 158, 98, .0); } 50% { box-shadow: 0 5px 0 var(--line2), 0 0 0 10px rgba(46, 158, 98, .18); } }
   .node b { font-size: 15px; font-weight: 900; line-height: 1.1; } .node small { font-size: 12px; color: var(--dim); line-height: 1.2; }
   .node .cnt { font-size: 11px; font-weight: 800; color: var(--green-d); background: #e4f3ea; border-radius: 99px; padding: 1px 8px; }
-  .node.done .stone::after { content: "ᛟ"; }
+  .node.done .stone::after { content: "✓"; }
 
   /* ---- set page banner ---- */
   .banner { display: flex; gap: 14px; align-items: center; padding: 14px; margin-bottom: 16px; border-top: 6px solid var(--c, var(--teal)); }
@@ -222,7 +222,7 @@
   .subchip span { color: var(--dim); font-weight: 700; margin-left: 4px; } .subchip:active { transform: translateY(3px); box-shadow: none; }
   .subhead { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; padding: 14px 4px 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; cursor: default !important; }
   .subhead b { font-family: var(--display); font-size: 21px; font-weight: 800; } .subhead span { color: var(--dim); font-size: 13px; font-weight: 700; }
-  .subhead::before { content: "ᛟ"; color: var(--red); font-size: 15px; } .subhead::after { content: ""; flex: 1; height: 2px; align-self: center; background: repeating-linear-gradient(90deg, var(--line2) 0 6px, transparent 6px 10px); }
+  .subhead::before { content: var(--motif); color: var(--red); font-size: 15px; } .subhead::after { content: ""; flex: 1; height: 2px; align-self: center; background: repeating-linear-gradient(90deg, var(--line2) 0 6px, transparent 6px 10px); }
   .subhead.kid { padding-top: 10px !important; flex-wrap: wrap; row-gap: 0; } .subhead.kid::after { display: none; }
 
   /* ---- dark mode (night fjord): same layout, only colors change; text contrast kept at WCAG AA or better ---- */
@@ -255,7 +255,7 @@
   .subhead { flex-direction: column; align-items: stretch !important; gap: 2px; cursor: pointer !important; user-select: none; }
   .subhead::before, .subhead::after { display: none !important; }
   .sh-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .sh-top::before { content: "ᛟ"; color: var(--red); font-size: 15px; }
+  .sh-top::before { content: var(--motif); color: var(--red); font-size: 15px; }
   .sh-top b { font-family: var(--display); font-size: 21px; font-weight: 800; } .sh-top > span { color: var(--dim); font-size: 13px; font-weight: 700; }
   .chev { margin-left: auto; font-style: normal; font-size: 20px; font-weight: 900; line-height: 1; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 2px 0 var(--line2); color: var(--dim); transition: transform .2s; align-self: center; }
   .subhead.closed .chev { transform: rotate(-90deg); }
@@ -513,6 +513,52 @@
   #setList.grid-view .node .stone { width: 70px; height: 70px; }
   #setList.grid-view .node.next { outline: 2px solid var(--gold); }
   [data-theme="dark"] .hit-t small { color: #6fd0db; }
+
+  /* ---- smooth screen changes ---- */
+  section.enter { animation: enter .22s cubic-bezier(.2,.8,.2,1); }
+  @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ---- each language's own decorative motif (no runes) ---- */
+  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "⚜"; } [data-lang="es"] { --motif: "✺"; }
+  .dedic { text-align: center; margin: 40px 0 24px; line-height: 1.7; font-family: var(--display); font-size: 17px; color: var(--amber-d); letter-spacing: .02em; }
+  .dedic span { display: block; font-family: var(--font); font-size: 12.5px; color: var(--dim); letter-spacing: .12em; }
+  [data-theme="dark"] .dedic { color: var(--amber); }
+  .install-note:empty { display: none; }
+  .install-note { margin: 18px 0 0; padding: 14px 16px; border-radius: 18px; font-size: 14px; line-height: 1.45; background: var(--glass-2); border: 1px solid var(--glass-line); }
+  .install-card { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; margin: 0 0 14px; border-radius: 20px;
+    background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); }
+  .install-card .ii { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--red); color: #fff; font-size: 22px; }
+  .install-card b { display: block; font-size: 15px; } .install-card small { color: var(--dim); font-weight: 600; }
+  .install-card button { padding: 9px 14px; border-radius: 99px; font-weight: 900; font-size: 13.5px; background: var(--teal); color: #fff; box-shadow: none; }
+
+  /* ---- calmer, smaller buttons (v42) ---- */
+  .btn { padding: 11px 16px; border-radius: 14px; font-size: 15.5px; letter-spacing: .1px; }
+  .btn small { font-size: 11.5px; margin-top: 1px; }
+  .btn.start { padding: 13px 16px; font-size: 17px; }
+  .btn.pink, .btn.green, .btn.orange, .btn.ghost { box-shadow: 0 3px 0 rgba(0,0,0,.18) !important; }
+  .btn:active { transform: translateY(2px); }
+  #adult .row { gap: 8px; } #adult .row .btn { padding: 10px 12px; }
+  #frontBtns { display: grid; grid-template-columns: auto 1fr; } #frontBtns .skip { width: auto; padding: 10px 16px; }
+  #skipRow .btn { font-size: 13.5px; padding: 8px 12px; }
+  .mode { padding-top: 12px !important; padding-bottom: 12px !important; }
+
+  /* ---- game layer ---- */
+  .xpbar { margin: 0 0 12px; padding: 12px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); }
+  .xp-r { display: flex; align-items: baseline; gap: 8px; } .xp-r b { font-family: var(--display); font-size: 18px; } .xp-r small, .xp-next { color: var(--dim); font-weight: 700; font-size: 12.5px; }
+  .xp-track { height: 8px; border-radius: 99px; background: var(--s2); margin: 8px 0 4px; overflow: hidden; } .xp-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--red)); }
+  .xp-toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 60; padding: 8px 16px; border-radius: 99px; font-weight: 900; font-size: 15px; color: #2a1d05;
+    background: linear-gradient(135deg, #ffe08a, var(--amber)); box-shadow: 0 6px 20px rgba(0,0,0,.2); animation: xpin 1.1s ease forwards; pointer-events: none; }
+  .xp-toast.big { top: 40%; font-size: 19px; padding: 14px 22px; animation-duration: 2.6s; }
+  @keyframes xpin { 0% { opacity: 0; transform: translate(-50%, 8px); } 15%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -10px); } }
+  .duel-names { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .duel-names label { font-weight: 800; font-size: 13px; color: var(--dim); display: grid; gap: 4px; }
+  .duel-names input { font: inherit; font-size: 16px; font-weight: 800; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--glass-line); background: var(--glass-2); color: var(--ink); min-width: 0; }
+  .seg { display: flex; gap: 6px; margin-bottom: 12px; } .seg button { flex: 1; padding: 9px; border-radius: 12px; font-weight: 900; background: var(--glass-2); box-shadow: none; color: var(--ink); } .seg button.on { background: var(--teal); color: #fff; }
+  .pchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .duel-score { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; } .duel-score i { color: var(--dim); font-weight: 900; font-style: normal; }
+  .ds { flex: 1; text-align: center; padding: 8px; border-radius: 16px; background: var(--glass-2); border: 2px solid transparent; } .ds b { display: block; font-size: 14px; } .ds span { font-size: 26px; font-weight: 900; }
+  .ds.turn { border-color: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 18%, transparent); }
+  .duel-who { text-align: center; font-weight: 800; color: var(--dim); margin: 0 0 8px; }
 </style>
 
 
@@ -545,6 +591,7 @@
       <div><h1 class="brand" id="appTitle">Norsk Hjem</h1><p id="appTag">Norwegian for Parent &amp; Child</p></div>
       <button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
     </div>
+    <div class="install-card hidden" id="installCard"><span class="ii">⤓</span><span><b>Put it on your home screen</b><small>Opens like a real app, works offline</small></span><button onclick="doInstall()">Install</button></div>
     <div class="greet"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
 
     <div class="hero">
@@ -636,6 +683,8 @@
       <span><h2>Adult mode</h2><p>Flashcards that come back right before you forget. 5 cards, about 5 minutes.</p></span>
       <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
     </button>
+    <div id="xpBox"></div>
+    <button class="mode duel" onclick="openDuel()"><span class="e">⚔️</span><span><h2>Duel <small>· 2 players</small></h2><p>Pass the phone. Who knows more words? Streaks score double.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <button class="mode practice" onclick="openPractice()">
       <span class="e">🌳</span>
       <span><h2><span class="L-practice">Øving</span> <small>· Practice</small></h2><p>Quizzes, picture match, build sentences and tests. 4 levels from <span class="L-lv0">Frø</span> to <span class="L-lv3">Yggdrasil</span>.</p></span>
@@ -675,8 +724,7 @@
         <li>Only words with a clear picture show up here. Bad words, phrases and hard-to-picture words stay in Adult mode.</li>
       </ul>
     </details>
-    <div class="foot"><span class="runes" id="motto">ᚺᛖᛁ · ᚾᛟᚱᛊᚲ ᚺᛃᛖᛗ</span>Hear it, tap it, say it together.</div>
-    <div class="dedic" role="note" aria-label="Dedicated to my son, Magnus. 12/2026" title="Dedicated to my son, Magnus · 12/2026">ᛞᛖᛞᛁᚲᚨᛏᛖᛞ ᛏᛟ ᛗᛃ ᛊᛟᚾ · ᛗᚨᚷᚾᚢᛊ<span>12 / 2026</span></div>
+    <div class="foot"><span class="runes" id="motto">Hei · Norsk Hjem</span>Hear it, tap it, say it together.</div>
   </section>
 
   <!-- ============ ADULT: hub ============ -->
@@ -726,7 +774,7 @@
         <div class="note spice hidden" id="cardNote" style="text-align:left"></div>
       </div>
     </div>
-    <div id="frontBtns" class="row"><button class="btn pink" onclick="reveal()">Show meaning</button></div>
+    <div id="frontBtns" class="row"><button class="btn ghost skip" onclick="skipCard()">Skip</button><button class="btn pink" onclick="reveal()">Show meaning</button></div>
     <div id="backBtns" class="row hidden">
       <button class="btn orange" onclick="grade('again')">Again<small>next session</small></button>
       <button class="btn green" onclick="grade('got')">Got it<small id="gotWhen">comes back later</small></button>
@@ -752,6 +800,11 @@
     <div class="progress" id="pDots"></div>
     <div class="card parea" id="pArea"></div>
     <div class="pfeed" id="pFeed"></div>
+  </section>
+  <section id="duel" class="hidden">
+    <div class="top"><button class="back" onclick="show('home')" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div><h1>Duel</h1><p>Two players, one phone · take turns naming the picture</p></div></div>
+    <div id="duelSetup"></div><div id="duelPlay" class="hidden"></div>
   </section>
   <section id="hub" class="hidden">
     <div class="hub-top"><div class="hub-mark" aria-hidden="true">🏡</div><h1>Hearth</h1><p>Languages for Parent &amp; Child · buy once, learn together</p></div>
@@ -831,11 +884,13 @@
       <p>Clears what you've learned on this phone. Words stay; only your progress resets.</p>
       <button class="btn ghost" onclick="resetProgress()">Reset my progress</button>
     </details>
+      <div class="install-note" id="installNote"></div>
+    <div class="dedic" role="note">Dedicated to my son, Magnus<span>12 / 2026</span></div>
   </section>
 
 </div>
 
-<button id="fab" class="fab hidden" onclick="goBack()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg>Back</button>
+<button id="fab" class="fab hidden" onclick="navBack()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg>Back</button>
 
 <script src="lang.js"></script>
 <script src="words.js"></script>
@@ -845,6 +900,7 @@
 <script src="toons.js"></script>
 <script src="alphabet.js"></script>
 <script src="practice.js" defer></script>
+<script src="game.js" defer></script>
 <script>
 // ---------- SAVED PROGRESS (on this phone only) ----------
 // Each word has a "box" 0-4. Higher box = you know it better = it comes back later.
@@ -988,7 +1044,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, runes & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Sun, tiles & flamenco", "#c60b1e"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Sun, tiles & flamenco", "#c60b1e"] };
 function openHub() {
   $("hubLive").innerHTML = LANG_META_IDS().map(id => { const m = LANG_META[id];
     return `<button class="hub-card ${id === LANG ? "cur" : ""}" style="--c:${HUB_LOOK[id][1]}" onclick="${id === LANG ? "show('home')" : `setLang('${id}')`}">
@@ -997,6 +1053,14 @@ function openHub() {
   $("hubSoon").innerHTML = LANGS.filter(l => !isLive(l[0])).map(([id, f, n, en]) => `<span class="hub-chip">${f} ${n}<small>${en}</small></span>`).join("");
   show("hub");
 }
+
+// ---------- INSTALL: a real home-screen app, no browser bar ----------
+let installEvt = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (!standalone()) $("installCard").classList.remove("hidden"); });
+window.addEventListener("appinstalled", () => { $("installCard").classList.add("hidden"); installEvt = null; });
+async function doInstall() { if (!installEvt) return show("settings"); installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("installCard").classList.add("hidden"); }
+$("installNote").innerHTML = standalone() ? "" : "<b>Home-screen shortcut:</b> in Chrome tap <b>⋮</b> (top right) → <b>Install app</b> (or <b>Add to Home screen</b>) → <b>Install</b>. It then opens full screen like a normal app, works offline and updates by itself.";
 // ---------- LANGUAGE PICKER (on every page; more languages coming) ----------
 const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian"], ["fr", "🇫🇷", "Français", "French"], ["es", "🇪🇸", "Español", "Spanish"], ["de", "🇩🇪", "Deutsch", "German"],
   ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇵🇹", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
@@ -1040,26 +1104,38 @@ function saveRate() { store.rate = +$("rate").value; $("rateVal").textContent = 
 function resetProgress() { if (confirm("Reset all progress on this phone?")) { store.progress = {}; save(); show("home"); } }
 
 // ---------- SCREENS ----------
+// ---------- NAVIGATION: one history step per screen, smooth enter, scroll memory ----------
+const SCROLL = {}; let curScreen = "home", popping = false;
 function show(id) {
+  const prev = curScreen;
+  if (prev && prev !== id) SCROLL[prev] = scrollY;
   document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
   if (id === "home") drawHome();
   if (id === "childCats") buildCats();
-  const tab = { home: "home", settings: "settings", childCats: "play", childWords: "play" }[id] || "learn";
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
-  window.scrollTo(0, 0);
+  const sec = $(id);
+  if (sec && pref("motion") !== "calm") { sec.classList.remove("enter"); void sec.offsetWidth; sec.classList.add("enter"); }
+  const back = popping && SCROLL[id] != null && ["adultHub", "childCats", "practice", "setView", "hub"].includes(id);
+  window.scrollTo(0, back ? SCROLL[id] : 0);
   $("fab").classList.toggle("hidden", id === "home");
-  if (id !== "home" && !(history.state && history.state.nh)) history.pushState({ nh: 1 }, "");
+  if (!popping && id !== prev && id !== "home") history.pushState({ nh: id }, "");
+  curScreen = id;
 }
 // Back: the on-screen button and the phone's own back gesture both go one step up
-function goBack() {
+function goBack(fromPop) {
   const cur = [...document.querySelectorAll("section")].find(s => !s.classList.contains("hidden"));
   if (!cur || cur.id === "home") return;
-  if (cur.id === "adultDone") return openAdultHub();
-  const b = cur.querySelector(".top .back");
-  b ? b.click() : show("home");
+  popping = true;
+  try {
+    if (cur.id === "adultDone") openAdultHub();
+    else { const b = cur.querySelector(".top .back"); b ? b.click() : show("home"); }
+  } finally { popping = false; }
 }
-window.addEventListener("popstate", goBack);
+// every Back (button, top arrow, phone gesture) walks the same history, so nothing doubles up
+function navBack() { if (history.state && history.state.nh) history.back(); else goBack(true); }
+window.addEventListener("popstate", () => goBack(true));
+document.addEventListener("click", e => { const b = e.target.closest(".top .back"); if (b && e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); navBack(); } }, true);
 function drawHome() {
+  if (window.gameBar) $("xpBox").innerHTML = gameBar();
   const hr = new Date().getHours();
   const G = LM.greet, g = hr < 5 ? G.evening : hr < 10 ? G.morning : hr < 18 ? G.day : G.evening;
   $("greetNo").textContent = g[0] + (LANG === "fr" ? " !" : "!");
@@ -1073,7 +1149,7 @@ function drawHome() {
 }
 
 // ---------- ADULT: hub + set view ----------
-const RUNE_ICONS = LANG === "no" ? ["ᚠ", "ᚺ", "ᚱ", "ᚾ", "ᛟ", "ᛞ"] : LANG === "fr" ? ["⚜", "✿", "❦", "❀", "♛", "✕"] : ["✦", "❂", "✧", "☀", "♜", "✕"];
+const RUNE_ICONS = LANG === "no" ? ["✶", "⌂", "⚓", "❄", "⛵", "✕"] : LANG === "fr" ? ["⚜", "✿", "❦", "❀", "♛", "✕"] : ["✦", "❂", "✧", "☀", "♜", "✕"];
 const CHAPTERS = [
   [RUNE_ICONS[0], ...LM.chapters.first, ["daily", "phrases", "feelings", "family", "numbers", "colors", "verbs"]],
   [RUNE_ICONS[1], ...LM.chapters.home, ["home", "food", "baking", "clothes", "body", "kids", "love"]],
@@ -1222,10 +1298,17 @@ function reveal() {
   $("frontBtns").classList.add("hidden");
   $("backBtns").classList.remove("hidden");
 }
+function skipCard() {
+  // skip without grading: the card moves to the end of today's queue (once), or is dropped
+  const c = queue[qi];
+  if (!c.skipped) { c.skipped = true; queue.push(c); }
+  qi++;
+  if (qi < queue.length) showCard(); else { $("doneMsg").textContent = `${sessionGot} of ${queue.length} got. You know ${known()} words now.`; show("adultDone"); confetti(); }
+}
 function grade(how) {
   const p = prog(current) || { box: 0, due: today() };
   if (how === "know") p.box = 4;
-  else if (how === "got") { p.box = Math.min(4, p.box + 1); sessionGot++; }
+  else if (how === "got") { p.box = Math.min(4, p.box + 1); sessionGot++; if (window.gameHit) gameHit(true); }
   else p.box = 0;
   p.due = today() + DAYS[p.box];
   store.progress[current.id] = p; save();

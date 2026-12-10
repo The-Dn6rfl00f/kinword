@@ -1,7 +1,7 @@
 {
-  "name": "Norsk Hjem",
-  "short_name": "Norsk",
-  "description": "Norwegian for Parent & Child. Hear it, tap it, say it together.",
+  "name": "Hearth · Languages",
+  "short_name": "Hearth",
+  "description": "Languages for Parent & Child: Norwegian, French and Spanish. Hear it, tap it, say it together.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
