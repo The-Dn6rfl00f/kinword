@@ -6,7 +6,7 @@ Norwegian (Bokmål) for a parent and child. An installable web app (PWA), built 
 
 - **Adult mode:** 5 cards per session, spaced repetition (comes back after 0, 1, 3, 7, 14 days), no streaks.
 - **Child mode:** tap a big picture, hear the word. No reading needed.
-- **Words:** 685 in 26 sets, in `words.js`: 25 sets of 26 (tools, space, Jul, daily, feelings, food, technology, love, children, family, people, places, things, Old Norse gods, Vikings, animals, nature & weather, body, colors & shapes, numbers & time, clothes, home, outdoors & sport, baking, common phrases) + **Bad words** (35, with 🌶️ strength and usage notes). Bad words are Adult-mode only: never in Child mode or the mixed session.
+- **Words:** 935 in 26 sets, in `words.js`: 25 sets of 36 (tools, space, Jul, daily, feelings, food, technology, love, children, family, people, places, things, Old Norse gods, Vikings, animals, nature & weather, body, colors & shapes, numbers & time, clothes, home, outdoors & sport, baking, common phrases) + real photos (`photos.js`, Wikipedia lead images, free licenses) + a pronunciation guide (`say.js`) + **Bad words** (35, with 🌶️ strength and usage notes). Bad words are Adult-mode only: never in Child mode or the mixed session.
 - **Voice:** the phone's own text-to-speech. Needs Google TTS + the Norsk bokmål voice installed.
 - **Progress:** saved on the phone only (`localStorage`).
 

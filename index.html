@@ -227,6 +227,20 @@
   .card .e { text-shadow: 0 8px 14px rgba(0,0,0,.35); }
   .wl .e, .set .e { text-shadow: 0 3px 6px rgba(0,0,0,.3); }
   .greet h2 { background: linear-gradient(180deg, #fff, #e8e2d2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* ---- real photos ---- */
+  .ph { display: block; object-fit: cover; background: #e9e3d6; }
+  .tile { position: relative; }
+  .tile .ph { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; }
+  .tile.pop .ph { box-shadow: inset 0 0 0 4px var(--violet); }
+  .card .e .ph { width: 100%; max-width: 300px; aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+  .card .e:has(.ph) { margin-bottom: 4px; }
+  .credit { display: block; font-size: 12px; color: var(--dim); text-decoration: none; margin: 2px 0 6px; }
+  .wl .e .ph { width: 44px; height: 44px; border-radius: 10px; margin: 0 auto; }
+  .sayit { font-size: 15px; color: var(--amber); font-weight: 600; letter-spacing: .02em; margin-top: 2px; }
+  .sayit:empty { display: none; }
+  .card .sayit { font-size: 17px; margin: 2px 0 4px; }
+  .say .sayit { font-size: 15px; margin-top: 2px; }
+  .wl .sayit { display: block; font-size: 13px; font-weight: 600; margin: 0 0 1px; }
 </style>
 </head>
 <body>
@@ -328,6 +342,15 @@
       <div class="legend"><span><i class="dot new"></i>new</span><span><i class="dot learn"></i>learning</span><span><i class="dot known"></i>known</span></div>
     </details>
     <details>
+      <summary>How to read the sound guide</summary>
+      <ul>
+        <li>Under each word you'll see how to say it, like <b>skrutrekker</b> → <i>SKROO-trek-er</i>. The <b>CAPITAL</b> part gets the stress.</li>
+        <li><b>ah</b> as in father · <b>ay</b> as in day · <b>ee</b> as in see · <b>oo</b> as in moon · <b>aw</b> as in saw</li>
+        <li><b>uh</b> is Norwegian ø (like "fur" without the r) · <b>ew</b> is Norwegian y (say "ee" with rounded lips)</li>
+        <li><b>sh</b> covers kj/skj sounds · the r is a quick tap · listen to the voice for the music of the word.</li>
+      </ul>
+    </details>
+    <details>
       <summary>Playing with your child</summary>
       <ul>
         <li>Let them tap. Say each word back to them, then together.</li>
@@ -367,7 +390,9 @@
       <svg class="orn card-orn" aria-hidden="true"><use href="#orn"/></svg>
       <div class="chips"><span class="chip" id="cardSet"></span><span class="tag" id="cardTag"></span></div>
       <div class="e" id="cardEmoji"></div>
+      <a class="credit hidden" id="cardCredit" target="_blank" rel="noopener"></a>
       <div class="no" id="cardNo"></div>
+      <div class="sayit" id="cardSay"></div>
       <div class="heat" id="cardHeat"></div>
       <button class="speak" onclick="speak(current.no)" aria-label="Hear it again"><svg class="ic"><use href="#i-sound"/></svg></button>
       <div id="cardBack" class="hidden">
@@ -408,7 +433,7 @@
     <div class="top"><button class="back" onclick="show('childCats')" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1 id="mwTitle"></h1><p id="mwSub"></p></div></div>
     <div class="banner" id="mwBanner"></div>
-    <div class="say empty" id="sayBox"><div class="sn" id="sayNo">Tap a picture</div><div class="se" id="sayEn"></div></div>
+    <div class="say empty" id="sayBox"><div class="sn" id="sayNo">Tap a picture</div><div class="sayit" id="saySay"></div><div class="se" id="sayEn"></div></div>
     <div class="grid" id="wordGrid"></div>
   </section>
 
@@ -424,6 +449,7 @@
       <div class="row"><button class="btn pink" onclick="speak('Hei! Takk for maten.')">Test the voice<small>"Hei! Takk for maten."</small></button></div>
     </div>
     <div class="note warn"><b>No Norwegian voice?</b> On Android (Samsung): Settings → General management → Text-to-speech → pick <b>Google</b> as the engine → tap ⚙️ → Install voice data → <b>Norsk bokmål</b>. Then close and reopen this app.</div>
+    <div class="note info"><b>Photo credits.</b> Photos are the lead images of English Wikipedia articles, from Wikimedia Commons under their own free licenses (mostly CC BY-SA). Tap the credit under a photo in Adult mode to see its source. Photos load once, then work offline.</div>
     <details>
       <summary>Start over</summary>
       <p>Clears what you've learned on this phone. Words stay; only your progress resets.</p>
@@ -441,6 +467,8 @@
 </nav>
 
 <script src="words.js"></script>
+<script src="photos.js"></script>
+<script src="say.js"></script>
 <script>
 // ---------- SAVED PROGRESS (on this phone only) ----------
 // Each word has a "box" 0-4. Higher box = you know it better = it comes back later.
@@ -467,7 +495,12 @@ const nordic = e => !seg ? e : [...seg.segment(e)].map(({ segment: s }) => {
   if (bases.length !== 1 || /[\u{1F3FB}-\u{1F3FF}]/u.test(s)) return s;
   return s.replace(/(\p{Emoji_Modifier_Base})️?/u, "$1\u{1F3FC}");
 }).join("");
-const pic = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const e = nordic(w.e); return isDuo(e) ? `<span class="duo">${e}</span>` : e; };
+const art = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const e = nordic(w.e); return isDuo(e) ? `<span class="duo">${e}</span>` : e; };
+// Real photo when there is one (falls back to the drawing/emoji if it can't load).
+const sayOf = w => (typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
+const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.no]) || null;
+const pic = w => { const p = photo(w); return p ? `<img class="ph" src="${p.u}" alt="${esc(w.en)}" loading="lazy" data-f="${esc(art(w))}" onerror="this.outerHTML=this.dataset.f">` : art(w); };
 const TONES = ["#d42a3c", "#2f8a6a", "#c98a2b", "#8a63d2", "#2a8f9d", "#9a5b2e"];
 const tone = id => TONES[CATS.findIndex(c => c.id === id) % TONES.length];
 const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${c.e}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
@@ -540,7 +573,7 @@ function openSet(id) {
   $("setDesc").innerHTML = banner(c, `${ws.length} words inside · ${ws.filter(isKnown).length} known`);
   $("setGo").onclick = () => startAdult(id);
   $("wordList").innerHTML = ws.map(w => `<li onclick="speak(WORDS[${WORDS.indexOf(w)}].no)">
-      <span class="e">${pic(w)}</span><span class="t"><b>${w.no} <span class="heat">${heat(w)}</span></b><small>${w.en}${w.note ? " · " + w.note : ""}</small></span>
+      <span class="e">${pic(w)}</span><span class="t"><b>${w.no} <span class="heat">${heat(w)}</span></b><span class="sayit">${sayOf(w)}</span><small>${w.en}${w.note ? " · " + w.note : ""}</small></span>
       <i class="dot ${status(w)}"></i></li>`).join("");
   show("setView");
 }
@@ -572,7 +605,11 @@ function showCard() {
   $("cardTag").className = "tag " + (isNew ? "new" : "review"); $("cardTag").textContent = isNew ? "NEW" : "REVIEW";
   $("cardSet").textContent = `${c.e} ${c.en}`;
   $("cardEmoji").innerHTML = pic(current);
+  const ph = photo(current);
+  $("cardCredit").classList.toggle("hidden", !ph);
+  if (ph) { $("cardCredit").textContent = "Photo: Wikipedia · " + ph.t; $("cardCredit").href = "https://en.wikipedia.org/wiki/" + encodeURIComponent(ph.t.replace(/ /g, "_")); }
   $("cardNo").textContent = current.no;
+  $("cardSay").textContent = sayOf(current);
   $("cardHeat").textContent = current.level ? heat(current) + " " + ["", "mild", "medium", "very strong"][current.level] : "";
   $("cardEn").textContent = current.en;
   $("cardHook").textContent = current.hook;
@@ -630,7 +667,7 @@ function openCat(id) {
   speak(c.no, 0.8);
   $("mwTitle").textContent = `${c.e} ${c.no}`;
   $("mwSub").textContent = `${c.en} · tap a picture`;
-  $("sayBox").className = "say empty"; $("sayNo").textContent = "Tap a picture"; $("sayNo").style.fontSize = ""; $("sayEn").textContent = "";
+  $("sayBox").className = "say empty"; $("sayNo").textContent = "Tap a picture"; $("sayNo").style.fontSize = ""; $("sayEn").textContent = ""; $("saySay").textContent = "";
   const kidWords = WORDS.filter(w => w.cat === id && forChild(w));
   $("mwBanner").style.setProperty("--c", tone(id)); $("mwBanner").innerHTML = banner(c, `${kidWords.length} pictures inside`);
   $("wordGrid").innerHTML = kidWords.map((w, i) =>
@@ -642,6 +679,7 @@ function tapWord(el, i) {
   speak(w.no, 0.75);
   const box = $("sayBox"); box.className = "say"; void box.offsetWidth; box.className = "say pop";
   $("sayNo").textContent = w.no;
+  $("saySay").textContent = sayOf(w);
   $("sayNo").style.fontSize = w.no.length > 16 ? "24px" : w.no.length > 10 ? "30px" : "38px"; // long phrases fit on one line
   $("sayEn").textContent = w.en;
   el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
