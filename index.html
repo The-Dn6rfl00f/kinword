@@ -207,6 +207,26 @@
   .tabs button span.pill { display: grid; place-items: center; width: 56px; height: 30px; border-radius: 15px; transition: background .2s; }
   .tabs button.on { color: var(--ink); }
   .tabs button.on span.pill { background: color-mix(in srgb, var(--red) 22%, transparent); color: #ff8a96; }
+
+  /* ---- v13 brand layer: Norwegian folk art + Old Norse + modern Norway ---- */
+  .bunad { height: 6px; background:
+      linear-gradient(135deg, transparent 33%, #e9b949 33% 50%, transparent 50% 83%, #e9b949 83%) 0 0/8px 8px,
+      linear-gradient(45deg, transparent 33%, #e9b949 33% 50%, transparent 50% 83%, #e9b949 83%) 0 0/8px 8px, #a91d2d; }
+  .hero svg.scene { height: 150px; }
+  .orn { display: block; width: 120px; height: 36px; }
+  .greet .orn { width: 96px; height: 29px; margin: 0 0 8px -6px; }
+  .card { background: radial-gradient(120% 70% at 50% 0%, #1f2924, var(--s1) 70%); }
+  .card-orn { margin: -4px auto 0; width: 90px; height: 27px; opacity: .9; }
+  .done-orn { margin: 0 auto 14px; width: 140px; height: 42px; }
+  .runes { display: block; font-family: "Segoe UI Historic", "Noto Sans Runic", var(--sans); color: #e9b949; opacity: .7; letter-spacing: .25em; margin-bottom: 4px; }
+  .set .e, #setList .set .e, .banner .be { background: color-mix(in srgb, var(--c, var(--line)) 24%, var(--s2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--line)) 45%, transparent); }
+  .banner { border-top: 3px solid var(--c, var(--line)); }
+  .tile { background: radial-gradient(120% 90% at 50% 12%, #fffdf8, #ece5d6); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), 0 6px 14px rgba(0,0,0,.35); text-shadow: 0 6px 10px rgba(60,40,20,.22); }
+  .tile .cb { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: 46px; background: color-mix(in srgb, var(--c) 18%, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent); margin-bottom: 4px; }
+  .tile .pic svg { filter: drop-shadow(0 5px 6px rgba(60,40,20,.2)); }
+  .card .e { text-shadow: 0 8px 14px rgba(0,0,0,.35); }
+  .wl .e, .set .e { text-shadow: 0 3px 6px rgba(0,0,0,.3); }
+  .greet h2 { background: linear-gradient(180deg, #fff, #e8e2d2); -webkit-background-clip: text; background-clip: text; color: transparent; }
 </style>
 </head>
 <body>
@@ -219,6 +239,7 @@
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="orn" viewBox="0 0 120 36"><path d="M58 31 C42 34 28 31 21 22 C16 14 23 7 30 10 C35 12 34 19 28 18" fill="none" stroke="#e9b949" stroke-width="2.4" stroke-linecap="round"/><path d="M62 31 C78 34 92 31 99 22 C104 14 97 7 90 10 C85 12 86 19 92 18" fill="none" stroke="#e9b949" stroke-width="2.4" stroke-linecap="round"/><path d="M44 26 q-6 -9 2 -14 q1 8 -2 14Z M76 26 q6 -9 -2 -14 q-1 8 2 14Z" fill="#3fcf7f" opacity=".85"/><path d="M60 4 C53 11 53 21 60 29 C67 21 67 11 60 4Z" fill="#d42a3c"/><path d="M60 29 C51 27 47 19 50 12 C53 20 56 24 60 29Z M60 29 C69 27 73 19 70 12 C67 20 64 24 60 29Z" fill="#f08a96"/><circle cx="60" cy="31" r="2.6" fill="#e9b949"/><circle cx="11" cy="24" r="2.4" fill="#d42a3c"/><circle cx="109" cy="24" r="2.4" fill="#d42a3c"/></symbol>
   <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
 </svg>
 <div class="wrap">
@@ -229,25 +250,41 @@
       <div class="logo"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" fill="#fff"/><path d="M8.5 7v6M8.5 10h3.5M12 7v6M15.5 9.5V13M15.5 7.2v.1" stroke="#d42a3c" stroke-width="1.8" stroke-linecap="round"/></svg></div>
       <div><h1 class="brand">Norsk Hjem</h1><p>Norwegian for parent &amp; child</p></div>
     </div>
-    <div class="greet"><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
+    <div class="greet"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
 
     <div class="hero">
-      <svg class="scene" viewBox="0 0 360 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <div class="bunad"></div>
+      <svg class="scene" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a17"/><stop offset="1" stop-color="#1d2b26"/></linearGradient>
-          <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fcf7f" stop-opacity="0"/><stop offset=".45" stop-color="#3fcf7f" stop-opacity=".55"/><stop offset="1" stop-color="#a084ff" stop-opacity=".25"/></linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16211d"/><stop offset="1" stop-color="#0f1412"/></linearGradient>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1714"/><stop offset="1" stop-color="#1f302a"/></linearGradient>
+          <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fcf7f" stop-opacity="0"/><stop offset=".4" stop-color="#3fcf7f" stop-opacity=".6"/><stop offset="1" stop-color="#a084ff" stop-opacity=".3"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2823"/><stop offset="1" stop-color="#0f1412"/></linearGradient>
+          <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c45a"/><stop offset="1" stop-color="#e08a2a"/></linearGradient>
         </defs>
-        <rect width="360" height="132" fill="url(#sky)"/>
-        <path d="M-10 58 C60 10 120 52 190 30 S300 8 370 26 L370 44 C300 30 240 56 190 52 S70 40 -10 78Z" fill="url(#aur)"/>
-        <g fill="#eef1ec"><circle cx="40" cy="18" r="1"/><circle cx="96" cy="10" r=".8"/><circle cx="150" cy="22" r="1.1"/><circle cx="232" cy="12" r=".8"/><circle cx="300" cy="40" r="1"/><circle cx="338" cy="14" r=".9"/></g>
-        <path d="M0 96 L44 60 L70 78 L112 40 L150 74 L176 64 L196 80 L0 104Z" fill="#26332d"/>
-        <path d="M112 40 L122 49 L117 50 L126 56 L112 52 L104 48Z" fill="#eef1ec" opacity=".7"/>
-        <path d="M170 92 L232 46 L262 70 L292 52 L360 88 L360 104 L170 104Z" fill="#212c27"/>
-        <path d="M232 46 L242 54 L236 55 L246 62 L232 57 L224 53Z" fill="#eef1ec" opacity=".7"/>
-        <rect y="100" width="360" height="32" fill="url(#sea)"/>
-        <g stroke="#eef1ec" stroke-opacity=".12" stroke-width="1.5"><path d="M40 110h40M150 118h60M250 108h50M90 124h30"/></g>
-        <g transform="translate(196 78)"><rect x="17" y="0" width="1.6" height="20" fill="#cdb48f"/><path d="M8 2 H28 L26 17 H10Z" fill="#eef1ec"/><path d="M13 2h3.5l-.5 15h-3.5z M20 2h3.5l.5 15h-3.5z" fill="#d42a3c"/><path d="M0 20 Q3 27 10 27 H26 Q33 27 36 20Z" fill="#8b5a2b"/><path d="M33 21 Q39 14 36 9 Q34 8 33 10 Q35 14 31 20Z M3 21 Q-2 15 1 10 Q3 9 4 11 Q2 15 5 20Z" fill="#8b5a2b"/><path d="M2 30 H34" stroke="#eef1ec" stroke-opacity=".25" stroke-width="1.5"/><path d="M6 33 H30" stroke="#eef1ec" stroke-opacity=".15" stroke-width="1.5"/></g>
+        <rect width="360" height="150" fill="url(#sky)"/>
+        <path d="M-10 62 C60 8 125 56 195 30 S305 6 370 24 L370 42 C305 28 245 60 195 56 S70 42 -10 84Z" fill="url(#aur)"/>
+        <path d="M-10 74 C70 40 130 70 200 52 S310 36 370 50 L370 58 C310 48 250 72 200 68 S80 58 -10 88Z" fill="#3fcf7f" opacity=".12"/>
+        <g fill="#eef1ec"><circle cx="34" cy="16" r="1"/><circle cx="90" cy="9" r=".8"/><circle cx="148" cy="20" r="1.1"/><circle cx="226" cy="10" r=".8"/><circle cx="252" cy="26" r=".7"/><circle cx="330" cy="12" r="1"/><circle cx="12" cy="40" r=".7"/></g>
+        <path d="M0 108 L40 66 L66 86 L110 44 L150 82 L180 70 L210 96 L0 118Z" fill="#2a3832"/>
+        <path d="M110 44 L121 54 L115 55 L125 62 L110 57 L101 52Z M40 66 L47 73 L42 73 L36 70Z" fill="#eef1ec" opacity=".75"/>
+        <path d="M150 116 L215 60 L245 84 L278 62 L360 104 L360 120 L150 120Z" fill="#222e29"/>
+        <path d="M215 60 L225 69 L219 70 L229 77 L215 72 L206 67Z" fill="#eef1ec" opacity=".75"/>
+        <path d="M232 114 Q290 104 360 106 L360 122 L232 122Z" fill="#18211d"/>
+        <rect y="114" width="360" height="36" fill="url(#sea)"/>
+        <g transform="translate(286 52)">
+          <rect x="6" y="40" width="40" height="24" fill="#3b2a20"/>
+          <path d="M-2 43 L26 25 L54 43 L50 45 L26 30 L2 45Z" fill="#251912"/>
+          <rect x="14" y="20" width="24" height="10" fill="#3b2a20"/>
+          <path d="M8 22 L26 9 L44 22 L41 24 L26 14 L11 24Z" fill="#251912"/>
+          <rect x="21" y="3" width="10" height="9" fill="#3b2a20"/>
+          <path d="M18 5 L26 -10 L34 5Z" fill="#251912"/>
+          <path d="M44 22 q6 -1 6 -7 q-3 2 -5 1 M8 22 q-6 -1 -6 -7 q3 2 5 1 M54 43 q6 -1 6 -7 q-3 2 -5 1 M-2 43 q-6 -1 -6 -7 q3 2 5 1" fill="none" stroke="#251912" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 64 V54 a4 4 0 0 1 8 0 V64Z" fill="url(#glow)"/>
+          <rect x="11" y="48" width="4" height="6" rx="2" fill="url(#glow)"/><rect x="37" y="48" width="4" height="6" rx="2" fill="url(#glow)"/>
+        </g>
+        <path d="M296 122 h16 M300 127 h10" stroke="#f5c45a" stroke-opacity=".35" stroke-width="2"/>
+        <g transform="translate(120 92)"><rect x="17" y="0" width="1.6" height="21" fill="#cdb48f"/><path d="M8 2 H28 L26 18 H10Z" fill="#eef1ec"/><path d="M13 2h3.5l-.5 16h-3.5z M20 2h3.5l.5 16h-3.5z" fill="#d42a3c"/><path d="M0 21 Q3 28 10 28 H26 Q33 28 36 21Z" fill="#8b5a2b"/><path d="M33 22 Q39 15 36 10 Q34 9 33 11 Q35 15 31 21Z M3 22 Q-2 16 1 11 Q3 10 4 12 Q2 16 5 21Z" fill="#8b5a2b"/><g fill="#e9b949"><circle cx="11" cy="24" r="1.6"/><circle cx="18" cy="24" r="1.6"/><circle cx="25" cy="24" r="1.6"/></g><path d="M2 33 H34" stroke="#eef1ec" stroke-opacity=".22" stroke-width="1.5"/><path d="M7 37 H29" stroke="#eef1ec" stroke-opacity=".12" stroke-width="1.5"/></g>
+        <g stroke="#eef1ec" stroke-opacity=".1" stroke-width="1.5"><path d="M20 128h40M200 136h50M70 142h30M250 130h30"/></g>
       </svg>
       <div class="stats">
         <div class="ring">
@@ -298,7 +335,7 @@
         <li>Only words with a clear picture show up here. Bad words, phrases and hard-to-picture words stay in Adult mode.</li>
       </ul>
     </details>
-    <div class="foot">Hear it, tap it, say it together.</div>
+    <div class="foot"><span class="runes">ᚺᛖᛁ · ᚾᛟᚱᛊᚲ ᚺᛃᛖᛗ</span>Hear it, tap it, say it together.</div>
   </section>
 
   <!-- ============ ADULT: hub ============ -->
@@ -327,6 +364,7 @@
       <div><h1 id="sessTitle">Session</h1><p id="sessSub"></p></div></div>
     <div class="progress" id="prog"></div>
     <div class="card" id="card">
+      <svg class="orn card-orn" aria-hidden="true"><use href="#orn"/></svg>
       <div class="chips"><span class="chip" id="cardSet"></span><span class="tag" id="cardTag"></span></div>
       <div class="e" id="cardEmoji"></div>
       <div class="no" id="cardNo"></div>
@@ -349,6 +387,7 @@
   <!-- ============ ADULT: done ============ -->
   <section id="adultDone" class="hidden">
     <div class="done">
+      <svg class="orn done-orn" aria-hidden="true"><use href="#orn"/></svg>
       <div class="e"><svg class="ic"><use href="#i-check"/></svg></div>
       <h2>Done. Bra jobba!</h2>
       <p id="doneMsg"></p>
@@ -429,7 +468,9 @@ const nordic = e => !seg ? e : [...seg.segment(e)].map(({ segment: s }) => {
   return s.replace(/(\p{Emoji_Modifier_Base})️?/u, "$1\u{1F3FC}");
 }).join("");
 const pic = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const e = nordic(w.e); return isDuo(e) ? `<span class="duo">${e}</span>` : e; };
-const banner = (c, count) => `<span class="be">${c.e}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
+const TONES = ["#d42a3c", "#2f8a6a", "#c98a2b", "#8a63d2", "#2a8f9d", "#9a5b2e"];
+const tone = id => TONES[CATS.findIndex(c => c.id === id) % TONES.length];
+const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${c.e}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
 const forChild = w => !w.noChild && !cat(w.cat).adultOnly && !cat(w.cat).noChild;
 const known = () => WORDS.filter(isKnown).length;
 
@@ -485,7 +526,7 @@ function openAdultHub() {
   $("setList").innerHTML = CATS.map(c => {
     const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length;
     return `<button class="set ${c.adultOnly ? "spicy" : ""}" onclick="openSet('${c.id}')">
-      <span class="e">${c.e}</span>
+      <span class="e" style="--c:${tone(c.id)}">${c.e}</span>
       <span class="t"><h3>${c.no} <span>${c.en}</span></h3><p>${c.desc}</p><span class="bar"><i style="width:${100 * k / ws.length}%"></i></span></span>
       <span class="cnt">${k}/${ws.length}</span></button>`;
   }).join("");
@@ -495,7 +536,7 @@ function openSet(id) {
   const c = cat(id), ws = WORDS.filter(w => w.cat === id);
   $("setTitle").textContent = `${c.e} ${c.no}`;
   $("setSub").textContent = `${c.en} · ${ws.filter(isKnown).length} of ${ws.length} known`;
-  $("setDesc").className = "banner" + (c.adultOnly ? " spicy" : "");
+  $("setDesc").style.setProperty("--c", tone(id)); $("setDesc").className = "banner" + (c.adultOnly ? " spicy" : "");
   $("setDesc").innerHTML = banner(c, `${ws.length} words inside · ${ws.filter(isKnown).length} known`);
   $("setGo").onclick = () => startAdult(id);
   $("wordList").innerHTML = ws.map(w => `<li onclick="speak(WORDS[${WORDS.indexOf(w)}].no)">
@@ -581,7 +622,7 @@ function confetti() {
 // ---------- CHILD MODE (bad words never appear here) ----------
 function buildCats() {
   $("catGrid").innerHTML = CATS.filter(c => !c.adultOnly && !c.noChild).map((c, i) =>
-    `<div class="tile" style="animation-delay:${i * 40}ms" onclick="openCat('${c.id}')">${c.e}<small>${c.no}</small><small>${c.en}</small></div>`).join("");
+    `<div class="tile" style="animation-delay:${i * 40}ms" onclick="openCat('${c.id}')"><span class="cb" style="--c:${tone(c.id)}">${c.e}</span><small>${c.no}</small><small>${c.en}</small></div>`).join("");
 }
 function openCat(id) {
   const c = cat(id);
@@ -591,7 +632,7 @@ function openCat(id) {
   $("mwSub").textContent = `${c.en} · tap a picture`;
   $("sayBox").className = "say empty"; $("sayNo").textContent = "Tap a picture"; $("sayNo").style.fontSize = ""; $("sayEn").textContent = "";
   const kidWords = WORDS.filter(w => w.cat === id && forChild(w));
-  $("mwBanner").innerHTML = banner(c, `${kidWords.length} pictures inside`);
+  $("mwBanner").style.setProperty("--c", tone(id)); $("mwBanner").innerHTML = banner(c, `${kidWords.length} pictures inside`);
   $("wordGrid").innerHTML = kidWords.map((w, i) =>
     `<div class="tile" style="animation-delay:${i * 30}ms" onclick="tapWord(this, ${WORDS.indexOf(w)})">${pic(w)}</div>`).join("");
   show("childWords");
