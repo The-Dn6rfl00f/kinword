@@ -5,9 +5,12 @@
     : LANG === "de" ? ["Lehrling", "Wanderer", "Dichter", "Ritter", "Herzog", "König"]
     : LANG === "it" ? ["Apprendista", "Viandante", "Poeta", "Cavaliere", "Duca", "Re"]
     : LANG === "ja" ? ["見習い", "旅人", "歌人", "侍", "大名", "将軍"]
+    : LANG === "pt" ? ["Aprendiz", "Viajante", "Poeta", "Mestre", "Sábio", "Lenda"]
+    : LANG === "nl" ? ["Leerling", "Reiziger", "Dichter", "Meester", "Wijze", "Legende"]
     : ["Aprendiz", "Viajero", "Poeta", "Caballero", "Duque", "Rey"];
   const RANK_EN = LANG === "no" ? ["Apprentice", "Scout", "Poet", "Chieftain", "Earl", "King"]
     : LANG === "ja" ? ["Apprentice", "Traveler", "Poet", "Samurai", "Feudal lord", "Shogun"]
+    : LANG === "pt" || LANG === "nl" ? ["Apprentice", "Traveler", "Poet", "Master", "Sage", "Legend"]
     : ["Apprentice", "Traveler", "Poet", "Knight", "Duke", "King"];
   const STEP = [0, 200, 600, 1500, 3500, 7000];
   const G = () => (store.game = store.game || { xp: 0, best: 0 });

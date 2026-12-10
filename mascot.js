@@ -5,7 +5,7 @@
   const wool = (cx, cy, r, n, f, seed) => { let s = "", k = seed; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; k = (k * 16807) % 2147483647; const rr = r * (0.9 + (k % 100) / 500); s += `<circle cx="${(cx + Math.cos(a) * r * .82).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .72).toFixed(1)}" r="${(rr * .42).toFixed(1)}" fill="${f}"/>`; } return s; };
   const horn = (x, flip) => `<g transform="translate(${x} 34) scale(${flip} 1)"><path d="M0 0 C-14 -10 -30 0 -27 15 C-25 26 -12 28 -9 19 C-7 12 -14 9 -17 13" fill="none" stroke="${HORN}" stroke-width="9" stroke-linecap="round"/><path d="M-4 -3 C-14 -8 -26 0 -24 12" fill="none" stroke="${HORN2}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>`;
   // Scarf in each country's own colors (main, stripe). Only Norway keeps a hat: the knit lue is everyday winter wear there.
-  const SCARF = { no: ["#d7263d", "#ffffff"], fr: ["#1f4fa8", "#ffffff"], es: ["#c60b1e", "#ffc400"], de: ["#1d1d1d", "#ffce00"], it: ["#008c45", "#ffffff"], ja: ["#ffffff", "#bc002d"] };
+  const SCARF = { no: ["#d7263d", "#ffffff"], fr: ["#1f4fa8", "#ffffff"], es: ["#c60b1e", "#ffc400"], de: ["#1d1d1d", "#ffce00"], it: ["#008c45", "#ffffff"], ja: ["#ffffff", "#bc002d"], pt: ["#009b3a", "#fedf00"], nl: ["#ff7f00", "#21468b"] };
   const HAT = {
     no: `<path d="M44 26 q20 -26 40 0z" fill="#c8102e"/><rect x="42" y="23" width="44" height="7" rx="3.5" fill="#fff"/><path d="M50 23 h28" stroke="#1f3a8a" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="64" cy="4" r="5.5" fill="#fff"/>`,
     ja: `<rect x="41" y="25" width="46" height="7" rx="3" fill="#fff" stroke="#e6e6ee"/><circle cx="64" cy="28.5" r="3.2" fill="#bc002d"/><path d="M86 28 l9 -4 M86 30 l8 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
@@ -17,6 +17,8 @@
     pride_es: `<g transform="translate(92 86) rotate(20)"><rect x="-1.8" y="-22" width="3.6" height="18" rx="1.5" fill="#6b3a20"/><circle cy="2" r="8" fill="#d48a3a"/><circle cy="-6" r="6" fill="#d48a3a"/><circle cy="1" r="2.6" fill="#3a2210"/><path d="M-1 -22 v26 M1 -22 v26" stroke="#f4e6c8" stroke-width=".5"/></g>`,
     pride_de: `<g transform="translate(92 86)"><path d="M0 -12 c-12 0 -14 12 -6 14 c6 1 8 -8 6 -14 c-2 6 0 15 6 14 c8 -2 6 -14 -6 -14z M-6 2 l-6 8 M6 2 l6 8" fill="none" stroke="#8a4b1d" stroke-width="4.5" stroke-linecap="round"/><circle cx="-5" cy="-7" r=".9" fill="#fff"/><circle cx="4" cy="-4" r=".9" fill="#fff"/><circle cx="0" cy="3" r=".9" fill="#fff"/></g>`,
     pride_it: `<g transform="translate(92 86)"><path d="M-7 -2 l7 18 l7 -18z" fill="#e0a85a" stroke="#b07a32" stroke-width="1.2"/><path d="M-4 3 l7 -4 M-2 8 l5 -3" stroke="#b07a32" stroke-width="1"/><circle cy="-6" r="7.5" fill="#f6c9d6"/><circle cx="-4" cy="-11" r="5.5" fill="#bfe3c0"/><circle cx="4" cy="-11" r="5.5" fill="#fff3c4"/></g>`,
+    pride_pt: `<g transform="translate(92 88)"><circle r="10" fill="#fff" stroke="#2a2a2a" stroke-width="1.4"/><path d="M0 -4 l4 3 -1.5 4.5 h-5 l-1.5 -4.5z" fill="#2a2a2a"/><path d="M0 -4 v-6 M4 -1 l6 -2 M2.5 3.5 l4 5 M-2.5 3.5 l-4 5 M-4 -1 l-6 -2" stroke="#2a2a2a" stroke-width="1.2"/></g>`,
+    pride_nl: `<g transform="translate(92 84)"><path d="M0 2 v18" stroke="#2f7d32" stroke-width="2.5"/><path d="M0 14 q-8 -2 -9 -9 q7 1 9 7z" fill="#3f9b45"/><path d="M-7 -8 q0 12 7 12 q7 0 7 -12 l-3.5 4 -3.5 -6 -3.5 6z" fill="#ff5a3c"/></g>`,
     pride_ja: `<g transform="translate(93 84)"><path d="M-15 -2 l13 -9 l3 13z" fill="#e8475f"/><path d="M15 -12 l-14 3 l1 11z" fill="#c41e3a"/><path d="M-2 -9 l3 11 l-6 8 z" fill="#a3172e"/><path d="M-15 -2 l-4 -7 l3 8z" fill="#c41e3a"/><path d="M1 2 l-5 8 h11z" fill="#ff8fa3"/></g>`,
     book: `<g transform="translate(86 84) rotate(-10)"><rect x="-4" y="-12" width="26" height="20" rx="3" fill="#d7263d"/><rect x="-2" y="-10" width="22" height="16" rx="2" fill="#fffaf2"/><path d="M9 -10 v16" stroke="#d7263d" stroke-width="1.6"/><path d="M1 -5 h6 M1 -1 h6 M11 -5 h6 M11 -1 h6" stroke="#9aa0b8" stroke-width="1.2"/></g>`,
     block: `<g transform="translate(90 84) rotate(8)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#ffd166"/><rect x="-11" y="-11" width="22" height="22" rx="5" fill="none" stroke="#e0a526" stroke-width="2"/><text y="6" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="16" fill="#d7263d">A</text></g>`,
@@ -92,10 +94,12 @@
     es: [["¡Vamos!", "Let's go!"], ["¡Muy bien!", "Very good!"], ["¡Ánimo!", "You can do it!"]],
     de: [["Los geht's!", "Let's go!"], ["Super gemacht!", "Well done!"], ["Weiter so!", "Keep it up!"]],
     it: [["Andiamo!", "Let's go!"], ["Bravissimo!", "Very well done!"], ["Forza!", "Come on!"]],
+    pt: [["Vamos lá!", "Let's go!"], ["Muito bem!", "Very good!"], ["Arrasou!", "You nailed it!"]],
+    nl: [["Hup!", "Go!"], ["Goed zo!", "Well done!"], ["Lekker bezig!", "Doing great!"]],
     ja: [["がんばって！", "Do your best!"], ["すごい！", "Amazing!"], ["やったね！", "You did it!"]]
   };
   // what Magnus holds on each language's home screen, and why
-  const PRIDE = { no: "Norwegians love heart-shaped waffles (vafler)!", fr: "A fresh croissant from the boulangerie. Miam!", es: "The guitar is loved in Spain and Mexico alike.", de: "A warm Brezel from the bakery!", it: "Gelato! Italians take it very seriously.", ja: "An origami crane (折り鶴): a wish for peace and luck." };
+  const PRIDE = { no: "Norwegians love heart-shaped waffles (vafler)!", fr: "A fresh croissant from the boulangerie. Miam!", es: "The guitar is loved in Spain and Mexico alike.", de: "A warm Brezel from the bakery!", it: "Gelato! Italians take it very seriously.", pt: "Futebol! A big love in Brazil and Portugal alike.", nl: "Tulips! The Netherlands grows billions of them every spring.", ja: "An origami crane (折り鶴): a wish for peace and luck." };
   const curLang = () => (typeof LANG !== "undefined" && !(document.getElementById("hub") && !document.getElementById("hub").classList.contains("hidden"))) ? LANG : "";
   const propFor = spot => spot[1] || (CHEERS[curLang()] ? "pride_" + curLang() : "");
   const lineFor = (spot, el) => { if (spot[2] === true) return magnusTip(); const L = spot[2]; el && (el._k = ((el._k || 0) + 1) % L.length); return L[el ? el._k : 0]; };
@@ -128,10 +132,11 @@
 (function () {
   const calm = () => document.documentElement.dataset.motion === "calm" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = () => (typeof LANG !== "undefined" && document.getElementById("hub") && document.getElementById("hub").classList.contains("hidden")) ? LANG : "";
-  const HELLO = { "": "Hi!", no: "Hei!", fr: "Coucou !", es: "¡Hola!", de: "Hallo!", it: "Ciao!", ja: "やあ！" };
+  const HELLO = { "": "Hi!", no: "Hei!", fr: "Coucou !", es: "¡Hola!", de: "Hallo!", it: "Ciao!", ja: "やあ！", pt: "Oi!", nl: "Hoi!" };
   const WORDS = { "": ["Hi!", "Hei", "Hola", "Bonjour", "Hallo", "Ciao", "こんにちは", "Olá", "Hej"],
     no: ["Hei", "ÆØÅ", "Heia!", "Takk", "Kos", "Ja!"], fr: ["Bonjour", "Merci", "Bravo", "Oui !", "Super"], es: ["¡Hola!", "Gracias", "¡Olé!", "Sí", "Ñ"],
-    de: ["Hallo", "Danke", "Super", "Ja!", "ÄÖÜ"], it: ["Ciao", "Grazie", "Bravo", "Sì", "Bello"], ja: ["こんにちは", "ありがとう", "すごい", "はい", "あいう"] };
+    de: ["Hallo", "Danke", "Super", "Ja!", "ÄÖÜ"], it: ["Ciao", "Grazie", "Bravo", "Sì", "Bello"], ja: ["こんにちは", "ありがとう", "すごい", "はい", "あいう"],
+    pt: ["Olá", "Obrigado", "Oi", "Sim", "Ç"], nl: ["Hallo", "Dank je", "Hoi", "Ja!", "IJ"] };
   const TRICKS = [
     { pose: "hi", cls: "m-wiggle", say: () => `${HELLO[L()] || "Hi!"} Nice to see you!`, ms: 1800 },
     { pose: "cheer", cls: "m-hop", say: () => "Jumping for joy!", ms: 1800 },
@@ -167,7 +172,7 @@
     if (special) {
       say("🎉 You found my secret trick! Look for my rune ᛗ, it means family.");
       burst(pic, WORDS[L()] || WORDS[""]);
-      if (typeof speak === "function" && L()) speak((({ no: "Hurra!", fr: "Hourra !", es: "¡Hurra!", de: "Hurra!", it: "Evviva!", ja: "ばんざい！" })[L()]));
+      if (typeof speak === "function" && L()) speak((({ no: "Hurra!", fr: "Hourra !", es: "¡Hurra!", de: "Hurra!", it: "Evviva!", ja: "ばんざい！", pt: "Viva!", nl: "Hoera!" })[L()]));
     } else say(t.say());
     clearTimeout(pic._back); pic._back = setTimeout(() => { pic.innerHTML = mascot("hi", size, prop); }, t.ms + 200);
   };

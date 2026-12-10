@@ -75,6 +75,28 @@ const LANG_META = {
     soundGuide: "<li>The sound guide is <b>romaji</b>, Japanese in English letters. Vowels are always <b>a</b> 'ah', <b>i</b> 'ee', <b>u</b> 'oo', <b>e</b> 'eh', <b>o</b> 'oh'.</li><li><b>ō</b> and <b>ū</b> are held twice as long · <b>r</b> is a light tap between r and l · keep every syllable even, with no strong stress.</li><li>The small kana line shows how the word is read; the voice reads from it.</li>",
     theme: "japanese",
   },
+  pt: {
+    flag: "🇧🇷", name: "Português", en: "Portuguese", title: "Português em Casa", tagline: "Portuguese for Parent &amp; Child · Brazil &amp; Portugal", speech: "pt-BR", voiceRe: /^pt\b/i,
+    hello: "Olá", greet: { morning: ["Bom dia", "Good morning"], day: ["Boa tarde", "Good afternoon"], evening: ["Boa noite", "Good evening"] },
+    goodjob: ["Muito bem", "Well done"], right: "Certo", notquite: "Quase", passed: "Conseguiu", practice: "Praticar",
+    levels: [["🌱", "Semente", "Seed"], ["🌿", "Broto", "Sprout"], ["🌳", "Árvore", "Tree"], ["🌸", "Ipê", "Flowering ipê tree"]],
+    chapters: { first: ["Primeiros passos", "First steps"], home: ["Em casa", "At home"], out: ["Por aí", "Out & about"], nature: ["A natureza", "Nature & seasons"], free: ["Tempo livre", "Free time"], saga: ["Lendas e história", "Legends & history"], adult: ["Só para adultos", "Adults only"] },
+    motto: ["✿ Devagar se vai ao longe ✿", "Slowly you go far"], sample: "Olá! Eu falo português.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Português (Brasil)</b>.",
+    soundGuide: "<li><b>ão</b> and <b>õe</b> are said through the nose · <b>nh</b> is the ny in canyon · <b>lh</b> is the lli in million · in Brazil an r at the start is like an English h</li>",
+    theme: "portuguese",
+  },
+  nl: {
+    flag: "🇳🇱", name: "Nederlands", en: "Dutch", title: "Nederlands Thuis", tagline: "Dutch for Parent &amp; Child", speech: "nl-NL", voiceRe: /^nl\b/i,
+    hello: "Hallo", greet: { morning: ["Goedemorgen", "Good morning"], day: ["Goedemiddag", "Good afternoon"], evening: ["Goedenavond", "Good evening"] },
+    goodjob: ["Goed gedaan", "Well done"], right: "Goed", notquite: "Bijna", passed: "Gehaald", practice: "Oefenen",
+    levels: [["🌱", "Zaadje", "Seed"], ["🌿", "Kiemplant", "Sprout"], ["🌳", "Boom", "Tree"], ["🌷", "Tulp", "Tulip in bloom"]],
+    chapters: { first: ["Eerste stapjes", "First steps"], home: ["Thuis", "At home"], out: ["Op pad", "Out & about"], nature: ["De natuur", "Nature & seasons"], free: ["Vrije tijd", "Free time"], saga: ["Sagen en geschiedenis", "Legends & history"], adult: ["Alleen voor volwassenen", "Adults only"] },
+    motto: ["✿ Oost west, thuis best ✿", "East, west, home is best"], sample: "Hallo! Ik spreek Nederlands.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Nederlands (Nederland)</b>.",
+    soundGuide: "<li><b>kh</b> is the throaty Dutch g/ch, like Scottish loch · <b>ui</b> is like \"ow\" with rounded lips · <b>ij</b> and <b>ei</b> sound like \"eye\" · <b>oe</b> is \"oo\"</li>",
+    theme: "dutch",
+  },
 };
 const LM = LANG_META[LANG];
 document.documentElement.lang = LANG === "no" ? "nb" : LANG;

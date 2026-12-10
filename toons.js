@@ -2,7 +2,7 @@
 // No photos of real people; Marius-knit sweaters, bunad red, nisse caps, Viking helmets.
 (() => {
 // Skin follows the people of each language: Norway/France/Germany light, Italy olive, Spain + Mexico warm tan, Japan light-warm.
-const SKIN_BY_LANG = { es: ["#d6a273", "#c08a5c"], it: ["#ebc49d", "#dcad84"], ja: ["#f4d5b8", "#e7bf9c"] };
+const SKIN_BY_LANG = { es: ["#d6a273", "#c08a5c"], it: ["#ebc49d", "#dcad84"], ja: ["#f4d5b8", "#e7bf9c"], pt: ["#e6b48c", "#d39c74"] };
 const SK = (SKIN_BY_LANG[typeof LANG !== "undefined" ? LANG : ""] || ["#f7dcc8"])[0], SK2 = (SKIN_BY_LANG[typeof LANG !== "undefined" ? LANG : ""] || [0, "#eec3a8"])[1], BL = "#e9c46a", RH = "#c8693a", GR = "#d8d8d8", BR = "#7a5235", DK = "#2a2a2a",
   RED = "#c8102e", NAVY = "#22385e", GRN = "#2f6f4f", MUS = "#d9a132", CREAM = "#f4eee3", WH = "#fff", GOLD = "#e9b949";
 const S = (inner, bg = CREAM) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="${bg}"/>${inner}</svg>`;
@@ -21,7 +21,7 @@ const P = {
 // French and Spanish families get their own look: darker hair, home-country colours (Norway stays blond with bunad red)
 if (typeof LANG !== "undefined" && LANG !== "no") {
   const DK = LANG === "ja" ? "#1c1a1a" : "#3b2416", CH = LANG === "ja" ? "#2b2422" : LANG === "es" ? "#2e1c12" : "#5a3a22";
-  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : LANG === "de" ? ["#2b2b2b", "#dd0000", "#ffce00", "#2b2b2b"] : LANG === "it" ? ["#009246", "#f4f5f0", "#ce2b37", "#009246"] : LANG === "ja" ? ["#bc002d", "#f4f1ea", "#1f3a5f", "#bc002d"] : [RED, GOLD, RED, "#1f6b3a"];
+  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : LANG === "de" ? ["#2b2b2b", "#dd0000", "#ffce00", "#2b2b2b"] : LANG === "it" ? ["#009246", "#f4f5f0", "#ce2b37", "#009246"] : LANG === "ja" ? ["#bc002d", "#f4f1ea", "#1f3a5f", "#bc002d"] : LANG === "pt" ? ["#009b3a", "#fedf00", "#002776", "#009b3a"] : LANG === "nl" ? ["#ff7f00", "#f4f1ea", "#21468b", "#ff7f00"] : [RED, GOLD, RED, "#1f6b3a"];
   Object.values(P).forEach((o, i) => { if (o.hc === BL || o.hc === RH) o.hc = i % 2 ? DK : CH; if (o.sw && o.hc !== GR) o.sw = SW[i % SW.length]; });
 }
 const band = sw => { if (typeof LANG !== "undefined" && LANG !== "no") return ""; const d = sw === RED ? NAVY : RED; let s = `<path d="M20 80H80L82 87H18Z" fill="${WH}"/>`;
