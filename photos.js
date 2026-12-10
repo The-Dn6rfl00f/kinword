@@ -1,2167 +1,4219 @@
 // Real photos (objects, animals, places only; no real people): lead images of English Wikipedia articles, free licenses. Checked by eye.
 const PHOTOS = {
 "Balder": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Each_arrow_overshot_his_head_by_Elmer_Boyd_Smith.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/balder-33f39.jpg",
 "t": "Baldr"
 },
+"Bergen": {
+"u": "img/bergen-d3609.jpg",
+"t": "Bergen"
+},
+"Betlehem": {
+"u": "img/betlehem-a01e5.jpg",
+"t": "Bethlehem"
+},
 "Bifrost": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Heimdall_an_der_Himmelsbr%C3%BCcke.jpg/330px-Heimdall_an_der_Himmelsbr%C3%BCcke.jpg",
+"u": "img/bifrost-f081b.jpg",
 "t": "Bifröst"
 },
 "Brage": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Idunn_and_Bragi_by_Blommer.jpg/330px-Idunn_and_Bragi_by_Blommer.jpg",
+"u": "img/brage-942dc.jpg",
 "t": "Bragi"
 },
 "Erik den røde": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/7/73/Eric_the_Red.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/erik-den-rode-9ef08.jpg",
 "t": "Erik the Red"
 },
 "Fenrisulven": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Tullstorpstenen%2C_DR_271%2CTullstorp_1-1%2C_Runristning_%28cropped%29.jpg/330px-Tullstorpstenen%2C_DR_271%2CTullstorp_1-1%2C_Runristning_%28cropped%29.jpg",
+"u": "img/fenrisulven-cf249.jpg",
 "t": "Fenrir"
 },
 "Frigg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Frigg_by_Doepler.jpg/330px-Frigg_by_Doepler.jpg",
+"u": "img/frigg-be79e.jpg",
 "t": "Frigg"
 },
 "Frøy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Frej_R%C3%A4llinge.jpg/330px-Frej_R%C3%A4llinge.jpg",
+"u": "img/froy-38f1f.jpg",
 "t": "Freyr"
 },
 "Frøya": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Freyja_and_the_Necklace_by_James_Doyle_Penrose%2C_1890.jpg/330px-Freyja_and_the_Necklace_by_James_Doyle_Penrose%2C_1890.jpg",
+"u": "img/froya-86c86.jpg",
 "t": "Freyja"
 },
 "Gokstadskipet": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Gokstadskipet1.jpg/330px-Gokstadskipet1.jpg",
+"u": "img/gokstadskipet-23f1e.jpg",
 "t": "Gokstad ship"
 },
 "Gungnir": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Del_av_hj%C3%A4lm_vendel_vendeltid_m%C3%B6jligen_oden.jpg/330px-Del_av_hj%C3%A4lm_vendel_vendeltid_m%C3%B6jligen_oden.jpg",
+"u": "img/gungnir-8f82f.jpg",
 "t": "Gungnir"
 },
+"Halleys komet": {
+"u": "img/halleys-komet-762d3.jpg",
+"t": "Halley's Comet"
+},
 "Harald Hårfagre": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Flateyjarbok_Haraldr_Halfdan_2.jpg/330px-Flateyjarbok_Haraldr_Halfdan_2.jpg",
+"u": "img/harald-harfagre-ca37f.jpg",
 "t": "Harald Fairhair"
 },
 "Heimdall": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nils_Asplund_-_Heimdal.jpg/330px-Nils_Asplund_-_Heimdal.jpg",
+"u": "img/heimdall-8ce21.jpg",
 "t": "Heimdall"
 },
 "Hel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Hel_%281889%29_by_Johannes_Gehrts.jpg/330px-Hel_%281889%29_by_Johannes_Gehrts.jpg",
+"u": "img/hel-6b6e6.jpg",
 "t": "Hel (mythological being)"
 },
 "Helheim": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Odin_rides_to_Hel.jpg/330px-Odin_rides_to_Hel.jpg",
+"u": "img/helheim-52225.jpg",
 "t": "Hel (location)"
 },
 "Hugin og Munin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Del_av_hj%C3%A4lm_vendel_vendeltid_m%C3%B6jligen_oden.jpg/330px-Del_av_hj%C3%A4lm_vendel_vendeltid_m%C3%B6jligen_oden.jpg",
+"u": "img/hugin-og-munin-53e6c.jpg",
 "t": "Huginn and Muninn"
 },
 "Idunn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Ydun_%281858%29_by_H._W._Bissen_-_angle.jpg/330px-Ydun_%281858%29_by_H._W._Bissen_-_angle.jpg",
+"u": "img/idunn-91b69.jpg",
 "t": "Iðunn"
 },
+"Jelling": {
+"u": "img/jelling-85aa9.jpg",
+"t": "Jelling stones"
+},
 "Jotunheim": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Kulturen_-_Riesin_Holdrykka.jpg/330px-Kulturen_-_Riesin_Holdrykka.jpg",
+"u": "img/jotunheim-0b3ca.jpg",
 "t": "Jötunheimr"
 },
 "Jupiter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Jupiter_OPAL_2024.png/330px-Jupiter_OPAL_2024.png",
+"u": "img/jupiter-89c5c.jpg",
 "t": "Jupiter"
 },
+"L'Anse aux Meadows": {
+"u": "img/l-anse-aux-meadows-f245a.jpg",
+"t": "L'Anse aux Meadows"
+},
 "Leiv Eiriksson": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Leif_Erikson_Statue%2C_Duluth_%2815290644106%29.jpg/330px-Leif_Erikson_Statue%2C_Duluth_%2815290644106%29.jpg",
+"u": "img/leiv-eiriksson-b3ac5.jpg",
 "t": "Leif Erikson"
 },
 "Lindisfarne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Holy_Island_Sunrise_%28again%29_%2815064111624%29.jpg/330px-Holy_Island_Sunrise_%28again%29_%2815064111624%29.jpg",
+"u": "img/lindisfarne-8ebca.jpg",
 "t": "Lindisfarne"
 },
 "Loke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Processed_SAM_loki.jpg/330px-Processed_SAM_loki.jpg",
+"u": "img/loke-20453.jpg",
 "t": "Loki"
 },
 "Melkeveien": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-33a-07.jpg/330px-ESO-VLT-Laser-phot-33a-07.jpg",
+"u": "img/melkeveien-ef316.jpg",
 "t": "Milky Way"
 },
 "Merkur": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Mercury_in_true_color.jpg/330px-Mercury_in_true_color.jpg",
+"u": "img/merkur-2c554.jpg",
 "t": "Mercury (planet)"
 },
 "Midgardsormen": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ragnarok_-_Louis_Moe_%2817006%29_-_cropped_%28cropped%29.png/330px-Ragnarok_-_Louis_Moe_%2817006%29_-_cropped_%28cropped%29.png",
+"u": "img/midgardsormen-6e221.jpg",
 "t": "Jörmungandr"
 },
 "Mjølner": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Claes_Kurck_Sk%C3%A5ne_hammer_-_HST_DIG55488_original_%28cropped%29.jpg/330px-Claes_Kurck_Sk%C3%A5ne_hammer_-_HST_DIG55488_original_%28cropped%29.jpg",
+"u": "img/mjolner-b6ef1.jpg",
 "t": "Mjölnir"
 },
 "Neptun": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/330px-Neptune_Voyager2_color_calibrated.png",
+"u": "img/neptun-1f613.jpg",
 "t": "Neptune"
 },
 "Njord": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/AM_738_4to%2C_36r%2C_BW_Nj%C3%B6r%C3%B0r.jpeg/330px-AM_738_4to%2C_36r%2C_BW_Nj%C3%B6r%C3%B0r.jpeg",
+"u": "img/njord-9262d.jpg",
 "t": "Njörðr"
 },
 "Norner": {
-"u": "https://upload.wikimedia.org/wikipedia/en/thumb/0/08/Nornorna_vid_Urdarbrunnen.jpg/330px-Nornorna_vid_Urdarbrunnen.jpg",
+"u": "img/norner-6f0f4.jpg",
 "t": "Norns"
 },
 "Odin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Georg_von_Rosen_-_Oden_som_vandringsman%2C_1886_%28Odin%2C_the_Wanderer%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/odin-64431.jpg",
 "t": "Odin"
 },
 "Olav Tryggvason": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Olav_Tryggvasson_mynt.jpg/330px-Olav_Tryggvasson_mynt.jpg",
+"u": "img/olav-tryggvason-0992d.jpg",
 "t": "Olaf Tryggvason"
 },
 "Olav den hellige": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Olav_der_Heilige07.jpg/330px-Olav_der_Heilige07.jpg",
+"u": "img/olav-den-hellige-4f4b1.jpg",
 "t": "Olaf Haraldsson"
 },
 "Osebergskipet": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Osebergskipet_2016.jpg/330px-Osebergskipet_2016.jpg",
+"u": "img/osebergskipet-6a3d6.jpg",
 "t": "Oseberg ship"
 },
 "Oslo": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Nationaltheatret_evening.jpg/330px-Nationaltheatret_evening.jpg",
+"u": "img/oslo-f4830.jpg",
 "t": "Oslo"
 },
 "Pluto": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Pluto_in_True_Color_-_High-Res.png/330px-Pluto_in_True_Color_-_High-Res.png",
+"u": "img/pluto-ea8db.jpg",
 "t": "Pluto"
 },
 "Ragnarok": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Stave_church_Urnes%2C_craving_detail_1.jpg/330px-Stave_church_Urnes%2C_craving_detail_1.jpg",
+"u": "img/ragnarok-40d57.jpg",
 "t": "Ragnarök"
 },
 "Saturn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png/330px-Saturn_global_view_from_Cassini%2C_rings_open_Better_Colour.png",
+"u": "img/saturn-233ea.jpg",
 "t": "Saturn"
 },
 "Skade": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Skadi_Hunting_in_the_Mountains_by_H._L._M.jpg/330px-Skadi_Hunting_in_the_Mountains_by_H._L._M.jpg",
+"u": "img/skade-5ea83.jpg",
 "t": "Skaði"
 },
 "Sleipner": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Tj%C3%A4ngvide_bildsten_-_Historiska_museet_-_108203_HST_-_14081_%28cropped%29.jpg/330px-Tj%C3%A4ngvide_bildsten_-_Historiska_museet_-_108203_HST_-_14081_%28cropped%29.jpg",
+"u": "img/sleipner-b9cd4.jpg",
 "t": "Sleipnir"
 },
+"T-bane": {
+"u": "img/t-bane-2dca4.jpg",
+"t": "Oslo Metro"
+},
 "TV": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cptvdisplay.jpg/330px-Cptvdisplay.jpg",
+"u": "img/tv-271dd.jpg",
 "t": "Television"
 },
 "Tor": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg/330px-A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg",
+"u": "img/tor-cb14b.jpg",
 "t": "Thor"
 },
+"Trondheim": {
+"u": "img/trondheim-f608a.jpg",
+"t": "Trondheim"
+},
 "Ty": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Tyr_and_Fenrir-John_Bauer_%28cropped%29.jpg/330px-Tyr_and_Fenrir-John_Bauer_%28cropped%29.jpg",
+"u": "img/ty-ca385.jpg",
 "t": "Týr"
 },
 "Uranus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Uranus_Voyager2_color_calibrated.png/330px-Uranus_Voyager2_color_calibrated.png",
+"u": "img/uranus-76b84.jpg",
 "t": "Uranus"
 },
 "Valhall": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Walhalla_%281896%29_by_Max_Br%C3%BCckner.jpg/330px-Walhalla_%281896%29_by_Max_Br%C3%BCckner.jpg",
+"u": "img/valhall-9b404.jpg",
 "t": "Valhalla"
 },
 "Valkyrjer": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Historiska_museet_043.jpg/330px-Historiska_museet_043.jpg",
+"u": "img/valkyrjer-66ee4.jpg",
 "t": "Valkyrie"
 },
 "Venus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Venus_from_Mariner_10.jpg/330px-Venus_from_Mariner_10.jpg",
+"u": "img/venus-0bdc5.jpg",
 "t": "Venus"
 },
 "Vidar": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Vidar_by_Collingwood.jpg/330px-Vidar_by_Collingwood.jpg",
+"u": "img/vidar-0c009.jpg",
 "t": "Víðarr"
 },
+"adapter": {
+"u": "img/adapter-8a7a3.jpg",
+"t": "AC adapter"
+},
 "adventskrans": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Adventskranz_Dettelbach3.jpg/330px-Adventskranz_Dettelbach3.jpg",
+"u": "img/adventskrans-7d723.jpg",
+"t": "Advent wreath"
+},
+"adventslys": {
+"u": "img/adventslys-158d9.jpg",
 "t": "Advent wreath"
 },
 "agurk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/330px-ARS_cucumber.jpg",
+"u": "img/agurk-ab9d7.jpg",
 "t": "Cucumber"
 },
-"albue": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Elbow_on_gray_background.jpg/330px-Elbow_on_gray_background.jpg",
-"t": "Elbow"
-},
 "alver": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/%C3%84ngs%C3%A4lvor_-_Nils_Blomm%C3%A9r_1850.jpg/330px-%C3%84ngs%C3%A4lvor_-_Nils_Blomm%C3%A9r_1850.jpg",
+"u": "img/alver-373a9.jpg",
 "t": "Elf"
 },
+"ambassade": {
+"u": "img/ambassade-6edbc.jpg",
+"t": "Diplomatic mission"
+},
 "ambulanse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Stockholm%2C_ambulans%2C_2014%2C_21.jpg/330px-Stockholm%2C_ambulans%2C_2014%2C_21.jpg",
+"u": "img/ambulanse-b6701.jpg",
 "t": "Ambulance"
 },
+"ananas": {
+"u": "img/ananas-fc2a3.jpg",
+"t": "Pineapple"
+},
 "and": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Bucephala-albeola-010.jpg/330px-Bucephala-albeola-010.jpg",
+"u": "img/and-be5d5.jpg",
 "t": "Duck"
 },
-"ankel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Ankle.jpg/330px-Ankle.jpg",
-"t": "Ankle"
+"anker": {
+"u": "img/anker-5b1cf.jpg",
+"t": "Anchor"
 },
-"ansikt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Human_faces.jpg/330px-Human_faces.jpg",
-"t": "Face"
+"anorakk": {
+"u": "img/anorakk-f4276.jpg",
+"t": "Parka"
 },
 "ape": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ubud_Monkey_Family.jpg/330px-Ubud_Monkey_Family.jpg",
+"u": "img/ape-18003.jpg",
 "t": "Monkey"
 },
+"apotek": {
+"u": "img/apotek-5907c.jpg",
+"t": "Pharmacy (shop)"
+},
 "appelsin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Oranges_-_whole-halved-segment.jpg/330px-Oranges_-_whole-halved-segment.jpg",
+"u": "img/appelsin-36ba8.jpg",
 "t": "Orange (fruit)"
 },
-"arm": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Extended_arm.jpg/330px-Extended_arm.jpg",
-"t": "Arm"
+"arbeidshansker": {
+"u": "img/arbeidshansker-562c4.jpg",
+"t": "Glove"
+},
+"armbånd": {
+"u": "img/armband-2cd2d.jpg",
+"t": "Bracelet"
+},
+"armbåndsur": {
+"u": "img/armbandsur-46960.jpg",
+"t": "Watch"
 },
 "asteroide": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/243_ida_crop.jpg/330px-243_ida_crop.jpg",
+"u": "img/asteroide-27006.jpg",
 "t": "Asteroid"
 },
 "astronaut": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bruce_McCandless_II_during_EVA_in_1984.jpg/330px-Bruce_McCandless_II_during_EVA_in_1984.jpg",
+"u": "img/astronaut-901d3.jpg",
 "t": "Astronaut"
 },
+"atmosfære": {
+"u": "img/atmosfaere-98e39.jpg",
+"t": "Atmosphere of Earth"
+},
 "avis": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/NYTimes-Page1-11-11-1918.jpg/330px-NYTimes-Page1-11-11-1918.jpg",
+"u": "img/avis-f35a8.jpg",
 "t": "Newspaper"
 },
-"baby": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/The_newborn_baby_in_men.jpg/330px-The_newborn_baby_in_men.jpg",
-"t": "Infant"
+"bacon": {
+"u": "img/bacon-78132.jpg",
+"t": "Bacon"
+},
+"bad": {
+"u": "img/bad-bae60.jpg",
+"t": "Bathroom"
 },
 "badeand": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Rubber_duckies_So_many_ducks.jpg/330px-Rubber_duckies_So_many_ducks.jpg",
+"u": "img/badeand-b42d6.jpg",
 "t": "Rubber duck"
 },
 "badekar": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Clawfoot_bathtub.jpg/330px-Clawfoot_bathtub.jpg",
+"u": "img/badekar-0b842.jpg",
 "t": "Bathtub"
 },
+"badeplass": {
+"u": "img/badeplass-c9cd4.jpg",
+"t": "Lake"
+},
+"bag": {
+"u": "img/bag-4a827.jpg",
+"t": "Bag"
+},
+"bagasje": {
+"u": "img/bagasje-4be6d.jpg",
+"t": "Baggage"
+},
+"baguett": {
+"u": "img/baguett-49e53.jpg",
+"t": "Baguette"
+},
+"bake": {
+"u": "img/bake-a6ecf.jpg",
+"t": "Baking"
+},
+"bakeform": {
+"u": "img/bakeform-fa9c1.jpg",
+"t": "Cookware and bakeware"
+},
+"bakepapir": {
+"u": "img/bakepapir-8ad8c.jpg",
+"t": "Parchment paper"
+},
 "bakepulver": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/BakingPowder.jpg/330px-BakingPowder.jpg",
+"u": "img/bakepulver-db567.jpg",
 "t": "Baking powder"
 },
-"baker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/USS_John_C._Stennis_baker.jpg/330px-USS_John_C._Stennis_baker.jpg",
-"t": "Baker"
-},
 "bakeri": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Belgium_2013_%2811620905224%29.jpg/330px-Belgium_2013_%2811620905224%29.jpg",
+"u": "img/bakeri-176ec.jpg",
 "t": "Bakery"
 },
 "bakke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Uliveti_monte_cinto.JPG/330px-Uliveti_monte_cinto.JPG",
+"u": "img/bakke-b0e1f.jpg",
 "t": "Hill"
 },
 "balkong": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Overzicht_van_het_bovenste_deel_van_de_voorgevel_met_dakkapel_%28kajuit%29_en_balkon_-_Groningen_-_20387674_-_RCE.jpg/330px-Overzicht_van_het_bovenste_deel_van_de_voorgevel_met_dakkapel_%28kajuit%29_en_balkon_-_Groningen_-_20387674_-_RCE.jpg",
+"u": "img/balkong-b1105.jpg",
 "t": "Balcony"
 },
 "ball": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Many_balls.jpg/330px-Many_balls.jpg",
+"u": "img/ball-7a10e.jpg",
 "t": "Ball"
 },
 "ballong": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Congrats_bqt.jpg/330px-Congrats_bqt.jpg",
+"u": "img/ballong-fcaf6.jpg",
 "t": "Balloon"
 },
 "bamse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg/330px-Teddy_bear_early_1900s_-_Smithsonian_Museum_of_Natural_History.jpg",
+"u": "img/bamse-c1b99.jpg",
 "t": "Teddy bear"
 },
 "banan": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/banan-aec7b.jpg",
 "t": "Banana"
 },
-"barn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Children_of_Bihar_2026_%281%29.jpg/330px-Children_of_Bihar_2026_%281%29.jpg",
-"t": "Child"
+"bank": {
+"u": "img/bank-bd5af.jpg",
+"t": "Bank"
 },
-"barnehage": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Kindergarten_is_fun_%282908834379%29.jpg/330px-Kindergarten_is_fun_%282908834379%29.jpg",
-"t": "Kindergarten"
+"bark": {
+"u": "img/bark-33c6c.jpg",
+"t": "Bark (botany)"
+},
+"barnerom": {
+"u": "img/barnerom-16ebb.jpg",
+"t": "Nursery (room)"
+},
+"barnestol": {
+"u": "img/barnestol-a2c6a.jpg",
+"t": "High chair"
 },
 "barnevogn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Baby_pram.jpg/330px-Baby_pram.jpg",
+"u": "img/barnevogn-00af0.jpg",
 "t": "Baby transport"
 },
+"basseng": {
+"u": "img/basseng-cc071.jpg",
+"t": "Swimming pool"
+},
 "batteri": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Batteries.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/batteri-f1004.jpg",
 "t": "Electric battery"
 },
+"beis": {
+"u": "img/beis-e1c7a.jpg",
+"t": "Wood stain"
+},
 "bekk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/%D0%A6%D0%B2%D1%80%D1%86%D0%BA%D0%B0_2_PPRP001.jpg/330px-%D0%A6%D0%B2%D1%80%D1%86%D0%BA%D0%B0_2_PPRP001.jpg",
+"u": "img/bekk-bce41.jpg",
 "t": "Stream"
 },
 "belte": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Germany_Belt-and-Buckle-02.jpg/330px-Germany_Belt-and-Buckle-02.jpg",
+"u": "img/belte-ba2e1.jpg",
 "t": "Belt (clothing)"
 },
+"benk": {
+"u": "img/benk-62901.jpg",
+"t": "Bench (furniture)"
+},
 "bensinstasjon": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Mattoon_Service_Station_%28pre-fabricated%29%2C_angle_view%2C_National_%26_Washington_Boulevards%2C_Culver_City%2C_California_LOC_37555778230.jpg/330px-Mattoon_Service_Station_%28pre-fabricated%29%2C_angle_view%2C_National_%26_Washington_Boulevards%2C_Culver_City%2C_California_LOC_37555778230.jpg",
+"u": "img/bensinstasjon-5dcac.jpg",
 "t": "Filling station"
 },
+"betong": {
+"u": "img/betong-c4121.jpg",
+"t": "Concrete"
+},
+"bever": {
+"u": "img/bever-09aee.jpg",
+"t": "Beaver"
+},
 "bibliotek": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/SanDiegoCityCollegeLearningResource_-_bookshelf.jpg/330px-SanDiegoCityCollegeLearningResource_-_bookshelf.jpg",
+"u": "img/bibliotek-add8c.jpg",
 "t": "Library"
 },
 "bie": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Tetragonula_carbonaria_%2814521993792%29.jpg/330px-Tetragonula_carbonaria_%2814521993792%29.jpg",
+"u": "img/bie-066ab.jpg",
 "t": "Bee"
 },
 "bil": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/White_Toyota_Corolla_sedan_in_San_Jose_California_dllu.jpg/330px-White_Toyota_Corolla_sedan_in_San_Jose_California_dllu.jpg",
+"u": "img/bil-b3188.jpg",
 "t": "Car"
 },
+"bille": {
+"u": "img/bille-e6dca.jpg",
+"t": "Beetle"
+},
+"billettautomat": {
+"u": "img/billettautomat-cfcd0.jpg",
+"t": "Ticket machine"
+},
+"binders": {
+"u": "img/binders-ea281.jpg",
+"t": "Paper clip"
+},
 "bjørk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Betula_pendula_001.jpg/330px-Betula_pendula_001.jpg",
+"u": "img/bjork-4203b.jpg",
 "t": "Birch"
 },
 "bjørn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2010-kodiak-bear-1.jpg/330px-2010-kodiak-bear-1.jpg",
+"u": "img/bjorn-90c26.jpg",
 "t": "Brown bear"
 },
 "blad": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Lisc_lipy.jpg/330px-Lisc_lipy.jpg",
+"u": "img/blad-579e7.jpg",
 "t": "Leaf"
 },
 "bleie": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Disposablediaper.JPG/330px-Disposablediaper.JPG",
+"u": "img/bleie-fa187.jpg",
 "t": "Diaper"
 },
+"blekksprut": {
+"u": "img/blekksprut-020a2.jpg",
+"t": "Squid"
+},
+"blokk": {
+"u": "img/blokk-10ff1.jpg",
+"t": "Tower block"
+},
+"blomkål": {
+"u": "img/blomkal-53ac9.jpg",
+"t": "Cauliflower"
+},
 "blomst": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Magnolia_grandiflora_-_flower_1.jpg/330px-Magnolia_grandiflora_-_flower_1.jpg",
+"u": "img/blomst-3b003.jpg",
 "t": "Flower"
 },
+"blomsterbed": {
+"u": "img/blomsterbed-d05af.jpg",
+"t": "Flower garden"
+},
+"blyant": {
+"u": "img/blyant-1a30d.jpg",
+"t": "Pencil"
+},
+"blyantspisser": {
+"u": "img/blyantspisser-06fa0.jpg",
+"t": "Pencil sharpener"
+},
 "blåbær": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Blueberries.jpg/330px-Blueberries.jpg",
+"u": "img/blabaer-c4a10.jpg",
 "t": "Blueberry"
 },
+"blåskjell": {
+"u": "img/blaskjell-4beed.jpg",
+"t": "Mussel"
+},
+"bløtkake": {
+"u": "img/blotkake-2d110.jpg",
+"t": "Layer cake"
+},
+"bobil": {
+"u": "img/bobil-0d388.jpg",
+"t": "Motorhome"
+},
 "bok": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/330px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
+"u": "img/bok-3bec6.jpg",
 "t": "Book"
 },
+"bokhandel": {
+"u": "img/bokhandel-34669.jpg",
+"t": "Bookselling"
+},
+"bokhylle": {
+"u": "img/bokhylle-c7706.jpg",
+"t": "Bookcase"
+},
+"boks": {
+"u": "img/boks-8ea26.jpg",
+"t": "Box"
+},
 "bolle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Sesame_seed_hamburger_buns.jpg/330px-Sesame_seed_hamburger_buns.jpg",
+"u": "img/bolle-0ed53.jpg",
 "t": "Bun"
 },
 "bolt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Bolt-with-nut.jpg/330px-Bolt-with-nut.jpg",
+"u": "img/bolt-a6fe8.jpg",
 "t": "Bolt (fastener)"
 },
-"bonde": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Woman_at_work%2C_Gujarat.jpg/330px-Woman_at_work%2C_Gujarat.jpg",
-"t": "Farmer"
+"bompenger": {
+"u": "img/bompenger-21170.jpg",
+"t": "Toll road"
+},
+"bondegård": {
+"u": "img/bondegard-e6159.jpg",
+"t": "Farmhouse"
+},
+"bor": {
+"u": "img/bor-597e5.jpg",
+"t": "Drill bit"
 },
 "bord": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Beautiful_Baroque_gilded_table_from_the_Cinquantenaire_Museum_%28Bruxelles%2C_Belgium%29.jpg/330px-Beautiful_Baroque_gilded_table_from_the_Cinquantenaire_Museum_%28Bruxelles%2C_Belgium%29.jpg",
+"u": "img/bord-5b841.jpg",
 "t": "Table (furniture)"
 },
 "brannbil": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Dublin_Fire_Brigade_Pump_Ladder_D32.jpg/330px-Dublin_Fire_Brigade_Pump_Ladder_D32.jpg",
+"u": "img/brannbil-9c52a.jpg",
 "t": "Fire engine"
 },
-"brannmann": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/FiremenFightBurningBarn.jpg/330px-FiremenFightBurningBarn.jpg",
-"t": "Firefighter"
-},
 "brannslukker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Wheeled_fire_extinguisher.jpg/330px-Wheeled_fire_extinguisher.jpg",
+"u": "img/brannslukker-d9ab8.jpg",
 "t": "Fire extinguisher"
 },
+"brannstasjon": {
+"u": "img/brannstasjon-b217f.jpg",
+"t": "Fire station"
+},
+"bre": {
+"u": "img/bre-0cd00.jpg",
+"t": "Glacier"
+},
+"bregne": {
+"u": "img/bregne-139de.jpg",
+"t": "Fern"
+},
+"brett": {
+"u": "img/brett-c1bed.jpg",
+"t": "Tray"
+},
 "briller": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/2023_Okulary_korekcyjne.jpg/330px-2023_Okulary_korekcyjne.jpg",
+"u": "img/briller-c30d3.jpg",
 "t": "Glasses"
 },
+"bringebær": {
+"u": "img/bringebaer-5ebc3.jpg",
+"t": "Raspberry"
+},
 "bro": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Bridge_Alcantara.JPG/330px-Bridge_Alcantara.JPG",
+"u": "img/bro-0cfe0.jpg",
 "t": "Bridge"
 },
 "brokkoli": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/330px-Broccoli_and_cross_section_edit.jpg",
+"u": "img/brokkoli-7901a.jpg",
 "t": "Broccoli"
 },
-"bryllup": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Hindu_wedding_rituals_b_%28cropped%29.jpg/330px-Hindu_wedding_rituals_b_%28cropped%29.jpg",
-"t": "Wedding"
+"brus": {
+"u": "img/brus-7eb66.jpg",
+"t": "Soft drink"
 },
-"brynje": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg/330px-Cotte_de_Maille%2C_El_Bayadh%2C_Alg%C3%A9rie%2C_17%C3%A8me_si%C3%A8cle.jpg",
-"t": "Chain mail"
+"brygge": {
+"u": "img/brygge-4c177.jpg",
+"t": "Dock"
 },
 "brød": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Korb_mit_Br%C3%B6tchen.JPG/330px-Korb_mit_Br%C3%B6tchen.JPG",
+"u": "img/brod-16043.jpg",
 "t": "Bread"
 },
+"brødform": {
+"u": "img/brodform-7790e.jpg",
+"t": "Bread pan"
+},
 "bue": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Guinea_Fowl_Hunter_%2849109425873%29.jpg/330px-Guinea_Fowl_Hunter_%2849109425873%29.jpg",
+"u": "img/bue-dcdbe.jpg",
 "t": "Bow and arrow"
 },
-"bukse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Trousers-colourisolated.jpg/330px-Trousers-colourisolated.jpg",
-"t": "Trousers"
+"bukt": {
+"u": "img/bukt-c3ab0.jpg",
+"t": "Bay"
 },
 "bursdag": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Delicious_Birthday_Cake_%2814346969741%29.jpg/330px-Delicious_Birthday_Cake_%2814346969741%29.jpg",
+"u": "img/bursdag-0887e.jpg",
 "t": "Birthday cake"
 },
+"bursdagskake": {
+"u": "img/bursdagskake-94d98.jpg",
+"t": "Birthday cake"
+},
+"busk": {
+"u": "img/busk-99891.jpg",
+"t": "Shrub"
+},
 "buss": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/LTZ1328-19-20241030-160332.jpg/330px-LTZ1328-19-20241030-160332.jpg",
+"u": "img/buss-e5716.jpg",
 "t": "Bus"
 },
+"busstopp": {
+"u": "img/busstopp-1ce60.jpg",
+"t": "Bus stop"
+},
 "butikk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Stop%26Shop.jpg/330px-Stop%26Shop.jpg",
+"u": "img/butikk-2ff12.jpg",
 "t": "Supermarket"
 },
 "by": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg/330px-Camille_Pissarro_-_Boulevard_Montmartre%2C_Spring_-_Google_Art_Project.jpg",
+"u": "img/by-df3f0.jpg",
 "t": "City"
 },
 "bål": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Campfire_Pinecone.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/bal-151db.jpg",
 "t": "Campfire"
 },
 "båt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Motorboat_at_Kankaria_lake.JPG/330px-Motorboat_at_Kankaria_lake.JPG",
+"u": "img/bat-b865d.jpg",
 "t": "Boat"
 },
 "bær": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Berberis_thunbergii_berries.jpg/330px-Berberis_thunbergii_berries.jpg",
+"u": "img/baer-f761a.jpg",
 "t": "Berry"
 },
 "bærbar PC": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Laptop_collage.jpg/330px-Laptop_collage.jpg",
+"u": "img/baerbar-pc-3e56b.jpg",
 "t": "Laptop"
 },
+"bærepose": {
+"u": "img/baerepose-d986b.jpg",
+"t": "Plastic bag"
+},
 "bølge": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/2006-01-14_Surface_waves.jpg/330px-2006-01-14_Surface_waves.jpg",
+"u": "img/bolge-247e1.jpg",
 "t": "Wave"
 },
+"bønner": {
+"u": "img/bonner-da524.jpg",
+"t": "Bean"
+},
 "bøtte": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Gotland-Bottarve_Museumshof_07.jpg/330px-Gotland-Bottarve_Museumshof_07.jpg",
+"u": "img/botte-d97d6.jpg",
 "t": "Bucket"
 },
+"campingplass": {
+"u": "img/campingplass-b134e.jpg",
+"t": "Campsite"
+},
+"caps": {
+"u": "img/caps-69cd8.jpg",
+"t": "Baseball cap"
+},
+"cornflakes": {
+"u": "img/cornflakes-85f81.jpg",
+"t": "Breakfast cereal"
+},
+"daggry": {
+"u": "img/daggry-3a6ff.jpg",
+"t": "Dawn"
+},
+"dagligvare": {
+"u": "img/dagligvare-939ab.jpg",
+"t": "Grocery store"
+},
 "dal": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Salta-VallesCalchaquies-P3140151.JPG/330px-Salta-VallesCalchaquies-P3140151.JPG",
+"u": "img/dal-0d2e0.jpg",
 "t": "Valley"
 },
+"dam": {
+"u": "img/dam-76ca1.jpg",
+"t": "Pond"
+},
 "deig": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Dough.jpg/330px-Dough.jpg",
+"u": "img/deig-32453.jpg",
 "t": "Dough"
 },
+"dekk": {
+"u": "img/dekk-7141a.jpg",
+"t": "Tire"
+},
 "delfin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Tursiops_truncatus_01.jpg/330px-Tursiops_truncatus_01.jpg",
+"u": "img/delfin-a62b1.jpg",
 "t": "Dolphin"
 },
 "do": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toilet_photo.jpg/330px-Toilet_photo.jpg",
+"u": "img/do-d4579.jpg",
 "t": "Toilet"
 },
+"dolk": {
+"u": "img/dolk-62c02.jpg",
+"t": "Dagger"
+},
 "drage": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Kitesflying.jpg/330px-Kitesflying.jpg",
+"u": "img/drage-9098b.jpg",
 "t": "Kite"
 },
 "drikkehorn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Drinkhoorn_roordahuizum.JPG/330px-Drinkhoorn_roordahuizum.JPG",
+"u": "img/drikkehorn-f55b7.jpg",
 "t": "Drinking horn"
 },
+"drivhus": {
+"u": "img/drivhus-a029e.jpg",
+"t": "Greenhouse"
+},
 "drone": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/MQ-9_Reaper_UAV_%28cropped%29.jpg/330px-MQ-9_Reaper_UAV_%28cropped%29.jpg",
+"u": "img/drone-030e3.jpg",
 "t": "Unmanned aerial vehicle"
 },
+"drosje": {
+"u": "img/drosje-c036f.jpg",
+"t": "Taxi"
+},
 "druer": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/330px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg",
+"u": "img/druer-4c9b5.jpg",
 "t": "Grape"
 },
+"due": {
+"u": "img/due-d6692.jpg",
+"t": "Rock dove"
+},
+"dugg": {
+"u": "img/dugg-cdddd.jpg",
+"t": "Dew"
+},
 "dukke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Poup%C3%A9e_c_1870.jpg/330px-Poup%C3%A9e_c_1870.jpg",
+"u": "img/dukke-e4afb.jpg",
 "t": "Doll"
 },
+"dukkehus": {
+"u": "img/dukkehus-ce6ca.jpg",
+"t": "Dollhouse"
+},
 "dunjakke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Adidas_Helionic_Down_Jacket.jpg/330px-Adidas_Helionic_Down_Jacket.jpg",
+"u": "img/dunjakke-aac63.jpg",
 "t": "Down jacket"
 },
-"dusj": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/IMG_Duschender.jpg/330px-IMG_Duschender.jpg",
-"t": "Shower"
-},
 "dverger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Two_V%C3%B6lusp%C3%A1_Dwarves_by_Fr%C3%B8lich.jpg/330px-Two_V%C3%B6lusp%C3%A1_Dwarves_by_Fr%C3%B8lich.jpg",
+"u": "img/dverger-e2802.jpg",
 "t": "Dwarf (folklore)"
 },
+"dvergplanet": {
+"u": "img/dvergplanet-bf140.jpg",
+"t": "Dwarf planet"
+},
 "dyne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/La_cama_deshecha_%282724466831%29.jpg/330px-La_cama_deshecha_%282724466831%29.jpg",
+"u": "img/dyne-c82d8.jpg",
 "t": "Duvet"
 },
 "dyrepark": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Columbus_Zoo_-_51284624854.jpg/330px-Columbus_Zoo_-_51284624854.jpg",
+"u": "img/dyrepark-8760e.jpg",
 "t": "Zoo"
 },
-"dyrlege": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Surgery_performed_on_a_domestic_cat.jpg/330px-Surgery_performed_on_a_domestic_cat.jpg",
-"t": "Veterinarian"
+"dørklokke": {
+"u": "img/dorklokke-da683.jpg",
+"t": "Doorbell"
 },
 "edderkopp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Araneus_diadematus_%28Clerck%2C_1757%29.JPG/330px-Araneus_diadematus_%28Clerck%2C_1757%29.JPG",
+"u": "img/edderkopp-d55c3.jpg",
 "t": "Spider"
 },
 "egg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Huevo_frito.jpg/330px-Huevo_frito.jpg",
+"u": "img/egg-0e931.jpg",
 "t": "Eggs as food"
 },
+"eggehvite": {
+"u": "img/eggehvite-b87d3.jpg",
+"t": "Egg white"
+},
+"eggeplomme": {
+"u": "img/eggeplomme-27cf8.jpg",
+"t": "Yolk"
+},
+"eik": {
+"u": "img/eik-5491b.jpg",
+"t": "Oak"
+},
 "ekorn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Squirrel_posing.jpg/330px-Squirrel_posing.jpg",
+"u": "img/ekorn-e0f62.jpg",
 "t": "Red squirrel"
 },
 "elefant": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/African_Bush_Elephant.jpg/330px-African_Bush_Elephant.jpg",
+"u": "img/elefant-a709a.jpg",
 "t": "Elephant"
 },
-"elektriker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/US_Navy_040902-N-7683J-003_Electrician%27s_Mate_3rd_Class_Tayo_Gbadebo_from_Lagos%2C_Nigeria%2C_rewires_the_motor_from_an_Aqueous_Film_Forming_Foam_%28AFFF%29_Sprinkler_System%27s_pump.jpg/330px-thumbnail.jpg",
-"t": "Electrician"
-},
 "elg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Alaska_moose.jpg/330px-Alaska_moose.jpg",
+"u": "img/elg-d7761.jpg",
 "t": "Moose"
 },
 "elv": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pirogue_running_on_the_Mekong_at_golden_hour_between_Don_Det_and_Don_Khon_Laos.jpg/330px-Pirogue_running_on_the_Mekong_at_golden_hour_between_Don_Det_and_Don_Khon_Laos.jpg",
+"u": "img/elv-40ad0.jpg",
 "t": "River"
 },
+"enebolig": {
+"u": "img/enebolig-9e053.jpg",
+"t": "Single-family detached home"
+},
 "eng": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Blumenwiese_bei_Obermaiselstein05.jpg/330px-Blumenwiese_bei_Obermaiselstein05.jpg",
+"u": "img/eng-74e6a.jpg",
 "t": "Meadow"
 },
 "eple": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/330px-Pink_lady_and_cross_section.jpg",
+"u": "img/eple-b5b99.jpg",
 "t": "Apple"
 },
+"eplekake": {
+"u": "img/eplekake-d6d38.jpg",
+"t": "Apple cake"
+},
+"eplepai": {
+"u": "img/eplepai-b631a.jpg",
+"t": "Apple pie"
+},
+"erter": {
+"u": "img/erter-cae23.jpg",
+"t": "Pea"
+},
+"esel": {
+"u": "img/esel-f8319.jpg",
+"t": "Donkey"
+},
+"eske": {
+"u": "img/eske-f967c.jpg",
+"t": "Box"
+},
+"fabrikk": {
+"u": "img/fabrikk-f6ede.jpg",
+"t": "Factory"
+},
 "familie": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Sauk_Indian_family_by_Frank_Rinehart_1899.jpg/330px-Sauk_Indian_family_by_Frank_Rinehart_1899.jpg",
+"u": "img/familie-40a1d.jpg",
 "t": "Family"
 },
+"fargeblyant": {
+"u": "img/fargeblyant-c0cb3.jpg",
+"t": "Colored pencil"
+},
 "fargestift": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Crayones_cera.jpg/330px-Crayones_cera.jpg",
+"u": "img/fargestift-83611.jpg",
 "t": "Crayon"
 },
 "fargestifter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Crayones_cera.jpg/330px-Crayones_cera.jpg",
+"u": "img/fargestifter-cc6ba.jpg",
 "t": "Crayon"
 },
-"finger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Human_fingers_both_sides_2.jpg/330px-Human_fingers_both_sides_2.jpg",
-"t": "Finger"
+"fattigmann": {
+"u": "img/fattigmann-e277c.jpg",
+"t": "Klenät"
+},
+"ferge": {
+"u": "img/ferge-988c2.jpg",
+"t": "Ferry"
+},
+"fersken": {
+"u": "img/fersken-034e7.jpg",
+"t": "Peach"
+},
+"fiolett": {
+"u": "img/fiolett-33998.jpg",
+"t": "Violet (color)"
+},
+"fisk": {
+"u": "img/fisk-23a8c.jpg",
+"t": "Atlantic cod"
 },
 "fiske": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Stilts_fishermen_Sri_Lanka_02.jpg/330px-Stilts_fishermen_Sri_Lanka_02.jpg",
+"u": "img/fiske-663de.jpg",
 "t": "Fishing"
 },
+"fiskekrok": {
+"u": "img/fiskekrok-5fc07.jpg",
+"t": "Fish hook"
+},
+"fiskepinner": {
+"u": "img/fiskepinner-f1756.jpg",
+"t": "Fish finger"
+},
 "fisker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Belgian_Fishermen_in_the_British_Fishing_Village_of_Brixham%2C_Devon_in_1944_TR1868.jpg/330px-Belgian_Fishermen_in_the_British_Fishing_Village_of_Brixham%2C_Devon_in_1944_TR1868.jpg",
+"u": "img/fisker-df9f5.jpg",
 "t": "Fisherman"
 },
+"fiskesnøre": {
+"u": "img/fiskesnore-a6580.jpg",
+"t": "Fishing line"
+},
 "fiskestang": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Fishing_Rods.jpg/330px-Fishing_Rods.jpg",
+"u": "img/fiskestang-4a621.jpg",
 "t": "Fishing rod"
 },
 "fjell": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Mount_Elbert_and_horses.jpg/330px-Mount_Elbert_and_horses.jpg",
+"u": "img/fjell-927f5.jpg",
 "t": "Mountain"
 },
 "fjernkontroll": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Nuon-N2000-Remote-Control.jpg/330px-Nuon-N2000-Remote-Control.jpg",
+"u": "img/fjernkontroll-9384e.jpg",
 "t": "Remote control"
 },
+"flagg": {
+"u": "img/flagg-c324b.jpg",
+"t": "Flag"
+},
+"flaggermus": {
+"u": "img/flaggermus-ab575.jpg",
+"t": "Bat"
+},
+"flamingo": {
+"u": "img/flamingo-f4086.jpg",
+"t": "Flamingo"
+},
+"flaske": {
+"u": "img/flaske-5974f.jpg",
+"t": "Bottle"
+},
+"fleecejakke": {
+"u": "img/fleecejakke-21865.jpg",
+"t": "Polar fleece"
+},
+"flodhest": {
+"u": "img/flodhest-189eb.jpg",
+"t": "Hippopotamus"
+},
+"flue": {
+"u": "img/flue-20376.jpg",
+"t": "Fly"
+},
 "fly": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/United_Airlines_Boeing_777-200_Meulemans.jpg/330px-United_Airlines_Boeing_777-200_Meulemans.jpg",
+"u": "img/fly-af17b.jpg",
 "t": "Airplane"
 },
+"flygende tallerken": {
+"u": "img/flygende-tallerken-64794.jpg",
+"t": "Flying saucer"
+},
 "flyplass": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Airport_infrastructure.png/330px-Airport_infrastructure.png",
+"u": "img/flyplass-bfc44.jpg",
 "t": "Airport"
 },
-"forsker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Pierre_and_Marie_Curie.jpg/330px-Pierre_and_Marie_Curie.jpg",
-"t": "Scientist"
+"flått": {
+"u": "img/flatt-96148.jpg",
+"t": "Tick"
 },
-"fot": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Foot_on_white_background.jpg/330px-Foot_on_white_background.jpg",
-"t": "Foot"
+"fløte": {
+"u": "img/flote-91e35.jpg",
+"t": "Cream"
 },
-"fotball": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Football_in_Bloomington%2C_Indiana%2C_1995.jpg/330px-Football_in_Bloomington%2C_Indiana%2C_1995.jpg",
-"t": "Association football"
+"fløtekake": {
+"u": "img/flotekake-b31e8.jpg",
+"t": "Layer cake"
 },
-"frisør": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Frisoerin_%28fcm%29.jpg/330px-Frisoerin_%28fcm%29.jpg",
-"t": "Hairdresser"
+"forlengerledning": {
+"u": "img/forlengerledning-2e04f.jpg",
+"t": "Extension cord"
+},
+"fortau": {
+"u": "img/fortau-6f0bf.jpg",
+"t": "Sidewalk"
+},
+"fossefall": {
+"u": "img/fossefall-a73a6.jpg",
+"t": "Waterfall"
+},
+"fotballsko": {
+"u": "img/fotballsko-a7f18.jpg",
+"t": "Cleat (shoe)"
+},
+"fres": {
+"u": "img/fres-d3485.jpg",
+"t": "Router (woodworking)"
+},
+"frimerke": {
+"u": "img/frimerke-bbb0b.jpg",
+"t": "Postage stamp"
+},
+"frisbee": {
+"u": "img/frisbee-90ad9.jpg",
+"t": "Frisbee"
+},
+"frokost": {
+"u": "img/frokost-8104b.jpg",
+"t": "Breakfast"
 },
 "frosk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Red-eyed_Leaf_Frog_%2849661076226%29.jpg/330px-Red-eyed_Leaf_Frog_%2849661076226%29.jpg",
+"u": "img/frosk-748a9.jpg",
 "t": "Frog"
 },
 "frost": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Saint-Amant_16_Gel%C3%A9e_blanche_2008.jpg/330px-Saint-Amant_16_Gel%C3%A9e_blanche_2008.jpg",
+"u": "img/frost-2b824.jpg",
 "t": "Frost"
 },
+"frø": {
+"u": "img/fro-f1e05.jpg",
+"t": "Seed"
+},
 "fugl": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Kleiber_Flug.jpg/330px-Kleiber_Flug.jpg",
+"u": "img/fugl-a6269.jpg",
 "t": "Bird"
 },
 "fullmåne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/FullMoon2020.jpg/330px-FullMoon2020.jpg",
+"u": "img/fullmane-4f5ce.jpg",
 "t": "Full moon"
 },
 "furu": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Skuleskogen_pine.jpg/330px-Skuleskogen_pine.jpg",
+"u": "img/furu-7b4f0.jpg",
 "t": "Pinus sylvestris"
 },
+"fyr": {
+"u": "img/fyr-1f948.jpg",
+"t": "Lighthouse"
+},
+"fyrstikker": {
+"u": "img/fyrstikker-ba666.jpg",
+"t": "Match"
+},
+"fyrverkeri": {
+"u": "img/fyrverkeri-b39a3.jpg",
+"t": "Fireworks"
+},
+"fårikål": {
+"u": "img/farikal-f8ad4.jpg",
+"t": "Fårikål"
+},
+"gaffateip": {
+"u": "img/gaffateip-8f492.jpg",
+"t": "Duct tape"
+},
 "gaffel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Assorted_forks.jpg/330px-Assorted_forks.jpg",
+"u": "img/gaffel-4f469.jpg",
 "t": "Fork"
 },
 "galakse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/NGC_4414_%28NASA-med%29.jpg/330px-NGC_4414_%28NASA-med%29.jpg",
+"u": "img/galakse-8569b.jpg",
 "t": "Galaxy"
 },
+"gang": {
+"u": "img/gang-16ca9.jpg",
+"t": "Hallway"
+},
+"garasje": {
+"u": "img/garasje-31835.jpg",
+"t": "Garage (residential)"
+},
 "gardin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Gordijnen_aan_venster.JPG/330px-Gordijnen_aan_venster.JPG",
+"u": "img/gardin-bb57f.jpg",
 "t": "Curtain"
 },
 "gate": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Typical_Street_In_The_Royal_Borough_Of_Kensington_And_Chelsea_In_London.jpg/330px-Typical_Street_In_The_Royal_Borough_Of_Kensington_And_Chelsea_In_London.jpg",
+"u": "img/gate-63d72.jpg",
 "t": "Street"
 },
+"gaupe": {
+"u": "img/gaupe-08326.jpg",
+"t": "Eurasian lynx"
+},
 "gave": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Prezenty_EXP_096_%28ubt%29.JPG/330px-Prezenty_EXP_096_%28ubt%29.JPG",
+"u": "img/gave-0f5af.jpg",
 "t": "Gift"
 },
+"gaveeske": {
+"u": "img/gaveeske-2c40a.jpg",
+"t": "Decorative box"
+},
+"gavekort": {
+"u": "img/gavekort-77d73.jpg",
+"t": "Gift card"
+},
 "geit": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Hausziege_04.jpg/330px-Hausziege_04.jpg",
+"u": "img/geit-01a8e.jpg",
 "t": "Goat"
 },
+"geitost": {
+"u": "img/geitost-4dae8.jpg",
+"t": "Brunost"
+},
 "genser": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Selburose-sweater.jpg/330px-Selburose-sweater.jpg",
+"u": "img/genser-9db45.jpg",
 "t": "Sweater"
 },
+"gepard": {
+"u": "img/gepard-c5d7e.jpg",
+"t": "Cheetah"
+},
 "gitar": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/GuitareClassique5.png/330px-GuitareClassique5.png",
+"u": "img/gitar-393db.jpg",
 "t": "Guitar"
 },
+"gjerde": {
+"u": "img/gjerde-e3178.jpg",
+"t": "Fence"
+},
 "gjær": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/S_cerevisiae_under_DIC_microscopy.jpg/330px-S_cerevisiae_under_DIC_microscopy.jpg",
+"u": "img/gjaer-4c692.jpg",
 "t": "Yeast"
 },
 "glass": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Drinkware.jpg/330px-Drinkware.jpg",
+"u": "img/glass-2570c.jpg",
 "t": "List of glassware"
 },
+"glasur": {
+"u": "img/glasur-4d192.jpg",
+"t": "Icing (food)"
+},
 "glidelås": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Coil_plastic_and_metal_zippers.jpg/330px-Coil_plastic_and_metal_zippers.jpg",
+"u": "img/glidelas-3275e.jpg",
 "t": "Zipper"
 },
+"glitter": {
+"u": "img/glitter-817e2.jpg",
+"t": "Glitter"
+},
+"globus": {
+"u": "img/globus-062ac.jpg",
+"t": "Globe"
+},
 "gløgg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Gl%C3%B6gi_2.jpg/330px-Gl%C3%B6gi_2.jpg",
+"u": "img/glogg-9ad61.jpg",
 "t": "Glögg"
 },
 "godteri": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Candy_in_Damascus.jpg/330px-Candy_in_Damascus.jpg",
+"u": "img/godteri-98e53.jpg",
 "t": "Candy"
 },
+"gorilla": {
+"u": "img/gorilla-8621e.jpg",
+"t": "Gorilla"
+},
 "gran": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg/330px-Kuusk_Keila-Paldiski_rdt_%C3%A4%C3%A4res.jpg",
+"u": "img/gran-5dea8.jpg",
 "t": "Picea abies"
 },
+"gravemaskin": {
+"u": "img/gravemaskin-b7ffe.jpg",
+"t": "Excavator"
+},
+"gravhaug": {
+"u": "img/gravhaug-a9a74.jpg",
+"t": "Tumulus"
+},
+"greinsaks": {
+"u": "img/greinsaks-7e08a.jpg",
+"t": "Loppers"
+},
 "gren": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Branches_%28DSC_0326%29.jpg/330px-Branches_%28DSC_0326%29.jpg",
+"u": "img/gren-5d00b.jpg",
 "t": "Branch"
 },
 "gress": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Junges_Gras.jpg/330px-Junges_Gras.jpg",
+"u": "img/gress-4fe9e.jpg",
 "t": "Grass"
 },
+"gresshoppe": {
+"u": "img/gresshoppe-13bd7.jpg",
+"t": "Grasshopper"
+},
+"grevling": {
+"u": "img/grevling-40fd6.jpg",
+"t": "European badger"
+},
 "grill": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Grilling.jpg/330px-Grilling.jpg",
+"u": "img/grill-92513.jpg",
 "t": "Barbecue grill"
 },
 "gris": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Pig_farm_Vampula_1.jpg/330px-Pig_farm_Vampula_1.jpg",
+"u": "img/gris-4d9ad.jpg",
 "t": "Pig"
 },
+"grotte": {
+"u": "img/grotte-c6bcd.jpg",
+"t": "Cave"
+},
+"grovbrød": {
+"u": "img/grovbrod-3e87c.jpg",
+"t": "Whole wheat bread"
+},
 "gryte": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Pots_for_sale_in_Kenya.jpg/330px-Pots_for_sale_in_Kenya.jpg",
+"u": "img/gryte-b7e5a.jpg",
 "t": "Cooking pot"
 },
 "gull": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Gold-crystals.jpg/330px-Gold-crystals.jpg",
+"u": "img/gull-b8c0e.jpg",
 "t": "Gold"
 },
+"gulost": {
+"u": "img/gulost-f732f.jpg",
+"t": "Cheese"
+},
 "gulrot": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/330px-Vegetable-Carrot-Bundle-wStalks.jpg",
+"u": "img/gulrot-f0d48.jpg",
 "t": "Carrot"
 },
+"gulrotkake": {
+"u": "img/gulrotkake-8a71d.jpg",
+"t": "Carrot cake"
+},
 "gulv": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Parquet_flooring_in_Mus%C3%A9e_des_arts_d%C3%A9coratifs_de_Strasbourg.jpg/330px-Parquet_flooring_in_Mus%C3%A9e_des_arts_d%C3%A9coratifs_de_Strasbourg.jpg",
+"u": "img/gulv-10eab.jpg",
 "t": "Floor"
 },
+"gummihammer": {
+"u": "img/gummihammer-b5584.jpg",
+"t": "Mallet"
+},
 "gummistøvler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Sievi_Boots_%282%29.jpg/330px-Sievi_Boots_%282%29.jpg",
+"u": "img/gummistovler-08c72.jpg",
 "t": "Wellington boot"
 },
-"gutt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Smiling_little_boy_of_Laos.jpg/330px-Smiling_little_boy_of_Laos.jpg",
-"t": "Boy"
-},
 "gynge": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/a/a9/MoSchaukel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/gynge-e815a.jpg",
 "t": "Swing (seat)"
 },
+"gyngehest": {
+"u": "img/gyngehest-1f7bd.jpg",
+"t": "Rocking horse"
+},
+"gågate": {
+"u": "img/gagate-ce84a.jpg",
+"t": "Pedestrian zone"
+},
+"gås": {
+"u": "img/gas-276e9.jpg",
+"t": "Goose"
+},
 "hage": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Brooklyn_Botanic_Garden_New_York_May_2015_010.jpg/330px-Brooklyn_Botanic_Garden_New_York_May_2015_010.jpg",
+"u": "img/hage-f39ec.jpg",
 "t": "Garden"
 },
+"hagesaks": {
+"u": "img/hagesaks-58f4d.jpg",
+"t": "Pruning shears"
+},
 "hageslange": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Garden_hose.jpg/330px-Garden_hose.jpg",
+"u": "img/hageslange-61027.jpg",
 "t": "Garden hose"
 },
+"hagestol": {
+"u": "img/hagestol-c8b0c.jpg",
+"t": "Adirondack chair"
+},
+"hagl": {
+"u": "img/hagl-873b9.jpg",
+"t": "Hail"
+},
 "hai": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Corl0207_%2828225976491%29.jpg/330px-Corl0207_%2828225976491%29.jpg",
+"u": "img/hai-42810.jpg",
 "t": "Shark"
 },
-"hake": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Crane3chin.png/330px-Crane3chin.png",
-"t": "Chin"
+"hakke": {
+"u": "img/hakke-1e066.jpg",
+"t": "Pickaxe"
 },
-"hals": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Structure_of_Adam%27s_apple.png/330px-Structure_of_Adam%27s_apple.png",
-"t": "Neck"
+"halskjede": {
+"u": "img/halskjede-b45e9.jpg",
+"t": "Necklace"
 },
 "hamburger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/330px-RedDot_Burger.jpg",
+"u": "img/hamburger-140d3.jpg",
 "t": "Hamburger"
 },
 "hammer": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Magnum_25116_claw_hammer_%28cropped%2C_dust_removed%29.jpg/330px-Magnum_25116_claw_hammer_%28cropped%2C_dust_removed%29.jpg",
+"u": "img/hammer-5f990.jpg",
 "t": "Hammer"
 },
+"hamster": {
+"u": "img/hamster-b0215.jpg",
+"t": "Hamster"
+},
+"handlekurv": {
+"u": "img/handlekurv-8fd38.jpg",
+"t": "Shopping basket"
+},
+"handlenett": {
+"u": "img/handlenett-33809.jpg",
+"t": "Reusable shopping bag"
+},
+"hane": {
+"u": "img/hane-ffb00.jpg",
+"t": "Chicken"
+},
 "hansker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Centre_de_Documentaci%C3%B3_Museu_T%C3%A8xtil_de_Terrassa-_Reserves-_Teixits-_Guants002.JPG/330px-Centre_de_Documentaci%C3%B3_Museu_T%C3%A8xtil_de_Terrassa-_Reserves-_Teixits-_Guants002.JPG",
+"u": "img/hansker-eeca3.jpg",
 "t": "Glove"
 },
+"harddisk": {
+"u": "img/harddisk-f4df3.jpg",
+"t": "Hard disk drive"
+},
 "hare": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Scrub_Hare_%28Lepus_saxatilis%29_close-up_%2830544290256%29_%282%29.jpg/330px-Scrub_Hare_%28Lepus_saxatilis%29_close-up_%2830544290256%29_%282%29.jpg",
+"u": "img/hare-a288e.jpg",
 "t": "Hare"
 },
+"hasselnøtter": {
+"u": "img/hasselnotter-7d1f2.jpg",
+"t": "Hazelnut"
+},
+"hatt": {
+"u": "img/hatt-5d715.jpg",
+"t": "Fedora"
+},
 "hav": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pacific_Ocean_as_viewed_from_GOES-18_on_September_23%2C_2023.jpg/330px-Pacific_Ocean_as_viewed_from_GOES-18_on_September_23%2C_2023.jpg",
+"u": "img/hav-e6bbf.jpg",
 "t": "Ocean"
 },
 "havn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Jebel_Ali_Port_2_Imresolt.jpg/330px-Jebel_Ali_Port_2_Imresolt.jpg",
+"u": "img/havn-0b560.jpg",
 "t": "Harbor"
 },
+"havregryn": {
+"u": "img/havregryn-5a2c8.jpg",
+"t": "Rolled oats"
+},
+"havregrøt": {
+"u": "img/havregrot-e98db.jpg",
+"t": "Oatmeal"
+},
+"heis": {
+"u": "img/heis-118f4.jpg",
+"t": "Elevator"
+},
 "helikopter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/VH-SUF_Taking_Off.jpg/330px-VH-SUF_Taking_Off.jpg",
+"u": "img/helikopter-2aa75.jpg",
 "t": "Helicopter"
 },
 "hengekøye": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Hammock11.jpg/330px-Hammock11.jpg",
+"u": "img/hengekoye-eef74.jpg",
 "t": "Hammock"
 },
+"hengelås": {
+"u": "img/hengelas-06cd8.jpg",
+"t": "Padlock"
+},
+"hengsel": {
+"u": "img/hengsel-a0331.jpg",
+"t": "Hinge"
+},
 "hest": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Nokota_Horses_cropped.jpg/330px-Nokota_Horses_cropped.jpg",
+"u": "img/hest-ba352.jpg",
 "t": "Horse"
 },
-"hette": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Beyond_the_fog_%28Unsplash%29.jpg/330px-Beyond_the_fog_%28Unsplash%29.jpg",
-"t": "Hood (headgear)"
+"himmel": {
+"u": "img/himmel-ee181.jpg",
+"t": "Cumulus cloud"
 },
 "hjelm": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/A_Wide_Variety_Of_Helmets.png/330px-A_Wide_Variety_Of_Helmets.png",
+"u": "img/hjelm-18a1c.jpg",
 "t": "Helmet"
 },
+"hjertestarter": {
+"u": "img/hjertestarter-684e5.jpg",
+"t": "Automated external defibrillator"
+},
+"hjort": {
+"u": "img/hjort-f3f36.jpg",
+"t": "Red deer"
+},
+"hjul": {
+"u": "img/hjul-44d29.jpg",
+"t": "Wheel"
+},
+"hnefatafl": {
+"u": "img/hnefatafl-551c1.jpg",
+"t": "Tafl games"
+},
 "hodetelefoner": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/S%C5%82uchawki_referencyjne_K-701_firmy_AKG.jpg/330px-S%C5%82uchawki_referencyjne_K-701_firmy_AKG.jpg",
+"u": "img/hodetelefoner-09260.jpg",
 "t": "Headphones"
 },
+"holdeplass": {
+"u": "img/holdeplass-44985.jpg",
+"t": "Bus stop"
+},
 "honning": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/330px-Runny_hunny.jpg",
+"u": "img/honning-60e32.jpg",
 "t": "Honey"
 },
 "hotell": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Livorno_-_Hotel_Palazzo_-_2025-09-29_20-09-38_001.jpg/330px-Livorno_-_Hotel_Palazzo_-_2025-09-29_20-09-38_001.jpg",
+"u": "img/hotell-c550b.jpg",
 "t": "Hotel"
 },
-"hud": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Elephant_skin_%283689577529%29.jpg/330px-Elephant_skin_%283689577529%29.jpg",
-"t": "Skin"
+"hullsag": {
+"u": "img/hullsag-7a00e.jpg",
+"t": "Hole saw"
 },
-"hund": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/0/06/Blue_merle_koolie_short_coat_heading_sheep_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "Dog"
+"humle": {
+"u": "img/humle-38725.jpg",
+"t": "Bumblebee"
+},
+"hummer": {
+"u": "img/hummer-d65be.jpg",
+"t": "Lobster"
 },
 "hus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Katsura_Imperial_Villa_in_Spring.jpg/330px-Katsura_Imperial_Villa_in_Spring.jpg",
+"u": "img/hus-ee4b7.jpg",
 "t": "House"
 },
 "hval": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Southern_right_whale.jpg/330px-Southern_right_whale.jpg",
+"u": "img/hval-7bb3c.jpg",
 "t": "Whale"
 },
+"hvalp": {
+"u": "img/hvalp-2a58b.jpg",
+"t": "Puppy"
+},
+"hvalross": {
+"u": "img/hvalross-244fe.jpg",
+"t": "Walrus"
+},
 "hylle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Atifells_de_cuina_andalusins%2C_Museu_Arqueol%C3%B2gic_Municipal_d%27Alcoi.JPG/330px-Atifells_de_cuina_andalusins%2C_Museu_Arqueol%C3%B2gic_Municipal_d%27Alcoi.JPG",
+"u": "img/hylle-f15da.jpg",
 "t": "Shelf (storage)"
 },
 "hytte": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Norskfolkemuseum_1.jpg/330px-Norskfolkemuseum_1.jpg",
+"u": "img/hytte-feb52.jpg",
 "t": "Log cabin"
 },
-"hånd": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Hand%2C_fingers_-_back.jpg/330px-Hand%2C_fingers_-_back.jpg",
-"t": "Hand"
-},
 "håndkle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Zusammengelegte_Handt%C3%BCcher.jpg/330px-Zusammengelegte_Handt%C3%BCcher.jpg",
+"u": "img/handkle-af635.jpg",
 "t": "Towel"
 },
+"håndsag": {
+"u": "img/handsag-0b00d.jpg",
+"t": "Hand saw"
+},
+"håndsprit": {
+"u": "img/handsprit-748d9.jpg",
+"t": "Hand sanitizer"
+},
+"hårføner": {
+"u": "img/harfoner-2ad34.jpg",
+"t": "Hair dryer"
+},
 "høne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/330px-Male_and_female_chicken_sitting_together.jpg",
+"u": "img/hone-1c89a.jpg",
 "t": "Chicken"
 },
+"høst": {
+"u": "img/host-a03a0.jpg",
+"t": "Autumn"
+},
+"høvel": {
+"u": "img/hovel-145b0.jpg",
+"t": "Plane (tool)"
+},
+"høyhælte sko": {
+"u": "img/hoyhaelte-sko-22644.jpg",
+"t": "High-heeled shoe"
+},
 "høyttaler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Electrodynamic-loudspeaker.png/330px-Electrodynamic-loudspeaker.png",
+"u": "img/hoyttaler-9ca18.jpg",
 "t": "Loudspeaker"
 },
 "ild": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Large_bonfire.jpg/330px-Large_bonfire.jpg",
+"u": "img/ild-a9ed0.jpg",
 "t": "Fire"
 },
-"ingeniør": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Kitty_Joyner_-_Electrical_Engineer_-_GPN-2000-001933.jpg/330px-Kitty_Joyner_-_Electrical_Engineer_-_GPN-2000-001933.jpg",
-"t": "Engineer"
-},
 "innsjø": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Lake_Idro_Italy_2005-08-16.jpg/330px-Lake_Idro_Italy_2005-08-16.jpg",
+"u": "img/innsjo-67abe.jpg",
 "t": "Lake"
 },
 "is": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/is-a2a55.jpg",
 "t": "Ice cream"
 },
 "isbjørn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Polar_Bear_-_Alaska_%28cropped%29.jpg/330px-Polar_Bear_-_Alaska_%28cropped%29.jpg",
+"u": "img/isbjorn-bdeda.jpg",
 "t": "Polar bear"
 },
 "isbre": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Geikie_Plateau_Glacier.JPG/330px-Geikie_Plateau_Glacier.JPG",
+"u": "img/isbre-70ee3.jpg",
 "t": "Glacier"
 },
-"jakke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Jacket2-1.jpg/330px-Jacket2-1.jpg",
-"t": "Jacket"
+"iskrem": {
+"u": "img/iskrem-81027.jpg",
+"t": "Ice cream"
 },
 "jarl": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Haakon_jarls_saga_-_Haakon_Gunnhild_-_C._Krohg.jpg/330px-Haakon_jarls_saga_-_Haakon_Gunnhild_-_C._Krohg.jpg",
+"u": "img/jarl-d2f79.jpg",
 "t": "Jarl"
 },
-"jente": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Young_girl_smiling_in_sunshine_%282%29.jpg/330px-Young_girl_smiling_in_sunshine_%282%29.jpg",
-"t": "Girl"
+"jeans": {
+"u": "img/jeans-a0f25.jpg",
+"t": "Jeans"
+},
+"jern": {
+"u": "img/jern-e517d.jpg",
+"t": "Iron"
+},
+"jerv": {
+"u": "img/jerv-20315.jpg",
+"t": "Wolverine"
 },
 "joggesko": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Air_Jordan_1_Banned.jpg/330px-Air_Jordan_1_Banned.jpg",
+"u": "img/joggesko-172f4.jpg",
 "t": "Sneakers"
 },
+"jord": {
+"u": "img/jord-cf522.jpg",
+"t": "Soil"
+},
 "jordbær": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/330px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg",
+"u": "img/jordbaer-bf371.jpg",
 "t": "Strawberry"
 },
 "jorden": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-fci-march-equinox-2025-noon.jpg/330px-Meteosat-12-fci-march-equinox-2025-noon.jpg",
+"u": "img/jorden-dc1ee.jpg",
 "t": "Earth"
 },
 "jotner": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Kulturen_-_Riesin_Holdrykka.jpg/330px-Kulturen_-_Riesin_Holdrykka.jpg",
+"u": "img/jotner-205fc.jpg",
 "t": "Jötunn"
 },
+"juice": {
+"u": "img/juice-57f7e.jpg",
+"t": "Juice"
+},
+"julebord": {
+"u": "img/julebord-930ff.jpg",
+"t": "Smorgasbord"
+},
+"julebukk": {
+"u": "img/julebukk-68c77.jpg",
+"t": "Yule goat"
+},
+"julegran": {
+"u": "img/julegran-be945.jpg",
+"t": "Christmas tree"
+},
+"julekake": {
+"u": "img/julekake-c86bd.jpg",
+"t": "Christmas cake"
+},
 "julekalender": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Geheimnis_der_Weihnacht3.tiff/lossy-page1-500px-Geheimnis_der_Weihnacht3.tiff.jpg",
+"u": "img/julekalender-f57d2.jpg",
 "t": "Advent calendar"
 },
 "julekort": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Gl%C3%A6delig_Jul%2C_ca_1906.jpg/330px-Gl%C3%A6delig_Jul%2C_ca_1906.jpg",
+"u": "img/julekort-dd635.jpg",
 "t": "Christmas card"
 },
-"julemarked": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Christkindlesmarkt_nuernberg.jpg/330px-Christkindlesmarkt_nuernberg.jpg",
-"t": "Christmas market"
+"julemiddag": {
+"u": "img/julemiddag-80b5d.jpg",
+"t": "Christmas dinner"
+},
+"julenissen": {
+"u": "img/julenissen-b8a7e.jpg",
+"t": "Santa Claus"
+},
+"juleskinke": {
+"u": "img/juleskinke-0f8d1.jpg",
+"t": "Christmas ham"
+},
+"julestjerne": {
+"u": "img/julestjerne-38ab3.jpg",
+"t": "Poinsettia"
 },
 "juletre": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/A1_Christmas_Tree_photo.jpg/330px-A1_Christmas_Tree_photo.jpg",
+"u": "img/juletre-ae1af.jpg",
 "t": "Christmas tree"
 },
+"kabelbinder": {
+"u": "img/kabelbinder-28e1d.jpg",
+"t": "Cable tie"
+},
+"kaffe": {
+"u": "img/kaffe-a51a0.jpg",
+"t": "Coffee"
+},
+"kaffetrakter": {
+"u": "img/kaffetrakter-b3045.jpg",
+"t": "Coffeemaker"
+},
 "kafé": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Caf%C3%A9_de_Flore.jpg/330px-Caf%C3%A9_de_Flore.jpg",
+"u": "img/kafe-90d2f.jpg",
 "t": "Coffeehouse"
 },
 "kajakk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Mohammad_Abubakar_Durrani_with_Kayak_paddlers_Pakistan_in_snow_training_2012_%28Hanna_Lake%29.jpg/330px-Mohammad_Abubakar_Durrani_with_Kayak_paddlers_Pakistan_in_snow_training_2012_%28Hanna_Lake%29.jpg",
+"u": "img/kajakk-8e9d9.jpg",
 "t": "Kayak"
 },
 "kakao": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/After_The_St._Patrick%27s_Parade_Late_Lunch_%40_Lemon%2C_Dawson_Street%2C_Dublin%2C_Rep._Of_Ireland_A_Fine_Tradition%21_%286992614913%29.jpg/330px-After_The_St._Patrick%27s_Parade_Late_Lunch_%40_Lemon%2C_Dawson_Street%2C_Dublin%2C_Rep._Of_Ireland_A_Fine_Tradition%21_%286992614913%29.jpg",
+"u": "img/kakao-d42de.jpg",
 "t": "Hot chocolate"
 },
 "kake": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Pound_layer_cake.jpg/330px-Pound_layer_cake.jpg",
+"u": "img/kake-81c6d.jpg",
 "t": "Cake"
 },
+"kakeform": {
+"u": "img/kakeform-61c9c.jpg",
+"t": "Springform pan"
+},
+"kalender": {
+"u": "img/kalender-d8f51.jpg",
+"t": "Calendar"
+},
+"kalkulator": {
+"u": "img/kalkulator-5c4cf.jpg",
+"t": "Calculator"
+},
+"kalkun": {
+"u": "img/kalkun-8ac64.jpg",
+"t": "Turkey (bird)"
+},
+"kamel": {
+"u": "img/kamel-a994f.jpg",
+"t": "Camel"
+},
+"kameleon": {
+"u": "img/kameleon-d94cf.jpg",
+"t": "Chameleon"
+},
 "kamera": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/LEI0440_Leica_IIIf_chrom_-_Sn._580566_1951-52-M39_Blitzsynchron_front_view-6531_hf-.jpg/330px-LEI0440_Leica_IIIf_chrom_-_Sn._580566_1951-52-M39_Blitzsynchron_front_view-6531_hf-.jpg",
+"u": "img/kamera-ff127.jpg",
 "t": "Camera"
 },
 "kanelbolle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Cinnamon_roll_in_Stockholm.jpg/330px-Cinnamon_roll_in_Stockholm.jpg",
+"u": "img/kanelbolle-bb28d.jpg",
 "t": "Cinnamon roll"
 },
 "kanin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Oryctolagus_cuniculus_Rcdo.jpg/330px-Oryctolagus_cuniculus_Rcdo.jpg",
+"u": "img/kanin-c4540.jpg",
 "t": "Rabbit"
 },
 "kano": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Morris-canoe-600.jpg/330px-Morris-canoe-600.jpg",
+"u": "img/kano-b90f0.jpg",
 "t": "Canoe"
 },
+"kappsag": {
+"u": "img/kappsag-f4569.jpg",
+"t": "Miter saw"
+},
+"kapsel": {
+"u": "img/kapsel-4a94d.jpg",
+"t": "Capsule (pharmacy)"
+},
 "kardemomme": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg/330px-02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg",
+"u": "img/kardemomme-0a4dd.jpg",
 "t": "Cardamom"
 },
 "kart": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/World_Map_1689.JPG/330px-World_Map_1689.JPG",
+"u": "img/kart-601db.jpg",
 "t": "Map"
 },
+"karusell": {
+"u": "img/karusell-c726f.jpg",
+"t": "Carousel"
+},
+"kasse": {
+"u": "img/kasse-0733e.jpg",
+"t": "Cash register"
+},
 "katt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Siam_lilacpoint.jpg/330px-Siam_lilacpoint.jpg",
+"u": "img/katt-0fd9a.jpg",
 "t": "Cat"
 },
-"kinn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Cheek.jpg/330px-Cheek.jpg",
-"t": "Cheek"
+"kattunge": {
+"u": "img/kattunge-3fed8.jpg",
+"t": "Kitten"
+},
+"kaviar": {
+"u": "img/kaviar-2a1df.jpg",
+"t": "Caviar"
+},
+"kenguru": {
+"u": "img/kenguru-5831a.jpg",
+"t": "Kangaroo"
+},
+"kesam": {
+"u": "img/kesam-d9827.jpg",
+"t": "Cottage cheese"
+},
+"kikkert": {
+"u": "img/kikkert-56821.jpg",
+"t": "Binoculars"
+},
+"kilde": {
+"u": "img/kilde-e8e4e.jpg",
+"t": "Spring (hydrology)"
 },
 "kino": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Ptuj%2C_city_cinema.jpg/330px-Ptuj%2C_city_cinema.jpg",
+"u": "img/kino-c76ce.jpg",
 "t": "Movie theater"
 },
 "kirke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Husby-Sjuhundra_kyrka.jpg/330px-Husby-Sjuhundra_kyrka.jpg",
+"u": "img/kirke-e4afc.jpg",
 "t": "Church (building)"
 },
+"kirkegård": {
+"u": "img/kirkegard-5aade.jpg",
+"t": "Cemetery"
+},
+"kirkeklokke": {
+"u": "img/kirkeklokke-655e1.jpg",
+"t": "Church bell"
+},
+"kirsebær": {
+"u": "img/kirsebaer-0cf5c.jpg",
+"t": "Cherry"
+},
+"kjede": {
+"u": "img/kjede-2582a.jpg",
+"t": "Chain"
+},
 "kjeks": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2ChocolateChipCookies.jpg/330px-2ChocolateChipCookies.jpg",
+"u": "img/kjeks-47af4.jpg",
 "t": "Cookie"
 },
 "kjeledress": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Women_at_War_1939_-_1945_TR2835.jpg/330px-Women_at_War_1939_-_1945_TR2835.jpg",
+"u": "img/kjeledress-d81e5.jpg",
 "t": "Boilersuit"
 },
 "kjeller": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Basement-after.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/kjeller-ba99b.jpg",
 "t": "Basement"
 },
-"kjole": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Afternoon_ensemble_MET_63.212a-b_CP4.jpg/330px-Afternoon_ensemble_MET_63.212a-b_CP4.jpg",
-"t": "Dress"
-},
-"kjæledyr": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/0/06/Blue_merle_koolie_short_coat_heading_sheep_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "Dog"
+"kjetting": {
+"u": "img/kjetting-3eee1.jpg",
+"t": "Chain"
 },
 "kjøkken": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Julie_child_kitchen.jpg/330px-Julie_child_kitchen.jpg",
+"u": "img/kjokken-e920e.jpg",
 "t": "Kitchen"
 },
+"kjøkkenbenk": {
+"u": "img/kjokkenbenk-0a0a2.jpg",
+"t": "Countertop"
+},
+"kjøkkenmaskin": {
+"u": "img/kjokkenmaskin-b98fa.jpg",
+"t": "Food processor"
+},
+"kjøkkenvekt": {
+"u": "img/kjokkenvekt-eb548.jpg",
+"t": "Weighing scale"
+},
 "kjøleskap": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Open_refrigerator_with_food_at_night.jpg/330px-Open_refrigerator_with_food_at_night.jpg",
+"u": "img/kjoleskap-9411c.jpg",
 "t": "Refrigerator"
 },
+"kjøpesenter": {
+"u": "img/kjopesenter-5aafa.jpg",
+"t": "Shopping mall"
+},
 "kjøtt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/FoodMeat.jpg/330px-FoodMeat.jpg",
+"u": "img/kjott-13954.jpg",
 "t": "Meat"
 },
 "kjøttkaker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Soup_with_meatballs-01.jpg/330px-Soup_with_meatballs-01.jpg",
+"u": "img/kjottkaker-30080.jpg",
 "t": "Meatball"
 },
-"klem": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Wedding_hugs.jpg/330px-Wedding_hugs.jpg",
-"t": "Hug"
+"klatrestativ": {
+"u": "img/klatrestativ-7f8bf.jpg",
+"t": "Jungle gym"
+},
+"klementin": {
+"u": "img/klementin-bcc75.jpg",
+"t": "Clementine"
+},
+"kleshenger": {
+"u": "img/kleshenger-6eec8.jpg",
+"t": "Clothes hanger"
+},
+"klesklype": {
+"u": "img/klesklype-26ad8.jpg",
+"t": "Clothespin"
+},
+"klippe": {
+"u": "img/klippe-19dd8.jpg",
+"t": "Cliff"
 },
 "klistremerke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Bananas_on_countertop.JPG/330px-Bananas_on_countertop.JPG",
+"u": "img/klistremerke-260a8.jpg",
 "t": "Sticker"
 },
+"klode": {
+"u": "img/klode-e50e8.jpg",
+"t": "Globe"
+},
+"klohammer": {
+"u": "img/klohammer-2872a.jpg",
+"t": "Claw hammer"
+},
 "klokke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg/330px-Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg",
+"u": "img/klokke-e0796.jpg",
 "t": "Clock"
 },
 "klosser": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/2/22/Toyblocks.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/klosser-4d273.jpg",
 "t": "Toy block"
 },
-"klær": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Clothes.jpg/330px-Clothes.jpg",
-"t": "Clothing"
+"klubbe": {
+"u": "img/klubbe-eff09.jpg",
+"t": "Mallet"
 },
 "knapp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Reserveknapper_til_Hans%27_uniform.jpg/330px-Reserveknapper_til_Hans%27_uniform.jpg",
+"u": "img/knapp-47736.jpg",
 "t": "Button"
 },
 "knarr": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Vidfamne2.JPG/330px-Vidfamne2.JPG",
+"u": "img/knarr-dd6b6.jpg",
 "t": "Knarr"
 },
-"kne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Human_knees.jpg/330px-Human_knees.jpg",
-"t": "Knee"
+"knekkebrød": {
+"u": "img/knekkebrod-ef6c0.jpg",
+"t": "Crispbread"
 },
 "kniv": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Damascus_Bowie.jpg/330px-Damascus_Bowie.jpg",
+"u": "img/kniv-9784c.jpg",
 "t": "Knife"
 },
+"knopp": {
+"u": "img/knopp-73964.jpg",
+"t": "Bud"
+},
+"kobber": {
+"u": "img/kobber-0e6bd.jpg",
+"t": "Copper"
+},
 "koffert": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Suitcase1.jpg/330px-Suitcase1.jpg",
+"u": "img/koffert-c78bd.jpg",
 "t": "Suitcase"
 },
+"kokebok": {
+"u": "img/kokebok-29b5c.jpg",
+"t": "Cookbook"
+},
+"kokosmel": {
+"u": "img/kokosmel-529d4.jpg",
+"t": "Coconut"
+},
 "komet": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Comet_Hale-Bopp_1995O1.jpg/330px-Comet_Hale-Bopp_1995O1.jpg",
+"u": "img/komet-1c6a3.jpg",
 "t": "Comet"
 },
 "komfyr": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Iron_stove.jpg/330px-Iron_stove.jpg",
+"u": "img/komfyr-5036a.jpg",
 "t": "Kitchen stove"
 },
+"kommode": {
+"u": "img/kommode-45e4c.jpg",
+"t": "Chest of drawers"
+},
 "kompass": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/2016_Busola.JPG/330px-2016_Busola.JPG",
+"u": "img/kompass-7548d.jpg",
 "t": "Compass"
 },
+"kompressor": {
+"u": "img/kompressor-63c91.jpg",
+"t": "Air compressor"
+},
 "kongle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Pinus_coulteri_MHNT_Cone.jpg/330px-Pinus_coulteri_MHNT_Cone.jpg",
+"u": "img/kongle-e4380.jpg",
 "t": "Cone (botany)"
 },
+"kontakt": {
+"u": "img/kontakt-fa84f.jpg",
+"t": "AC power plugs and sockets"
+},
+"kontanter": {
+"u": "img/kontanter-43741.jpg",
+"t": "Cash"
+},
+"kontorstol": {
+"u": "img/kontorstol-01abe.jpg",
+"t": "Office chair"
+},
+"konvolutt": {
+"u": "img/konvolutt-7bd94.jpg",
+"t": "Envelope"
+},
+"kopimaskin": {
+"u": "img/kopimaskin-2fa9a.jpg",
+"t": "Photocopier"
+},
 "kopp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Cup_and_Saucer_LACMA_47.35.6a-b_%281_of_3%29.jpg/330px-Cup_and_Saucer_LACMA_47.35.6a-b_%281_of_3%29.jpg",
+"u": "img/kopp-bb6a7.jpg",
 "t": "Cup"
 },
 "kosedyr": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Nachbildung_55PB_Steiff_Museum_Giengen.jpg/330px-Nachbildung_55PB_Steiff_Museum_Giengen.jpg",
+"u": "img/kosedyr-09f5e.jpg",
 "t": "Stuffed toy"
 },
+"kotelett": {
+"u": "img/kotelett-1f2a0.jpg",
+"t": "Pork chop"
+},
 "krabbe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Cancer_pagurus.jpg/330px-Cancer_pagurus.jpg",
+"u": "img/krabbe-d3178.jpg",
 "t": "Crab"
 },
+"kran": {
+"u": "img/kran-02373.jpg",
+"t": "Tap (valve)"
+},
+"krans": {
+"u": "img/krans-a926f.jpg",
+"t": "Wreath"
+},
+"kransekake": {
+"u": "img/kransekake-35443.jpg",
+"t": "Kransekage"
+},
 "krater": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Iapetus_as_seen_by_the_Cassini_probe_-_20071008.jpg/330px-Iapetus_as_seen_by_the_Cassini_probe_-_20071008.jpg",
+"u": "img/krater-44378.jpg",
 "t": "Impact crater"
 },
+"kreditkort": {
+"u": "img/kreditkort-f6b32.jpg",
+"t": "Credit card"
+},
 "krem": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Hot_chocolate_%282%29.jpg/330px-Hot_chocolate_%282%29.jpg",
+"u": "img/krem-6844b.jpg",
 "t": "Whipped cream"
 },
-"kropp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Anatomical_Male_Figure_Showing_Heart%2C_Lungs%2C_and_Main_Arteries.jpg/330px-Anatomical_Male_Figure_Showing_Heart%2C_Lungs%2C_and_Main_Arteries.jpg",
-"t": "Human body"
+"kristtorn": {
+"u": "img/kristtorn-2b86b.jpg",
+"t": "Ilex aquifolium"
+},
+"krokodille": {
+"u": "img/krokodille-b920b.jpg",
+"t": "Crocodile"
+},
+"krukke": {
+"u": "img/krukke-46da1.jpg",
+"t": "Jar"
+},
+"krumkake": {
+"u": "img/krumkake-aae92.jpg",
+"t": "Krumkake"
+},
+"krus": {
+"u": "img/krus-2a95d.jpg",
+"t": "Mug"
+},
+"kråke": {
+"u": "img/krake-64632.jpg",
+"t": "Hooded crow"
 },
 "ku": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cow_%28Fleckvieh_breed%29_Oeschinensee_Slaunger_2009-07-07.jpg/330px-Cow_%28Fleckvieh_breed%29_Oeschinensee_Slaunger_2009-07-07.jpg",
+"u": "img/ku-19e2a.jpg",
 "t": "Cattle"
 },
-"kunstner": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Artists_Collage.png/330px-Artists_Collage.png",
-"t": "Artist"
+"kubein": {
+"u": "img/kubein-bf174.jpg",
+"t": "Crowbar"
+},
+"kurv": {
+"u": "img/kurv-1e5dc.jpg",
+"t": "Basket"
 },
 "kvikklunsj": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Kvikk_Lunsj_front.png/330px-Kvikk_Lunsj_front.png",
+"u": "img/kvikklunsj-09684.jpg",
 "t": "Kvikk Lunsj"
 },
+"kvittering": {
+"u": "img/kvittering-ea424.jpg",
+"t": "Receipt"
+},
 "kylling": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Male_and_female_chicken_sitting_together.jpg/330px-Male_and_female_chicken_sitting_together.jpg",
+"u": "img/kylling-f3d0e.jpg",
 "t": "Chicken"
 },
-"kyss": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Kiss%2C_Love_kiss%2C_Romance%2C_People_kissing%2C_Rostov-on-Don%2C_Russia.jpg/330px-Kiss%2C_Love_kiss%2C_Romance%2C_People_kissing%2C_Rostov-on-Don%2C_Russia.jpg",
-"t": "Kiss"
+"kyst": {
+"u": "img/kyst-fc615.jpg",
+"t": "Coast"
+},
+"kål": {
+"u": "img/kal-ad3c0.jpg",
+"t": "Cabbage"
+},
+"laboratorium": {
+"u": "img/laboratorium-c7495.jpg",
+"t": "Laboratory"
+},
+"ladestasjon": {
+"u": "img/ladestasjon-a1abb.jpg",
+"t": "Charging station"
+},
+"lager": {
+"u": "img/lager-0f90f.jpg",
+"t": "Warehouse"
+},
+"laken": {
+"u": "img/laken-57703.jpg",
+"t": "Bed sheet"
 },
 "laks": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Salmo_salar.jpg/330px-Salmo_salar.jpg",
+"u": "img/laks-c5431.jpg",
 "t": "Salmon"
 },
+"lam": {
+"u": "img/lam-1c6d6.jpg",
+"t": "Lamb and mutton"
+},
+"landsby": {
+"u": "img/landsby-e5dfc.jpg",
+"t": "Village"
+},
 "langhus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Moa-4.jpg/330px-Moa-4.jpg",
+"u": "img/langhus-fe94a.jpg",
 "t": "Longhouse"
 },
 "langrenn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Trip_to_Skorafjell_1.jpg/330px-Trip_to_Skorafjell_1.jpg",
+"u": "img/langrenn-191d1.jpg",
 "t": "Cross-country skiing"
 },
 "lastebil": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/2001_Ford_F-250_Super_Duty_XL_regular_cab_flatbed%2C_front_left%2C_05-17-2025.jpg/330px-2001_Ford_F-250_Super_Duty_XL_regular_cab_flatbed%2C_front_left%2C_05-17-2025.jpg",
+"u": "img/lastebil-10623.jpg",
 "t": "Truck"
 },
+"lava": {
+"u": "img/lava-cf5bf.jpg",
+"t": "Lava"
+},
 "lefse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lefse_on_a_griddle.jpg/330px-Lefse_on_a_griddle.jpg",
+"u": "img/lefse-30ae9.jpg",
 "t": "Lefse"
 },
+"leiebil": {
+"u": "img/leiebil-cd6cd.jpg",
+"t": "Car rental"
+},
+"leilighet": {
+"u": "img/leilighet-6379d.jpg",
+"t": "Apartment"
+},
+"leire": {
+"u": "img/leire-e648d.jpg",
+"t": "Clay"
+},
+"lekebil": {
+"u": "img/lekebil-d67ea.jpg",
+"t": "Model car"
+},
+"lekegrind": {
+"u": "img/lekegrind-2a222.jpg",
+"t": "Playpen"
+},
 "lekeplass": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Argos_playground.jpg/330px-Argos_playground.jpg",
+"u": "img/lekeplass-58c63.jpg",
 "t": "Playground"
 },
+"leketog": {
+"u": "img/leketog-539dd.jpg",
+"t": "Toy train"
+},
 "leketøy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Toy_car_%28AM_1996.165.95%29.jpg/330px-Toy_car_%28AM_1996.165.95%29.jpg",
+"u": "img/leketoy-684b5.jpg",
 "t": "Toy"
 },
-"leppe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Lips_2023.jpg/330px-Lips_2023.jpg",
-"t": "Lip"
+"lenestol": {
+"u": "img/lenestol-b7c01.jpg",
+"t": "Club chair"
+},
+"leopard": {
+"u": "img/leopard-cd625.jpg",
+"t": "Leopard"
+},
+"leverpostei": {
+"u": "img/leverpostei-93fc8.jpg",
+"t": "Pâté"
+},
+"limonade": {
+"u": "img/limonade-ac703.jpg",
+"t": "Lemonade"
+},
+"limpistol": {
+"u": "img/limpistol-de215.jpg",
+"t": "Hot-melt adhesive"
+},
+"limstift": {
+"u": "img/limstift-19c55.jpg",
+"t": "Glue stick"
+},
+"linjal": {
+"u": "img/linjal-5acb2.jpg",
+"t": "Ruler"
+},
+"loddebolt": {
+"u": "img/loddebolt-2b15b.jpg",
+"t": "Soldering iron"
+},
+"loff": {
+"u": "img/loff-47c0d.jpg",
+"t": "White bread"
 },
 "loft": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Attic_bedroom.jpg/330px-Attic_bedroom.jpg",
+"u": "img/loft-428c6.jpg",
 "t": "Attic"
 },
+"lokomotiv": {
+"u": "img/lokomotiv-f8578.jpg",
+"t": "Locomotive"
+},
 "lomme": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jeans_pocket_back.jpg/330px-Jeans_pocket_back.jpg",
+"u": "img/lomme-695f4.jpg",
 "t": "Pocket"
 },
+"lommebok": {
+"u": "img/lommebok-d5f06.jpg",
+"t": "Wallet"
+},
+"lommekniv": {
+"u": "img/lommekniv-d4663.jpg",
+"t": "Pocketknife"
+},
 "lommelykt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/LED_Flashlights.jpg/330px-LED_Flashlights.jpg",
+"u": "img/lommelykt-36a80.jpg",
 "t": "Flashlight"
 },
+"lue": {
+"u": "img/lue-def5c.jpg",
+"t": "Knit cap"
+},
 "lundefugl": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Puffin_%28Fratercula_arctica%29.jpg/330px-Puffin_%28Fratercula_arctica%29.jpg",
+"u": "img/lundefugl-16022.jpg",
 "t": "Atlantic puffin"
 },
+"lussekatt": {
+"u": "img/lussekatt-1f721.jpg",
+"t": "Saffron bun"
+},
+"lutefisk": {
+"u": "img/lutefisk-f8a57.jpg",
+"t": "Lutefisk"
+},
 "lykt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/6/68/CNW_brakeman%27s_kerosene_lantern.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/lykt-894e3.jpg",
 "t": "Lantern"
 },
 "lyn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/330px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",
+"u": "img/lyn-9ac66.jpg",
 "t": "Lightning"
 },
+"lyng": {
+"u": "img/lyng-0c48e.jpg",
+"t": "Calluna"
+},
 "lys": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/LA2_Skultuna_kontorsljusstake.jpg/330px-LA2_Skultuna_kontorsljusstake.jpg",
+"u": "img/lys-8653e.jpg",
 "t": "Candle"
 },
+"lysbryter": {
+"u": "img/lysbryter-fb896.jpg",
+"t": "Light switch"
+},
 "lyslenke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Rope_Lighting.jpg/330px-Rope_Lighting.jpg",
+"u": "img/lyslenke-fba52.jpg",
 "t": "Rope light"
 },
-"lår": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/8/88/Thigh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "Thigh"
+"lyspære": {
+"u": "img/lyspaere-f6423.jpg",
+"t": "Incandescent light bulb"
+},
+"lærebok": {
+"u": "img/laerebok-e037e.jpg",
+"t": "Textbook"
+},
+"løk": {
+"u": "img/lok-aec52.jpg",
+"t": "Onion"
 },
 "løve": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/330px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+"u": "img/love-1568d.jpg",
 "t": "Lion"
 },
-"mage": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Abdomen-periumbilical_region.png/330px-Abdomen-periumbilical_region.png",
-"t": "Abdomen"
+"løvetann": {
+"u": "img/lovetann-0dece.jpg",
+"t": "Taraxacum"
+},
+"madrass": {
+"u": "img/madrass-cec97.jpg",
+"t": "Mattress"
 },
 "magnet": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Magnetite_sample_with_neodymium_magnet.jpg/330px-Magnetite_sample_with_neodymium_magnet.jpg",
+"u": "img/magnet-59cfa.jpg",
 "t": "Magnet"
 },
 "mais": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/VegCorn.jpg/330px-VegCorn.jpg",
+"u": "img/mais-82f7c.jpg",
 "t": "Sweet corn"
 },
+"makrell": {
+"u": "img/makrell-59282.jpg",
+"t": "Mackerel"
+},
+"malerbøtte": {
+"u": "img/malerbotte-3391b.jpg",
+"t": "Bucket"
+},
+"malerrulle": {
+"u": "img/malerrulle-1c7f4.jpg",
+"t": "Paint roller"
+},
 "maling": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Multicolored_tempera_paints.jpg/330px-Multicolored_tempera_paints.jpg",
+"u": "img/maling-ac2e3.jpg",
 "t": "Paint"
 },
 "mandarin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Citrus_reticulata_April_2013_Nordbaden.JPG/330px-Citrus_reticulata_April_2013_Nordbaden.JPG",
+"u": "img/mandarin-11c00.jpg",
 "t": "Mandarin orange"
 },
 "mandel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg/330px-Almonds_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_blanched.jpg",
+"u": "img/mandel-40f70.jpg",
 "t": "Almond"
 },
+"manet": {
+"u": "img/manet-f9513.jpg",
+"t": "Jellyfish"
+},
+"mappe": {
+"u": "img/mappe-5d992.jpg",
+"t": "File folder"
+},
+"marihøne": {
+"u": "img/marihone-0ed74.jpg",
+"t": "Coccinellidae"
+},
+"marsvin": {
+"u": "img/marsvin-91401.jpg",
+"t": "Guinea pig"
+},
+"maskinvare": {
+"u": "img/maskinvare-a582f.jpg",
+"t": "Computer hardware"
+},
+"mast": {
+"u": "img/mast-ceb74.jpg",
+"t": "Mast (sailing)"
+},
+"matbutikk": {
+"u": "img/matbutikk-1dac9.jpg",
+"t": "Supermarket"
+},
+"maur": {
+"u": "img/maur-8a84f.jpg",
+"t": "Ant"
+},
+"medisin": {
+"u": "img/medisin-df61b.jpg",
+"t": "Medication"
+},
+"meisel": {
+"u": "img/meisel-183d3.jpg",
+"t": "Chisel"
+},
 "mekaniker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Mechanic_shop_04_%28cropped%29.jpg/330px-Mechanic_shop_04_%28cropped%29.jpg",
+"u": "img/mekaniker-888f7.jpg",
 "t": "Mechanic"
 },
 "mel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Soy_powder.jpg/330px-Soy_powder.jpg",
+"u": "img/mel-0ef17.jpg",
 "t": "Flour"
 },
+"melis": {
+"u": "img/melis-251ce.jpg",
+"t": "Powdered sugar"
+},
 "melk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/330px-Glass_of_Milk_%2833657535532%29.jpg",
+"u": "img/melk-7e057.jpg",
 "t": "Milk"
 },
-"menneske": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/6/68/Akha_cropped_hires.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "Human"
+"meteoritt": {
+"u": "img/meteoritt-9114c.jpg",
+"t": "Meteorite"
+},
+"midnattssol": {
+"u": "img/midnattssol-a5920.jpg",
+"t": "Midnight sun"
 },
 "mikrobølgeovn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Panasonic_NN-SD69LS_20220410.jpg/330px-Panasonic_NN-SD69LS_20220410.jpg",
+"u": "img/mikrobolgeovn-07a09.jpg",
 "t": "Microwave oven"
 },
-"mikrofon": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Shure_mikrofon_55S.jpg/330px-Shure_mikrofon_55S.jpg",
-"t": "Microphone"
+"mikser": {
+"u": "img/mikser-488c5.jpg",
+"t": "Mixer (appliance)"
+},
+"minibank": {
+"u": "img/minibank-9a79c.jpg",
+"t": "ATM"
+},
+"minnekort": {
+"u": "img/minnekort-cc94f.jpg",
+"t": "Memory card"
+},
+"minnepinne": {
+"u": "img/minnepinne-36d5c.jpg",
+"t": "USB flash drive"
+},
+"mistelten": {
+"u": "img/mistelten-dccfc.jpg",
+"t": "Mistletoe"
 },
 "mjød": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Swedish_Mead.JPG/330px-Swedish_Mead.JPG",
+"u": "img/mjod-fb57e.jpg",
 "t": "Mead"
 },
+"moped": {
+"u": "img/moped-80404.jpg",
+"t": "Moped"
+},
+"mopp": {
+"u": "img/mopp-e4c06.jpg",
+"t": "Mop"
+},
 "mose": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Tionesta-ac-moss2.jpg/330px-Tionesta-ac-moss2.jpg",
+"u": "img/mose-bba70.jpg",
 "t": "Moss"
 },
+"moské": {
+"u": "img/moske-5743f.jpg",
+"t": "Mosque"
+},
+"motorbåt": {
+"u": "img/motorbat-7c941.jpg",
+"t": "Motorboat"
+},
+"motorsag": {
+"u": "img/motorsag-25e6a.jpg",
+"t": "Chainsaw"
+},
 "motorsykkel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Istockphoto-114285168-612x612.jpg/330px-Istockphoto-114285168-612x612.jpg",
+"u": "img/motorsykkel-3faea.jpg",
 "t": "Motorcycle"
 },
+"motorvei": {
+"u": "img/motorvei-6f340.jpg",
+"t": "Controlled-access highway"
+},
 "muffins": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/NCI_Visuals_Food_Muffins.jpg/330px-NCI_Visuals_Food_Muffins.jpg",
+"u": "img/muffins-b11e2.jpg",
 "t": "Muffin"
 },
+"muffinsform": {
+"u": "img/muffinsform-c8366.jpg",
+"t": "Muffin tin"
+},
+"mugge": {
+"u": "img/mugge-13f0b.jpg",
+"t": "Pitcher (container)"
+},
+"muldvarp": {
+"u": "img/muldvarp-68742.jpg",
+"t": "Mole (animal)"
+},
+"multe": {
+"u": "img/multe-922d3.jpg",
+"t": "Rubus chamaemorus"
+},
+"multekrem": {
+"u": "img/multekrem-e7055.jpg",
+"t": "Rubus chamaemorus"
+},
+"multikontakt": {
+"u": "img/multikontakt-b7bbb.jpg",
+"t": "Power strip"
+},
 "mus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/3-Tasten-Maus_Microsoft.jpg/330px-3-Tasten-Maus_Microsoft.jpg",
+"u": "img/mus-d62ec.jpg",
 "t": "Computer mouse"
 },
 "museum": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Museo_Chileno_de_Arte_Precolombino_-_2020_-_10.jpg/330px-Museo_Chileno_de_Arte_Precolombino_-_2020_-_10.jpg",
+"u": "img/museum-eb0ea.jpg",
 "t": "Museum"
 },
 "mutter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/M4_Inbusschraube_focusstacked.jpg/330px-M4_Inbusschraube_focusstacked.jpg",
+"u": "img/mutter-cf57c.jpg",
 "t": "Nut (hardware)"
 },
+"mutternøkkel": {
+"u": "img/mutternokkel-b75e0.jpg",
+"t": "Socket wrench"
+},
+"mygg": {
+"u": "img/mygg-4ec74.jpg",
+"t": "Mosquito"
+},
+"mynt": {
+"u": "img/mynt-45dee.jpg",
+"t": "Coin"
+},
+"myr": {
+"u": "img/myr-4bac9.jpg",
+"t": "Bog"
+},
+"måke": {
+"u": "img/make-d6331.jpg",
+"t": "Gull"
+},
 "målebånd": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Tape_Measure_25%27_Klein_Tools.jpg/330px-Tape_Measure_25%27_Klein_Tools.jpg",
+"u": "img/maleband-42d43.jpg",
 "t": "Tape measure"
 },
 "måne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/330px-FullMoon2010.jpg",
+"u": "img/mane-0757d.jpg",
 "t": "Moon"
 },
-"nakke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Geisha-kyoto-2004-11-21.jpg/330px-Geisha-kyoto-2004-11-21.jpg",
-"t": "Nape"
+"måneformørkelse": {
+"u": "img/maneformorkelse-07361.jpg",
+"t": "Lunar eclipse"
 },
-"navle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Human_navel%2C_female.jpg/330px-Human_navel%2C_female.jpg",
-"t": "Navel"
+"månelanding": {
+"u": "img/manelanding-61041.jpg",
+"t": "Apollo 11"
+},
+"månesigd": {
+"u": "img/manesigd-103ea.jpg",
+"t": "Crescent"
+},
+"mørdeig": {
+"u": "img/mordeig-ea036.jpg",
+"t": "Shortcrust pastry"
+},
+"mørketid": {
+"u": "img/morketid-f8c03.jpg",
+"t": "Polar night"
+},
+"müsli": {
+"u": "img/musli-10548.jpg",
+"t": "Muesli"
+},
+"nagle": {
+"u": "img/nagle-c4e93.jpg",
+"t": "Rivet"
+},
+"nasjonalpark": {
+"u": "img/nasjonalpark-de09d.jpg",
+"t": "National park"
+},
+"nattbord": {
+"u": "img/nattbord-ccef5.jpg",
+"t": "Nightstand"
+},
+"nattlys": {
+"u": "img/nattlys-23f56.jpg",
+"t": "Nightlight"
+},
+"neshorn": {
+"u": "img/neshorn-4aee0.jpg",
+"t": "Rhinoceros"
 },
 "niste": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/NCI_Visuals_Food_Meal_Lunch.jpg/330px-NCI_Visuals_Food_Meal_Lunch.jpg",
+"u": "img/niste-b62b1.jpg",
 "t": "Packed lunch"
 },
 "nordlys": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg/330px-Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg",
+"u": "img/nordlys-a1905.jpg",
 "t": "Aurora"
 },
 "nudler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Dalian_Liaoning_China_Noodlemaker-01.jpg/330px-Dalian_Liaoning_China_Noodlemaker-01.jpg",
+"u": "img/nudler-8b62e.jpg",
 "t": "Noodles"
 },
+"nyttår": {
+"u": "img/nyttar-67311.jpg",
+"t": "New Year"
+},
+"nyttårsaften": {
+"u": "img/nyttarsaften-f00d8.jpg",
+"t": "New Year's Eve"
+},
+"nål": {
+"u": "img/nal-be33e.jpg",
+"t": "Sewing needle"
+},
 "nøkkel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Solex_99_30_padlock_with_keys_%28DSCF2659%29.jpg/330px-Solex_99_30_padlock_with_keys_%28DSCF2659%29.jpg",
+"u": "img/nokkel-c139c.jpg",
 "t": "Lock and key"
 },
-"nøtter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Caov2_002_phd.jpg/330px-Caov2_002_phd.jpg",
-"t": "Nut (fruit)"
+"nøkkelhull": {
+"u": "img/nokkelhull-4e27e.jpg",
+"t": "Lock and key"
+},
+"nøkkelkort": {
+"u": "img/nokkelkort-159b3.jpg",
+"t": "Keycard lock"
+},
+"nøkkelring": {
+"u": "img/nokkelring-cafc5.jpg",
+"t": "Keychain"
+},
+"observatorium": {
+"u": "img/observatorium-e0199.jpg",
+"t": "Observatory"
+},
+"oksekjøtt": {
+"u": "img/oksekjott-a3595.jpg",
+"t": "Beef"
+},
+"olje": {
+"u": "img/olje-616cb.jpg",
+"t": "Cooking oil"
+},
+"omelett": {
+"u": "img/omelett-f5386.jpg",
+"t": "Omelette"
+},
+"oppskyting": {
+"u": "img/oppskyting-9decf.jpg",
+"t": "Rocket"
 },
 "oppvaskmaskin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Dishwasher_with_dishes.JPG/330px-Dishwasher_with_dishes.JPG",
+"u": "img/oppvaskmaskin-a8eb4.jpg",
 "t": "Dishwasher"
 },
+"ordbok": {
+"u": "img/ordbok-945c5.jpg",
+"t": "Dictionary"
+},
 "ost": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/International_cheese_platters.jpg/330px-International_cheese_platters.jpg",
+"u": "img/ost-c0068.jpg",
 "t": "Cheese"
 },
-"panne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Male_forehead-01_ies.jpg/330px-Male_forehead-01_ies.jpg",
-"t": "Forehead"
+"ostekake": {
+"u": "img/ostekake-699e8.jpg",
+"t": "Cheesecake"
+},
+"oter": {
+"u": "img/oter-2cfb8.jpg",
+"t": "Otter"
+},
+"ovn": {
+"u": "img/ovn-85aff.jpg",
+"t": "Convection oven"
+},
+"padleåre": {
+"u": "img/padleare-7a3f3.jpg",
+"t": "Paddle"
+},
+"pakkepapir": {
+"u": "img/pakkepapir-704a9.jpg",
+"t": "Gift wrapping"
+},
+"panda": {
+"u": "img/panda-ce616.jpg",
+"t": "Giant panda"
 },
 "pannekake": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/330px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+"u": "img/pannekake-e4e75.jpg",
 "t": "Pancake"
 },
+"papegøye": {
+"u": "img/papegoye-b2392.jpg",
+"t": "Parrot"
+},
+"papir": {
+"u": "img/papir-b2c2f.jpg",
+"t": "Paper"
+},
+"paprika": {
+"u": "img/paprika-de2c9.jpg",
+"t": "Bell pepper"
+},
 "paraply": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/M0354_000727-005_1.jpg/330px-M0354_000727-005_1.jpg",
+"u": "img/paraply-99a4a.jpg",
 "t": "Umbrella"
 },
 "park": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Halleyparknovember_b_%28cropped%29.jpg/330px-Halleyparknovember_b_%28cropped%29.jpg",
+"u": "img/park-fb456.jpg",
 "t": "Park"
 },
+"parkas": {
+"u": "img/parkas-f5c86.jpg",
+"t": "Parka"
+},
+"pass": {
+"u": "img/pass-1a1dc.jpg",
+"t": "Passport"
+},
 "pasta": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg/330px-%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg",
+"u": "img/pasta-87123.jpg",
 "t": "Pasta"
 },
+"peanøtter": {
+"u": "img/peanotter-a0e3f.jpg",
+"t": "Peanut"
+},
 "peis": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Open_fireplace_with_icon.jpg/330px-Open_fireplace_with_icon.jpg",
+"u": "img/peis-0c2c8.jpg",
 "t": "Fireplace"
 },
 "penger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Euro_coins_and_banknotes_%28cropped%29.jpg/330px-Euro_coins_and_banknotes_%28cropped%29.jpg",
+"u": "img/penger-6d21f.jpg",
 "t": "Money"
 },
+"penn": {
+"u": "img/penn-fba5c.jpg",
+"t": "Pen"
+},
+"pennal": {
+"u": "img/pennal-c9f2a.jpg",
+"t": "Pencil case"
+},
 "pensel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/3/39/Paintbrushes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/pensel-b1c5f.jpg",
 "t": "Paintbrush"
 },
 "pepperkake": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Mjuk_pepparkaka_med_lingon.jpg/330px-Mjuk_pepparkaka_med_lingon.jpg",
+"u": "img/pepperkake-acc9c.jpg",
 "t": "Gingerbread"
 },
 "pepperkakehus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Gingerbread_house_with_gumdrops.jpg/330px-Gingerbread_house_with_gumdrops.jpg",
+"u": "img/pepperkakehus-f2c00.jpg",
 "t": "Gingerbread house"
 },
+"peppernøtter": {
+"u": "img/peppernotter-13e4e.jpg",
+"t": "Pfeffernüsse"
+},
+"perler": {
+"u": "img/perler-fc82b.jpg",
+"t": "Bead"
+},
+"perm": {
+"u": "img/perm-ca659.jpg",
+"t": "Ring binder"
+},
+"perrong": {
+"u": "img/perrong-29c92.jpg",
+"t": "Railway platform"
+},
 "piknik": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Thomas_Cole%27s_%22The_Picnic%22%2C_Brooklyn_Museum_IMG_3787.JPG/330px-Thomas_Cole%27s_%22The_Picnic%22%2C_Brooklyn_Museum_IMG_3787.JPG",
+"u": "img/piknik-f384e.jpg",
 "t": "Picnic"
 },
-"pilot": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Lt_Mike_Hunter_1.jpg/330px-Lt_Mike_Hunter_1.jpg",
-"t": "Aircraft pilot"
-},
 "pingvin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_%28Pygoscelis_antarctica%29_04.jpg/330px-South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_%28Pygoscelis_antarctica%29_04.jpg",
+"u": "img/pingvin-a5c31.jpg",
 "t": "Penguin"
 },
+"pinnekjøtt": {
+"u": "img/pinnekjott-71387.jpg",
+"t": "Pinnekjøtt"
+},
+"pinnsvin": {
+"u": "img/pinnsvin-6d5bb.jpg",
+"t": "Hedgehog"
+},
 "pizza": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/330px-Pizza-3007395.jpg",
+"u": "img/pizza-7cf2d.jpg",
 "t": "Pizza"
 },
+"pizzeria": {
+"u": "img/pizzeria-04d38.jpg",
+"t": "Pizzeria"
+},
 "planet": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Planet_collage_to_scale.jpg/330px-Planet_collage_to_scale.jpg",
+"u": "img/planet-5f295.jpg",
 "t": "Planet"
 },
-"politi": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Day_273_-_West_Midlands_Police_-_Policing_outside_the_Bullring_%288033001219%29.jpg/330px-Day_273_-_West_Midlands_Police_-_Policing_outside_the_Bullring_%288033001219%29.jpg",
-"t": "Police officer"
+"planetarium": {
+"u": "img/planetarium-cd93b.jpg",
+"t": "Planetarium"
+},
+"planke": {
+"u": "img/planke-ac026.jpg",
+"t": "Lumber"
+},
+"plante": {
+"u": "img/plante-3bb95.jpg",
+"t": "Plant"
+},
+"planteskje": {
+"u": "img/planteskje-a61bb.jpg",
+"t": "Trowel"
+},
+"plaster": {
+"u": "img/plaster-62d63.jpg",
+"t": "Adhesive bandage"
+},
+"plen": {
+"u": "img/plen-2a5c7.jpg",
+"t": "Lawn"
+},
+"plomme": {
+"u": "img/plomme-2a105.jpg",
+"t": "Plum"
+},
+"politistasjon": {
+"u": "img/politistasjon-8a00c.jpg",
+"t": "Police station"
+},
+"polotrøye": {
+"u": "img/polotroye-1f87a.jpg",
+"t": "Polo shirt"
+},
+"ponni": {
+"u": "img/ponni-8cdf2.jpg",
+"t": "Pony"
+},
+"pose": {
+"u": "img/pose-2d5f8.jpg",
+"t": "Plastic shopping bag"
+},
+"postkasse": {
+"u": "img/postkasse-e68f0.jpg",
+"t": "Letter box"
+},
+"postkontor": {
+"u": "img/postkontor-6e5b7.jpg",
+"t": "Post office"
 },
 "potet": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Patates.jpg/330px-Patates.jpg",
+"u": "img/potet-f4ddf.jpg",
 "t": "Potato"
 },
+"potetmel": {
+"u": "img/potetmel-900ae.jpg",
+"t": "Potato starch"
+},
+"powerbank": {
+"u": "img/powerbank-99fe6.jpg",
+"t": "Battery pack"
+},
+"prisme": {
+"u": "img/prisme-23642.jpg",
+"t": "Prism (optics)"
+},
+"projektor": {
+"u": "img/projektor-4a376.jpg",
+"t": "Video projector"
+},
+"prosjektor": {
+"u": "img/prosjektor-ae85b.jpg",
+"t": "Video projector"
+},
+"pub": {
+"u": "img/pub-3a21c.jpg",
+"t": "Pub"
+},
+"pult": {
+"u": "img/pult-c811a.jpg",
+"t": "Desk"
+},
 "puslespill": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Jigsaw_puzzle_01_by_Scouten.jpg/330px-Jigsaw_puzzle_01_by_Scouten.jpg",
+"u": "img/puslespill-f2995.jpg",
 "t": "Jigsaw puzzle"
 },
 "pute": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Pillows_on_a_hotel_bed.jpg/330px-Pillows_on_a_hotel_bed.jpg",
+"u": "img/pute-8dd01.jpg",
 "t": "Pillow"
 },
 "pynt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Advent_Wreath_%28Broadway_United_Methodist_Church%29.jpg/330px-Advent_Wreath_%28Broadway_United_Methodist_Church%29.jpg",
+"u": "img/pynt-a524d.jpg",
 "t": "Christmas decoration"
 },
-"pysj": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Muslim_girl_india1844_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "Pajamas"
+"pyramide": {
+"u": "img/pyramide-f5c06.jpg",
+"t": "Pyramid"
+},
+"påfugl": {
+"u": "img/pafugl-bed1e.jpg",
+"t": "Peafowl"
 },
 "pære": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Pears.jpg/330px-Pears.jpg",
+"u": "img/paere-61825.jpg",
 "t": "Pear"
 },
 "pølse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Wurstplatte.jpg/330px-Wurstplatte.jpg",
+"u": "img/polse-30e00.jpg",
 "t": "Sausage"
 },
+"radiator": {
+"u": "img/radiator-2b289.jpg",
+"t": "Radiator"
+},
+"radio": {
+"u": "img/radio-a398f.jpg",
+"t": "Radio receiver"
+},
 "rakett": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Soyuz_TMA-9_launch.jpg/330px-Soyuz_TMA-9_launch.jpg",
+"u": "img/rakett-feada.jpg",
 "t": "Rocket"
 },
+"rakettmotor": {
+"u": "img/rakettmotor-1c301.jpg",
+"t": "Rocket engine"
+},
+"ramme": {
+"u": "img/ramme-ee57a.jpg",
+"t": "Picture frame"
+},
+"rasp": {
+"u": "img/rasp-59b72.jpg",
+"t": "Rasp"
+},
+"ravn": {
+"u": "img/ravn-ccffb.jpg",
+"t": "Common raven"
+},
 "refleksvest": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Warnweste_gelb.jpg/330px-Warnweste_gelb.jpg",
+"u": "img/refleksvest-2856e.jpg",
 "t": "High-visibility clothing"
 },
 "regnbue": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Double-alaskan-rainbow.jpg/330px-Double-alaskan-rainbow.jpg",
+"u": "img/regnbue-8be18.jpg",
 "t": "Rainbow"
 },
 "regnjakke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/David_Julian_Kirchner_%28cropped%29.jpg/330px-David_Julian_Kirchner_%28cropped%29.jpg",
+"u": "img/regnjakke-d4a95.jpg",
 "t": "Raincoat"
 },
 "regntøy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/David_Julian_Kirchner_%28cropped%29.jpg/330px-David_Julian_Kirchner_%28cropped%29.jpg",
+"u": "img/regntoy-e3362.jpg",
 "t": "Raincoat"
 },
-"reinsdyr": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg/330px-Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg",
+"rein": {
+"u": "img/rein-84aad.jpg",
 "t": "Reindeer"
 },
+"reinsdyr": {
+"u": "img/reinsdyr-b2936.jpg",
+"t": "Reindeer"
+},
+"reke": {
+"u": "img/reke-d011a.jpg",
+"t": "Shrimp"
+},
+"reker": {
+"u": "img/reker-fe734.jpg",
+"t": "Shrimp"
+},
+"rekkehus": {
+"u": "img/rekkehus-6b29d.jpg",
+"t": "Terraced house"
+},
 "restaurant": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Barbieri_-_ViaSophia25668.jpg/330px-Barbieri_-_ViaSophia25668.jpg",
+"u": "img/restaurant-6d4b6.jpg",
 "t": "Restaurant"
 },
 "rev": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/330px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg",
+"u": "img/rev-48cd7.jpg",
 "t": "Red fox"
 },
 "ribbe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Schweinebauch-2.jpg/330px-Schweinebauch-2.jpg",
+"u": "img/ribbe-2cfac.jpg",
 "t": "Pork belly"
 },
+"rim": {
+"u": "img/rim-36dfa.jpg",
+"t": "Rime ice"
+},
 "ring": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Roman_-_Crouching_Venus_-_Walters_421007_-_Three_Quarter.jpg/330px-Roman_-_Crouching_Venus_-_Walters_421007_-_Three_Quarter.jpg",
+"u": "img/ring-1a5df.jpg",
+"t": "Ring (jewellery)"
+},
+"ringer": {
+"u": "img/ringer-bf3c4.jpg",
 "t": "Ring (jewellery)"
 },
 "ris": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg/330px-20201102.Hengnan.Hybrid_rice_Sanyou-1.6.jpg",
+"u": "img/ris-fc93e.jpg",
 "t": "Rice"
 },
 "risgrøt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/330px-Kheer_with_condensed_milk..JPG",
+"u": "img/risgrot-edffc.jpg",
 "t": "Rice pudding"
 },
 "rive": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Garden_rake_made_from_turned_pear_tree_wood%2C_made_1560%2C_Rustkammer_Museum%2C_Dresden.jpg/330px-Garden_rake_made_from_turned_pear_tree_wood%2C_made_1560%2C_Rustkammer_Museum%2C_Dresden.jpg",
+"u": "img/rive-f5631.jpg",
 "t": "Rake (tool)"
 },
-"ro": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Portland_Pudgy_safety_dinghy%2C_rowing.JPG/330px-Portland_Pudgy_safety_dinghy%2C_rowing.JPG",
-"t": "Rowing"
+"rivjern": {
+"u": "img/rivjern-2419b.jpg",
+"t": "Grater"
 },
 "robot": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/HONDA_ASIMO.jpg/330px-HONDA_ASIMO.jpg",
+"u": "img/robot-87b7c.jpg",
 "t": "Robot"
 },
+"rolltrapp": {
+"u": "img/rolltrapp-f0df9.jpg",
+"t": "Escalator"
+},
 "romdrakt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Aldrin_Apollo_11_cropped.jpg/330px-Aldrin_Apollo_11_cropped.jpg",
+"u": "img/romdrakt-a1979.jpg",
 "t": "Space suit"
 },
+"romfartøy": {
+"u": "img/romfartoy-605fc.jpg",
+"t": "Spacecraft"
+},
+"romferd": {
+"u": "img/romferd-991c3.jpg",
+"t": "Spaceflight"
+},
+"romferge": {
+"u": "img/romferge-41adb.jpg",
+"t": "Space Shuttle"
+},
+"romkapsel": {
+"u": "img/romkapsel-605ef.jpg",
+"t": "Space capsule"
+},
 "romskip": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Soyuz_TMA-7_spacecraft2edit1.jpg/330px-Soyuz_TMA-7_spacecraft2edit1.jpg",
+"u": "img/romskip-fa8e4.jpg",
 "t": "Spacecraft"
 },
 "romstasjon": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/330px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+"u": "img/romstasjon-4ab0b.jpg",
 "t": "International Space Station"
 },
 "rose": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Rosa_rubiginosa_1.jpg/330px-Rosa_rubiginosa_1.jpg",
+"u": "img/rose-fcdc7.jpg",
 "t": "Rose"
 },
 "rosiner": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Raisins_01.jpg/330px-Raisins_01.jpg",
+"u": "img/rosiner-1fdbd.jpg",
 "t": "Raisin"
 },
 "rot": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Primary_and_secondary_cotton_roots.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/rot-0d3d2.jpg",
 "t": "Root"
 },
+"rotte": {
+"u": "img/rotte-806e9.jpg",
+"t": "Brown rat"
+},
+"rover": {
+"u": "img/rover-84072.jpg",
+"t": "Mars rover"
+},
+"rugbrød": {
+"u": "img/rugbrod-cd981.jpg",
+"t": "Rye bread"
+},
+"rugmel": {
+"u": "img/rugmel-12efa.jpg",
+"t": "Rye"
+},
+"rulleskøyter": {
+"u": "img/rulleskoyter-9626f.jpg",
+"t": "Roller skates"
+},
+"rundkjøring": {
+"u": "img/rundkjoring-32119.jpg",
+"t": "Roundabout"
+},
+"rundstykke": {
+"u": "img/rundstykke-a7496.jpg",
+"t": "Bread roll"
+},
 "runer": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/CodexRunicus.jpeg/330px-CodexRunicus.jpeg",
+"u": "img/runer-e7374.jpg",
 "t": "Runes"
 },
 "runestein": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/U_240%2C_Lingsberg.JPG/330px-U_240%2C_Lingsberg.JPG",
+"u": "img/runestein-87e97.jpg",
 "t": "Runestone"
 },
-"rygg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Posterior_view_of_human_female_and_male_backs_%28cropped%29.jpg/330px-Posterior_view_of_human_female_and_male_backs_%28cropped%29.jpg",
-"t": "Human back"
+"ruter": {
+"u": "img/ruter-227d6.jpg",
+"t": "Router (computing)"
+},
+"rutetabell": {
+"u": "img/rutetabell-ccae2.jpg",
+"t": "Public transport timetable"
+},
+"rutsjebane": {
+"u": "img/rutsjebane-8836b.jpg",
+"t": "Playground slide"
 },
 "ryggsekk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Rucksack1.jpg/330px-Rucksack1.jpg",
+"u": "img/ryggsekk-48276.jpg",
 "t": "Backpack"
 },
-"rørlegger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Plumber_at_work.jpg/330px-Plumber_at_work.jpg",
-"t": "Plumber"
+"rådhus": {
+"u": "img/radhus-84988.jpg",
+"t": "Town hall"
+},
+"rådyr": {
+"u": "img/radyr-bd182.jpg",
+"t": "Roe deer"
+},
+"rødkål": {
+"u": "img/rodkal-f3622.jpg",
+"t": "Red cabbage"
+},
+"rømme": {
+"u": "img/romme-2c409.jpg",
+"t": "Sour cream"
+},
+"røre": {
+"u": "img/rore-816a4.jpg",
+"t": "Whisk"
+},
+"rørtang": {
+"u": "img/rortang-c16ad.jpg",
+"t": "Pipe wrench"
+},
+"saft": {
+"u": "img/saft-59775.jpg",
+"t": "Juice"
 },
 "sag": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Pily_rozplatnice.jpg/330px-Pily_rozplatnice.jpg",
+"u": "img/sag-0ed4a.jpg",
 "t": "Saw"
 },
 "saks": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Standard_household_scissors.jpg/330px-Standard_household_scissors.jpg",
+"u": "img/saks-ca55d.jpg",
 "t": "Scissors"
 },
+"salat": {
+"u": "img/salat-16a15.jpg",
+"t": "Salad"
+},
 "salt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Rock_salt_%28halitite%29_%28Billianwala_Salt_Member%2C_Salt_Range_Formation%2C_Ediacaran_to_Lower_Cambrian%3B_Khewra_Salt_Mine%2C_Salt_Range%2C_Pakistan%29_14.jpg/330px-Rock_salt_%28halitite%29_%28Billianwala_Salt_Member%2C_Salt_Range_Formation%2C_Ediacaran_to_Lower_Cambrian%3B_Khewra_Salt_Mine%2C_Salt_Range%2C_Pakistan%29_14.jpg",
+"u": "img/salt-ceb20.jpg",
 "t": "Salt"
 },
 "sand": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg/330px-Libya_4608_Idehan_Ubari_Dunes_Luca_Galuzzi_2007.jpg",
+"u": "img/sand-88336.jpg",
 "t": "Sand"
 },
 "sandaler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Men%27s_size_10_Sandals.jpg/330px-Men%27s_size_10_Sandals.jpg",
+"u": "img/sandaler-26df4.jpg",
 "t": "Sandal"
 },
-"sandkasse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sandbox_Lawn_Jam_Our_Community_Place_Harrisonburg_VA_June_2008.jpg/330px-Sandbox_Lawn_Jam_Our_Community_Place_Harrisonburg_VA_June_2008.jpg",
-"t": "Sandpit"
+"sandkake": {
+"u": "img/sandkake-1258d.jpg",
+"t": "Pound cake"
 },
 "sandpapir": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Schleifpapier_verschiedene_Sorten.jpg/330px-Schleifpapier_verschiedene_Sorten.jpg",
+"u": "img/sandpapir-83fef.jpg",
 "t": "Sandpaper"
 },
-"sanger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Ah_cricket_20122_%287364759010%29.jpg/330px-Ah_cricket_20122_%287364759010%29.jpg",
-"t": "Singing"
-},
 "satellitt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Two_3U_CubeSats.jpg/330px-Two_3U_CubeSats.jpg",
+"u": "img/satellitt-fff39.jpg",
 "t": "Satellite"
 },
 "sau": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flock_of_sheep.jpg/330px-Flock_of_sheep.jpg",
+"u": "img/sau-2405c.jpg",
 "t": "Sheep"
 },
+"sebra": {
+"u": "img/sebra-0faba.jpg",
+"t": "Zebra"
+},
+"seil": {
+"u": "img/seil-aae31.jpg",
+"t": "Sail"
+},
 "seile": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Regattafeld_vor_Laboe.jpg/330px-Regattafeld_vor_Laboe.jpg",
+"u": "img/seile-d77ca.jpg",
 "t": "Sailing"
 },
 "sel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Common_seal_%28Phoca_vitulina%29_2.jpg/330px-Common_seal_%28Phoca_vitulina%29_2.jpg",
+"u": "img/sel-8be74.jpg",
 "t": "Harbor seal"
 },
+"selleri": {
+"u": "img/selleri-19362.jpg",
+"t": "Celery"
+},
+"sement": {
+"u": "img/sement-5b0e1.jpg",
+"t": "Cement"
+},
 "seng": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/2008-04-12_Freilichtmuseum_Detmold_%2811%29.jpg/330px-2008-04-12_Freilichtmuseum_Detmold_%2811%29.jpg",
+"u": "img/seng-c714c.jpg",
 "t": "Bed"
 },
-"servitør": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Annie_O%27Black_1973.jpg/330px-Annie_O%27Black_1973.jpg",
-"t": "Waiting staff"
+"sengetøy": {
+"u": "img/sengetoy-a4338.jpg",
+"t": "Bedding"
+},
+"servant": {
+"u": "img/servant-41dab.jpg",
+"t": "Sink"
+},
+"server": {
+"u": "img/server-cf1e8.jpg",
+"t": "Server room"
+},
+"serviett": {
+"u": "img/serviett-3ac61.jpg",
+"t": "Napkin"
+},
+"sikkerhetsnål": {
+"u": "img/sikkerhetsnal-592d6.jpg",
+"t": "Safety pin"
+},
+"sikkerhetssko": {
+"u": "img/sikkerhetssko-9d4e9.jpg",
+"t": "Steel-toe boot"
+},
+"sild": {
+"u": "img/sild-c54a5.jpg",
+"t": "Herring"
+},
+"sirkelsag": {
+"u": "img/sirkelsag-b013d.jpg",
+"t": "Circular saw"
+},
+"sirup": {
+"u": "img/sirup-6bd06.jpg",
+"t": "Syrup"
 },
 "sitron": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/P1030323.JPG/330px-P1030323.JPG",
+"u": "img/sitron-f3cc7.jpg",
 "t": "Lemon"
 },
 "sjiraff": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Giraffe_Mikumi_National_Park.jpg/330px-Giraffe_Mikumi_National_Park.jpg",
+"u": "img/sjiraff-d15ee.jpg",
 "t": "Giraffe"
 },
 "sjokolade": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Three_Bars_%281%29.jpg/330px-Three_Bars_%281%29.jpg",
+"u": "img/sjokolade-a47eb.jpg",
 "t": "Chocolate"
 },
-"skald": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Olav_den_helliges_saga_-_Skalden_Berse_-_C._Krogh.jpg/330px-Olav_den_helliges_saga_-_Skalden_Berse_-_C._Krogh.jpg",
-"t": "Skald"
+"sjokoladekake": {
+"u": "img/sjokoladekake-b3fbd.jpg",
+"t": "Chocolate cake"
+},
+"sjokolademelk": {
+"u": "img/sjokolademelk-8ba46.jpg",
+"t": "Chocolate milk"
+},
+"sjåfør": {
+"u": "img/sjafor-6ba7b.jpg",
+"t": "Taxi"
+},
+"sjøhest": {
+"u": "img/sjohest-e32a1.jpg",
+"t": "Seahorse"
+},
+"sjøstjerne": {
+"u": "img/sjostjerne-067de.jpg",
+"t": "Starfish"
+},
+"skanner": {
+"u": "img/skanner-8b97e.jpg",
+"t": "Image scanner"
+},
+"skap": {
+"u": "img/skap-51dde.jpg",
+"t": "Cupboard"
 },
 "skateboard": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Hainerberg_Skate_Park_Now_Open_%286317086%29.jpg/330px-Hainerberg_Skate_Park_Now_Open_%286317086%29.jpg",
+"u": "img/skateboard-6231b.jpg",
 "t": "Skateboard"
 },
+"skibakke": {
+"u": "img/skibakke-1985a.jpg",
+"t": "Piste"
+},
 "skiftenøkkel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Adjustablewrenches.jpg/330px-Adjustablewrenches.jpg",
+"u": "img/skiftenokkel-2d3d3.jpg",
 "t": "Adjustable spanner"
 },
+"skiheis": {
+"u": "img/skiheis-cd9eb.jpg",
+"t": "Ski lift"
+},
 "skihopp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/FIS_Ski_Weltcup_Titisee-Neustadt_2016_-_Peter_Prevc1.jpg/330px-FIS_Ski_Weltcup_Titisee-Neustadt_2016_-_Peter_Prevc1.jpg",
+"u": "img/skihopp-1b4f6.jpg",
 "t": "Ski jumping"
 },
+"skillingsbolle": {
+"u": "img/skillingsbolle-ef859.jpg",
+"t": "Cinnamon roll"
+},
 "skilpadde": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Turtle_diversity.jpg/330px-Turtle_diversity.jpg",
+"u": "img/skilpadde-6a51e.jpg",
 "t": "Turtle"
 },
-"skistaver": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Anna_Haag_2011-02-28.jpg/330px-Anna_Haag_2011-02-28.jpg",
-"t": "Ski pole"
+"skilt": {
+"u": "img/skilt-462b4.jpg",
+"t": "Traffic sign"
+},
+"skinke": {
+"u": "img/skinke-77483.jpg",
+"t": "Ham"
+},
+"skip": {
+"u": "img/skip-08b43.jpg",
+"t": "Ship"
+},
+"skismøring": {
+"u": "img/skismoring-802f3.jpg",
+"t": "Ski wax"
 },
 "skje": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Soup_Spoon.jpg/330px-Soup_Spoon.jpg",
+"u": "img/skje-b0101.jpg",
 "t": "Spoon"
 },
-"skjegg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg/330px-Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg",
-"t": "Beard"
-},
 "skjerf": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/100%25_Kaschmir_Wolle_vonk_kaschmirprodukte.de.jpg/330px-100%25_Kaschmir_Wolle_vonk_kaschmirprodukte.de.jpg",
+"u": "img/skjerf-3c86e.jpg",
 "t": "Scarf"
 },
 "skjold": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/The_uncivilized_races_of_men_in_all_countries_of_the_world%3B_being_a_comprehensive_account_of_their_manners_and_customs%2C_and_of_their_physical%2C_social%2C_mental%2C_moral_and_religious_characteristics._By_%2814762645001%29.jpg/330px-thumbnail.jpg",
+"u": "img/skjold-8ceea.jpg",
 "t": "Shield"
 },
-"skjoldmøy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Peter_Nicolai_Arbo-Hervors_d%C3%B8d.jpg/330px-Peter_Nicolai_Arbo-Hervors_d%C3%B8d.jpg",
-"t": "Shield-maiden"
-},
 "skjorte": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/0/01/Charvet_shirt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/skjorte-e0d22.jpg",
 "t": "Shirt"
 },
-"skjørt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/A_girl_wearing_white_shoes_and_skirt%3B_April_2016_%2805%29.jpg/330px-A_girl_wearing_white_shoes_and_skirt%3B_April_2016_%2805%29.jpg",
-"t": "Skirt"
+"skjøteledning": {
+"u": "img/skjoteledning-38699.jpg",
+"t": "Extension cord"
 },
 "sklie": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/A_girl_sliding_in_Valparaiso%2C_Chile.jpg/330px-A_girl_sliding_in_Valparaiso%2C_Chile.jpg",
+"u": "img/sklie-29220.jpg",
 "t": "Playground slide"
 },
 "sko": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Skor_fr%C3%A5n_1700-_till_1960-talet_-_Nordiska_Museet_-_NMA.0056302.jpg/330px-Skor_fr%C3%A5n_1700-_till_1960-talet_-_Nordiska_Museet_-_NMA.0056302.jpg",
+"u": "img/sko-b984b.jpg",
 "t": "Shoe"
 },
+"skog": {
+"u": "img/skog-d235a.jpg",
+"t": "Taiga"
+},
 "skole": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%E2%84%962_%D0%B3._%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%82%D1%83%D1%80%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%B0.jpg/330px-%D0%A8%D0%BA%D0%BE%D0%BB%D0%B0_%E2%84%962_%D0%B3._%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%82%D1%83%D1%80%D1%8C%D0%B8%D0%BD%D1%81%D0%BA%D0%B0.jpg",
+"u": "img/skole-5bd1b.jpg",
 "t": "School"
 },
+"skolebrød": {
+"u": "img/skolebrod-ee5b1.jpg",
+"t": "School bread"
+},
+"skolebuss": {
+"u": "img/skolebuss-68c2c.jpg",
+"t": "School bus"
+},
+"skolesekk": {
+"u": "img/skolesekk-b4718.jpg",
+"t": "Backpack"
+},
+"skolisse": {
+"u": "img/skolisse-2e837.jpg",
+"t": "Shoelaces"
+},
+"skriveblokk": {
+"u": "img/skriveblokk-59f1f.jpg",
+"t": "Notebook"
+},
+"skrivebok": {
+"u": "img/skrivebok-47bdc.jpg",
+"t": "Notebook"
+},
+"skrivebord": {
+"u": "img/skrivebord-8a15d.jpg",
+"t": "Desk"
+},
 "skriver": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/HP_Laserjet_5_DN_1.jpg/330px-HP_Laserjet_5_DN_1.jpg",
+"u": "img/skriver-a5157.jpg",
 "t": "Printer (computing)"
 },
 "skrue": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Screws.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/skrue-10062.jpg",
 "t": "Screw"
 },
 "skrutrekker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Screw_Driver_display.jpg/330px-Screw_Driver_display.jpg",
+"u": "img/skrutrekker-62992.jpg",
 "t": "Screwdriver"
 },
-"skulder": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Left_shoulder.jpg/330px-Left_shoulder.jpg",
-"t": "Shoulder"
+"skrutvinge": {
+"u": "img/skrutvinge-7abc5.jpg",
+"t": "Clamp (tool)"
+},
+"skuffe": {
+"u": "img/skuffe-ef1ed.jpg",
+"t": "Shovel"
 },
 "sky": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/ISS-40_Thunderheads_near_Borneo.jpg/330px-ISS-40_Thunderheads_near_Borneo.jpg",
+"u": "img/sky-900bc.jpg",
 "t": "Cloud"
 },
 "skøyter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Tubeskate.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/skoyter-15574.jpg",
 "t": "Ice skate"
 },
+"slagbor": {
+"u": "img/slagbor-e4faa.jpg",
+"t": "Hammer drill"
+},
 "slange": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Trimeresurus_sabahi_fucatus%2C_Banded_pit_viper_-_Takua_Pa_District%2C_Phang-nga_Province_%2846710893582%29.jpg/330px-Trimeresurus_sabahi_fucatus%2C_Banded_pit_viper_-_Takua_Pa_District%2C_Phang-nga_Province_%2846710893582%29.jpg",
+"u": "img/slange-a3215.jpg",
 "t": "Snake"
 },
+"slegge": {
+"u": "img/slegge-55b1f.jpg",
+"t": "Sledgehammer"
+},
+"slipemaskin": {
+"u": "img/slipemaskin-84bac.jpg",
+"t": "Sander"
+},
 "slott": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Panor%C3%A1mica_Oto%C3%B1o_Alc%C3%A1zar_de_Segovia.jpg/330px-Panor%C3%A1mica_Oto%C3%B1o_Alc%C3%A1zar_de_Segovia.jpg",
+"u": "img/slott-f776e.jpg",
 "t": "Castle"
 },
-"smil": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Little_kid_smiling..jpg/330px-Little_kid_smiling..jpg",
-"t": "Smile"
+"sløyfeband": {
+"u": "img/sloyfeband-ebb70.jpg",
+"t": "Ribbon"
+},
+"smartklokke": {
+"u": "img/smartklokke-1d2a5.jpg",
+"t": "Smartwatch"
+},
+"smarttelefon": {
+"u": "img/smarttelefon-e066b.jpg",
+"t": "Smartphone"
 },
 "smokk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Pacifier_for_newborn%2C_2015-08-03.jpg/330px-Pacifier_for_newborn%2C_2015-08-03.jpg",
+"u": "img/smokk-b2684.jpg",
 "t": "Pacifier"
 },
+"smultring": {
+"u": "img/smultring-f2d7e.jpg",
+"t": "Doughnut"
+},
+"smykke": {
+"u": "img/smykke-9b7b0.jpg",
+"t": "Jewellery"
+},
 "smør": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_%28cropped%29.JPG/330px-%C5%A0v%C3%A9dsk%C3%BD_kol%C3%A1%C4%8D_naruby_904_%28cropped%29.JPG",
+"u": "img/smor-9edf7.jpg",
 "t": "Butter"
 },
 "snegle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Snail.jpg/330px-Snail.jpg",
+"u": "img/snegle-98e37.jpg",
 "t": "Snail"
 },
-"snekker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/PalmercarpenterA.jpg/330px-PalmercarpenterA.jpg",
-"t": "Carpentry"
+"snekkerblyant": {
+"u": "img/snekkerblyant-f6828.jpg",
+"t": "Carpenter pencil"
 },
 "snø": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/CargoNet_Di_12_Euro_4000_L%C3%B8nsdal_-_Bolna.jpg/330px-CargoNet_Di_12_Euro_4000_L%C3%B8nsdal_-_Bolna.jpg",
+"u": "img/sno-6035e.jpg",
 "t": "Snow"
 },
 "snøfnugg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Snowflake_%28lumehelves%29.jpg/330px-Snowflake_%28lumehelves%29.jpg",
+"u": "img/snofnugg-61281.jpg",
 "t": "Snowflake"
 },
 "snømann": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Snowman_in_Indiana_2014.jpg/330px-Snowman_in_Indiana_2014.jpg",
+"u": "img/snomann-1cf3a.jpg",
 "t": "Snowman"
 },
+"snøskuffe": {
+"u": "img/snoskuffe-32d13.jpg",
+"t": "Snow shovel"
+},
+"snøstorm": {
+"u": "img/snostorm-64282.jpg",
+"t": "Blizzard"
+},
 "sofa": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/2009-05-16_Main_office_lobby_at_Hampton_Forest_Apartments.jpg/330px-2009-05-16_Main_office_lobby_at_Hampton_Forest_Apartments.jpg",
+"u": "img/sofa-7a2cc.jpg",
 "t": "Couch"
 },
 "sokker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/HandKnittedWhiteLaceSock.jpg/330px-HandKnittedWhiteLaceSock.jpg",
+"u": "img/sokker-0714e.jpg",
 "t": "Sock"
 },
 "solbriller": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Allef_Vinicius_2016-10-20_%28Unsplash%29_%28cropped%29.jpg/330px-Allef_Vinicius_2016-10-20_%28Unsplash%29_%28cropped%29.jpg",
+"u": "img/solbriller-7a697.jpg",
 "t": "Sunglasses"
 },
-"soldat": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/2ID_Recon_Baghdad.jpg/330px-2ID_Recon_Baghdad.jpg",
-"t": "Soldier"
+"solcelle": {
+"u": "img/solcelle-db918.jpg",
+"t": "Solar cell"
+},
+"solenergi": {
+"u": "img/solenergi-1bb5f.jpg",
+"t": "Solar power"
+},
+"solflekk": {
+"u": "img/solflekk-19e15.jpg",
+"t": "Sunspot"
+},
+"solformørkelse": {
+"u": "img/solformorkelse-c0299.jpg",
+"t": "Solar eclipse"
+},
+"solnedgang": {
+"u": "img/solnedgang-dd128.jpg",
+"t": "Sunset"
 },
 "soloppgang": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Spring_Lake%2C_New_Jersey_Beach_at_Sunrise.jpg/330px-Spring_Lake%2C_New_Jersey_Beach_at_Sunrise.jpg",
+"u": "img/soloppgang-f231d.jpg",
 "t": "Sunrise"
 },
+"solsikke": {
+"u": "img/solsikke-3b493.jpg",
+"t": "Common sunflower"
+},
+"solstråle": {
+"u": "img/solstrale-f9ae2.jpg",
+"t": "Crepuscular rays"
+},
 "solsystem": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Solar_System_True_Color_EN.png/330px-Solar_System_True_Color_EN.png",
+"u": "img/solsystem-e03aa.jpg",
 "t": "Solar System"
 },
+"solutbrudd": {
+"u": "img/solutbrudd-e3599.jpg",
+"t": "Solar flare"
+},
+"sommer": {
+"u": "img/sommer-d0528.jpg",
+"t": "Summer"
+},
 "sommerfugl": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Fesoj_-_Papilio_machaon_%28by%29.jpg/330px-Fesoj_-_Papilio_machaon_%28by%29.jpg",
+"u": "img/sommerfugl-c4f0b.jpg",
 "t": "Butterfly"
 },
 "sopp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Sparrige_Sch%C3%BCppling_%28Pholiota_squarrosa%29.jpg/330px-Sparrige_Sch%C3%BCppling_%28Pholiota_squarrosa%29.jpg",
+"u": "img/sopp-7565f.jpg",
 "t": "Mushroom"
 },
 "sort hull": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/330px-Black_hole_-_Messier_87_crop_max_res.jpg",
+"u": "img/sort-hull-c1f3c.jpg",
 "t": "Black hole"
 },
 "sovepose": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Israel_2_021_Sleeping_Rucksack-Tourist.jpg/330px-Israel_2_021_Sleeping_Rucksack-Tourist.jpg",
+"u": "img/sovepose-577cb.jpg",
 "t": "Sleeping bag"
 },
 "soverom": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Berlin_Villa_Borsig_Tegel_asv2019-08_img09.jpg/330px-Berlin_Villa_Borsig_Tegel_asv2019-08_img09.jpg",
+"u": "img/soverom-6faa6.jpg",
 "t": "Bedroom"
 },
 "spade": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Skovl.jpg/330px-Skovl.jpg",
+"u": "img/spade-ab199.jpg",
 "t": "Shovel"
 },
+"spaghetti": {
+"u": "img/spaghetti-16fd0.jpg",
+"t": "Spaghetti"
+},
+"spann": {
+"u": "img/spann-e2f09.jpg",
+"t": "Bucket"
+},
+"sparegris": {
+"u": "img/sparegris-1a19b.jpg",
+"t": "Piggy bank"
+},
+"sparkel": {
+"u": "img/sparkel-dc2ed.jpg",
+"t": "Putty knife"
+},
 "sparkesykkel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Kickboards_Jahrhunderthalle_Probe_Zauberfl%C3%B6te_04-09-03.JPG/330px-Kickboards_Jahrhunderthalle_Probe_Zauberfl%C3%B6te_04-09-03.JPG",
+"u": "img/sparkesykkel-1920b.jpg",
 "t": "Kick scooter"
 },
 "speil": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/5/52/Mirror.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/speil-03389.jpg",
 "t": "Mirror"
 },
+"spekemat": {
+"u": "img/spekemat-5d2bb.jpg",
+"t": "Curing (food preservation)"
+},
+"spekkhogger": {
+"u": "img/spekkhogger-ceda0.jpg",
+"t": "Orca"
+},
+"spett": {
+"u": "img/spett-be038.jpg",
+"t": "Crowbar"
+},
+"spikerpistol": {
+"u": "img/spikerpistol-95f62.jpg",
+"t": "Nail gun"
+},
+"spill": {
+"u": "img/spill-83e30.jpg",
+"t": "Gamepad"
+},
+"spilledåse": {
+"u": "img/spilledase-c4543.jpg",
+"t": "Music box"
+},
+"spillkonsoll": {
+"u": "img/spillkonsoll-eb5be.jpg",
+"t": "Video game console"
+},
+"spinat": {
+"u": "img/spinat-c659f.jpg",
+"t": "Spinach"
+},
+"spisebord": {
+"u": "img/spisebord-efaec.jpg",
+"t": "Table (furniture)"
+},
+"spiseskje": {
+"u": "img/spiseskje-b8d40.jpg",
+"t": "Tablespoon"
+},
+"spisestue": {
+"u": "img/spisestue-b197d.jpg",
+"t": "Dining room"
+},
+"springform": {
+"u": "img/springform-b6498.jpg",
+"t": "Springform pan"
+},
+"sprøyte": {
+"u": "img/sproyte-fe7c8.jpg",
+"t": "Syringe"
+},
+"stadion": {
+"u": "img/stadion-923c8.jpg",
+"t": "Stadium"
+},
+"stein": {
+"u": "img/stein-f569a.jpg",
+"t": "Pebble"
+},
+"stekepanne": {
+"u": "img/stekepanne-baeaf.jpg",
+"t": "Frying pan"
+},
+"stempel": {
+"u": "img/stempel-f4928.jpg",
+"t": "Rubber stamp"
+},
 "sti": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Trail_between_two_fields_%28Slovenia%2C_Selo_pri_Mirni%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/sti-b7aef.jpg",
 "t": "Trail"
 },
+"stiftemaskin": {
+"u": "img/stiftemaskin-a3c59.jpg",
+"t": "Stapler"
+},
 "stikkontakt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/French-power-socket.jpg/330px-French-power-socket.jpg",
+"u": "img/stikkontakt-8fba6.jpg",
 "t": "AC power plugs and sockets"
 },
+"stikksag": {
+"u": "img/stikksag-2f2f3.jpg",
+"t": "Jigsaw (tool)"
+},
+"stillas": {
+"u": "img/stillas-05cc7.jpg",
+"t": "Scaffolding"
+},
+"stjernehimmel": {
+"u": "img/stjernehimmel-8a949.jpg",
+"t": "Night sky"
+},
+"stjernekaster": {
+"u": "img/stjernekaster-352e5.jpg",
+"t": "Sparkler"
+},
+"stjerneskrutrekker": {
+"u": "img/stjerneskrutrekker-69219.jpg",
+"t": "Screwdriver"
+},
+"stjernetåke": {
+"u": "img/stjernetake-f78e3.jpg",
+"t": "Nebula"
+},
 "stol": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Set_of_fourteen_side_chairs_MET_DP110780.jpg/330px-Set_of_fourteen_side_chairs_MET_DP110780.jpg",
+"u": "img/stol-56fbf.jpg",
 "t": "Chair"
 },
+"stoppeklokke": {
+"u": "img/stoppeklokke-7aade.jpg",
+"t": "Stopwatch"
+},
+"stork": {
+"u": "img/stork-fb164.jpg",
+"t": "Stork"
+},
 "storm": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Cloud_cumulonimbus_at_baltic_sea%281%29.jpg/330px-Cloud_cumulonimbus_at_baltic_sea%281%29.jpg",
+"u": "img/storm-849c8.jpg",
 "t": "Storm"
 },
-"strømpebukse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Hosiery.jpg/330px-Hosiery.jpg",
-"t": "Tights"
+"struts": {
+"u": "img/struts-540ee.jpg",
+"t": "Ostrich"
+},
+"strykebrett": {
+"u": "img/strykebrett-e010d.jpg",
+"t": "Ironing"
+},
+"strykejern": {
+"u": "img/strykejern-6d800.jpg",
+"t": "Clothes iron"
+},
+"strøm": {
+"u": "img/strom-99a69.jpg",
+"t": "Transmission tower"
+},
+"strømbryter": {
+"u": "img/strombryter-48703.jpg",
+"t": "Light switch"
+},
+"strøssel": {
+"u": "img/strossel-0525b.jpg",
+"t": "Sprinkles"
 },
 "stue": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Sittingroom-edit1.jpg/330px-Sittingroom-edit1.jpg",
+"u": "img/stue-d215c.jpg",
 "t": "Living room"
 },
+"stål": {
+"u": "img/stal-65bcc.jpg",
+"t": "Steel"
+},
 "støvler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Cliff_Climbers_Combat_boot_Shoes_Blast.png/330px-Cliff_Climbers_Combat_boot_Shoes_Blast.png",
+"u": "img/stovler-d5aee.jpg",
 "t": "Boot"
 },
+"støvmaske": {
+"u": "img/stovmaske-5c2ef.jpg",
+"t": "Dust mask"
+},
+"støvsuger": {
+"u": "img/stovsuger-8de38.jpg",
+"t": "Vacuum cleaner"
+},
 "sukker": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Sucre_blanc_cassonade_complet_rapadura.jpg/330px-Sucre_blanc_cassonade_complet_rapadura.jpg",
+"u": "img/sukker-c3a13.jpg",
 "t": "Sugar"
 },
+"sukkerbrød": {
+"u": "img/sukkerbrod-5a276.jpg",
+"t": "Sponge cake"
+},
+"sukkertøy": {
+"u": "img/sukkertoy-606ea.jpg",
+"t": "Candy"
+},
+"supermarked": {
+"u": "img/supermarked-f0177.jpg",
+"t": "Supermarket"
+},
 "suppe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Asparagus_soup_%28spargelsuppe%29.jpg/330px-Asparagus_soup_%28spargelsuppe%29.jpg",
+"u": "img/suppe-dc71a.jpg",
 "t": "Soup"
 },
-"svømme": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/40._Schwimmzonen-_und_Mastersmeeting_Enns_2017_100m_Brust_Herren_USC_Traun-9897.jpg/330px-40._Schwimmzonen-_und_Mastersmeeting_Enns_2017_100m_Brust_Herren_USC_Traun-9897.jpg",
-"t": "Swimming"
+"surfing": {
+"u": "img/surfing-b94f9.jpg",
+"t": "Surfing"
 },
-"svømmehall": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Backyardpool.jpg/330px-Backyardpool.jpg",
-"t": "Swimming pool"
+"svane": {
+"u": "img/svane-7be92.jpg",
+"t": "Swan"
+},
+"sverd": {
+"u": "img/sverd-283bf.jpg",
+"t": "Viking sword"
+},
+"svinekjøtt": {
+"u": "img/svinekjott-9b822.jpg",
+"t": "Pork"
+},
+"sydvest": {
+"u": "img/sydvest-5c0c1.jpg",
+"t": "Sou'wester"
 },
 "sykehus": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hospital-de-Bellvitge.jpg/330px-Hospital-de-Bellvitge.jpg",
+"u": "img/sykehus-5c80a.jpg",
 "t": "Hospital"
 },
-"sykepleier": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Nurse_checks_blood_pressure.jpg/330px-Nurse_checks_blood_pressure.jpg",
-"t": "Nursing"
-},
 "sykkel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Left_side_of_Flying_Pigeon.jpg/330px-Left_side_of_Flying_Pigeon.jpg",
+"u": "img/sykkel-bb929.jpg",
+"t": "Bicycle"
+},
+"sykkelhjelm": {
+"u": "img/sykkelhjelm-29981.jpg",
+"t": "Bicycle helmet"
+},
+"sykkellås": {
+"u": "img/sykkellas-2c9e0.jpg",
+"t": "Bicycle lock"
+},
+"sykkelpumpe": {
+"u": "img/sykkelpumpe-6e0ad.jpg",
+"t": "Bicycle pump"
+},
+"sykle": {
+"u": "img/sykle-c1ccd.jpg",
 "t": "Bicycle"
 },
 "syltetøy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Fruits_jam_variants.jpg/330px-Fruits_jam_variants.jpg",
+"u": "img/syltetoy-e11e3.jpg",
 "t": "Fruit preserves"
 },
 "såpe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Handmade_soap_cropped_and_simplified.jpg/330px-Handmade_soap_cropped_and_simplified.jpg",
+"u": "img/sape-357f9.jpg",
 "t": "Soap"
 },
 "såpebobler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Reflection_in_a_soap_bubble_edit.jpg/330px-Reflection_in_a_soap_bubble_edit.jpg",
+"u": "img/sapebobler-abccf.jpg",
 "t": "Soap bubble"
 },
 "sølv": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Silver_crystal.jpg/330px-Silver_crystal.jpg",
+"u": "img/solv-6eb11.jpg",
 "t": "Silver"
 },
-"t-skjorte": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/0/03/Woman_in_a_V-Neck_T-Shirt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "T-shirt"
+"søppeldunk": {
+"u": "img/soppeldunk-a17a9.jpg",
+"t": "Waste container"
+},
+"søppelkasse": {
+"u": "img/soppelkasse-d6838.jpg",
+"t": "Waste container"
+},
+"tablett": {
+"u": "img/tablett-1e5cc.jpg",
+"t": "Tablet (pharmacy)"
 },
 "taco": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/330px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg",
+"u": "img/taco-f869c.jpg",
 "t": "Taco"
 },
 "tak": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Tak_-_Ystad-2022.jpg/330px-Tak_-_Ystad-2022.jpg",
+"u": "img/tak-381e6.jpg",
 "t": "Roof"
 },
 "tallerken": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Botanical_plate_with_spray_of_fruiting_Indian_Bean_Tree_MET_DP-1687-038_%28cropped%29.jpg/330px-Botanical_plate_with_spray_of_fruiting_Indian_Bean_Tree_MET_DP-1687-038_%28cropped%29.jpg",
+"u": "img/tallerken-e3887.jpg",
 "t": "Plate (dishware)"
 },
 "tannbørste": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Toothbrush_20050716_004.jpg/330px-Toothbrush_20050716_004.jpg",
+"u": "img/tannborste-420ac.jpg",
 "t": "Toothbrush"
 },
+"tannkrem": {
+"u": "img/tannkrem-801de.jpg",
+"t": "Toothpaste"
+},
 "tannlege": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/US_Navy_030124-N-1328C-510_Navy_dentist_treats_patients_aboard_ship.jpg/330px-US_Navy_030124-N-1328C-510_Navy_dentist_treats_patients_aboard_ship.jpg",
+"u": "img/tannlege-1dccb.jpg",
 "t": "Dentist"
 },
-"tastatur": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Typing_example.ogv/330px-Typing_example.ogv.jpg",
-"t": "Computer keyboard"
-},
 "tau": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Cordage_en_chanvre.jpg/330px-Cordage_en_chanvre.jpg",
+"u": "img/tau-4580c.jpg",
 "t": "Rope"
 },
+"te": {
+"u": "img/te-569ef.jpg",
+"t": "Tea"
+},
 "teip": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Adhesive_tapes_clear.JPG/330px-Adhesive_tapes_clear.JPG",
+"u": "img/teip-389b3.jpg",
 "t": "Adhesive tape"
 },
 "telefon": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Wikipedia_homepage_on_a_large_Android_phone%2C_2015-04-16.jpg/330px-Wikipedia_homepage_on_a_large_Android_phone%2C_2015-04-16.jpg",
+"u": "img/telefon-15a95.jpg",
 "t": "Smartphone"
 },
 "teleskop": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/100inchHooker.jpg/330px-100inchHooker.jpg",
+"u": "img/teleskop-6ba84.jpg",
 "t": "Telescope"
 },
+"telys": {
+"u": "img/telys-c9394.jpg",
+"t": "Tealight"
+},
+"tennissko": {
+"u": "img/tennissko-cc410.jpg",
+"t": "Sneakers"
+},
 "teppe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Cutecathaha.jpg/330px-Cutecathaha.jpg",
+"u": "img/teppe-e4d59.jpg",
 "t": "Blanket"
 },
+"termometer": {
+"u": "img/termometer-47a16.jpg",
+"t": "Thermometer"
+},
 "termos": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Thermos.JPG/330px-Thermos.JPG",
+"u": "img/termos-6f281.jpg",
 "t": "Vacuum flask"
 },
 "terning": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/6sided_dice_%28cropped%29.jpg/330px-6sided_dice_%28cropped%29.jpg",
+"u": "img/terning-f7eb0.jpg",
 "t": "Dice"
 },
+"terrasse": {
+"u": "img/terrasse-b6dfb.jpg",
+"t": "Patio"
+},
+"terte": {
+"u": "img/terte-957e4.jpg",
+"t": "Tart"
+},
+"teskje": {
+"u": "img/teskje-664d5.jpg",
+"t": "Teaspoon"
+},
+"tiger": {
+"u": "img/tiger-43b90.jpg",
+"t": "Tiger"
+},
+"timeglass": {
+"u": "img/timeglass-83a29.jpg",
+"t": "Hourglass"
+},
 "ting": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Germaanse_volksvergadering_%28cropped%29.jpg/330px-Germaanse_volksvergadering_%28cropped%29.jpg",
+"u": "img/ting-6e75a.jpg",
 "t": "Thing (assembly)"
 },
+"tjern": {
+"u": "img/tjern-8ba50.jpg",
+"t": "Pond"
+},
 "toalett": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Toilet_photo.jpg/330px-Toilet_photo.jpg",
+"u": "img/toalett-36867.jpg",
 "t": "Toilet"
 },
+"toalettpapir": {
+"u": "img/toalettpapir-42a80.jpg",
+"t": "Toilet paper"
+},
 "tog": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/%D0%9F%D0%BE%D0%B5%D0%B7%D0%B4_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%B3%D0%BE%D1%80%D1%8B_%D0%A8%D0%B0%D1%82%D1%80%D0%B8%D1%89%D0%B5._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg/330px-%D0%9F%D0%BE%D0%B5%D0%B7%D0%B4_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%B3%D0%BE%D1%80%D1%8B_%D0%A8%D0%B0%D1%82%D1%80%D0%B8%D1%89%D0%B5._%D0%92%D0%BE%D1%80%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C.jpg",
+"u": "img/tog-5b9ca.jpg",
 "t": "Train"
 },
 "togstasjon": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Gare_Du_Nord_Interior%2C_Paris%2C_France_-_Diliff_%28cropped%29.jpg/330px-Gare_Du_Nord_Interior%2C_Paris%2C_France_-_Diliff_%28cropped%29.jpg",
+"u": "img/togstasjon-2bc0a.jpg",
 "t": "Train station"
 },
 "tomat": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/330px-Tomato_je.jpg",
+"u": "img/tomat-b4c1d.jpg",
 "t": "Tomato"
 },
-"tommel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Liam_Thumb.jpg/330px-Liam_Thumb.jpg",
-"t": "Thumb"
+"tordenvær": {
+"u": "img/tordenvaer-80e89.jpg",
+"t": "Thunderstorm"
+},
+"torsk": {
+"u": "img/torsk-817c7.jpg",
+"t": "Cod"
+},
+"trafikklys": {
+"u": "img/trafikklys-96a9c.jpg",
+"t": "Traffic light"
 },
 "traktor": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Ford_8N.jpg/330px-Ford_8N.jpg",
+"u": "img/traktor-0143e.jpg",
 "t": "Tractor"
 },
 "trampoline": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Hometrampoline.jpg/330px-Hometrampoline.jpg",
+"u": "img/trampoline-3cff4.jpg",
 "t": "Trampoline"
 },
 "trapp": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/At_Victoria_and_Albert_Museum_2025_018.jpg/330px-At_Victoria_and_Albert_Museum_2025_018.jpg",
+"u": "img/trapp-7febc.jpg",
 "t": "Stairs"
 },
+"trehus": {
+"u": "img/trehus-0f76d.jpg",
+"t": "Tree house"
+},
+"treskje": {
+"u": "img/treskje-97a56.jpg",
+"t": "Wooden spoon"
+},
+"trestamme": {
+"u": "img/trestamme-61255.jpg",
+"t": "Trunk (botany)"
+},
+"trikk": {
+"u": "img/trikk-8025e.jpg",
+"t": "Tram"
+},
 "trillebår": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/2008-07-15_Construction_wheelbarrow_at_Duke.jpg/330px-2008-07-15_Construction_wheelbarrow_at_Duke.jpg",
+"u": "img/trillebar-8cca8.jpg",
 "t": "Wheelbarrow"
 },
 "troll": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/John_Bauer_1915.jpg/330px-John_Bauer_1915.jpg",
+"u": "img/troll-9aeae.jpg",
 "t": "Troll"
 },
-"tunge": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/%D8%B2%D8%A8%D8%A7%D9%86_tongue.jpg/330px-%D8%B2%D8%A8%D8%A7%D9%86_tongue.jpg",
-"t": "Tongue"
+"truger": {
+"u": "img/truger-75642.jpg",
+"t": "Snowshoe"
+},
+"tråd": {
+"u": "img/trad-67b5d.jpg",
+"t": "Thread (textiles)"
+},
+"tulipan": {
+"u": "img/tulipan-3599f.jpg",
+"t": "Tulip"
+},
+"tunnel": {
+"u": "img/tunnel-13621.jpg",
+"t": "Tunnel"
 },
 "tur": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Hiking_to_the_Ice_Lakes._San_Juan_National_Forest%2C_Colorado.jpg/330px-Hiking_to_the_Ice_Lakes._San_Juan_National_Forest%2C_Colorado.jpg",
+"u": "img/tur-832e2.jpg",
 "t": "Hiking"
 },
 "tursko": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Wanderlust.jpg/330px-Wanderlust.jpg",
+"u": "img/tursko-715f6.jpg",
 "t": "Hiking boot"
 },
-"tvillinger": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Mauch_Twins.jpg/330px-Mauch_Twins.jpg",
-"t": "Twin"
-},
-"tå": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Toes.png/330px-Toes.png",
-"t": "Toe"
+"tv": {
+"u": "img/tv-c9a1f.jpg",
+"t": "Television"
 },
 "tåke": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/A_foggy_winter_morning.jpg/330px-A_foggy_winter_morning.jpg",
+"u": "img/take-ca5f5.jpg",
 "t": "Fog"
 },
+"tåteflaske": {
+"u": "img/tateflaske-05b6c.jpg",
+"t": "Baby bottle"
+},
 "tøfler": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Slippers.jpg/330px-Slippers.jpg",
+"u": "img/tofler-5db7f.jpg",
 "t": "Slipper"
 },
+"tørke": {
+"u": "img/torke-9f5dd.jpg",
+"t": "Drought"
+},
+"tørkestativ": {
+"u": "img/torkestativ-87d32.jpg",
+"t": "Clothes horse"
+},
+"tørketrommel": {
+"u": "img/torketrommel-df61d.jpg",
+"t": "Clothes dryer"
+},
+"tøydyr": {
+"u": "img/toydyr-58ffc.jpg",
+"t": "Stuffed toy"
+},
+"ubåt": {
+"u": "img/ubat-49e1a.jpg",
+"t": "Submarine"
+},
 "ugle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Bubo_bubo_sibiricus_-_01.JPG/330px-Bubo_bubo_sibiricus_-_01.JPG",
+"u": "img/ugle-e0fa0.jpg",
 "t": "Owl"
 },
-"ullgenser": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Selburose-sweater.jpg/330px-Selburose-sweater.jpg",
-"t": "Sweater"
+"ullsokker": {
+"u": "img/ullsokker-f6c6f.jpg",
+"t": "Sock"
 },
 "ulv": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/330px-Eurasian_wolf_2.jpg",
+"u": "img/ulv-736ce.jpg",
 "t": "Wolf"
 },
+"unbrakonøkkel": {
+"u": "img/unbrakonokkel-8e433.jpg",
+"t": "Hex key"
+},
 "vaffel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Waffles_with_Strawberries.jpg/330px-Waffles_with_Strawberries.jpg",
+"u": "img/vaffel-f8da9.jpg",
 "t": "Waffle"
 },
+"vaksine": {
+"u": "img/vaksine-cf51a.jpg",
+"t": "Vaccine"
+},
+"valnøtter": {
+"u": "img/valnotter-23937.jpg",
+"t": "Walnut"
+},
+"vandrerhjem": {
+"u": "img/vandrerhjem-d96b6.jpg",
+"t": "Hostel"
+},
+"vandring": {
+"u": "img/vandring-52de7.jpg",
+"t": "Hiking"
+},
 "vanilje": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Vanilla_planifolia_%286998639597%29.jpg/330px-Vanilla_planifolia_%286998639597%29.jpg",
+"u": "img/vanilje-213ce.jpg",
 "t": "Vanilla"
 },
+"vaniljekrem": {
+"u": "img/vaniljekrem-fe45a.jpg",
+"t": "Custard"
+},
+"vaniljesaus": {
+"u": "img/vaniljesaus-85bd3.jpg",
+"t": "Custard"
+},
+"vaniljesukker": {
+"u": "img/vaniljesukker-43d04.jpg",
+"t": "Vanilla"
+},
+"vann": {
+"u": "img/vann-08099.jpg",
+"t": "Drinking water"
+},
 "vannflaske": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Multi-use_water_bottle.JPG/330px-Multi-use_water_bottle.JPG",
+"u": "img/vannflaske-40256.jpg",
 "t": "Water bottle"
 },
 "vannkanne": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/MetalwateringcansDec08.jpg/330px-MetalwateringcansDec08.jpg",
+"u": "img/vannkanne-59657.jpg",
 "t": "Watering can"
 },
+"vannkoker": {
+"u": "img/vannkoker-e0581.jpg",
+"t": "Kettle"
+},
 "vannmelon": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/330px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+"u": "img/vannmelon-b819c.jpg",
 "t": "Watermelon"
 },
+"varehus": {
+"u": "img/varehus-84e91.jpg",
+"t": "Department store"
+},
+"varmepistol": {
+"u": "img/varmepistol-696eb.jpg",
+"t": "Heat gun"
+},
+"varmeskjold": {
+"u": "img/varmeskjold-804b7.jpg",
+"t": "Heat shield"
+},
+"vase": {
+"u": "img/vase-324ae.jpg",
+"t": "Vase"
+},
 "vask": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Luxury_sink.jpg/330px-Luxury_sink.jpg",
+"u": "img/vask-6347f.jpg",
 "t": "Sink"
 },
+"vaskeklut": {
+"u": "img/vaskeklut-5d576.jpg",
+"t": "Washcloth"
+},
+"vaskekurv": {
+"u": "img/vaskekurv-5398b.jpg",
+"t": "Laundry basket"
+},
 "vaskemaskin": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/LG_%EB%93%9C%EB%9F%BC%EC%84%B8%ED%83%81%EA%B8%B0%EC%99%80_%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0%2C_%EC%98%81%EA%B5%AD%EC%84%9C_%EB%AC%BC%EC%82%AC%EC%9A%A9_%ED%9A%A8%EC%9C%A8_%EC%B5%9C%EC%9A%B0%EC%88%98_%EC%A0%9C%ED%92%88_%EC%88%98%EC%83%81.jpg/330px-LG_%EB%93%9C%EB%9F%BC%EC%84%B8%ED%83%81%EA%B8%B0%EC%99%80_%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0%2C_%EC%98%81%EA%B5%AD%EC%84%9C_%EB%AC%BC%EC%82%AC%EC%9A%A9_%ED%9A%A8%EC%9C%A8_%EC%B5%9C%EC%9A%B0%EC%88%98_%EC%A0%9C%ED%92%88_%EC%88%98%EC%83%81.jpg",
+"u": "img/vaskemaskin-c41a6.jpg",
 "t": "Washing machine"
 },
+"vaskeri": {
+"u": "img/vaskeri-5fc9e.jpg",
+"t": "Self-service laundry"
+},
 "vater": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/DetalleNivelDeBurbuja.jpg/330px-DetalleNivelDeBurbuja.jpg",
+"u": "img/vater-9a04e.jpg",
 "t": "Spirit level"
 },
 "vegg": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Noel_2005_P%C3%A9kin_031_muraille_de_chine_Mutianyu.jpg/330px-Noel_2005_P%C3%A9kin_031_muraille_de_chine_Mutianyu.jpg",
+"u": "img/vegg-02cce.jpg",
 "t": "Wall"
 },
+"veggplugg": {
+"u": "img/veggplugg-78d38.jpg",
+"t": "Wall plug"
+},
+"vei": {
+"u": "img/vei-8527e.jpg",
+"t": "Road"
+},
+"veikryss": {
+"u": "img/veikryss-cc863.jpg",
+"t": "Intersection (road)"
+},
+"vekkerklokke": {
+"u": "img/vekkerklokke-f4551.jpg",
+"t": "Alarm clock"
+},
+"vekt": {
+"u": "img/vekt-cb963.jpg",
+"t": "Weighing scale"
+},
+"veps": {
+"u": "img/veps-c9cea.jpg",
+"t": "Wasp"
+},
+"verdensrommet": {
+"u": "img/verdensrommet-d759b.jpg",
+"t": "Outer space"
+},
 "verktøy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/MaryRose-carpentry_tools1.jpg/330px-MaryRose-carpentry_tools1.jpg",
+"u": "img/verktoy-8d8c9.jpg",
 "t": "Tool"
 },
 "verktøykasse": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/%22site_toolbox_Armorgard_TuffBank_London_construction_site_20_November_2019.jpg%22.jpg/330px-%22site_toolbox_Armorgard_TuffBank_London_construction_site_20_November_2019.jpg%22.jpg",
+"u": "img/verktoykasse-ad190.jpg",
 "t": "Toolbox"
 },
+"vernebriller": {
+"u": "img/vernebriller-8c981.jpg",
+"t": "Glasses"
+},
 "veske": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Mi%27kmaq_porcupine_quill_purse_%2840412695490%29.jpg/330px-Mi%27kmaq_porcupine_quill_purse_%2840412695490%29.jpg",
+"u": "img/veske-5b011.jpg",
 "t": "Handbag"
 },
+"vifte": {
+"u": "img/vifte-9912b.jpg",
+"t": "Hand fan"
+},
+"villsvin": {
+"u": "img/villsvin-bebc5.jpg",
+"t": "Wild boar"
+},
+"vindusvisker": {
+"u": "img/vindusvisker-db0a6.jpg",
+"t": "Windscreen wiper"
+},
+"vinkelhake": {
+"u": "img/vinkelhake-2a928.jpg",
+"t": "Try square"
+},
+"vinkelsliper": {
+"u": "img/vinkelsliper-f6e84.jpg",
+"t": "Angle grinder"
+},
 "vinter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Winter_forest_silver.jpg/330px-Winter_forest_silver.jpg",
+"u": "img/vinter-8f690.jpg",
 "t": "Winter"
 },
+"viskelær": {
+"u": "img/viskelaer-e0701.jpg",
+"t": "Eraser"
+},
 "vispe": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/8/85/Schneebesen1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"u": "img/vispe-fa8de.jpg",
 "t": "Whisk"
+},
+"vogn": {
+"u": "img/vogn-25bd3.jpg",
+"t": "Cart"
 },
 "votter": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Southern_Sami_Mittens_Norway.JPG/330px-Southern_Sami_Mittens_Norway.JPG",
+"u": "img/votter-383ad.jpg",
 "t": "Mitten"
 },
-"yoghurt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Joghurt.jpg/330px-Joghurt.jpg",
-"t": "Yogurt"
-},
-"øks": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Felling_axe.jpg/330px-Felling_axe.jpg",
-"t": "Axe"
-},
-"øre": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Human_right_ear_%28cropped%29.jpg/330px-Human_right_ear_%28cropped%29.jpg",
-"t": "Ear"
-},
-"ørn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Eagles_together.jpg/330px-Eagles_together.jpg",
-"t": "Eagle"
-},
-"øy": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Oahu.jpg/330px-Oahu.jpg",
-"t": "Island"
-},
-"øye": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Human_eye_with_blood_vessels.jpg/330px-Human_eye_with_blood_vessels.jpg",
-"t": "Human eye"
-},
-"øyebryn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Jeremy_Cadot%27s_eyebrow.jpg/330px-Jeremy_Cadot%27s_eyebrow.jpg",
-"t": "Eyebrow"
-},
-"himmel": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/GoldenMedows.jpg/330px-GoldenMedows.jpg",
-"t": "Cumulus cloud"
-},
-"julebukk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Yule_Goat_on_the_christmas_tree_2.JPG/330px-Yule_Goat_on_the_christmas_tree_2.JPG",
-"t": "Yule goat"
-},
-"vann": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg/330px-Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg",
-"t": "Drinking water"
-},
-"fisk": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Atlantic_Cod%2C_Atlantischer_Kabeljau_%28Gadus_morhua%29.jpg/330px-Atlantic_Cod%2C_Atlantischer_Kabeljau_%28Gadus_morhua%29.jpg",
-"t": "Atlantic cod"
-},
-"ovn": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Tabletop_convection_oven.jpg/330px-Tabletop_convection_oven.jpg",
-"t": "Convection oven"
-},
-"bake": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Freshly_baked_bread_loaves.jpg/330px-Freshly_baked_bread_loaves.jpg",
-"t": "Baking"
-},
-"røre": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Schneebesen1.JPG/330px-Schneebesen1.JPG",
-"t": "Whisk"
-},
-"eplekake": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Apple_juicy_cake_%282%29.jpg/330px-Apple_juicy_cake_%282%29.jpg",
-"t": "Apple cake"
-},
-"sjåfør": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/TAXI.jpg/330px-TAXI.jpg",
-"t": "Taxi"
-},
-"skog": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Jack_London_Lake_by_bartosh.jpg/330px-Jack_London_Lake_by_bartosh.jpg",
-"t": "Taiga"
-},
-"apotek": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Pharmacie%2C_Paris_2010.jpg/330px-Pharmacie%2C_Paris_2010.jpg",
-"t": "Pharmacy (shop)"
-},
-"julemiddag": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Christmas_Dinner_Setting.jpg/330px-Christmas_Dinner_Setting.jpg",
-"t": "Christmas dinner"
-},
-"server": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Datove_centrum_TCP.jpg/330px-Datove_centrum_TCP.jpg",
-"t": "Server room"
-},
-"strøm": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Anchor_tower_of_overhead_power_line.jpg/330px-Anchor_tower_of_overhead_power_line.jpg",
-"t": "Transmission tower"
-},
-"radio": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Icom_IC-R7000_radio_receiver.jpg/330px-Icom_IC-R7000_radio_receiver.jpg",
-"t": "Radio receiver"
+"vulkan": {
+"u": "img/vulkan-8473f.jpg",
+"t": "Volcano"
 },
 "vår": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Arboretum_Robert_Lenoir_-_Jardin_des_m%C3%A9llif%C3%A8res.jpg/330px-Arboretum_Robert_Lenoir_-_Jardin_des_m%C3%A9llif%C3%A8res.jpg",
+"u": "img/var-9ced4.jpg",
 "t": "Spring (season)"
 },
-"sommer": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Field_Hamois_Belgium_Luc_Viatour.jpg/330px-Field_Hamois_Belgium_Luc_Viatour.jpg",
-"t": "Summer"
+"webkamera": {
+"u": "img/webkamera-81306.jpg",
+"t": "Webcam"
 },
-"høst": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/D%C3%BClmen%2C_Wildpark_--_2014_--_3808_color_balanced.jpg/330px-D%C3%BClmen%2C_Wildpark_--_2014_--_3808_color_balanced.jpg",
-"t": "Autumn"
+"wienerbrød": {
+"u": "img/wienerbrod-ba69f.jpg",
+"t": "Danish pastry"
 },
-"lue": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Entrelac-hat.jpg/330px-Entrelac-hat.jpg",
-"t": "Knit cap"
+"yoghurt": {
+"u": "img/yoghurt-19bef.jpg",
+"t": "Yogurt"
 },
-"hatt": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/A_fedora_hat%2C_made_by_Borsalino.jpg/330px-A_fedora_hat%2C_made_by_Borsalino.jpg",
-"t": "Fedora"
+"åker": {
+"u": "img/aker-7b069.jpg",
+"t": "Field (agriculture)"
 },
-"sverd": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Viking_swords_closeup.jpg/330px-Viking_swords_closeup.jpg",
-"t": "Viking sword"
+"åre": {
+"u": "img/are-3d3c7.jpg",
+"t": "Oar"
 },
-"friluftsliv": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/At_the_top_of_Kinder_Downfall_-_geograph.org.uk_-_2943490.jpg/330px-At_the_top_of_Kinder_Downfall_-_geograph.org.uk_-_2943490.jpg",
-"t": "Freedom to roam"
+"øgle": {
+"u": "img/ogle-1fb9c.jpg",
+"t": "Lizard"
 },
-"skiløype": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Trip_to_Skorafjell_1.jpg/330px-Trip_to_Skorafjell_1.jpg",
-"t": "Cross-country skiing"
+"øks": {
+"u": "img/oks-64276.jpg",
+"t": "Axe"
 },
-"badeplass": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Lake_Idro_Italy_2005-08-16.jpg/330px-Lake_Idro_Italy_2005-08-16.jpg",
-"t": "Lake"
+"ørn": {
+"u": "img/orn-98406.jpg",
+"t": "Eagle"
 },
-"julebord": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Ny_nordisk_mat_%2812%29.jpg/330px-Ny_nordisk_mat_%2812%29.jpg",
-"t": "Smorgasbord"
+"ørret": {
+"u": "img/orret-61ba8.jpg",
+"t": "Trout"
 },
-"barnerom": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Baby_nursery_room.jpg/330px-Baby_nursery_room.jpg",
-"t": "Nursery (room)"
+"øy": {
+"u": "img/oy-b42ec.jpg",
+"t": "Island"
 },
-"gang": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Luhrs_Tower_Hallway.jpg/330px-Luhrs_Tower_Hallway.jpg",
-"t": "Hallway"
-},
-"spill": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Nintendo-Switch-Pro-Controller-FL.jpg/330px-Nintendo-Switch-Pro-Controller-FL.jpg",
-"t": "Gamepad"
-},
-"sykle": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Left_side_of_Flying_Pigeon.jpg/330px-Left_side_of_Flying_Pigeon.jpg",
-"t": "Bicycle"
+"hund": {
+"u": "img/hund-golden.jpg",
+"t": "Golden Retriever"
 }
 };
