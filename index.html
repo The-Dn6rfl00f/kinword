@@ -559,6 +559,8 @@
   .ds { flex: 1; text-align: center; padding: 8px; border-radius: 16px; background: var(--glass-2); border: 2px solid transparent; } .ds b { display: block; font-size: 14px; } .ds span { font-size: 26px; font-weight: 900; }
   .ds.turn { border-color: var(--red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 18%, transparent); }
   .duel-who { text-align: center; font-weight: 800; color: var(--dim); margin: 0 0 8px; }
+  .mx { display: block; font-size: 13px; font-weight: 700; color: #1f6b3a; margin-top: 2px; } .mx b { font-weight: 900; }
+  #cardMx { text-align: center; font-size: 15px; margin: 2px 0 4px; } [data-theme="dark"] .mx { color: #7fd49b; }
 </style>
 
 
@@ -765,7 +767,7 @@
       <div class="e" id="cardEmoji"></div>
       <a class="credit hidden" id="cardCredit" target="_blank" rel="noopener"></a>
       <div class="no" id="cardNo"></div>
-      <div class="sayit" id="cardSay"></div>
+      <div class="sayit" id="cardSay"></div><div class="mx hidden" id="cardMx"></div>
       <div class="heat" id="cardHeat"></div>
       <button class="speak" onclick="speak(current.no)" aria-label="Hear it again"><svg class="ic"><use href="#i-sound"/></svg></button>
       <div id="cardBack" class="hidden">
@@ -981,6 +983,8 @@ function refreshVoices() {
   voiceNote(voices.length ? "" : "No " + LM.en + " voice on this phone yet. Open the <b>⚙️ Settings</b> (top right of Home) for the 2-minute fix.");
 }
 function voiceNote(html) { $("voiceNote").innerHTML = html; $("voiceNote").classList.toggle("hidden", !html); }
+// Mexico's everyday word, shown under Spain's (Spanish pack only)
+function mxLine(w) { return w && w.mx ? `<span class="mx" title="In Mexico">🇲🇽 <b>${w.mx[0]}</b> · ${w.mx[1]}</span>` : ""; }
 function speak(text, rate) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
@@ -1242,7 +1246,7 @@ function openSet(id) {
   const gs = groups(id, ws);
   $("subChips").innerHTML = gs.length > 1 ? `<button class="subchip fold" onclick="foldAll('wordList', this)">Fold all</button>` + gs.map(([s, list]) => `<button class="subchip" onclick="jumpSub('sub-${s.id}')">${s.no} <span>${list.length}</span></button>`).join("") : "";
   $("wordList").innerHTML = gs.map(([s, list]) => (gs.length > 1 ? subHead("li", s, list, `${s.en} · ${list.filter(isKnown).length}/${list.length}`) : "") + list.map(w => `<li data-g="${s.id}" onclick="speak(WORDS[${WORDS.indexOf(w)}].no)">
-      <span class="e">${pic(w)}</span><span class="t"><b>${w.no} <span class="heat">${heat(w)}</span></b><span class="sayit">${sayOf(w)}</span><small>${w.en}${w.note ? " · " + w.note : ""}</small></span>
+      <span class="e">${pic(w)}</span><span class="t"><b>${w.no} <span class="heat">${heat(w)}</span></b><span class="sayit">${sayOf(w)}</span>${mxLine(w)}<small>${w.en}${w.note ? " · " + w.note : ""}</small></span>
       <i class="dot ${status(w)}"></i></li>`).join("")).join("");
   show("setView");
 }
@@ -1280,6 +1284,7 @@ function showCard() {
   const d = pref("dir"); enFirst = d === "en" || (d === "mix" && Math.random() < .5);
   $("cardNo").textContent = enFirst ? current.en : current.no;
   $("cardSay").textContent = enFirst ? "" : sayOf(current);
+  $("cardMx").innerHTML = mxLine(current); $("cardMx").classList.toggle("hidden", enFirst || !current.mx);
   $("cardHeat").textContent = current.level ? heat(current) + " " + ["", "mild", "medium", "very strong"][current.level] : "";
   $("cardEn").textContent = enFirst ? current.no + (sayOf(current) ? "  ·  " + sayOf(current) : "") : current.en;
   $("cardHook").textContent = current.hook;
