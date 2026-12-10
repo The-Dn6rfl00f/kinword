@@ -75,11 +75,16 @@
     $("pFeed").className = "pfeed"; $("pFeed").innerHTML = "";
     if (pass) confetti();
   }
-  const opts = (w, n, from, key = "en") => {
-    const sameSub = from.filter(x => x.id !== w.id && x[key] !== w[key] && x.sub === w.sub);
-    const rest = from.filter(x => x.id !== w.id && x[key] !== w[key]);
-    const src = lvl().id === "ygg" && sameSub.length >= n - 1 ? sameSub : rest;
-    const picked = []; shuffle(src).forEach(x => { if (picked.length < n - 1 && !picked.some(y => y[key] === x[key])) picked.push(x); });
+  // Wrong answers that are easy to mix up: same group first, then same set, similar spelling and length.
+  const opts = (w, n, from, key = "en", easy = false) => {
+    const pool = easy ? from : WORDS.filter(x => !x.noChild || w.noChild || cat(x.cat) === cat(w.cat));
+    const a = w[key].toLowerCase(), score = x => {
+      const b = x[key].toLowerCase(); let s = Math.random() * 1.5;
+      if (x.sub && x.sub === w.sub) s += 6; if (x.cat === w.cat) s += 3;
+      if (b[0] === a[0]) s += 2; if (Math.abs(b.length - a.length) <= 2) s += 1; if (b.slice(-2) === a.slice(-2)) s += 1;
+      if (isPhrase(x) !== isPhrase(w)) s -= 4; return s; };
+    const cands = pool.filter(x => x.id !== w.id && x[key].toLowerCase() !== a).map(x => [score(x), x]).sort((p, q) => q[0] - p[0]);
+    const picked = []; for (const [, x] of cands) { if (picked.length >= n - 1) break; if (!picked.some(y => y[key].toLowerCase() === x[key].toLowerCase())) picked.push(x); }
     return shuffle([w].concat(picked));
   };
 
@@ -175,7 +180,7 @@
   }
   function renderQ(w, t, src) {
     if (t === "pic2no" && !hasPicture(w)) t = "no2en";
-    const key = t.endsWith("2en") ? "en" : "no", choices = opts(w, lvl().choices, src, key);
+    const key = t.endsWith("2en") ? "en" : "no", choices = opts(w, lvl().choices, src, key, lvl().id === "fro");
     const prompt = { pic2no: `<div class="qpic">${pic(w)}</div><p class="qq">What is this in Norwegian?</p>`,
       no2en: `<p class="qq">What does this mean?</p><div class="qword">${w.no}</div><div class="sayit">${sayOf(w)}</div>`,
       en2no: `<p class="qq">How do you say this in Norwegian?</p><div class="qword en">${w.en}</div>`,

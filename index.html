@@ -419,6 +419,37 @@
   .lang select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; font-size: 16px; }
   .lang:focus-within .lang-face { outline: 3px solid color-mix(in srgb, var(--teal) 60%, transparent); outline-offset: 2px; }
   .top > div:not(.logo) { min-width: 0; } .top h1 { overflow-wrap: anywhere; }
+  /* ---- alphabet ---- */
+  .mode.abc .e { background: linear-gradient(160deg, #e8364d, var(--red)) !important; color: #fff; font-family: var(--display); font-weight: 900; font-size: 20px; }
+  .mode.abc.kid .e { font-size: 15px; letter-spacing: .02em; }
+  .alpha-intro { color: var(--dim); font-weight: 600; line-height: 1.45; margin: 0 2px 14px; }
+  .alpha-grid { display: grid; gap: 10px; }
+  .arow { display: grid; grid-template-columns: 62px 1fr 64px; gap: 12px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 20px;
+    background: var(--glass) !important; border: 1px solid var(--glass-line) !important; box-shadow: var(--glass-sh), var(--hi) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .arow .al { font-family: var(--display); font-size: 34px; line-height: 1; color: var(--red); text-align: center; }
+  .arow .al small { font-size: 22px; color: var(--ink); margin-left: 2px; }
+  .arow .ai { display: grid; gap: 3px; min-width: 0; } .arow .an { font-size: 14px; color: var(--teal); font-weight: 700; } .arow .an b { font-weight: 900; }
+  .arow .as { font-size: 13.5px; color: var(--ink); line-height: 1.3; } .aw { font-size: 13px; color: var(--dim); font-weight: 700; } .aw i { font-weight: 600; }
+  .arow .ap, .atile .ap { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: var(--s2); }
+  .arow .ap .ph, .atile .ap .ph, .pop-pic .ph { width: 100%; height: 100%; object-fit: cover; } .arow .ap svg, .atile .ap svg { width: 100%; height: 100%; }
+  .arow.rare { opacity: .8; } .arow.nord .al { color: var(--teal); }
+  [data-theme="dark"] .arow .an { color: #6fd0db; } [data-theme="dark"] .arow.nord .al { color: #6fd0db; }
+  .alpha-grid.kid { grid-template-columns: repeat(3, 1fr); }
+  .atile { aspect-ratio: .82; border-radius: 22px; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; padding: 10px 8px 8px; gap: 4px;
+    background: linear-gradient(170deg, hsl(var(--h) 75% 94%), hsl(var(--h) 70% 86%)) !important; border: 1px solid rgba(255,255,255,.7) !important; box-shadow: 0 6px 16px rgba(31,45,61,.12), var(--hi) !important; }
+  .atile b { font-family: var(--display); font-size: 32px; line-height: 1; color: hsl(var(--h) 60% 30%); }
+  .atile .ap { width: 76%; height: auto; aspect-ratio: 1; }
+  .atile.nord { outline: 3px solid color-mix(in srgb, var(--red) 55%, transparent); outline-offset: -3px; }
+  [data-theme="dark"] .atile { background: linear-gradient(170deg, hsl(var(--h) 35% 26%), hsl(var(--h) 35% 18%)) !important; border-color: rgba(255,255,255,.1) !important; }
+  [data-theme="dark"] .atile b { color: hsl(var(--h) 80% 82%); }
+  .combos { display: grid; gap: 8px; } .combo { text-align: left; display: grid; gap: 2px; padding: 12px 14px; border-radius: 18px; background: var(--glass-2) !important; border: 1px solid var(--glass-line) !important; box-shadow: var(--glass-sh), var(--hi) !important; }
+  .combo > b { font-family: var(--display); font-size: 22px; color: var(--red); } .combo span { font-size: 14px; }
+  .alpha-pop { position: fixed; inset: 0; z-index: 90; background: rgba(10,16,30,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; }
+  .alpha-pop.hidden { display: none; }
+  .alpha-pop-card { width: min(340px, 100%); text-align: center; padding: 20px; border-radius: 28px; background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); animation: pop .25s ease; }
+  .big-l { font-family: var(--display); font-size: 96px; line-height: 1; color: var(--red); } .pop-pic { width: 70%; aspect-ratio: 1; margin: 10px auto; border-radius: 22px; overflow: hidden; display: grid; place-items: center; background: var(--s2); } .pop-pic svg { width: 100%; height: 100%; }
+  .pop-w { font-family: var(--display); font-size: 34px; font-weight: 800; } .pop-en { color: var(--dim); font-weight: 700; margin-bottom: 14px; }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } }
 </style>
 
 
@@ -559,6 +590,7 @@
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1>Adult mode</h1><p>Mix everything, or pick one set</p></div></div>
     <button class="btn pink" onclick="startAdult(null)">Start a mixed session<small>5 cards from every set (not bad words) · due words first</small></button>
+    <button class="mode abc" onclick="openAlpha(false)"><span class="e">Aa</span><span><h2>Alfabetet <small>· The alphabet</small></h2><p>All 29 letters, how to say them, and the letter teams like kj and skj.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="label">Pick a set</div>
     <div id="setList"></div>
     <div class="legend"><span><i class="dot new"></i>new</span><span><i class="dot learn"></i>learning</span><span><i class="dot known"></i>known</span></div>
@@ -622,6 +654,14 @@
     <div class="card parea" id="pArea"></div>
     <div class="pfeed" id="pFeed"></div>
   </section>
+  <section id="alpha" class="hidden">
+    <div class="top"><button class="back" id="alphaBack" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <div><h1 id="alphaTitle">Alfabetet</h1><p id="alphaSub"></p></div></div>
+    <p class="alpha-intro" id="alphaIntro"></p>
+    <div class="alpha-grid" id="alphaGrid"></div>
+    <div id="alphaCombos"></div>
+  </section>
+  <div class="alpha-pop hidden" id="alphaPop" onclick="this.classList.add('hidden')"><div class="alpha-pop-card" onclick="event.stopPropagation()"><div id="alphaPopBody"></div><button class="btn green" onclick="$('alphaPop').classList.add('hidden')">Done</button></div></div>
   <section id="adultDone" class="hidden">
     <div class="done">
       <svg class="orn done-orn" aria-hidden="true"><use href="#orn"/></svg>
@@ -637,6 +677,7 @@
   <section id="childCats" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1>Child mode</h1><p>Pick a picture group</p></div></div>
+    <button class="mode abc kid" onclick="openAlpha(true)"><span class="e">ABC</span><span><h2>ABC</h2><p>Tap a letter, hear it, see a picture.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="grid" id="catGrid"></div>
   </section>
 
@@ -693,6 +734,7 @@
 <script src="photos.js"></script>
 <script src="say.js"></script>
 <script src="toons.js"></script>
+<script src="alphabet.js"></script>
 <script src="practice.js" defer></script>
 <script>
 // ---------- SAVED PROGRESS (on this phone only) ----------
@@ -786,6 +828,41 @@ function speak(text, rate) {
 }
 function saveVoice() { store.voice = $("voiceSel").value; save(); }
 
+
+// ---------- ALFABETET (adult list + child tiles) ----------
+function alphaEx(L) {
+  const kid = alphaKid;
+  for (const no of L[3]) { const w = WORDS.find(x => x.no.toLowerCase() === no.toLowerCase()); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
+  const first = L[0].toLowerCase();
+  return WORDS.find(w => w.no.toLowerCase().startsWith(first) && !w.no.includes(" ") && hasPicture(w) && (!kid || forChild(w))) || null;
+}
+let alphaKid = false;
+function openAlpha(kid) {
+  alphaKid = kid; const A = ALPHABET.no;
+  $("alphaBack").onclick = () => kid ? show("childCats") : openAdultHub();
+  $("alphaTitle").textContent = kid ? "ABC" : A.title;
+  $("alphaSub").textContent = kid ? "Tap a letter" : `${A.en} · ${A.count} letters`;
+  $("alphaIntro").textContent = kid ? "" : A.intro;
+  $("alphaGrid").className = "alpha-grid" + (kid ? " kid" : "");
+  $("alphaGrid").innerHTML = A.letters.map((L, i) => {
+    const w = alphaEx(L), rare = L[4] ? " rare" : "", nord = i >= 26 ? " nord" : "";
+    if (kid) return `<button class="atile${nord}" style="--h:${(i * 37) % 360}" onclick="alphaTap(${i})"><b>${L[0]}${L[0].toLowerCase()}</b>${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
+    return `<button class="arow${rare}${nord}" onclick="alphaTap(${i})"><b class="al">${L[0]}<small>${L[0].toLowerCase()}</small></b>
+      <span class="ai"><span class="an">say: <b>${L[1]}</b></span><span class="as">${L[2]}</span>${w ? `<span class="aw">${w.no} · <i>${w.en.split(" / ")[0]}</i></span>` : ""}</span>
+      ${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
+  }).join("");
+  $("alphaCombos").innerHTML = kid ? "" : `<div class="label">Letter teams · sounds that surprise</div><div class="combos">${A.combos.map(c =>
+    `<button class="combo" onclick="speak('${c[2]}')"><b>${c[0]}</b><span>sounds like <b>${c[1]}</b></span><span class="aw">${c[2]} · <i>${c[3]}</i> 🔊</span></button>`).join("")}</div>`;
+  show("alpha");
+}
+function alphaTap(i) {
+  const L = ALPHABET.no.letters[i], w = alphaEx(L);
+  speak(L[0].toLowerCase() === "w" ? "dobbelt-ve" : L[0], alphaKid ? .8 : undefined);
+  if (w) setTimeout(() => speak(w.no, alphaKid ? .75 : undefined), 1100);
+  if (!alphaKid) return;
+  $("alphaPopBody").innerHTML = `<div class="big-l">${L[0]}${L[0].toLowerCase()}</div>${w ? `<div class="pop-pic">${pic(w)}</div><div class="pop-w">${w.no}</div><div class="pop-en">${w.en.split(" / ")[0]}</div>` : ""}`;
+  $("alphaPop").classList.remove("hidden");
+}
 // ---------- LANGUAGE PICKER (on every page; more languages coming) ----------
 const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian", 1], ["es", "🇪🇸", "Español", "Spanish"], ["fr", "🇫🇷", "Français", "French"], ["de", "🇩🇪", "Deutsch", "German"],
   ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇵🇹", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
