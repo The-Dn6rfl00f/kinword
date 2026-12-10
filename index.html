@@ -589,8 +589,8 @@
   .wotd-t i { font-style: normal; color: var(--teal); font-weight: 700; font-size: 13px; } .wotd-t em { font-style: normal; color: var(--dim); font-weight: 700; }
   .hub-t .bar { display: block; height: 6px; border-radius: 99px; background: var(--s2); margin: 6px 0 2px; overflow: hidden; } .hub-t .bar span { display: block; height: 100%; background: var(--c); border-radius: 99px; }
   .hub-how { margin: 0; padding: 0 0 0 4px; list-style: none; counter-reset: h; display: grid; gap: 8px; }
-  .hub-how li { counter-increment: h; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.45; color: var(--dim); }
-  .hub-how li::before { content: counter(h); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--red); }
+  .hub-how li { counter-increment: h; display: block; position: relative; padding: 3px 0 0 40px; min-height: 30px; font-size: 14.5px; line-height: 1.45; color: var(--dim); }
+  .hub-how li::before { content: counter(h); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--red); }
   .hub-how b { color: var(--ink); }
   [data-theme="dark"] .wotd-t i { color: #6fd0db; }
   .ranks { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; } .ranks td { padding: 7px 6px; border-bottom: 1px solid var(--glass-line); }
