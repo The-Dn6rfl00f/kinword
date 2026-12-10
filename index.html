@@ -806,6 +806,13 @@
     .wrap { max-width: 760px; }
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+
+  .kw-tip { margin: 14px 0; padding: 16px; border-radius: 22px; background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow, none); }
+  .kw-tip b { font-size: 16px; } .kw-tip p { margin: 6px 0 12px; color: var(--dim); font-size: 14px; line-height: 1.4; }
+  .tip-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tip-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 16px; font-weight: 800; text-decoration: none; color: #fff; }
+  .tip-btn svg { width: 22px; height: 22px; } .tip-btn.pp { background: #003087; } .tip-btn.vm { background: #008cff; }
+  .kw-tip small { display: block; margin-top: 10px; color: var(--dim); font-size: 12px; }
 </style>
 
 
@@ -1196,6 +1203,11 @@
       <button class="btn ghost" onclick="resetProgress()">Reset my progress</button>
     </details>
       <div class="install-note" id="installNote"></div>
+    <div class="kw-tip"><b>☕ Support Kinword</b><p>Kinword has no ads and no subscription. If it helps your family, a small tip keeps new languages coming.</p>
+      <div class="tip-row">
+        <a class="tip-btn pp" href="https://paypal.me/323bear323" target="_blank" rel="noopener noreferrer" aria-label="Tip with PayPal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.1 21H4.3a.5.5 0 0 1-.5-.6L6.6 3.4A.9.9 0 0 1 7.5 2.7h6.2c3.4 0 5.4 1.7 4.9 4.8-.6 3.7-3 5.4-6.6 5.4h-2a.9.9 0 0 0-.9.8L7.1 21z"/><path fill="currentColor" opacity=".55" d="M19.5 8.3c-.7 3.9-3.3 5.8-7.1 5.8h-1.6l-1 6.3a.5.5 0 0 0 .5.6h2.5a.8.8 0 0 0 .8-.7l.6-3.6a.8.8 0 0 1 .8-.7h.6c3.1 0 5.3-1.3 5.9-4.8.3-1.3.1-2.3-.5-3z"/></svg><span>PayPal</span></a>
+        <a class="tip-btn vm" href="https://venmo.com/u/Twilight_Cakes" target="_blank" rel="noopener noreferrer" aria-label="Tip with Venmo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 3c.7 1.1 1 2.3 1 3.8 0 4.7-4 10.8-7.3 15.2H5.9L3 4.4l6.6-.6 1.6 12.8c1.5-2.4 3.3-6.2 3.3-8.8 0-1.4-.2-2.4-.6-3.2L19.6 3z"/></svg><span>Venmo</span></a>
+      </div><small>Opens PayPal or Venmo. Tips are optional and unlock nothing.</small></div>
     <div class="kw-about"><div class="kw-brand"><img src="icons/icon-192.png" data-kw alt=""><span><b>Kinword</b><small>Words for the whole family</small></span></div><p>One purchase, every language, forever. No account, no ads, no tracking. Made by a parent, for learning together.</p><p class="kw-story"><b>About our logo.</b> It's a <i>stabbur</i>, the little storehouse Norwegian farms raised on stone legs to keep their most precious things safe. Ours keeps words, so its door is a speech bubble, and the north star is for finding your way home. Look closely at the timber frame: the posts and crossed braces form the rune <b>ᛗ</b> (Mannaz), meaning "person" and "family". ᛗ is also the rune for M, for the boy this app was made for. The scene changes with the seasons, like a real farm.</p></div>
     <div class="dedic" role="note" aria-label="Dedicated to my son, Magnus. 12/2026" title="Dedicated to my son, Magnus · 12/2026">ᛞᛖᛞᛁᚲᚨᛏᛖᛞ ᛏᛟ ᛗᛃ ᛊᛟᚾ · ᛗᚨᚷᚾᚢᛊ<span>12 / 2026</span></div>
   </section>
