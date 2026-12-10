@@ -15,6 +15,12 @@ src = R("photos.js"); m = re.search(r"const PHOTOS = (\{.*?\n\});", src, re.S); 
 for k, v in P.items():
     if not os.path.exists(os.path.join(APP, v["u"])): E(f"photo file missing for '{k}': {v['u']}")
     if not v.get("l"): W(f"photo '{k}' has no license recorded")
+# 2b. pics_fix.js (picture audit): new photos exist, are licensed for sale + cropping, credited
+fx = R("pics_fix.js"); FX = json.loads(fx[fx.index("window.PIC_FIX = ") + 17:fx.rindex(";")])
+for k, v in FX.get("add", {}).items():
+    if not os.path.exists(os.path.join(APP, v["u"])): E(f"audit photo file missing for '{k}': {v['u']}")
+    if not re.match(r"^(cc0|public domain|pd|cc by(-sa)? ?[0-9.]*)$", v.get("l", ""), re.I): E(f"audit photo '{k}' has a license not allowed for sale/cropping: {v.get('l')}")
+    if not v.get("f"): E(f"audit photo '{k}' has no source file for its credit")
 # 3. language packs
 LANGS = [l[:-3] for l in os.listdir(os.path.join(APP, "lang")) if l.endswith(".js")]
 nordic = re.compile(r"[æøå]", re.I)
