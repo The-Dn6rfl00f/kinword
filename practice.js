@@ -69,7 +69,7 @@
   function finish() {
     const pct = Math.round(100 * S.right / S.rounds.length), pass = pct >= 80;
     $("pDots").innerHTML = S.rounds.map(() => `<i class="on"></i>`).join(""); $("pSub").textContent = "Done";
-    $("pArea").innerHTML = `<div class="done"><div class="e">${pass ? "🏅" : "🌱"}</div><h2>${S.right} / ${S.rounds.length}</h2>
+    $("pArea").innerHTML = `<div class="done"><div class="mascot-spot">${window.mascot ? mascot(pass ? "cheer" : "think", 110) : ""}</div><h2>${S.right} / ${S.rounds.length}</h2>
       <p>${pct}% · ${pass ? LM.passed + "! (Passed)" : LM.goodjob[0] + "! (" + LM.goodjob[1] + ".) Keep practicing."}</p>
       ${S.missed.length ? `<p class="miss-h">Practice these again (added to your flashcards):</p><div class="miss">${S.missed.map(w => `<button class="pchip" onclick="speak('${esc(w.no).replace(/'/g, "\\'")}')"><b>${w.no}</b> · ${w.en}</button>`).join("")}</div>` : ""}
       <div class="row"><button class="btn ghost" onclick="openPractice()">Back to ${LM.practice}</button><button class="btn pink" onclick="startAct('${S.act}')">Again</button></div></div>`;

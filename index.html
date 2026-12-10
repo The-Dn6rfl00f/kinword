@@ -898,6 +898,17 @@
   .mode p { font-size: 14.5px; line-height: 1.35; }
   .top { gap: 12px; }
   .back.float, #fab { border-radius: 99px; }
+
+  /* v77 Magnus the ram mascot */
+  #hub .hub-words { position: relative; padding-right: 96px; }
+  .hub-mag { position: absolute; right: 8px; top: -34px; width: 84px; height: 84px; cursor: pointer; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+  .magnus .m-body { transform-origin: 64px 118px; animation: mbob 3.2s ease-in-out infinite; }
+  .m-cheer .m-body { animation: mhop .9s ease-in-out infinite; }
+  @keyframes mbob { 50% { transform: translateY(-2px) rotate(-1.5deg); } }
+  @keyframes mhop { 50% { transform: translateY(-7px); } }
+  @media (prefers-reduced-motion: reduce) { .magnus .m-body { animation: none; } }
+  .calm .magnus .m-body { animation: none; }
+  .mascot-spot { display: flex; justify-content: center; margin: 4px 0 2px; }
 </style>
 
 
@@ -1217,7 +1228,7 @@
           <g transform="translate(40 62)"><rect width="76" height="22" rx="11" fill="#ffb3c1"/><text x="38" y="15.5" text-anchor="middle" font-size="11.5">こんにちは</text></g>
         </g>
       </svg>
-      <div class="hub-words"><h1>Words for the whole family</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p></div>
+      <div class="hub-words"><div class="hub-mag" id="hubMag" onclick="this.innerHTML=mascot('cheer',84)"></div><h1>Words for the whole family</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p></div>
     </div>
     <div id="hubContinue"></div>
     <div id="hubGoal"></div>
@@ -1248,7 +1259,7 @@
   <section id="adultDone" class="hidden">
     <div class="done">
       <svg class="orn done-orn" aria-hidden="true"><use href="#orn"/></svg>
-      <div class="e"><svg class="ic"><use href="#i-check"/></svg></div>
+      <div class="mascot-spot" id="doneMascot"></div>
       <h2>Done. <span class="L-goodjob">Bra jobba</span>!</h2>
       <p id="doneMsg"></p>
       <p style="font-size:13px">"<span class="L-goodjob">Bra jobba</span>" = <span class="L-goodjobEn">good job</span>.</p>
@@ -1331,6 +1342,7 @@
 <script src="photos.js"></script>
 <script src="say.js"></script>
 <script src="toons.js"></script>
+<script src="mascot.js"></script>
 <script src="alphabet.js"></script>
 <script src="practice.js" defer></script>
 <script src="game.js" defer></script>
@@ -1520,6 +1532,7 @@ function openHub() {
       <span class="bar"><span style="width:${p2}%"></span></span><small>${s.known} known${s.total ? " of " + s.total : ""}${s.xp ? " · " + s.xp + " pts" : ""}</small></span>
       <span class="hub-go">${id === LANG ? "Continue" : s.started ? "Open" : "Start"} ›</span></button>`; }).join("");
   $("hubSoon").innerHTML = LANGS.filter(l => !isLive(l[0])).map(([id, f, n, en]) => `<span class="hub-chip">${f} ${n}<small>${en}</small></span>`).join("");
+  const hm = $("hubMag"); if (hm && window.mascot) hm.innerHTML = mascot("hi", 84);
   show("hub");
 }
 
@@ -1874,5 +1887,6 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
   apply(); new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script>(() => { const fill = () => { const d = document.getElementById("doneMascot"); if (d && window.mascot && !d.innerHTML) d.innerHTML = mascot("cheer", 120); }; fill(); new MutationObserver(fill).observe(document.getElementById("adultDone"), { attributes: true }); })();</script>
 </body>
 </html>
