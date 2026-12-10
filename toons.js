@@ -16,7 +16,13 @@ const P = {
   boy2: { kid: 1, hair: "short", hc: RH, sw: NAVY }, girl2: { kid: 1, hair: "pig", hc: RH, sw: MUS },
   baby: { baby: 1 }, viking: { hair: "long", hc: RH, sw: BR, beard: 1, hat: "viking" },
 };
-const band = sw => { const d = sw === RED ? NAVY : RED; let s = `<path d="M20 80H80L82 87H18Z" fill="${WH}"/>`;
+// French and Spanish families get their own look: darker hair, home-country colours (Norway stays blond with bunad red)
+if (typeof LANG !== "undefined" && LANG !== "no") {
+  const DK = "#3b2416", CH = "#5a3a22";
+  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : [RED, GOLD, RED, "#1f6b3a"];
+  Object.values(P).forEach((o, i) => { if (o.hc === BL || o.hc === RH) o.hc = i % 2 ? DK : CH; if (o.sw && o.hc !== GR) o.sw = SW[i % SW.length]; });
+}
+const band = sw => { if (typeof LANG !== "undefined" && LANG !== "no") return ""; const d = sw === RED ? NAVY : RED; let s = `<path d="M20 80H80L82 87H18Z" fill="${WH}"/>`;
   for (let x = 25; x <= 75; x += 8) s += `<path d="M${x} 81.2l2.3 2.3-2.3 2.3-2.3-2.3z" fill="${d}"/>`; return s; };
 const HATS = {
   nisse: `<path d="M30 36Q44 6 78 22L70 36Z" fill="${RED}"/><rect x="28" y="32" width="44" height="7" rx="3.5" fill="${WH}"/><circle cx="78" cy="22" r="5" fill="${WH}"/>`,

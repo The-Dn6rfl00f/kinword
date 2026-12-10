@@ -1119,7 +1119,7 @@ function show(id) {
   if (sec && pref("motion") !== "calm") { sec.classList.remove("enter"); void sec.offsetWidth; sec.classList.add("enter"); }
   const back = popping && SCROLL[id] != null && ["adultHub", "childCats", "practice", "setView", "hub"].includes(id);
   window.scrollTo(0, back ? SCROLL[id] : 0);
-  $("fab").classList.toggle("hidden", id === "home");
+  $("fab").classList.toggle("hidden", id === "home" || id === "hub");
   if (!popping && id !== prev && id !== "home") history.pushState({ nh: id }, "");
   curScreen = id;
 }
