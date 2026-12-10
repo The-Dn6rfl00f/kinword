@@ -11,6 +11,13 @@
     ja: `<rect x="41" y="25" width="46" height="7" rx="3" fill="#fff" stroke="#e6e6ee"/><circle cx="64" cy="28.5" r="3.2" fill="#bc002d"/><path d="M86 28 l9 -4 M86 30 l8 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
   };
   const PROP = {
+    // things each country loves and is proud of (held on that language's home screen)
+    pride_no: `<g transform="translate(92 86) rotate(-10)"><path d="M0 12 C-16 2 -14 -12 -6 -12 C-2 -12 0 -9 0 -7 C0 -9 2 -12 6 -12 C14 -12 16 2 0 12z" fill="#e8b04a" stroke="#b9802a" stroke-width="1.5"/><path d="M-9 -4 h18 M-8 2 h16 M-4 -10 v18 M4 -10 v18" stroke="#c98d33" stroke-width="1.1"/></g>`,
+    pride_fr: `<g transform="translate(92 88) rotate(-15)"><path d="M-14 2 q14 -18 28 0 q-6 6 -14 6 q-8 0 -14 -6z" fill="#d99a3d" stroke="#a96a22" stroke-width="1.5"/><path d="M-6 -6 q2 6 0 12 M0 -8 v15 M6 -6 q-2 6 0 12" stroke="#a96a22" stroke-width="1.3" fill="none"/></g>`,
+    pride_es: `<g transform="translate(92 86) rotate(20)"><rect x="-1.8" y="-22" width="3.6" height="18" rx="1.5" fill="#6b3a20"/><circle cy="2" r="8" fill="#d48a3a"/><circle cy="-6" r="6" fill="#d48a3a"/><circle cy="1" r="2.6" fill="#3a2210"/><path d="M-1 -22 v26 M1 -22 v26" stroke="#f4e6c8" stroke-width=".5"/></g>`,
+    pride_de: `<g transform="translate(92 86)"><path d="M0 -12 c-12 0 -14 12 -6 14 c6 1 8 -8 6 -14 c-2 6 0 15 6 14 c8 -2 6 -14 -6 -14z M-6 2 l-6 8 M6 2 l6 8" fill="none" stroke="#8a4b1d" stroke-width="4.5" stroke-linecap="round"/><circle cx="-5" cy="-7" r=".9" fill="#fff"/><circle cx="4" cy="-4" r=".9" fill="#fff"/><circle cx="0" cy="3" r=".9" fill="#fff"/></g>`,
+    pride_it: `<g transform="translate(92 86)"><path d="M-7 -2 l7 18 l7 -18z" fill="#e0a85a" stroke="#b07a32" stroke-width="1.2"/><path d="M-4 3 l7 -4 M-2 8 l5 -3" stroke="#b07a32" stroke-width="1"/><circle cy="-6" r="7.5" fill="#f6c9d6"/><circle cx="-4" cy="-11" r="5.5" fill="#bfe3c0"/><circle cx="4" cy="-11" r="5.5" fill="#fff3c4"/></g>`,
+    pride_ja: `<g transform="translate(93 84)"><path d="M-15 -2 l13 -9 l3 13z" fill="#e8475f"/><path d="M15 -12 l-14 3 l1 11z" fill="#c41e3a"/><path d="M-2 -9 l3 11 l-6 8 z" fill="#a3172e"/><path d="M-15 -2 l-4 -7 l3 8z" fill="#c41e3a"/><path d="M1 2 l-5 8 h11z" fill="#ff8fa3"/></g>`,
     book: `<g transform="translate(86 84) rotate(-10)"><rect x="-4" y="-12" width="26" height="20" rx="3" fill="#d7263d"/><rect x="-2" y="-10" width="22" height="16" rx="2" fill="#fffaf2"/><path d="M9 -10 v16" stroke="#d7263d" stroke-width="1.6"/><path d="M1 -5 h6 M1 -1 h6 M11 -5 h6 M11 -1 h6" stroke="#9aa0b8" stroke-width="1.2"/></g>`,
     block: `<g transform="translate(90 84) rotate(8)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#ffd166"/><rect x="-11" y="-11" width="22" height="22" rx="5" fill="none" stroke="#e0a526" stroke-width="2"/><text y="6" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="16" fill="#d7263d">A</text></g>`,
     shield: `<g transform="translate(92 88)"><circle r="14" fill="#8a5a3a"/><circle r="14" fill="none" stroke="#5a3a26" stroke-width="2.5"/><path d="M-14 0 h28 M0 -14 v28" stroke="#d7263d" stroke-width="4"/><circle r="4" fill="#c9ccd6"/></g><path d="M30 96 l-10 -30" stroke="#c9a46a" stroke-width="5" stroke-linecap="round"/><path d="M24 84 h10" stroke="#5a3a26" stroke-width="3.5" stroke-linecap="round"/>`,
@@ -78,6 +85,19 @@
     settings: ["hi", "cup", ["Thanks for being here.", "No voice? The steps under Voice show how to add one.", "A slower speed helps with brand-new sounds."]],
     practice: ["think", "book", ["Pick a game. I'll cheer you on!", "Choose your sets first, then a game.", "Picture match on Hard is fast. Think you can beat it?"]]
   };
+  // a cheer in each language, said out loud when you tap Magnus: [native, English]
+  const CHEERS = {
+    no: [["Heia!", "Go for it!"], ["Bra jobba!", "Good job!"], ["Ha det gøy!", "Have fun!"]],
+    fr: [["Allez !", "Come on!"], ["Bravo !", "Well done!"], ["On y va !", "Let's go!"]],
+    es: [["¡Vamos!", "Let's go!"], ["¡Muy bien!", "Very good!"], ["¡Ánimo!", "You can do it!"]],
+    de: [["Los geht's!", "Let's go!"], ["Super gemacht!", "Well done!"], ["Weiter so!", "Keep it up!"]],
+    it: [["Andiamo!", "Let's go!"], ["Bravissimo!", "Very well done!"], ["Forza!", "Come on!"]],
+    ja: [["がんばって！", "Do your best!"], ["すごい！", "Amazing!"], ["やったね！", "You did it!"]]
+  };
+  // what Magnus holds on each language's home screen, and why
+  const PRIDE = { no: "Norwegians love heart-shaped waffles (vafler)!", fr: "A fresh croissant from the boulangerie. Miam!", es: "The guitar is loved in Spain and Mexico alike.", de: "A warm Brezel from the bakery!", it: "Gelato! Italians take it very seriously.", ja: "An origami crane (折り鶴): a wish for peace and luck." };
+  const curLang = () => (typeof LANG !== "undefined" && !(document.getElementById("hub") && !document.getElementById("hub").classList.contains("hidden"))) ? LANG : "";
+  const propFor = spot => spot[1] || (CHEERS[curLang()] ? "pride_" + curLang() : "");
   const lineFor = (spot, el) => { if (spot[2] === true) return magnusTip(); const L = spot[2]; el && (el._k = ((el._k || 0) + 1) % L.length); return L[el ? el._k : 0]; };
   const place = id => {
     const sec = document.getElementById(id), spot = SPOTS[id];
@@ -85,8 +105,8 @@
     let el = sec.querySelector(":scope > .mag-spot");
     if (!el) { el = document.createElement("div"); el.className = "mag-spot"; el.setAttribute("role", "button"); el.tabIndex = 0;
       const top = sec.querySelector(":scope > .top"); (top ? top.nextSibling : sec.firstChild) ? sec.insertBefore(el, top ? top.nextSibling : sec.firstChild) : sec.appendChild(el);
-      el.onclick = () => { el.querySelector(".mag-say").textContent = lineFor(spot, el); el.querySelector(".mag-pic").innerHTML = mascot("cheer", 64, spot[1]); setTimeout(() => el.querySelector(".mag-pic").innerHTML = mascot(spot[0], 64, spot[1]), 1400); }; }
-    el.innerHTML = `<span class="mag-pic" aria-hidden="true">${mascot(spot[0], 64, spot[1])}</span><span class="mag-say">${spot[2] === true ? magnusTip() : spot[2][0]}</span>`;
+      el.onclick = () => { const C = CHEERS[curLang()], c = C && C[Math.floor(Math.random() * C.length)]; el.querySelector(".mag-say").innerHTML = (c ? `<b class="mag-cheer">${c[0]}</b> <i>(${c[1]})</i> ` : "") + lineFor(spot, el); if (c && typeof speak === "function") speak(c[0]); el.querySelector(".mag-pic").innerHTML = mascot("cheer", 64, propFor(spot)); setTimeout(() => el.querySelector(".mag-pic").innerHTML = mascot(spot[0], 64, propFor(spot)), 1400); }; }
+    el.innerHTML = `<span class="mag-pic" aria-hidden="true">${mascot(spot[0], 64, propFor(spot))}</span><span class="mag-say">${spot[2] === true ? (PRIDE[curLang()] && Math.random() < .5 ? PRIDE[curLang()] : magnusTip()) : spot[2][0]}</span>`;
   };
   const watch = () => Object.keys(SPOTS).forEach(id => { const s = document.getElementById(id); if (s) new MutationObserver(() => place(id)).observe(s, { attributes: true, attributeFilter: ["class"] }); place(id); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else setTimeout(watch, 0);
