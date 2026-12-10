@@ -38,9 +38,19 @@
   .back:active { background: var(--s2); }
   .top h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
   .top p { margin: 2px 0 0; color: var(--dim); font-size: 14px; }
-  .logo { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--red); color: #fff;
+  .logo { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--red); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--red) 35%, transparent);
     font: 700 26px "Segoe UI Historic", "Noto Sans Runic", var(--sans); }
-  .brand { font-size: 26px !important; }
+  .brand { font-size: 20px !important; }
+  .greet { margin: 8px 2px 16px; }
+  .greet h2 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .greet p { margin: 6px 0 0; color: var(--dim); font-size: 16px; }
+  .btn.start { margin-top: 12px; min-height: 64px; font-size: 18px; border-radius: 16px; box-shadow: 0 8px 20px color-mix(in srgb, var(--red) 30%, transparent); }
+  #setList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #setList .set { flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 14px; border-radius: 16px; position: relative; }
+  #setList .set p { display: none; }
+  #setList .set .t { width: 100%; }
+  #setList .set h3 { font-size: 15px; line-height: 1.25; } #setList .set h3 span { display: block; font-size: 13px; margin: 1px 0 10px; }
+  #setList .set .cnt { position: absolute; top: 14px; right: 14px; min-width: 0; font-size: 12px; }
 
   .label { margin: 28px 2px 10px; font-size: 14px; font-weight: 700; color: var(--dim); }
   .panel { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
@@ -216,9 +226,10 @@
   <!-- ============ HOME ============ -->
   <section id="home">
     <div class="top">
-      <div class="logo">ᚾ</div>
+      <div class="logo"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" fill="#fff"/><path d="M8.5 7v6M8.5 10h3.5M12 7v6M15.5 9.5V13M15.5 7.2v.1" stroke="#d42a3c" stroke-width="1.8" stroke-linecap="round"/></svg></div>
       <div><h1 class="brand">Norsk Hjem</h1><p>Norwegian for parent &amp; child</p></div>
     </div>
+    <div class="greet"><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
 
     <div class="hero">
       <svg class="scene" viewBox="0 0 360 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -236,7 +247,7 @@
         <path d="M232 46 L242 54 L236 55 L246 62 L232 57 L224 53Z" fill="#eef1ec" opacity=".7"/>
         <rect y="100" width="360" height="32" fill="url(#sea)"/>
         <g stroke="#eef1ec" stroke-opacity=".12" stroke-width="1.5"><path d="M40 110h40M150 118h60M250 108h50M90 124h30"/></g>
-        <g transform="translate(206 92)"><path d="M0 8 L4 0 L22 0 L26 8Z" fill="#d42a3c"/><rect x="5" y="-6" width="9" height="6" fill="#eef1ec"/><path d="M14 -6 L14 0 L20 0 L20 -3Z" fill="#a91d2d"/></g>
+        <g transform="translate(196 78)"><rect x="17" y="0" width="1.6" height="20" fill="#cdb48f"/><path d="M8 2 H28 L26 17 H10Z" fill="#eef1ec"/><path d="M13 2h3.5l-.5 15h-3.5z M20 2h3.5l.5 15h-3.5z" fill="#d42a3c"/><path d="M0 20 Q3 27 10 27 H26 Q33 27 36 20Z" fill="#8b5a2b"/><path d="M33 21 Q39 14 36 9 Q34 8 33 10 Q35 14 31 20Z M3 21 Q-2 15 1 10 Q3 9 4 11 Q2 15 5 20Z" fill="#8b5a2b"/><path d="M2 30 H34" stroke="#eef1ec" stroke-opacity=".25" stroke-width="1.5"/><path d="M6 33 H30" stroke="#eef1ec" stroke-opacity=".15" stroke-width="1.5"/></g>
       </svg>
       <div class="stats">
         <div class="ring">
@@ -253,11 +264,12 @@
       <div class="stats-note">"Known" means you got it right at least once. It only goes up.</div>
     </div>
 
+    <button class="btn pink start" onclick="startAdult(null)">Start today's five<small>Mixed session · about 5 minutes</small></button>
     <div id="voiceNote" class="note warn hidden"></div>
 
-    <div class="label">Practice</div>
+    <div class="label">Modes</div>
     <button class="mode adult" onclick="openAdultHub()">
-      <span class="e"><svg class="ic"><use href="#i-brain"/></svg></span>
+      <span class="e"><svg class="ic"><use href="#i-cards"/></svg></span>
       <span><h2>Adult mode</h2><p>Flashcards that come back right before you forget. 5 cards, about 5 minutes.</p></span>
       <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
     </button>
@@ -456,6 +468,10 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 function drawHome() {
+  const hr = new Date().getHours();
+  const g = hr < 5 ? ["God natt", "Good night"] : hr < 10 ? ["God morgen", "Good morning"] : hr < 18 ? ["God dag", "Good day"] : ["God kveld", "Good evening"];
+  $("greetNo").textContent = g[0] + "!";
+  $("greetEn").textContent = `${g[1]}. Ready for five words?`;
   const k = known(), total = WORDS.length;
   $("knownCount").textContent = k;
   $("statTotal").textContent = total;
@@ -470,7 +486,7 @@ function openAdultHub() {
     const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length;
     return `<button class="set ${c.adultOnly ? "spicy" : ""}" onclick="openSet('${c.id}')">
       <span class="e">${c.e}</span>
-      <span class="t"><h3>${c.no} <span>· ${c.en}</span></h3><p>${c.desc}</p><span class="bar"><i style="width:${100 * k / ws.length}%"></i></span></span>
+      <span class="t"><h3>${c.no} <span>${c.en}</span></h3><p>${c.desc}</p><span class="bar"><i style="width:${100 * k / ws.length}%"></i></span></span>
       <span class="cnt">${k}/${ws.length}</span></button>`;
   }).join("");
   show("adultHub");
