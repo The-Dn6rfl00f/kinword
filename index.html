@@ -909,6 +909,13 @@
   @media (prefers-reduced-motion: reduce) { .magnus .m-body { animation: none; } }
   .calm .magnus .m-body { animation: none; }
   .mascot-spot { display: flex; justify-content: center; margin: 4px 0 2px; }
+
+  /* v78 quick actions: the original emoji tiles, cleaned up */
+  .hq-e { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; line-height: 1; margin: 0 auto 2px;
+    background: color-mix(in srgb, var(--q) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--q) 35%, transparent); }
+  #hub .hq { padding: 14px 4px 12px !important; }
+  #hub .hq b { font-size: 13.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  #hub .hq small { display: block !important; font-size: 11.5px; color: var(--dim); line-height: 1.2; }
 </style>
 
 
@@ -1520,8 +1527,8 @@ function openHub() {
     <button class="hub-go" onclick="${done ? "openPractice()" : "show('home')"}">${done ? "More" : "Practice"} ›</button></div>`;
   const tot = ids.reduce((a, id) => a + S[id].known, 0), pts = ids.reduce((a, id) => a + S[id].xp, 0), started = ids.filter(id => S[id].started).length;
   $("hubStats").innerHTML = [[tot, "words known"], [pts, "points"], [started + " / " + ids.length, "languages started"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
-  $("hubQuick").innerHTML = [["duel", "Duel", "2 players", "openDuel()", "#c8102e"], ["kid", "Child mode", "Tap & hear", "show('childCats')", "#e0a526"], ["target", "Practice", "Quiz & match", "openPractice()", "#1f7a55"], ["abc", "Alphabet", "Letters", "openAlpha(true)", "#6a4fc9"]]
-    .map(([e, n, s, f, c]) => `<button class="hq" style="--q:${c}" onclick="${f}"><span class="hq-i"><svg class="ic"><use href="#i-${e}"/></svg></span><b>${n}</b><small>${s}</small></button>`).join("");
+  $("hubQuick").innerHTML = [["⚔️", "Duel", "2 players", "openDuel()", "#c8102e"], ["🧒", "Child mode", "Tap & hear", "show('childCats')", "#e0a526"], ["🌳", "Practice", "Quizzes", "openPractice()", "#1f7a55"], ["🔤", "Alphabet", "Letters", "openAlpha(true)", "#6a4fc9"]]
+    .map(([e, n, s, f, c]) => `<button class="hq" style="--q:${c}" onclick="${f}"><span class="hq-e">${e}</span><b>${n}</b><small>${s}</small></button>`).join("");
   const pool = WORDS.filter(w => hasPicture(w) && forChild(w)), d = today(), w = pool.length ? pool[(d * 7919) % pool.length] : null;
   window.WOTD = w;
   $("hubWotd").innerHTML = w ? `<div class="wotd"><span class="wotd-pic">${pic(w)}</span><span class="wotd-t"><small>${m.flag} ${m.name}</small><b>${w.no}</b><i>${sayOf(w)}</i><em>${w.en}</em></span>
