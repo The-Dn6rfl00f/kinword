@@ -1,7 +1,7 @@
 // Service worker: saves the app's files on the phone so it works with no internet.
 // Bump VERSION when files change so phones pick up the new copy.
 const PHOTOS = "norsk-photos"; // photos are kept across updates
-const VERSION = "norsk-v16";
+const VERSION = "norsk-v17";
 const FILES = ["./", "index.html", "words.js", "photos.js", "say.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-512-maskable.png"];
 
 self.addEventListener("install", e => {

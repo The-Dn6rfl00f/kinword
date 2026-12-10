@@ -274,7 +274,16 @@
   #wordList .t b { font-size: 17px; overflow-wrap: anywhere; }
   #wordList .t small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
   #wordList .dot { position: absolute; top: 16px; right: 16px; width: 10px; height: 10px; box-shadow: 0 0 0 2px rgba(0,0,0,.5); }
+  /* ---- v17: floating Back button on every screen but Home ---- */
+  .fab { position: fixed; left: 14px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: 6px;
+    padding: 11px 18px 11px 14px; border-radius: 999px; font: 700 15px/1 inherit; color: var(--ink); border: 1px solid rgba(255,255,255,.2);
+    background: rgba(30,38,34,.72); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 8px 22px rgba(0,0,0,.45); }
+  .fab:active { transform: scale(.95); }
+  .fab .ic { width: 20px; height: 20px; }
+  .fab.hidden { display: none; }
 </style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -492,6 +501,7 @@
 
 </div>
 
+<button id="fab" class="fab hidden" onclick="goBack()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg>Back</button>
 <nav class="tabs" aria-label="Main">
   <button data-t="home" onclick="show('home')"><span class="pill"><svg class="ic"><use href="#i-home"/></svg></span>Home</button>
   <button data-t="learn" onclick="openAdultHub()"><span class="pill"><svg class="ic"><use href="#i-cards"/></svg></span>Adult</button>
@@ -573,7 +583,18 @@ function show(id) {
   const tab = { home: "home", settings: "settings", childCats: "play", childWords: "play" }[id] || "learn";
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
   window.scrollTo(0, 0);
+  $("fab").classList.toggle("hidden", id === "home");
+  if (id !== "home" && !(history.state && history.state.nh)) history.pushState({ nh: 1 }, "");
 }
+// Back: the on-screen button and the phone's own back gesture both go one step up
+function goBack() {
+  const cur = [...document.querySelectorAll("section")].find(s => !s.classList.contains("hidden"));
+  if (!cur || cur.id === "home") return;
+  if (cur.id === "adultDone") return openAdultHub();
+  const b = cur.querySelector(".top .back");
+  b ? b.click() : show("home");
+}
+window.addEventListener("popstate", goBack);
 function drawHome() {
   const hr = new Date().getHours();
   const g = hr < 5 ? ["God natt", "Good night"] : hr < 10 ? ["God morgen", "Good morning"] : hr < 18 ? ["God dag", "Good day"] : ["God kveld", "Good evening"];
