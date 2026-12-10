@@ -916,6 +916,30 @@
   #hub .hq { padding: 14px 4px 12px !important; }
   #hub .hq b { font-size: 13.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
   #hub .hq small { display: block !important; font-size: 11.5px; color: var(--dim); line-height: 1.2; }
+
+  /* v79 inner screens: game polish, same layouts */
+  .top h1 { font-size: 24px; }
+  .top p { font-size: 13px; color: var(--dim); }
+  /* chunky game buttons that press down */
+  .btn { border-radius: 16px !important; font-weight: 800; letter-spacing: 0; box-shadow: 0 4px 0 color-mix(in srgb, #000 30%, var(--btnc, #333)) !important; transform: translateY(0); transition: transform .08s, box-shadow .08s; }
+  .btn.red, .btn:not(.green):not(.orange):not(.ghost) { --btnc: #b51f33; }
+  .btn.green { --btnc: #16804f; } .btn.orange { --btnc: #c26a12; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, #000 30%, var(--btnc, #333)) !important; }
+  /* practice: tidy set picker */
+  .pchips.pfold { max-height: 118px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .pchips-more { display: block; margin: 6px auto 0; background: none; border: 0; color: var(--kw); font: 800 14px var(--font); padding: 8px 14px; cursor: pointer; }
+  .lvls > * { border-radius: 20px !important; }
+  .lvls .on, .lvls [aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--pine), 0 6px 18px color-mix(in srgb, var(--pine) 30%, transparent) !important; }
+  /* answer feedback banner, game style, with Magnus */
+  .pfeed.good, .pfeed.bad { border-radius: 20px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+  .pfeed.good { background: color-mix(in srgb, #2fbf71 20%, var(--card, transparent)); }
+  .pfeed.bad { background: color-mix(in srgb, #f0a43a 20%, var(--card, transparent)); }
+  .pfeed .pf-mag { flex: none; width: 54px; height: 54px; }
+  .pfeed .pf-mag svg { width: 54px; height: 54px; }
+  /* set cards and word tiles */
+  .cat, .setc, .node { border-radius: 22px !important; }
+  #wordList .w, .wordtile { border-radius: 20px !important; }
+  .subhead { border-radius: 18px !important; }
 </style>
 
 
@@ -1185,11 +1209,12 @@
   <!-- ============ ADULT: done ============ -->
   <section id="practice" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
-      <div><h1 class="L-practice">Øving</h1><p>Practice · pick a level, your sets, then an activity</p></div></div>
+      <div><h1 class="L-practice">Øving</h1><p>Practice games</p></div></div>
     <div class="label">Level</div>
     <div class="lvls" id="lvlPick"></div>
     <div class="label">Words from</div>
-    <div class="pchips" id="setPick"></div>
+    <div class="pchips pfold" id="setPick"></div>
+    <button class="pchips-more" onclick="const s=$('setPick');s.classList.toggle('pfold');this.textContent=s.classList.contains('pfold')?'Show all sets':'Show fewer'">Show all sets</button>
     <p class="pinfo" id="poolInfo"></p>
     <div class="label">Activity</div>
     <div id="actList"></div>

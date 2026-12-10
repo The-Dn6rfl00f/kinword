@@ -62,7 +62,7 @@
     if (window.gameHit) gameHit(ok);
     if (ok) S.right++; else if (w) { S.missed.push(w); const p = prog(w) || { box: 0 }; p.box = 0; p.due = today(); store.progress[w.id] = p; save(); }
     $("pFeed").className = "pfeed " + (ok ? "good" : "bad");
-    $("pFeed").innerHTML = `<span>${ok ? "✓ " + LM.right + "!" : "✗ " + LM.notquite + "."} ${msg || ""}</span>` + `<button class="btn ${ok ? "green" : "orange"}" onclick="pNext()">${S.i + 1 < S.rounds.length ? "Next" : "See result"}</button>`;
+    $("pFeed").innerHTML = (window.mascot ? `<span class="pf-mag" aria-hidden="true">${mascot(ok ? "cheer" : "think", 54)}</span>` : "") + `<span>${ok ? "✓ " + LM.right + "!" : "✗ " + LM.notquite + "."} ${msg || ""}</span>` + `<button class="btn ${ok ? "green" : "orange"}" onclick="pNext()">${S.i + 1 < S.rounds.length ? "Next" : "See result"}</button>`;
     if (pref("auto") === "on" && w) speak(w.no);
   }
   window.pNext = () => { S.i++; next(); };
