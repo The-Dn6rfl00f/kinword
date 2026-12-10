@@ -123,7 +123,7 @@ function HJEM_PACK(P) {
   (P.culture || []).forEach(s => s.words.forEach((c, i) => keep.push({ id: LANG + ":" + s.id + ":" + i, cat: s.id, sub: c[0], no: c[1], en: c[2], say: c[3], hook: c[4], noChild: s.child === false })));
   (P.bad || []).forEach((c, i) => keep.push({ id: LANG + ":bad:" + i, cat: "bad", sub: c[0] === "strong" ? "strong" : c[0] === "medium" ? "insult" : "mild", no: c[1], en: c[2], say: c[3], hook: c[4], level: c[0] === "strong" ? 3 : c[0] === "medium" ? 2 : 1, noChild: true }));
   // two Norwegian words can share one translation: teach each word only once per set
-  const once = new Set(), norm = s => String(s).toLowerCase().replace(/[!?.…¡¿。！？、\s]+$/g, "").replace(/\s+/g, " ").trim();
+  const once = new Set(), norm = s => String(s).toLowerCase().replace(/[!?.…¡¿。！？、\s]+$/g, "").replace(/\s+/g, " ").replace(/^(le |la |les |l'|el |los |las |der |die |das |il |lo |gli |i |o |a |de |het )/, "").trim();
   const uniq = keep.filter(w => { const k = w.cat + "|" + norm(w.no); if (once.has(k)) return false; once.add(k); return true; });
   WORDS.length = 0; uniq.forEach(w => WORDS.push(w));
 

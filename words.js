@@ -41217,3 +41217,17 @@ const GROW5K = [
 ];
 GROW5K.forEach(w => WORDS.push(w));
 window.GROW_CHAPTERS = {"first": ["describe", "small", "talk"], "home": ["cooking", "looks"], "out": ["restaurant", "city", "emergency", "media"], "free": ["hobbies", "music", "holidays"]};
+
+// ---------- ONE CARD PER MEANING (2026-12-10) ----------
+// Spelling variants and near-twins showed as two cards with the same English. Keep the common one.
+(function () {
+  const DROP = new Set(["nistepakke", "vanningskanne", "øyebryn", "rett frem", "utleiebil", "storfekjøtt", "skorstein", "baguett", "hvalp", "ørelapp", "dette er min sønn", "dette er min kone", "flyreise", "kreditkort", "skadestue"]);
+  // Different words that only looked the same in English (Norwegian only: other languages translated the old English)
+  const EN_NO = { kjele: "kettle, saucepan", kamin: "wood stove", mageknapp: "belly button (kids' word)", avgift: "duty, tax", salg: "selling, sales", utsalg: "sale (discounts)", trening: "training, workout", mosjon: "exercise, keeping fit", spett: "digging bar", saft: "fruit cordial", piggsvin: "porcupine", garderobe: "cloakroom, coat closet", "pass på": "look after, keep an eye on", sål: "sole (of a shoe)", fotsåle: "sole (of the foot)", sete: "seat (in a car, bike…)", sitteplass: "a seat, a place to sit", "vondt i halsen": "my throat hurts", notatblokk: "notepad", skriveblokk: "writing pad" };
+  const NO_ONLY = new Set(["avgift", "kjele", "kamin", "mageknapp", "spett", "saft", "piggsvin", "garderobe", "pass på", "sål", "sitteplass", "vondt i halsen", "skriveblokk", "salg", "mosjon"]);
+  for (let i = WORDS.length - 1; i >= 0; i--) {
+    const w = WORDS[i];
+    if (DROP.has(w.no) || (LANG !== "no" && NO_ONLY.has(w.no))) { WORDS.splice(i, 1); continue; }
+    if (LANG === "no" && EN_NO[w.no]) w.en = EN_NO[w.no];
+  }
+})();

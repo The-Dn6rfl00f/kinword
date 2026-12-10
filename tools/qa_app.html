@@ -42,6 +42,9 @@ function checkLang(win, L) {
     const seen = {}; ws.forEach(w => { const k = String(w.no).toLowerCase(); seen[k] = (seen[k] || 0) + 1; });
     const d = Object.keys(seen).filter(k => seen[k] > 1);
     if (d.length) E(`set '${c.id}' teaches the same word twice: ${d.slice(0, 4).join(", ")}`);
+    const enSeen = {}; ws.filter(w => !c.adultOnly).forEach(w => { const k = String(w.en).toLowerCase().trim(); (enSeen[k] = enSeen[k] || []).push(w.no); });
+    const twin = Object.entries(enSeen).filter(([k, v]) => v.length > 1);
+    if (twin.length) Wn(`set '${c.id}' has two cards with the same English: ${twin.slice(0, 3).map(([k, v]) => k + " = " + v.join(" / ")).join("; ")}`);
     // (sets with fewer than 4 pictures are hidden in Child mode by the app, so they're fine)
   }
   // 4. nothing from another culture left behind
