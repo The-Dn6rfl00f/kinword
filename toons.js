@@ -470,6 +470,43 @@ const sitScene = () => S(`<rect x="22" y="22" width="8" height="74" rx="2" fill=
   if (!SCENE.natt) SCENE.natt = () => sky("#0e1a3a", "#24365f", `<path d="M66 20a14 14 0 1 0 10 24a11 11 0 1 1 -10 -24z" fill="#fde68a"/>` + [[20, 22], [34, 38], [18, 52], [48, 16], [84, 56], [40, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join("") + hills("#1b2a1f"));
 })();
 
+// ---- Redrawn Child pictures (2026-12-10, picture audit): family roles, teen numbers, body close-ups ----
+(() => {
+  const fade = s => `<g opacity=".28">${s}</g>`;
+  const glow = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd66b" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e9a91a" stroke-width="2.5"/>`;
+  const star = (x, y) => `<path transform="translate(${x} ${y})" d="M0-6l1.8 4 4.2.4-3.2 2.9 1 4.2L0 3.3-3.8 5.5l1-4.2-3.2-2.9 4.2-.4z" fill="#e9a91a"/>`;
+  // one highlighted person in a small family: the word means the bright one
+  const fam = (hi, others) => { const all = [...others.slice(0, 1), hi, ...others.slice(1)], n = all.length, w = 100 / n, s = n === 2 ? .56 : .46;
+    let out = "", hx = 0;
+    all.forEach((k, i) => { const x = i * w + (w - 100 * s) / 2, y = 100 - 100 * s - 4, pic = kid(k, x, y, s);
+      if (k === hi) { hx = x + 50 * s; out = glow(hx, y + 44 * s, 28 * s) + out + pic; } else out += fade(pic); });
+    return S(out + star(hx, 10), "#f3efe6"); };
+  // grandparent above parent: the bright grandparent is "dad's mum" etc.
+  const tree2 = (gp, parent) => S(glow(50, 30, 22) + kid(gp, 28, 2, .44) + `<path d="M50 48v10" stroke="#b9b2a5" stroke-width="3" stroke-dasharray="3 3"/>` + `<g opacity=".45">${kid(parent, 30, 54, .4)}</g>` + star(80, 12), "#f3efe6");
+  Object.assign(SCENE, {
+    bror: () => fam("boy", ["girl"]), "søster": () => fam("girl", ["boy"]), "søsken": () => S(glow(50, 70, 30) + kid("girl", -2, 46, .5) + kid("boy", 26, 40, .56) + kid("girl2", 54, 46, .5) + star(50, 12), "#f3efe6"),
+    mor: () => fam("mom", ["dad", "girl"]), far: () => fam("dad", ["mom", "boy"]),
+    farmor: () => tree2("gma", "dad"), farfar: () => tree2("gpa", "dad"), mormor: () => tree2("gma", "mom"), morfar: () => tree2("gpa", "mom"),
+  });
+  // teen numbers: the numeral, a bar of ten blocks, then the extra blocks ("ten and three")
+  const teen = n => { const tens = Math.floor(n / 10), ones = n % 10; let s = `<text x="50" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="34" fill="#1d2b44">${n}</text>`;
+    for (let r = 0; r < tens; r++) for (let i = 0; i < 10; i++) s += `<rect x="${10 + i * 8}" y="${50 + r * 11}" width="7" height="9" rx="1.5" fill="#2f6f4f"/>`;
+    const y = 52 + tens * 11; for (let i = 0; i < ones; i++) s += `<rect x="${10 + i * 8}" y="${y}" width="7" height="9" rx="1.5" fill="#c8102e"/>`;
+    return S(s, "#fbf3e2"); };
+  Object.entries({ elleve: 11, tolv: 12, tretten: 13, fjorten: 14, femten: 15, seksten: 16, sytten: 17, atten: 18, nitten: 19, tretti: 30 }).forEach(([k, n]) => SCENE[k] = () => teen(n));
+  // body close-ups: a big foot or leg with the part ringed
+  const FOOT = `<path d="M50 98C36 98 32 86 32 76C32 62 26 52 26 42C26 34 34 32 50 32S76 34 76 44C76 56 68 64 68 78C68 90 62 98 50 98Z" fill="${SK}" stroke="${SK2}" stroke-width="2"/>` +
+    [[33, 22, 8], [46, 16, 6.5], [57, 17, 5.6], [66, 21, 5], [73, 28, 4.4]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.15}" fill="${SK}" stroke="${SK2}" stroke-width="1.6"/>`).join("");
+  const ring = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${WH}" stroke-width="6"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e8890c" stroke-width="3.5"/>`;
+  Object.assign(SCENE, {
+    "tå": () => S(FOOT + ring(33, 22, 12), "#eaf2f6"),
+    "hæl": () => S(FOOT + ring(50, 86, 15), "#eaf2f6"),
+    kne: () => S(`<rect x="4" y="34" width="26" height="24" rx="5" fill="${NAVY}"/><path d="M28 36H64A10 10 0 0 1 64 56H28Z" fill="${SK}" stroke="${SK2}" stroke-width="2"/><path d="M56 52H74L70 88H58Z" fill="${SK}" stroke="${SK2}" stroke-width="2"/><path d="M54 86H74Q84 86 84 94H54Z" fill="#5a3a2a"/><rect x="0" y="94" width="100" height="6" fill="#c9d6dc"/>` + ring(64, 46, 13), "#eaf2f6"),
+  });
+  ["bror", "søster", "søsken", "mor", "far", "farmor", "farfar", "mormor", "morfar", "elleve", "tolv", "tretten", "fjorten", "femten", "seksten", "sytten", "atten", "nitten", "tretti", "tå", "hæl", "kne"].forEach(k => window.KID_OK && KID_OK.add(k));
+  window.REDRAWN = new Set(["bror", "søster", "søsken", "mor", "far", "farmor", "farfar", "mormor", "morfar", "elleve", "tolv", "tretten", "fjorten", "femten", "seksten", "sytten", "atten", "nitten", "tretti", "tå", "hæl", "kne"]);
+})();
+
 window.toonFor = (w, toneColor) => { const k = w.src || w.no; if (KEEP_PHOTO.has(k)) return null; if (SCENE[k]) return SCENE[k](); const code = T[k]; if (code) return render(code, w); return null; };
 window.wordCard = (w, toneColor) => bubble(w.no, w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
