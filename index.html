@@ -282,7 +282,12 @@
   .fab:active { transform: scale(.95); }
   .fab .ic { width: 20px; height: 20px; }
   .fab.hidden { display: none; }
+  /* ---- v18: real cover photos for set icons ---- */
+  .be, .set .e, .cb { overflow: hidden; }
+  img.ph.cov { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; max-height: none !important; object-fit: cover; border-radius: inherit; display: block; margin: 0; }
+  .set .e:has(img.cov), .be:has(img.cov), .cb:has(img.cov) { padding: 0; box-shadow: 0 0 0 2px var(--c), 0 4px 12px rgba(0,0,0,.35); }
 </style>
+
 
 </head>
 <body>
@@ -546,7 +551,15 @@ const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.no]) || null;
 const pic = w => { const p = photo(w); return p ? `<img class="ph" src="${p.u}" alt="${esc(w.en)}" loading="lazy" data-f="${esc(art(w))}" onerror="this.outerHTML=this.dataset.f">` : art(w); };
 const TONES = ["#d42a3c", "#2f8a6a", "#c98a2b", "#8a63d2", "#2a8f9d", "#9a5b2e"];
 const tone = id => TONES[CATS.findIndex(c => c.id === id) % TONES.length];
-const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${c.e}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
+const COVER = { tools: "hammer", space: "rakett", jul: "juletre", food: "eple", tech: "telefon", love: "rose", kids: "bamse", family: "familie",
+  people: "brannmann", places: "fjell", things: "sykkel", gods: "Tor", vikings: "skjold", animals: "elg", nature: "regnbue", body: "hånd",
+  colors: "fargestift", numbers: "terning", feelings: "smil", clothes: "votter", home: "kjøkken", outdoors: "bål", baking: "kanelbolle" };
+const COVER_URL = { daily: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Breakfast_at_the_Black_Bear_Diner.jpg/330px-Breakfast_at_the_Black_Bear_Diner.jpg",
+  phrases: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Hermandad_-_friendship.jpg/330px-Hermandad_-_friendship.jpg" };
+// Set icon: a real cover photo, falling back to the set's emoji
+const catIcon = c => { const p = COVER_URL[c.id] || (typeof PHOTOS !== "undefined" && PHOTOS[COVER[c.id]] || {}).u;
+  return p ? `<img class="ph cov" src="${p}" alt="" loading="lazy" data-f="${esc(c.e)}" onerror="this.outerHTML=this.dataset.f">` : c.e; };
+const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${catIcon(c)}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
 const forChild = w => !w.noChild && !cat(w.cat).adultOnly && !cat(w.cat).noChild;
 const known = () => WORDS.filter(isKnown).length;
 
@@ -613,7 +626,7 @@ function openAdultHub() {
   $("setList").innerHTML = CATS.map(c => {
     const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length;
     return `<button class="set ${c.adultOnly ? "spicy" : ""}" onclick="openSet('${c.id}')">
-      <span class="e" style="--c:${tone(c.id)}">${c.e}</span>
+      <span class="e" style="--c:${tone(c.id)}">${catIcon(c)}</span>
       <span class="t"><h3>${c.no} <span>${c.en}</span></h3><p>${c.desc}</p><span class="bar"><i style="width:${100 * k / ws.length}%"></i></span></span>
       <span class="cnt">${k}/${ws.length}</span></button>`;
   }).join("");
@@ -713,7 +726,7 @@ function confetti() {
 // ---------- CHILD MODE (bad words never appear here) ----------
 function buildCats() {
   $("catGrid").innerHTML = CATS.filter(c => !c.adultOnly && !c.noChild).map((c, i) =>
-    `<div class="tile" style="animation-delay:${i * 40}ms" onclick="openCat('${c.id}')"><span class="cb" style="--c:${tone(c.id)}">${c.e}</span><small>${c.no}</small><small>${c.en}</small></div>`).join("");
+    `<div class="tile" style="animation-delay:${i * 40}ms" onclick="openCat('${c.id}')"><span class="cb" style="--c:${tone(c.id)}">${catIcon(c)}</span><small>${c.no}</small><small>${c.en}</small></div>`).join("");
 }
 function openCat(id) {
   const c = cat(id);
