@@ -1,7 +1,7 @@
 {
   "name": "Norsk Hjem",
   "short_name": "Norsk",
-  "description": "Norwegian for parent and child. Hear it, tap it, say it together.",
+  "description": "Norwegian for Parent & Child. Hear it, tap it, say it together.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

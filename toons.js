@@ -440,5 +440,5 @@ const sitScene = () => S(`<rect x="22" y="22" width="8" height="74" rx="2" fill=
 window.toonFor = (w, toneColor) => { if (KEEP_PHOTO.has(w.no)) return null; if (SCENE[w.no]) return SCENE[w.no](); const code = T[w.no]; if (code) return render(code, w); return null; };
 window.wordCard = (w, toneColor) => bubble(gist(w.en), w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
-window.coverToon = { phrases: () => ppl("gpa.nisse.noprop+dad!shake") };
+window.coverToon = { phrases: () => ppl("gpa.nisse.noprop+dad!shake"), business: () => ppl("dad.tie.suitcase+woman.tie.clip") };
 })();

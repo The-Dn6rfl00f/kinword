@@ -22346,3 +22346,1030 @@ const ADD21 = [
 }
 ];
 ADD21.forEach(w => WORDS.push(w));
+
+// ---------- BUSINESS set (2026-12-10) ----------
+CATS.splice(CATS.findIndex(c => c.id === "school") + 1, 0, {"id": "business", "e": "💼", "no": "Forretning", "en": "Business", "desc": "Meetings, money, email and office life in Norwegian workplaces.", "noChild": true});
+SUBS.business = [{"id": "office", "no": "Kontor og arbeidsplass", "en": "Office & workplace"}, {"id": "meet", "no": "Møter", "en": "Meetings"}, {"id": "mail", "no": "E-post og telefon", "en": "Email & phone"}, {"id": "money", "no": "Penger og økonomi", "en": "Money & finance"}, {"id": "deal", "no": "Avtaler og salg", "en": "Contracts & sales"}, {"id": "career", "no": "Jobb og karriere", "en": "Job & career"}, {"id": "phrase", "no": "Arbeidsfraser og kultur", "en": "Workplace phrases & culture"}];
+const ADDBIZ = [
+{
+"id": "leder",
+"cat": "business",
+"e": "",
+"no": "leder",
+"en": "manager / leader",
+"hook": "Leder = leader, almost.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "avdeling",
+"cat": "business",
+"e": "",
+"no": "avdeling",
+"en": "department",
+"hook": "Av-deling: 'divide-ling', a divided part.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "firma",
+"cat": "business",
+"e": "",
+"no": "firma",
+"en": "company / firm",
+"hook": "Same as 'firm'.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "skrivebord",
+"cat": "business",
+"e": "",
+"no": "skrivebord",
+"en": "desk",
+"hook": "Skrive = write, bord = table.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "kontorstol",
+"cat": "business",
+"e": "",
+"no": "kontorstol",
+"en": "office chair",
+"hook": "Kontor + stol (stool).",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "kopimaskin",
+"cat": "business",
+"e": "",
+"no": "kopimaskin",
+"en": "copier",
+"hook": "Kopi = copy, maskin = machine.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "agenda",
+"cat": "business",
+"e": "",
+"no": "agenda",
+"en": "agenda",
+"hook": "Same as English.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "prosjektor",
+"cat": "business",
+"e": "",
+"no": "prosjektor",
+"en": "projector",
+"hook": "Sounds like 'projector'.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "konferanse",
+"cat": "business",
+"e": "",
+"no": "konferanse",
+"en": "conference",
+"hook": "Sounds like 'conference'.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "møterom",
+"cat": "business",
+"e": "",
+"no": "møterom",
+"en": "meeting room",
+"hook": "Møte + rom (room).",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "innspill",
+"cat": "business",
+"e": "",
+"no": "innspill",
+"en": "input / suggestion",
+"hook": "Inn = in, spill = play: your play in the talk.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "forslag",
+"cat": "business",
+"e": "",
+"no": "forslag",
+"en": "proposal / suggestion",
+"hook": "For-slag: something you 'strike' up for others.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "beslutning",
+"cat": "business",
+"e": "",
+"no": "beslutning",
+"en": "decision",
+"hook": "Be-slutning ≈ 'conclusion'.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "oppsummering",
+"cat": "business",
+"e": "",
+"no": "oppsummering",
+"en": "summary",
+"hook": "Opp = up, summering ≈ summing up.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "videresende",
+"cat": "business",
+"e": "",
+"no": "videresende",
+"en": "to forward",
+"hook": "Videre = further, sende = send.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "innboks",
+"cat": "business",
+"e": "",
+"no": "innboks",
+"en": "inbox",
+"hook": "Same as 'inbox'.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "regneark",
+"cat": "business",
+"e": "",
+"no": "regneark",
+"en": "spreadsheet",
+"hook": "Regne = calculate, ark = sheet.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "dokument",
+"cat": "business",
+"e": "",
+"no": "dokument",
+"en": "document",
+"hook": "Sounds like 'document'.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "signatur",
+"cat": "business",
+"e": "",
+"no": "signatur",
+"en": "signature",
+"hook": "Sounds like 'signature'.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "hilsen",
+"cat": "business",
+"e": "",
+"no": "hilsen",
+"en": "regards / greeting",
+"hook": "Sign-off: 'Med vennlig hilsen' = kind regards.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "med vennlig hilsen",
+"cat": "business",
+"e": "",
+"no": "med vennlig hilsen",
+"en": "kind regards",
+"hook": "Med = with, vennlig = friendly, hilsen = greeting.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "ta kontakt",
+"cat": "business",
+"e": "",
+"no": "ta kontakt",
+"en": "get in touch",
+"hook": "Ta = take, kontakt = contact.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "regnskap",
+"cat": "business",
+"e": "",
+"no": "regnskap",
+"en": "accounting",
+"hook": "Regn = calculate, skap = shape/state.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "faktura",
+"cat": "business",
+"e": "",
+"no": "faktura",
+"en": "invoice",
+"hook": "Sounds like 'factor': bill for the work.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "kostnad",
+"cat": "business",
+"e": "",
+"no": "kostnad",
+"en": "cost",
+"hook": "Kost = cost, nad = -ness.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "utgift",
+"cat": "business",
+"e": "",
+"no": "utgift",
+"en": "expense",
+"hook": "Ut = out, gift = money given.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "inntekt",
+"cat": "business",
+"e": "",
+"no": "inntekt",
+"en": "income",
+"hook": "Inn = in, tekt = taken: what comes in.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "fortjeneste",
+"cat": "business",
+"e": "",
+"no": "fortjeneste",
+"en": "profit",
+"hook": "For-tjene = earn.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "investering",
+"cat": "business",
+"e": "",
+"no": "investering",
+"en": "investment",
+"hook": "Sounds like 'investing'.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "rente",
+"cat": "business",
+"e": "",
+"no": "rente",
+"en": "interest (on money)",
+"hook": "Rente: rent you pay on borrowed money.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "leverandør",
+"cat": "business",
+"e": "",
+"no": "leverandør",
+"en": "supplier",
+"hook": "Levere = deliver.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "produkt",
+"cat": "business",
+"e": "",
+"no": "produkt",
+"en": "product",
+"hook": "Same as product.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "tjeneste",
+"cat": "business",
+"e": "",
+"no": "tjeneste",
+"en": "service",
+"hook": "Tjene = serve.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "konkurrent",
+"cat": "business",
+"e": "",
+"no": "konkurrent",
+"en": "competitor",
+"hook": "Sounds like 'concurrent', running alongside you.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "klage",
+"cat": "business",
+"e": "",
+"no": "klage",
+"en": "complaint",
+"hook": "Klage ≈ 'clatter': a noisy complaint.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "søke",
+"cat": "business",
+"e": "",
+"no": "søke",
+"en": "to apply / to search",
+"hook": "Søke ≈ 'seek'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "jobbintervju",
+"cat": "business",
+"e": "",
+"no": "jobbintervju",
+"en": "job interview",
+"hook": "Jobb + intervju.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "erfaring",
+"cat": "business",
+"e": "",
+"no": "erfaring",
+"en": "experience",
+"hook": "Erfare = experience, learn by going.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "utdanning",
+"cat": "business",
+"e": "",
+"no": "utdanning",
+"en": "education",
+"hook": "Ut = out, danning = forming.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "kompetanse",
+"cat": "business",
+"e": "",
+"no": "kompetanse",
+"en": "skills / competence",
+"hook": "Sounds like 'competence'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "sluttvederlag",
+"cat": "business",
+"e": "",
+"no": "sluttvederlag",
+"en": "severance pay",
+"hook": "Slutt = end, vederlag = payment.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "praksis",
+"cat": "business",
+"e": "",
+"no": "praksis",
+"en": "internship / practice",
+"hook": "Same root as 'practice'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "opplæring",
+"cat": "business",
+"e": "",
+"no": "opplæring",
+"en": "training",
+"hook": "Opp = up, læring = learning.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "forfremmelse",
+"cat": "business",
+"e": "",
+"no": "forfremmelse",
+"en": "promotion",
+"hook": "For-fremme = move forward.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "fellesferie",
+"cat": "business",
+"e": "",
+"no": "fellesferie",
+"en": "summer shutdown (July)",
+"hook": "Felles = shared, ferie = holiday: all of Norway holidays together in July.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "dugnad",
+"cat": "business",
+"e": "",
+"no": "dugnad",
+"en": "volunteer work day",
+"hook": "A communal clean-up where everybody pitches in.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "tillitskultur",
+"cat": "business",
+"e": "",
+"no": "tillitskultur",
+"en": "trust culture",
+"hook": "Tillit = trust, kultur = culture: Norwegian bosses trust staff.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "fleksitid",
+"cat": "business",
+"e": "",
+"no": "fleksitid",
+"en": "flextime",
+"hook": "Fleksi = flexi, tid = time.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "fri",
+"cat": "business",
+"e": "",
+"no": "fri",
+"en": "off work / free",
+"hook": "Fri = free, as in 'free time'.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "arbeidsmiljø",
+"cat": "business",
+"e": "",
+"no": "arbeidsmiljø",
+"en": "work environment",
+"hook": "Arbeid + miljø (environment).",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "binders",
+"cat": "business",
+"e": "",
+"no": "binders",
+"en": "paper clip",
+"hook": "Sounds like 'binder': it binds paper.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "kontorlandskap",
+"cat": "business",
+"e": "",
+"no": "kontorlandskap",
+"en": "open-plan office",
+"hook": "Kontor + landskap (landscape).",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "teamet",
+"cat": "business",
+"e": "",
+"no": "teamet",
+"en": "the team",
+"hook": "Same as 'team'.",
+"sub": "office",
+"noChild": true
+},
+{
+"id": "sak",
+"cat": "business",
+"e": "",
+"no": "sak",
+"en": "matter / issue",
+"hook": "Sak = a 'sake', a thing at stake.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "diskusjon",
+"cat": "business",
+"e": "",
+"no": "diskusjon",
+"en": "discussion",
+"hook": "Sounds like 'discussion'.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "ansvar",
+"cat": "business",
+"e": "",
+"no": "ansvar",
+"en": "responsibility",
+"hook": "An = on, svar = answer: you answer for it.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "plan",
+"cat": "business",
+"e": "",
+"no": "plan",
+"en": "plan",
+"hook": "Same as 'plan'.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "tidsplan",
+"cat": "business",
+"e": "",
+"no": "tidsplan",
+"en": "schedule / timeline",
+"hook": "Tid = time, plan = plan.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "status",
+"cat": "business",
+"e": "",
+"no": "status",
+"en": "status",
+"hook": "Same as 'status'.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "tilbakemelding",
+"cat": "business",
+"e": "",
+"no": "tilbakemelding",
+"en": "feedback",
+"hook": "Tilbake = back, melding = message.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "samarbeid",
+"cat": "business",
+"e": "",
+"no": "samarbeid",
+"en": "collaboration",
+"hook": "Sam = together, arbeid = work.",
+"sub": "meet",
+"noChild": true
+},
+{
+"id": "e-postadresse",
+"cat": "business",
+"e": "",
+"no": "e-postadresse",
+"en": "email address",
+"hook": "E-post + adresse.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "mottaker",
+"cat": "business",
+"e": "",
+"no": "mottaker",
+"en": "recipient",
+"hook": "Motta = receive.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "avsender",
+"cat": "business",
+"e": "",
+"no": "avsender",
+"en": "sender",
+"hook": "Av = from, sender = sender.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "emne",
+"cat": "business",
+"e": "",
+"no": "emne",
+"en": "subject (of email)",
+"hook": "Emne = topic.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "tilgang",
+"cat": "business",
+"e": "",
+"no": "tilgang",
+"en": "access",
+"hook": "Til = to, gang = going: a way in.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "oppdatere",
+"cat": "business",
+"e": "",
+"no": "oppdatere",
+"en": "to update",
+"hook": "Opp-datere: bring up to date.",
+"sub": "mail",
+"noChild": true
+},
+{
+"id": "økonomi",
+"cat": "business",
+"e": "",
+"no": "økonomi",
+"en": "economy / finances",
+"hook": "Sounds like 'economy'.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "aksje",
+"cat": "business",
+"e": "",
+"no": "aksje",
+"en": "share / stock",
+"hook": "Aksje: your 'action' in the firm.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "overføring",
+"cat": "business",
+"e": "",
+"no": "overføring",
+"en": "transfer",
+"hook": "Over = across, føring = carrying.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "refusjon",
+"cat": "business",
+"e": "",
+"no": "refusjon",
+"en": "refund / reimbursement",
+"hook": "Sounds like 'refusion', money back.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "gevinst",
+"cat": "business",
+"e": "",
+"no": "gevinst",
+"en": "gain / win",
+"hook": "Ge = give, vinst = win.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "verdi",
+"cat": "business",
+"e": "",
+"no": "verdi",
+"en": "value",
+"hook": "Same as 'value'.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "trekk",
+"cat": "business",
+"e": "",
+"no": "trekk",
+"en": "deduction",
+"hook": "Trekk = pull, as pulled from pay.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "utbytte",
+"cat": "business",
+"e": "",
+"no": "utbytte",
+"en": "dividend / yield",
+"hook": "Ut = out, bytte = swap: what comes out.",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "lønnsslipp",
+"cat": "business",
+"e": "",
+"no": "lønnsslipp",
+"en": "pay slip",
+"hook": "Lønn + slipp (slip).",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "skattemelding",
+"cat": "business",
+"e": "",
+"no": "skattemelding",
+"en": "tax return",
+"hook": "Skatt + melding (notice).",
+"sub": "money",
+"noChild": true
+},
+{
+"id": "vilkår",
+"cat": "business",
+"e": "",
+"no": "vilkår",
+"en": "terms and conditions",
+"hook": "Vil = will, kår = conditions.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "fordel",
+"cat": "business",
+"e": "",
+"no": "fordel",
+"en": "advantage",
+"hook": "For = for, del = share.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "ulempe",
+"cat": "business",
+"e": "",
+"no": "ulempe",
+"en": "disadvantage",
+"hook": "U- = un-, lempe = ease: not easy.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "leveringstid",
+"cat": "business",
+"e": "",
+"no": "leveringstid",
+"en": "delivery time",
+"hook": "Levering + tid.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "forretning",
+"cat": "business",
+"e": "",
+"no": "forretning",
+"en": "business / shop",
+"hook": "For-retning = 'for-doing' of trade.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "ordre",
+"cat": "business",
+"e": "",
+"no": "ordre",
+"en": "order (sales)",
+"hook": "Same as 'order'.",
+"sub": "deal",
+"noChild": true
+},
+{
+"id": "ansettelse",
+"cat": "business",
+"e": "",
+"no": "ansettelse",
+"en": "hiring / employment",
+"hook": "Ansette = hire.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "referanse",
+"cat": "business",
+"e": "",
+"no": "referanse",
+"en": "reference",
+"hook": "Same as 'reference'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "karriere",
+"cat": "business",
+"e": "",
+"no": "karriere",
+"en": "career",
+"hook": "Sounds like 'career'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "prøvetid",
+"cat": "business",
+"e": "",
+"no": "prøvetid",
+"en": "probation period",
+"hook": "Prøve = test, tid = time.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "arbeidskontrakt",
+"cat": "business",
+"e": "",
+"no": "arbeidskontrakt",
+"en": "employment contract",
+"hook": "Arbeid + kontrakt.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "startdato",
+"cat": "business",
+"e": "",
+"no": "startdato",
+"en": "start date",
+"hook": "Start + dato.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "mentor",
+"cat": "business",
+"e": "",
+"no": "mentor",
+"en": "mentor",
+"hook": "Same as 'mentor'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "kurs",
+"cat": "business",
+"e": "",
+"no": "kurs",
+"en": "course",
+"hook": "Sounds like 'course'.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "mulighet",
+"cat": "business",
+"e": "",
+"no": "mulighet",
+"en": "opportunity",
+"hook": "Mulig = possible.",
+"sub": "career",
+"noChild": true
+},
+{
+"id": "god jobb",
+"cat": "business",
+"e": "",
+"no": "god jobb",
+"en": "good job",
+"hook": "God = good, jobb = job.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "bra jobbet",
+"cat": "business",
+"e": "",
+"no": "bra jobbet",
+"en": "well done",
+"hook": "Bra = good, jobbet = the job.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "det haster",
+"cat": "business",
+"e": "",
+"no": "det haster",
+"en": "it's urgent",
+"hook": "Haste = hurry.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "regn med meg",
+"cat": "business",
+"e": "",
+"no": "regn med meg",
+"en": "count me in",
+"hook": "Regn med = count on.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "har du et øyeblikk?",
+"cat": "business",
+"e": "",
+"no": "har du et øyeblikk?",
+"en": "do you have a moment?",
+"hook": "Øyeblikk = eye-blink.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "jeg følger opp",
+"cat": "business",
+"e": "",
+"no": "jeg følger opp",
+"en": "I'll follow up",
+"hook": "Følge = follow, opp = up.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "å du hverandre",
+"cat": "business",
+"e": "",
+"no": "å du hverandre",
+"en": "to use first names",
+"hook": "Nordic work culture: everyone, even bosses, says 'du'.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "lunsjpause",
+"cat": "business",
+"e": "",
+"no": "lunsjpause",
+"en": "lunch break",
+"hook": "Lunsj + pause: often a packed sandwich.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "greit",
+"cat": "business",
+"e": "",
+"no": "greit",
+"en": "okay / fine",
+"hook": "Used all day at work: 'greit!' = okay.",
+"sub": "phrase",
+"noChild": true
+},
+{
+"id": "i orden",
+"cat": "business",
+"e": "",
+"no": "i orden",
+"en": "in order / all good",
+"hook": "I = in, orden = order.",
+"sub": "phrase",
+"noChild": true
+}
+];
+ADDBIZ.forEach(w => WORDS.push(w));
