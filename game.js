@@ -119,12 +119,13 @@
   const DLV = {
     family: { icon: "🧒", name: "Family", desc: "Child-mode pictures, 3 choices", n: 3 },
     classic: { icon: "🙂", name: "Classic", desc: "Pictures, 4 choices", n: 4 },
-    hard: { icon: "🔥", name: "Hard", desc: "English only, 5 tricky choices", n: 5 }
+    hard: { icon: "🔥", name: "Hard", desc: "English only, 5 tricky choices", n: 5 },
+    listen: { icon: "👂", name: "Listen", desc: "Hear it, tap the picture. No reading!", n: 4 }
   };
   const coreEn = s => String(s).toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").split(/[\/,;]/)[0].replace(/[!?.…¡¿。！？]/g, "").trim();
   const setPos = (() => { const r = {}, c = {}; WORDS.forEach(w => { c[w.cat] = c[w.cat] || 0; r[w.id] = c[w.cat]++; }); return w => r[w.id]; })();
   const diff = w => (typeof coreRank === "function" && coreRank(w) < 9999) ? 0 : 10 + setPos(w);
-  const okFor = (lv, w) => !cat(w.cat).adultOnly && (lv === "hard" ? true : lv === "family" ? forChild(w) : hasPicture(w));
+  const okFor = (lv, w) => !cat(w.cat).adultOnly && (lv === "hard" ? true : lv === "family" || lv === "listen" ? forChild(w) : hasPicture(w));
   window.openDuel = function () {
     const lv = store.duelLevel || "classic";
     const sets = CATS.filter(c => WORDS.some(w => w.cat === c.id && okFor(lv, w)));
@@ -132,7 +133,7 @@
       <div class="duel-names"><label>Player 1<input id="dn1" maxlength="14" value="${esc((store.duelNames || [])[0] || "Player 1")}"></label>
       <label>Player 2<input id="dn2" maxlength="14" value="${esc((store.duelNames || [])[1] || "Player 2")}"></label></div>
       <div class="label">Level</div>
-      <div class="dlv" id="dLevel">${Object.entries(DLV).map(([id, v]) => `<button class="${id === lv ? "on" : ""}" data-l="${id}"><span>${v.icon}</span><b>${v.name}</b><small>${v.desc}</small></button>`).join("")}</div>
+      <div class="dlv four" id="dLevel">${Object.entries(DLV).map(([id, v]) => `<button class="${id === lv ? "on" : ""}" data-l="${id}"><span>${v.icon}</span><b>${v.name}</b><small>${v.desc}</small></button>`).join("")}</div>
       <div class="label">Rounds each</div>
       <div class="seg" id="dRounds">${[5, 10, 15].map(n => `<button class="${n === (store.duelRounds || 10) ? "on" : ""}" data-n="${n}">${n}</button>`).join("")}</div>
       <div class="label">Words from</div>
@@ -169,24 +170,26 @@
     $("duelSetup").classList.add("hidden"); $("duelPlay").classList.remove("hidden"); duelTurn();
   };
   function choicesFor(w) {
-    const lv = DLV[D.lv], bad = x => x.id === w.id || x.no === w.no || coreEn(x.en) === coreEn(w.en);
+    const lv = DLV[D.lv], L2 = D.lv === "listen", wp = L2 ? pic(w) : "", bad = x => x.id === w.id || x.no === w.no || coreEn(x.en) === coreEn(w.en) || (L2 && pic(x) === wp);
     const pool = D.src.filter(x => !bad(x));
     const score = x => { let s = Math.random() * 1.5; if (x.cat === w.cat) s += 3; if (x.sub && x.sub === w.sub) s += 3;
       if (D.lv === "hard") { const a = w.no.toLowerCase(), b = x.no.toLowerCase(); if (a[0] === b[0]) s += 2; if (Math.abs(a.length - b.length) <= 2) s += 1; }
       return s; };
-    const picked = []; for (const x of pool.map(x => [score(x), x]).sort((p, q) => q[0] - p[0]).map(p => p[1])) { if (picked.length >= lv.n - 1) break; if (!picked.some(y => y.no === x.no || coreEn(y.en) === coreEn(x.en))) picked.push(x); }
+    const picked = []; for (const x of pool.map(x => [score(x), x]).sort((p, q) => q[0] - p[0]).map(p => p[1])) { if (picked.length >= lv.n - 1) break; if (!picked.some(y => y.no === x.no || coreEn(y.en) === coreEn(x.en) || (L2 && pic(y) === pic(x)))) picked.push(x); }
     return shuffle([w, ...picked]);
   }
   function duelTurn() {
     if (D.i >= D.qs.length) return duelEnd();
-    const p = D.i % 2, w = D.qs[D.i], choices = choicesFor(w), hard = D.lv === "hard";
+    const p = D.i % 2, w = D.qs[D.i], choices = choicesFor(w), hard = D.lv === "hard", listen = D.lv === "listen";
     const round = Math.floor(D.i / 2) + 1, total = D.qs.length / 2;
     $("duelPlay").innerHTML = `
       <div class="duel-score">${D.names.map((nm, k) => `<div class="ds ${k === p ? "turn" : ""}"><b>${esc(nm)}</b><span>${D.score[k]}</span>${D.streak[k] >= 3 ? `<em class="hot">🔥${D.streak[k]}</em>` : ""}</div>`).join('<i>vs</i>')}</div>
       <p class="duel-who">${esc(D.names[p])}'s turn · ${D.tie ? "⚡ Tiebreaker" : `round ${round} of ${total}`}</p>
-      <div class="card duel-card">${hard ? `<p class="qq">Which word means…</p><div class="qword en">${esc(w.en)}</div>` : `<div class="qpic">${pic(w)}</div><p class="qq">Which word is this?</p>`}
-      <div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c.no}${D.lv !== "hard" && window.kanaLine ? kanaLine(c, true) : ""}</button>`).join("")}</div></div>
+      <div class="card duel-card">${listen ? `<p class="qq">Listen. Which picture is it?</p><div class="dlisten"><button class="dhear" id="dHear" aria-label="Hear the word again">🔊</button><button class="dslow" id="dSlow" aria-label="Hear it slowly">🐢</button></div>
+      <div class="dpics">${choices.map(c => `<button class="qopt dpic" data-id="${esc(c.id)}" aria-label="picture">${pic(c)}</button>`).join("")}</div>` : `${hard ? `<p class="qq">Which word means…</p><div class="qword en">${esc(w.en)}</div>` : `<div class="qpic">${pic(w)}</div><p class="qq">Which word is this?</p>`}
+      <div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c.no}${D.lv !== "hard" && window.kanaLine ? kanaLine(c, true) : ""}</button>`).join("")}</div>`}</div>
       <div class="pfeed" id="dFeed"></div>`;
+    if (listen) { $("dHear").onclick = () => speak(w.no); $("dSlow").onclick = () => speak(w.no, 0.55); setTimeout(() => { if (D && D.qs[D.i] === w) speak(w.no); }, 450); }
     $("duelPlay").querySelectorAll(".qopt").forEach(b => b.onclick = () => {
       if ($("dFeed").textContent) return;
       const ok = b.dataset.id === w.id;
@@ -196,7 +199,7 @@
       speak(w.no);
       const last = D.i + 1 >= D.qs.length;
       $("dFeed").className = "pfeed " + (ok ? "good" : "bad");
-      $("dFeed").innerHTML = `<span class="pf-txt"><span>${ok ? "✓ " + LM.right + "!" + (D.streak[p] >= 3 ? " Hot streak: +2" : " +1") : "✗ It's " + w.no + " (" + esc(w.en) + ")"}</span>${window.sayChip ? sayChip(w) : ""}</span><button class="btn ${ok ? "green" : "orange"}" onclick="duelNext()">${last ? "See who won" : "Pass to " + esc(D.names[1 - p]) + " ›"}</button>`;
+      $("dFeed").innerHTML = `<span class="pf-txt"><span>${ok ? "✓ " + LM.right + "!" + (listen ? " " + w.no + " = " + esc(w.en) + "." : "") + (D.streak[p] >= 3 ? " Hot streak: +2" : " +1") : "✗ It's " + w.no + " (" + esc(w.en) + ")"}</span>${window.sayChip ? sayChip(w) : ""}</span><button class="btn ${ok ? "green" : "orange"}" onclick="duelNext()">${last ? "See who won" : "Pass to " + esc(D.names[1 - p]) + " ›"}</button>`;
     });
   }
   window.duelNext = () => { D.i++; duelTurn(); };

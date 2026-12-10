@@ -958,15 +958,21 @@
 
   /* v85 Magnus wanders: transform only */
   .mag-pic, #hubMag { display: inline-block; transform-origin: 50% 100%; }
-  .m-hop { animation: mHop 1.2s ease 2; }
+  .m-hop { animation: mHop 1.1s ease 2; }
   .m-stroll { animation: mStroll 2.6s ease-in-out 1; }
   .m-peek { animation: mPeek 2.2s ease-in-out 1; }
-  .m-wiggle { animation: mWiggle .8s ease-in-out 3; }
-  @keyframes mHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px) scale(1.04, .96); } 60% { transform: translateY(0) scale(1.06, .92); } }
-  @keyframes mStroll { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(10px) rotate(4deg); } 50% { transform: translateX(14px) scaleX(-1); } 75% { transform: translateX(4px) scaleX(-1) rotate(-4deg); } }
-  @keyframes mPeek { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(-14deg) translateX(-4px); } }
-  @keyframes mWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
-  @media (prefers-reduced-motion: reduce) { .m-hop, .m-stroll, .m-peek, .m-wiggle { animation: none; } }
+  .m-wiggle { animation: mWiggle .7s ease-in-out 3; }
+  .m-twirl { animation: mTwirl 1.4s cubic-bezier(.4,1.6,.5,1) 1; }
+  .m-bounce { animation: mBounce .5s ease-in-out 4; }
+  .m-gentle { animation: mGentle 1.6s ease-in-out 1; }
+  @keyframes mHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-24px) scale(1.05, .95); } 60% { transform: translateY(0) scale(1.08, .9); } }
+  @keyframes mStroll { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(16px) rotate(5deg); } 50% { transform: translateX(26px) scaleX(-1); } 75% { transform: translateX(8px) scaleX(-1) rotate(-5deg); } }
+  @keyframes mPeek { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(-18deg) translateX(-6px); } }
+  @keyframes mWiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+  @keyframes mTwirl { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
+  @keyframes mBounce { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.1, .9) translateY(-6px); } }
+  @keyframes mGentle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-5deg); } }
+  @media (prefers-reduced-motion: reduce) { .m-hop, .m-stroll, .m-peek, .m-wiggle, .m-twirl, .m-bounce { animation: none; } }
   .mag-cheer { color: var(--kw, #d7263d); } .mag-say i { opacity: .75; font-style: normal; }
 
   /* v87 Magnus tricks */
@@ -1018,6 +1024,30 @@
   .stk.got { opacity: 1; background: color-mix(in srgb, #f5b301 18%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #f5b301 55%, transparent); }
   @keyframes celIn { from { opacity: 0; } } @keyframes celPop { from { transform: scale(.7); opacity: 0; } } @keyframes celHop { 50% { transform: translateY(-10px); } }
   @media (prefers-reduced-motion: reduce) { .celebrate, .cel-card, .cel-mag { animation: none; } }
+
+  /* ---- v99 Duel Listen level ---- */
+  .dlv.four { grid-template-columns: repeat(2, 1fr); }
+  .dlisten { display: flex; justify-content: center; gap: 12px; margin: 6px 0 12px; }
+  .dhear, .dslow { border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .dhear { width: 84px; height: 84px; font-size: 38px; background: var(--red, #c8102e); color: #fff; animation: dPulse 1.6s ease-in-out infinite; }
+  .dslow { width: 52px; height: 52px; font-size: 24px; align-self: center; background: var(--glass-2, rgba(255,255,255,.8)); }
+  .dpics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dpic { padding: 6px !important; aspect-ratio: 1; display: grid; place-items: center; min-width: 0; overflow: hidden; }
+  .dpic .pic { width: 100%; height: 100%; display: grid; place-items: center; font-size: 56px; }
+  .dpic img, .dpic svg { width: 100% !important; height: 100% !important; max-width: 100%; object-fit: cover; border-radius: 12px; }
+  .dpic > *:not(img):not(svg) { width: 100%; height: 100%; }
+  @keyframes dPulse { 50% { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .dhear { animation: none; } }
+
+  @media (orientation: landscape) and (max-height: 540px) {
+    .dpics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .dhear { width: 56px; height: 56px; font-size: 26px; } .dslow { width: 40px; height: 40px; font-size: 18px; } .dlisten { margin: 2px 0 6px; }
+    .duel-score .ds { padding: 4px 10px !important; } .duel-score .ds span { font-size: 20px !important; } .duel-who { margin: 4px 0 !important; }
+    .duel-card .qq { margin: 2px 0 !important; } #duel .mag-spot { display: none; }
+  }
+
+  .pic.emo { display: grid; place-items: center; font-size: 64px; line-height: 1; background: #fff7ea; border-radius: 14px; aspect-ratio: 1; }
+  [data-theme="dark"] .pic.emo { background: #24304d; }
 </style>
 
 
@@ -1534,7 +1564,7 @@ const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (
 // Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
 const toon = w => (typeof toonFor === "function" && toonFor(w)) || null;
 const card = w => `<span class="pic toon">${wordCard(w, tone(w.cat))}</span>`;
-const fallback = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; if (w.svg) return `<span class="pic">${w.svg}</span>`; return card(w); };
+const fallback = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; if (w.svg) return `<span class="pic">${w.svg}</span>`; if (w.clearEmoji) return `<span class="pic emo" role="img" aria-label="${esc(w.en)}">${w.e}</span>`; return card(w); };
 const pic = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; const p = photo(w);
   return p ? `<img class="ph" src="${p.u}" alt="${esc(w.en)}" loading="lazy" data-f="${esc(fallback(w))}" onerror="this.outerHTML=this.dataset.f">` : fallback(w); };
 // Clear single emoji kept for Child mode where a GFDL photo was removed (2026-12-10).

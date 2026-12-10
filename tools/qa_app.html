@@ -14,13 +14,13 @@ const CORE_MIN = 0.85, SET_MIN = 20, KID_MIN = 4;
 function checkLang(win, L) {
   const out = [], E = m => out.push(["E", m]), Wn = m => out.push(["W", m]);
   // CSP forbids eval, so add an inline script inside the app that copies its top-level values out
-  const names = ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB"];
+  const names = ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card"];
   const s = win.document.createElement("script");
   s.textContent = "window.__qa = {" + names.map(n => `${n}: (typeof ${n} !== "undefined" ? ${n} : undefined)`).join(",") + "};";
   win.document.body.appendChild(s);
   const G = n => (win.__qa || {})[n];
   const W = { document: win.document };
-  ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB"].forEach(n => W[n] = G(n));
+  ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card"].forEach(n => W[n] = G(n));
   const { WORDS, CATS, LM } = W;
   if (!WORDS || !WORDS.length) { E("no words loaded"); return out; }
   // 1. beginner path: most beginner words exist, and a brand-new learner starts with them
@@ -59,6 +59,8 @@ function checkLang(win, L) {
   // 5. country facts: emergency numbers must be that country's real ones
   const okNum = EMERGENCY[L] || ["112"];
   WORDS.forEach(w => { const m = String(w.no + " " + (w.hook || "")).match(/\b(11\d|1[59]\d|15|17|18|911)\b/g); if (m && /(ring|call|ligue|chiama|ruf|appel|llama|bel|電話|番)/i.test(w.no + w.en)) m.forEach(n => { if (!okNum.includes(n)) E(`wrong emergency number ${n} in "${w.no}" (${w.en})`); }); });
+  // 5a. Child mode: every child word shows a real picture, never a text card with the word written on it
+  if (W.pic && W.card) { const tc = WORDS.filter(w => W.forChild(w) && W.pic(w) === W.card(w)); if (tc.length) E(`${tc.length} Child-mode words show a text card instead of a picture, e.g. ${tc.slice(0, 4).map(w => w.no).join(", ")}`); }
   // 5b. real sentences for Build a sentence: the everyday set exists, and Japanese tiles rebuild the sentence
   const sents = WORDS.filter(w => w.cat === "sentences");
   if (sents.length < 100) E(`only ${sents.length} everyday sentences (need 100+)`);

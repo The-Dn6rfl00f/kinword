@@ -116,17 +116,22 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else setTimeout(watch, 0);
 })();
 // Magnus wanders a little now and then (transform only, so nothing on the page moves or shifts).
+// Every 12 s one Magnus you can SEE does a move. Phone "reduce motion" = a small wiggle only; app Motion: Calm = none.
 (function () {
-  const MOVES = ["m-hop", "m-stroll", "m-peek", "m-wiggle"];
-  setInterval(() => {
-    if (document.hidden || document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (document.documentElement.dataset.motion === "calm") return;
-    const pics = [...document.querySelectorAll(".mag-pic, #hubMag")].filter(p => p.offsetParent);
+  const MOVES = ["m-hop", "m-stroll", "m-peek", "m-wiggle", "m-twirl", "m-bounce"];
+  const onScreen = p => { if (!p.offsetParent) return false; const r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  window.magnusIdle = function () {
+    if (document.hidden || document.documentElement.dataset.motion === "calm" || document.documentElement.classList.contains("calm")) return;
+    if (document.querySelector(".celebrate")) return;
+    const pics = [...document.querySelectorAll(".mag-pic, #hubMag")].filter(onScreen);
     const p = pics[Math.floor(Math.random() * pics.length)]; if (!p || p.dataset.moving) return;
-    const mv = MOVES[Math.floor(Math.random() * MOVES.length)];
+    const gentle = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mv = gentle ? "m-gentle" : MOVES[Math.floor(Math.random() * MOVES.length)];
     p.dataset.moving = 1; p.classList.add(mv);
-    setTimeout(() => { p.classList.remove(mv); delete p.dataset.moving; }, 2600);
-  }, 14000);
+    setTimeout(() => { p.classList.remove(mv); delete p.dataset.moving; }, 2800);
+  };
+  setInterval(window.magnusIdle, 12000);
+  setTimeout(window.magnusIdle, 3000); // a first little hello soon after a screen opens
 })();
 // Home-page tricks: each tap does the next of 5 tricks; every 6th tap is the special one.
 (function () {
