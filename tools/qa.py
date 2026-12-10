@@ -1,0 +1,47 @@
+"""Kinword QA gate. Run before every ship:  python -I -X utf8 tools/qa.py
+Exit code 1 = problems found (do not ship). Checks files, photos, every language pack and Japanese readings."""
+import io, json, os, re, sys
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = lambda p: io.open(os.path.join(APP, p), encoding="utf-8").read()
+errs, warns = [], []
+def E(m): errs.append(m)
+def W(m): warns.append(m)
+# 1. offline file list: every cached file exists
+sw = R("sw.js"); files = re.findall(r'"([^"]+\.(?:html|js|png|webmanifest|jpg|svg))"', sw)
+for f in files:
+    if not os.path.exists(os.path.join(APP, f)): E(f"sw.js lists missing file {f}")
+# 2. photos.js: every image exists, has a license
+src = R("photos.js"); m = re.search(r"const PHOTOS = (\{.*?\n\});", src, re.S); P = json.loads(m.group(1))
+for k, v in P.items():
+    if not os.path.exists(os.path.join(APP, v["u"])): E(f"photo file missing for '{k}': {v['u']}")
+    if not v.get("l"): W(f"photo '{k}' has no license recorded")
+# 3. language packs
+LANGS = [l[:-3] for l in os.listdir(os.path.join(APP, "lang")) if l.endswith(".js")]
+nordic = re.compile(r"[æøå]", re.I)
+for l in sorted(LANGS):
+    t = R(f"lang/{l}.js"); Pk = json.loads(t[t.index("HJEM_PACK(") + 10:t.rindex(");")])
+    for k, v in Pk.get("photos", {}).items():
+        if not os.path.exists(os.path.join(APP, v["u"])): E(f"{l}: pack photo missing {k}")
+    for sid, v in Pk.get("sets", {}).items():
+        name = v[0] if isinstance(v, list) else v
+        if not name or not str(name).strip(): E(f"{l}: set '{sid}' has no name")
+        elif nordic.search(str(name)) and l not in ("no",): E(f"{l}: set '{sid}' name looks Norwegian: {name}")
+    seen = {}
+    for wid, v in Pk.get("words", {}).items():
+        if v is None: continue
+        if len(v) < 3 or not all(isinstance(x, str) and x.strip() for x in v[:3]): E(f"{l}: word '{wid}' incomplete {v}"); continue
+        if len(v[2]) > 130: W(f"{l}: long hook for '{wid}'")
+        if l != "ja" and nordic.search(v[0]) and l not in ("de",): W(f"{l}: '{wid}' -> '{v[0]}' contains æ/ø/å")
+    if l == "ja":
+        kana = Pk.get("kana", {})
+        kanji = re.compile(r"[\u4e00-\u9fff]")
+        for wid, v in Pk.get("words", {}).items():
+            if v and kanji.search(v[0]) and v[0] not in kana: E(f"ja: '{v[0]}' has kanji but no kana reading")
+            if v and re.search(r"[^a-zāēīōū' \-.,!?…/()0-9]", v[1].lower()): W(f"ja: odd romaji '{v[1]}' for {v[0]}")
+        for s in Pk.get("culture", []):
+            for w in s["words"]:
+                if kanji.search(w[1]) and w[1] not in kana: E(f"ja: culture '{w[1]}' has kanji but no kana")
+print(f"QA: {len(errs)} errors, {len(warns)} warnings")
+for e in errs[:60]: print("  ERROR", e)
+for w in warns[:25]: print("  warn ", w)
+sys.exit(1 if errs else 0)
