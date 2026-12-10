@@ -12,6 +12,7 @@
   const rankOf = xp => { let i = 0; while (i + 1 < STEP.length && xp >= STEP[i + 1]) i++; return i; };
   window.gameHit = function (ok) {
     const g = G();
+    try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"), d = today(); if (ok) localStorage.setItem("hjem.today", JSON.stringify({ d, n: (T.d === d ? T.n : 0) + 1 })); } catch (e) {}
     if (!ok) { combo = 0; return; }
     combo++; const gain = 10 * Math.min(3, 1 + Math.floor(combo / 5));
     const before = rankOf(g.xp); g.xp += gain; g.best = Math.max(g.best, combo); save();

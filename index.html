@@ -697,6 +697,26 @@
   .drop > .ph, .drop > .pic, .drop > .fb, .qpic > .ph, .qpic > .pic { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
   .drop > .pic.toon svg, .qpic > .pic.toon svg { width: 100%; height: 100%; }
   .drop.hit { border-style: solid; border-width: 4px; }
+  .install-steps { margin: -6px 0 14px; padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.45; background: var(--glass-2); border: 1px solid var(--glass-line); }
+
+  /* ---- v65 learning-app polish: daily goal, calmer hero, clear section rhythm ---- */
+  .hub-hero h1 { font-size: 25px !important; line-height: 1.15; margin: 12px 0 4px !important; letter-spacing: -.01em; }
+  .hub-hero .hub-magic { font-size: 14px; color: var(--dim); }
+  .hub-hero .hub-art { max-height: 150px; object-fit: cover; }
+  .hub-goal { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 14px; margin: 0 0 12px; border-radius: 22px;
+    background-color: var(--glass) !important; background-image: var(--sheen), linear-gradient(135deg, rgba(46,158,91,.20), transparent 70%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%); backdrop-filter: blur(28px) saturate(190%); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--rim); }
+  .hub-goal .ring.g { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(#2eb36b calc(var(--p) * 1%), rgba(127,140,160,.25) 0); }
+  .hub-goal .ring.g > span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); font-weight: 900; font-size: 18px; color: var(--ink); }
+  .hub-goal.done .ring.g > span { background: #2eb36b; color: #fff; }
+  .hg-t { display: grid; gap: 2px; min-width: 0; } .hg-t small { font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #2eb36b; }
+  .hg-t b { font-size: 16px; } .hg-t em { font-style: normal; font-size: 12.5px; color: var(--dim); font-weight: 600; }
+  .hub-goal .hub-go { border: 0; padding: 9px 14px; border-radius: 99px; font-weight: 900; color: #fff; background: linear-gradient(180deg, #43d391, #22a565); box-shadow: 0 6px 16px rgba(46,179,107,.35); }
+  #hub .hub-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 900; color: var(--dim); margin: 22px 2px 10px; display: flex; align-items: center; gap: 8px; }
+  #hub .hub-label::after { content: ""; flex: 1; height: 1px; background: var(--glass-line); }
+  .hub-stats div b { font-size: 22px; } .hub-stats div small { font-size: 11.5px; }
+  .install-card { margin-top: 2px; }
 </style>
 
 
@@ -729,7 +749,6 @@
       <div><h1 class="brand" id="appTitle">Norsk Hjem</h1><p id="appTag">Norwegian for Parent &amp; Child</p></div>
       <button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
     </div>
-    <div class="install-card hidden" id="installCard"><span class="ii">⤓</span><span><b>Put it on your home screen</b><small>Opens like a real app, works offline</small></span><button onclick="doInstall()">Install</button></div>
     <div class="greet"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
 
     <div class="hero">
@@ -983,7 +1002,10 @@
       <h1>Words for the whole family</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p>
     </div>
     <div id="hubContinue"></div>
+    <div id="hubGoal"></div>
     <div class="hub-stats" id="hubStats"></div>
+    <div class="install-card hidden" id="installCard"><span class="ii">⤓</span><span><b>Put it on your home screen</b><small>Opens like a real app, works offline</small></span><button onclick="doInstall()">Install</button></div>
+    <p class="install-steps hidden" id="installSteps">In <b>Chrome</b>: tap <b>⋮</b> (top right) → <b>Install app</b> (or <b>Add to Home screen</b>) → <b>Install</b>. Kinword then opens from its own icon, full screen, and works offline.</p>
     <div class="hub-label">Play together</div>
     <div class="hub-quick" id="hubQuick"></div>
     <div class="hub-label">Word of the day</div>
@@ -1250,6 +1272,11 @@ function openHub() {
     <span class="ring" style="--p:${pct}"><span>${m.flag}</span></span>
     <span class="hc-t"><small>Continue learning</small><b>${m.name} <i>· ${m.en}</i></b><em>${cur.known} words known${cur.due ? " · " + cur.due + " due today" : ""}</em></span>
     <span class="hub-go">Go ›</span></button>`;
+  const GOAL = 20; let tn = 0; try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"); tn = T.d === today() ? T.n : 0; } catch (e) {}
+  const gp = Math.min(100, Math.round(100 * tn / GOAL)), done = tn >= GOAL;
+  $("hubGoal").innerHTML = `<div class="hub-goal ${done ? "done" : ""}"><span class="ring g" style="--p:${gp}"><span>${done ? "✓" : tn}</span></span>
+    <span class="hg-t"><small>Today's goal</small><b>${done ? m.goodjob[0] + "! Goal reached" : tn + " of " + GOAL + " right answers"}</b><em>${done ? "Anything more is a bonus. See you tomorrow." : "About 5 minutes. No pressure."}</em></span>
+    <button class="hub-go" onclick="${done ? "openPractice()" : "show('home')"}">${done ? "More" : "Practice"} ›</button></div>`;
   const tot = ids.reduce((a, id) => a + S[id].known, 0), pts = ids.reduce((a, id) => a + S[id].xp, 0), started = ids.filter(id => S[id].started).length;
   $("hubStats").innerHTML = [[tot, "words known"], [pts, "points"], [started + " / " + ids.length, "languages started"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
   $("hubQuick").innerHTML = [["⚔️", "Duel", "2 players", "openDuel()"], ["🧒", "Child mode", "Tap & hear", "show('childCats')"], ["🌳", "Practice", "Quiz & match", "openPractice()"], ["🔤", "Alphabet", "Letters & sounds", "openAlpha(true)"]]
@@ -1272,13 +1299,14 @@ let installEvt = null;
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (!standalone()) $("installCard").classList.remove("hidden"); });
 window.addEventListener("appinstalled", () => { $("installCard").classList.add("hidden"); installEvt = null; });
-async function doInstall() { if (!installEvt) return show("settings"); installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("installCard").classList.add("hidden"); }
+if (!standalone()) $("installCard").classList.remove("hidden");
+async function doInstall() { if (!installEvt) { const s = $("installSteps"); if (s) s.classList.toggle("hidden"); return; } installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("installCard").classList.add("hidden"); }
 $("installNote").innerHTML = standalone() ? "" : "<b>Home-screen shortcut:</b> in Chrome tap <b>⋮</b> (top right) → <b>Install app</b> (or <b>Add to Home screen</b>) → <b>Install</b>. It then opens full screen like a normal app, works offline and updates by itself.";
 // ---------- LANGUAGE PICKER (on every page; more languages coming) ----------
 const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian"], ["fr", "🇫🇷", "Français", "French"], ["es", "🇪🇸", "Español", "Spanish"], ["de", "🇩🇪", "Deutsch", "German"],
   ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇵🇹", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
-  ["tr", "🇹🇷", "Türkçe", "Turkish"], ["ja", "🇯🇵", "日本語", "Japanese"], ["ko", "🇰🇷", "한국어", "Korean"], ["zh", "🇨🇳", "中文", "Chinese"],
-  ["ru", "🇷🇺", "Русский", "Russian"], ["hi", "🇮🇳", "हिन्दी", "Hindi"], ["ar", "🇸🇦", "العربية", "Arabic"]];
+  ["ja", "🇯🇵", "日本語", "Japanese"], ["ko", "🇰🇷", "한국어", "Korean"], ["zh", "🇨🇳", "中文", "Chinese"],
+  ["ru", "🇷🇺", "Русский", "Russian"], ["hi", "🇮🇳", "हिन्दी", "Hindi"]];
 const isLive = id => LANG_META_IDS().includes(id);
 function langPicker() {
   document.querySelectorAll("section .top").forEach(top => {
