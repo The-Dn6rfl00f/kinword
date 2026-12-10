@@ -1048,6 +1048,18 @@
 
   .pic.emo { display: grid; place-items: center; font-size: 64px; line-height: 1; background: #fff7ea; border-radius: 14px; aspect-ratio: 1; }
   [data-theme="dark"] .pic.emo { background: #24304d; }
+
+  /* v102 topic grid (default): 3 compact tiles per row so a topic is found at a glance */
+  #setList.grid-view .path { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 0 2px; }
+  #setList.grid-view .node { padding: 10px 4px 8px; border-radius: 16px; gap: 1px; min-width: 0; }
+  #setList.grid-view .node .stone { width: 58px; height: 58px; }
+  #setList.grid-view .node b, #setList.grid-view .node strong { font-size: 12.5px; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  #setList.grid-view .node > small, #setList.grid-view .node > .cnt { font-size: 11px; line-height: 1.15; }
+  @media (orientation: landscape) and (min-width: 700px) { #setList.grid-view .path { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .stone .emo, .be .emo { display: grid; place-items: center; width: 100%; height: 100%; font-size: 40px; line-height: 1; background: #fff7ea; }
+  [data-theme="dark"] .stone .emo, [data-theme="dark"] .be .emo { background: #24304d; }
+  #setList.grid-view .stone .emo { font-size: 28px; }
 </style>
 
 
@@ -1303,7 +1315,7 @@
     <button class="mode abc" onclick="openAlpha(false)"><span class="e">Aa</span><span><h2><span id="abcT">Alfabetet</span> <small>· The alphabet</small></h2><p id="abcP">All 29 letters, how to say them, and the letter teams like kj and skj.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="hubtools">
       <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="findBox" type="search" placeholder="Find any word (English or the language)" oninput="findWords(this.value)" autocomplete="off" aria-label="Find a word"></label>
-      <div class="viewsw" role="group" aria-label="View"><button data-v="map" onclick="setHubView('map')">Map</button><button data-v="grid" onclick="setHubView('grid')">Grid</button></div>
+      <div class="viewsw" role="group" aria-label="View"><button data-v="grid" onclick="setHubView('grid')">Grid</button><button data-v="map" onclick="setHubView('map')">Map</button></div>
     </div>
     <div id="findOut" class="hidden"></div>
     <div class="chjump" id="chJump"></div>
@@ -1562,7 +1574,8 @@ window.sayChip = w => `<span class="say-chip"><button class="sc-b" onclick="even
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // Picture audit (pics_fix.js): photos a toddler can't read are switched off by file; a clear single emoji may stand in.
 const PIC_OFF = new Set((window.PIC_FIX && PIC_FIX.off) || []);
-const photo = w => { const p = (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null; return p && !PIC_OFF.has(p.u) ? p : null; };
+const PIC_ADD = (window.PIC_FIX && PIC_FIX.add) || {};
+const photo = w => { if (PIC_ADD[w.src || w.no]) return PIC_ADD[w.src || w.no]; const p = (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null; return p && !PIC_OFF.has(p.u) ? p : null; };
 // Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
 const TOON_OFF = new Set((window.PIC_FIX && PIC_FIX.toonOff) || []);
 const toon = w => (!TOON_OFF.has(w.src || w.no) && typeof toonFor === "function" && toonFor(w)) || null;
@@ -1863,11 +1876,11 @@ function openAdultHub() {
       <div class="path" style="height:${H}px"><svg class="trail" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#d8c9b0" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
       cs.map((c, i) => { const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length, pct = Math.round(100 * k / Math.max(1, ws.length));
         let cls = pct >= 100 ? "done" : ""; if (!nextMarked && pct < 100 && !c.adultOnly) { cls += " next"; nextMarked = true; }
-        return `<button class="node ${cls}" style="left:${pts[i][0]}%;top:${pts[i][1] - 50}px" onclick="openSet('${c.id}')"><span class="stone" style="--p:${pct}"><span>${catIcon(c)}</span></span><b>${c.no}</b><small>${c.en}</small><span class="cnt">${k}/${ws.length}</span><span class="stars" aria-label="${starsOf(pct)} of 3 stars">${"★".repeat(starsOf(pct))}<i>${"★".repeat(3 - starsOf(pct))}</i></span></button>`; }).join("") + `</div></div>`;
+        return `<button class="node ${cls}" style="left:${pts[i][0]}%;top:${pts[i][1] - 50}px" onclick="openSet('${c.id}')"><span class="stone" style="--p:${pct}"><span>${catIcon(c)}</span></span><b lang="${LANG === "no" ? "nb" : LANG}">${c.no}</b><small>${c.en}</small><span class="cnt">${k}/${ws.length}</span><span class="stars" aria-label="${starsOf(pct)} of 3 stars">${"★".repeat(starsOf(pct))}<i>${"★".repeat(3 - starsOf(pct))}</i></span></button>`; }).join("") + `</div></div>`;
   });
   $("setList").innerHTML = html;
-  $("setList").classList.toggle("grid-view", (store.hubView || "map") === "grid");
-  document.querySelectorAll(".viewsw button").forEach(b => b.classList.toggle("on", b.dataset.v === (store.hubView || "map")));
+  $("setList").classList.toggle("grid-view", (store.hubView || "grid") === "grid");
+  document.querySelectorAll(".viewsw button").forEach(b => b.classList.toggle("on", b.dataset.v === (store.hubView || "grid")));
   $("chJump").innerHTML = CHAPTERS.map(([rn, no, en, ids], i) => ids.some(id => cat(id)) ? `<button onclick="jumpCh(${i})"><span>${rn}</span>${no}</button>` : "").join("");
   $("findBox").value = ""; $("findOut").classList.add("hidden"); $("setList").classList.remove("hidden");
   show("adultHub");
