@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset="utf-8"><title>pic export…</title><body><pre id="o"></pre>
+<script>
+// Exports every Child-mode word with its picture (for the picture audit). Not part of the app.
+const LANGS = ["no", "fr", "es", "de", "it", "ja"];
+(async () => {
+  const rows = [];
+  for (const L of LANGS) {
+    localStorage.setItem("hjem.lang", L);
+    const f = document.createElement("iframe"); f.style.cssText = "width:375px;height:600px"; f.src = "../index.html?audit=" + L + Date.now();
+    document.body.appendChild(f); await new Promise(r => f.onload = r); await new Promise(r => setTimeout(r, 1500));
+    const w = f.contentWindow, s = w.document.createElement("script");
+    s.textContent = `window.__pe = WORDS.filter(forChild).map(x => { const k = x.src || x.no, p = photo(x), t = toon(x);
+      const type = t ? (window.toonCode && toonCode(k) ? "cartoon" : "scene") : p ? "photo" : x.svg ? "drawing" : x.clearEmoji ? "emoji" : "card";
+      return [x.cat, (CATS.find(c => c.id === x.cat) || {}).en || x.cat, x.no, x.en, type, type === "cartoon" ? toonCode(k) : type === "scene" ? k : type === "photo" ? p.u : type === "emoji" ? x.e : "", k]; });`;
+    w.document.body.appendChild(s);
+    (w.__pe || []).forEach(r => rows.push([L, ...r]));
+    f.remove();
+  }
+  localStorage.setItem("hjem.lang", "no");
+  await fetch("http://127.0.0.1:8766/", { method: "POST", mode: "no-cors", body: rows.map(r => r.map(x => String(x).replace(/[\t\n]/g, " ")).join("\t")).join("\n") });
+  document.getElementById("o").textContent = rows.length + " rows sent"; document.title = "pic export done " + rows.length;
+})();
+</script>

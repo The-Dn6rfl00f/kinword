@@ -1514,7 +1514,7 @@
 <script src="lang.js"></script>
 <script src="words.js"></script>
 <script>if (LANG !== "no") document.write('<script src="lang/' + LANG + '.js"><\/script>');</script>
-<script src="photos.js"></script>
+<script src="photos.js"></script><script src="pics_fix.js"></script>
 <script src="say.js"></script>
 <script src="toons.js"></script>
 <script src="mascot.js"></script>
@@ -1560,9 +1560,12 @@ const art = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const 
 const sayOf = w => w.kana && w.kana !== w.no ? w.kana + " · " + w.say : w.say ? "say: " + w.say : (LANG === "no" && typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
 window.sayChip = w => `<span class="say-chip"><button class="sc-b" onclick="event.stopPropagation();speak(${esc(JSON.stringify(w.no))})" aria-label="Hear it">🔊</button><button class="sc-b" onclick="event.stopPropagation();speak(${esc(JSON.stringify(w.no))},0.55);slowToast()" aria-label="Hear it slowly">🐢</button><i>${sayOf(w)}</i></span>`;
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null;
+// Picture audit (pics_fix.js): photos a toddler can't read are switched off by file; a clear single emoji may stand in.
+const PIC_OFF = new Set((window.PIC_FIX && PIC_FIX.off) || []);
+const photo = w => { const p = (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null; return p && !PIC_OFF.has(p.u) ? p : null; };
 // Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
-const toon = w => (typeof toonFor === "function" && toonFor(w)) || null;
+const TOON_OFF = new Set((window.PIC_FIX && PIC_FIX.toonOff) || []);
+const toon = w => (!TOON_OFF.has(w.src || w.no) && typeof toonFor === "function" && toonFor(w)) || null;
 const card = w => `<span class="pic toon">${wordCard(w, tone(w.cat))}</span>`;
 const fallback = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; if (w.svg) return `<span class="pic">${w.svg}</span>`; if (w.clearEmoji) return `<span class="pic emo" role="img" aria-label="${esc(w.en)}">${w.e}</span>`; return card(w); };
 const pic = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; const p = photo(w);
@@ -1570,6 +1573,7 @@ const pic = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}
 // Clear single emoji kept for Child mode where a GFDL photo was removed (2026-12-10).
 const CLEAR_EMOJI = { elefant: "🐘", eple: "🍎", fly: "✈️", sjiraff: "🦒", sebra: "🦓", brokkoli: "🥦", kjeks: "🍪", "kål": "🥬", salat: "🥗", solsikke: "🌻", mygg: "🦟", vase: "🏺", bro: "🌉" };
 WORDS.forEach(w => { const e = CLEAR_EMOJI[w.src || w.id] || CLEAR_EMOJI[w.id]; if (e && !w.svg) { w.e = e; w.clearEmoji = true; } });
+if (window.PIC_FIX && PIC_FIX.emoji) WORDS.forEach(w => { const e = PIC_FIX.emoji[w.src || w.no]; if (e && !w.svg && !photo(w) && !toon(w)) { w.e = e; w.clearEmoji = true; } });
 const hasPicture = w => !!(toon(w) || photo(w) || w.svg || w.clearEmoji);
 const TONES = ["#d42a3c", "#2f8a6a", "#c98a2b", "#8a63d2", "#2a8f9d", "#9a5b2e"];
 const tone = id => TONES[CATS.findIndex(c => c.id === id) % TONES.length];
