@@ -520,7 +520,7 @@
 
   /* ---- each language's own decorative motif (no runes) ---- */
   :root { --motif: "✶"; } [data-lang="fr"] { --motif: "⚜"; } [data-lang="es"] { --motif: "✺"; }
-  .dedic { text-align: center; margin: 40px 0 24px; line-height: 1.7; font-family: var(--display); font-size: 17px; color: var(--amber-d); letter-spacing: .02em; }
+  .dedic { text-align: center; margin: 40px 0 24px; line-height: 1.7; font-family: "Segoe UI Historic", "Noto Sans Runic", var(--font); font-size: 18px; color: var(--amber-d); letter-spacing: .14em; text-shadow: 0 0 12px rgba(233,185,73,.35); }
   .dedic span { display: block; font-family: var(--font); font-size: 12.5px; color: var(--dim); letter-spacing: .12em; }
   [data-theme="dark"] .dedic { color: var(--amber); }
   .install-note:empty { display: none; }
@@ -875,7 +875,7 @@
       <select id="voiceSel" onchange="saveVoice()"></select>
       <label for="rate">Adult mode speed: <span id="rateVal"></span><small>Child mode always speaks a bit slower.</small></label>
       <input type="range" id="rate" min="0.5" max="1.2" step="0.1" oninput="saveRate()">
-      <div class="row"><button class="btn pink" onclick="speak('Hei! Takk for maten.')">Test the voice<small>"Hei! Takk for maten."</small></button></div>
+      <div class="row"><button class="btn pink" onclick="speak(LM.sample)">Test the voice<small id="sampleTxt"></small></button></div>
     </div>
     <div class="note warn"><b>No <span class="L-en">Norwegian</span> voice?</b> On Android (Samsung): <span id="voiceFix"></span></div>
     <div class="note info"><b>Photo credits.</b> Photos are the lead images of English Wikipedia articles, from Wikimedia Commons under their own free licenses (mostly CC BY-SA). Tap the credit under a photo in Adult mode to see its source. Photos load once, then work offline.</div>
@@ -885,7 +885,7 @@
       <button class="btn ghost" onclick="resetProgress()">Reset my progress</button>
     </details>
       <div class="install-note" id="installNote"></div>
-    <div class="dedic" role="note">Dedicated to my son, Magnus<span>12 / 2026</span></div>
+    <div class="dedic" role="note" aria-label="Dedicated to my son, Magnus. 12/2026" title="Dedicated to my son, Magnus · 12/2026">ᛞᛖᛞᛁᚲᚨᛏᛖᛞ ᛏᛟ ᛗᛃ ᛊᛟᚾ · ᛗᚨᚷᚾᚢᛊ<span>12 / 2026</span></div>
   </section>
 
 </div>
@@ -984,7 +984,9 @@ function voiceNote(html) { $("voiceNote").innerHTML = html; $("voiceNote").class
 function speak(text, rate) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace("…", ""));
+  // speak only the word: drop gender tags like (m) (f) (n) (m/f), slashes and dots
+  const clean = String(text).replace(/\s*\((m|f|n|m\/f|f\/m|m\.|f\.|pl)\)/gi, "").replace(/…/g, "").replace(/\s*\/\s*/g, ", ").trim();
+  const u = new SpeechSynthesisUtterance(clean);
   const v = pickVoice(); if (v) u.voice = v;
   u.lang = v ? v.lang : LM.speech;
   u.pitch = voicePitch(v);
@@ -1038,6 +1040,7 @@ function alphaTap(i) {
   set("L-practice", LM.practice); set("L-lv0", LM.levels[0][1]); set("L-lv3", LM.levels[3][1]); set("L-en", LM.en); set("L-name", LM.name);
   set("L-goodjob", LM.goodjob[0].replace(/^¡/, LANG === "es" ? "¡" : "")); set("L-goodjobEn", LM.goodjob[1].toLowerCase());
   $("soundGuide").innerHTML = LM.soundGuide; $("voiceFix").innerHTML = LM.voiceFix; $("motto").textContent = LM.motto[0]; $("motto").title = LM.motto[1];
+  if ($("sampleTxt")) $("sampleTxt").textContent = "\u201c" + LM.sample + "\u201d";
   if (typeof ALPHABET !== "undefined" && ALPHABET[LANG]) { const A = ALPHABET[LANG]; $("abcT").textContent = A.title;
     $("abcP").textContent = `All ${A.count} letters, how to say them, and the letter teams like ${A.combos.slice(0, 2).map(c => c[0].split(" ")[0]).join(" and ")}.`; }
   if (typeof ALPHABET !== "undefined" && !ALPHABET[LANG]) document.querySelectorAll(".mode.abc").forEach(b => b.remove());

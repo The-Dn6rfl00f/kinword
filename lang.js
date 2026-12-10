@@ -39,7 +39,7 @@ const LANG_META = {
     chapters: { first: ["Primeros pasos", "First steps"], home: ["En casa", "At home"], out: ["Por ahí", "Out & about"], nature: ["La naturaleza", "Nature & seasons"], saga: ["Leyendas e historia", "Legends & history"], adult: ["Solo adultos", "Adults only"] },
     motto: ["✦ Plus Ultra ✦", "Further beyond"], sample: "¡Hola! Hablo español.",
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Español (España)</b>.",
-    soundGuide: "<li><b>th</b> is the Spain z/ce/ci sound (like \"think\") · <b>rr</b> means a rolled r · <b>h</b> in Spanish words is always silent</li>",
+    soundGuide: "<li><b>th</b> is the Spain z/ce/ci sound (like \"think\"). In <b>Mexico</b> and the US it is a plain <b>s</b>, and both are correct · <b>kh</b> is the throaty j/ge/gi sound · <b>rr</b> means a rolled r · <b>h</b> in Spanish words is always silent · 🇲🇽 marks the word Mexico uses</li>",
     theme: "spanish",
   },
 };
@@ -61,7 +61,7 @@ function HJEM_PACK(P) {
     if (CULT.has(w.cat)) return;
     const t = P.words[w.id];
     if (!t) return;                                   // no natural word in this language: skip it
-    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; keep.push(w);
+    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; w.en = w.en.replace(/Norwegian/g, LANG_META[LANG].en); keep.push(w);
   });
   // country-specific Christmas words join the jul set; culture sets replace the Norse ones
   (P.christmas || []).forEach((c, i) => keep.push({ id: LANG + ":jul:" + i, cat: "jul", sub: "local", no: c[0], en: c[1], say: c[2], hook: c[3], noChild: !c[5] }));
