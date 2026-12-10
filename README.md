@@ -29,3 +29,7 @@ Then open http://localhost:8765.
 | `icons/` | App icons (192, 512, maskable) |
 
 Plan and decisions: Obsidian vault, `Norwegian App - Design Brief`.
+
+## License
+
+All rights reserved. See `LICENSE`. This is not open source: do not copy, reuse or republish any part of it.

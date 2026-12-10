@@ -77,6 +77,21 @@ Last reviewed: 2026-12-10.
 - Google **Families policy**: the store version for kids must not include the Bad words set. Plan: ship it as a separate adults-only option or leave it out of the Play build.
 - A short privacy policy page will be published with the store listing.
 
+## 10. Anti-copy and anti-clone plan (set 2026-12-10)
+
+**Honest limit:** any app that runs on a customer's phone can be copied by a determined expert. The goal is to make copying **hard, slow and not worth it**, and to be able to **take clones down fast**.
+
+| Layer | What | When |
+|---|---|---|
+| Legal | `LICENSE` = all rights reserved (done). Copyright line in the app. Trademark the hub name once chosen. | Now / at launch |
+| Source | Repo private + GitHub Pages off on launch day (decided). Optional before then: GitHub Pro (about $4/month) keeps Pages live from a private repo, which hides the history but not the live site's files. | Launch day |
+| Build | Store builds ship only minified + obfuscated JavaScript (terser + javascript-obfuscator), word data packed and encoded, no source maps, debug off. | Every store build |
+| Store | Google Play **App Signing** + Play Console **automatic integrity protection** (anti-tamper, blocks re-signed or sideloaded copies). Apple FairPlay DRM is automatic on iOS. | First store release |
+| Runtime | App checks its own signature and installer at start (Capacitor plugin); tampered copies show "Please install from the store". | Phase 2 |
+| Watch | Monthly search of each store for the app's name, screenshots and word lists; Google Alert on the name. Keep dated proof of authorship (git history, vault notes). | Monthly after launch |
+| Takedown | File IP complaints with Google Play / Apple / Samsung / Amazon, and DMCA notices with web hosts. Templates to be written before launch. | When a clone appears |
+| Moat | The real defense: native-speaker-checked content, 1,000+ hand-checked pictures, steady updates and new languages. Clones go stale fast. | Ongoing |
+
 ## 9. Open items
 
 - Move the inline script and `onclick` handlers into `app.js` so the CSP can drop `'unsafe-inline'` (stronger XSS protection).
