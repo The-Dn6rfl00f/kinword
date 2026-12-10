@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><title>metrics…</title><body style="font:13px system-ui;padding:10px"><pre id="o">running…</pre><script>
+const LANGS=["no","fr","es","de","it","ja"];
+const NOUN_SETS=new Set(["animals","food","things","tools","home","clothes","body","places","kids","baking","school","nature","outdoors","space","tech"]);
+const ART={fr:/^(le |la |l'|l’|les |un |une )/i,es:/^(el |la |los |las |un |una )/i,it:/^(il |lo |la |l'|l’|i |gli |le |un |una |uno )/i,de:/^(der |die |das |ein |eine )/i};
+async function one(L){localStorage.setItem("hjem.lang",L);const f=document.createElement("iframe");f.style.cssText="width:375px;height:600px;position:absolute;left:-9999px";f.src="../index.html?m="+L+Date.now();document.body.appendChild(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,1600));
+const s=f.contentDocument.createElement("script");s.textContent=`(function(){const W=WORDS.filter(w=>!cat(w.cat).adultOnly);const r={},c={};W.forEach(w=>{c[w.cat]=c[w.cat]||0;r[w.id]=c[w.cat]++;});
+const lv1=W.filter(w=>r[w.id]<30);const core=lv1.filter(w=>coreRank(w)<9999);
+const isP=w=>w.no.trim().split(/\\s+/).length>=2;const sent=W.filter(w=>isP(w)&&/[?!.。？！]$/.test(w.no.trim())).length;const ph=W.filter(isP).length;
+const jaSent=W.filter(w=>/[すかねよ。？！]$/.test(w.no)&&w.no.length>=4).length;
+const en={};W.forEach(w=>{const k=w.cat+"|"+String(w.en).toLowerCase().replace(/\\s*\\(.*?\\)/g,"").trim();(en[k]=en[k]||[]).push(w.no);});const dupEn=Object.entries(en).filter(([k,v])=>v.length>1);
+window.__m={words:W.length,core:CORE_PATH.filter((e,i)=>W.some(w=>coreRank(w)===i)).length,lv1:lv1.length,lv1core:core.length,phrases:ph,sentences:sent,jaSent,dupEn:dupEn.length,dupEx:dupEn.slice(0,6).map(([k,v])=>k+"="+v.join("/")),noHook:W.filter(w=>!w.hook||!String(w.hook).trim()).length,kid:WORDS.filter(forChild).length,nouns:W.filter(w=>${JSON.stringify([...NOUN_SETS])}.includes(w.cat)&&!isP(w)).map(w=>w.no)};})();`;
+f.contentDocument.body.appendChild(s);const m=f.contentWindow.__m;f.remove();
+if(ART[L]){const re=ART[L];const all=m.nouns.length;const miss=m.nouns.filter(n=>!re.test(n)&&/^[a-zà-ÿ]/i.test(n));m.nounArt=`${all-miss.length}/${all}`;m.noArtEx=miss.slice(0,12);}delete m.nouns;return m;}
+(async()=>{const out={};for(const L of LANGS)out[L]=await one(L);localStorage.setItem("hjem.lang","no");document.getElementById("o").textContent=JSON.stringify(out,null,1);document.title="metrics done";})();
+</script>

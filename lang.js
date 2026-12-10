@@ -116,7 +116,7 @@ function HJEM_PACK(P) {
     if (CULT.has(w.cat)) return;
     const t = P.words[w.id];
     if (!t) return;                                   // no natural word in this language: skip it
-    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; w.en = w.en.replace(/Norwegian/g, LANG_META[LANG].en); if (P.mx && P.mx[w.src]) w.mx = P.mx[w.src]; keep.push(w);
+    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; if (!/norw|norv|noru|ノルウェー/i.test(t[0])) w.en = w.en.replace(/Norwegian/g, LANG_META[LANG].en); if (P.mx && P.mx[w.src]) w.mx = P.mx[w.src]; keep.push(w); // a Norwegian person stays Norwegian
   });
   // country-specific Christmas words join the jul set; culture sets replace the Norse ones
   (P.christmas || []).forEach((c, i) => keep.push({ id: LANG + ":jul:" + i, cat: "jul", sub: "local", no: c[0], en: c[1], say: c[2], hook: c[3], noChild: !c[5] }));

@@ -51,6 +51,8 @@ function checkLang(win, L) {
     const norwayHook = WORDS.filter(w => /\bnorw(ay|egian)\b/i.test(w.hook || ""));
     if (norwayHook.length > 3) Wn(`${norwayHook.length} memory hooks mention Norway, e.g. "${norwayHook[0].hook}"`);
   }
+  // 4b. English meaning and the word must name the same country/language (no "learning Japanese" = ノルウェー語)
+  if (L !== "no") WORDS.forEach(w => { const saysNor = /norw|norv|noru|ノルウェー/i.test(w.no), enNor = /norw/i.test(w.en), enOwn = new RegExp("\\b" + LM.en + "\\b", "i").test(w.en); if (saysNor && enOwn && !enNor) E(`"${w.no}" says Norwegian but the English says ${LM.en}: ${w.en}`); });
   // 5. country facts: emergency numbers must be that country's real ones
   const okNum = EMERGENCY[L] || ["112"];
   WORDS.forEach(w => { const m = String(w.no + " " + (w.hook || "")).match(/\b(11\d|1[59]\d|15|17|18|911)\b/g); if (m && /(ring|call|ligue|chiama|ruf|appel|llama|bel|電話|番)/i.test(w.no + w.en)) m.forEach(n => { if (!okNum.includes(n)) E(`wrong emergency number ${n} in "${w.no}" (${w.en})`); }); });

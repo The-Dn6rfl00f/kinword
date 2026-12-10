@@ -2,10 +2,10 @@
 // Uses helpers from index.html: WORDS, CATS, cat, pic, hasPicture, speak, sayOf, show, store, save, prog, today, esc, $, tone, catIcon, confetti, pref
 (function () {
   const LEVELS = [
-    { id: "fro", no: LM.levels[0][1], en: LM.levels[0][2], icon: "🌱", desc: "First words. Pictures and 3 choices.", band: [0, 30], choices: 3 },
-    { id: "spire", no: LM.levels[1][1], en: LM.levels[1][2], icon: "🌿", desc: `Everyday words. ${LM.en} → English, 4 choices.`, band: [15, 60], choices: 4 },
-    { id: "tre", no: LM.levels[2][1], en: LM.levels[2][2], icon: "🌳", desc: `English → ${LM.en}, listening, short sentences.`, band: [40, 90], choices: 4 },
-    { id: "ygg", no: LM.levels[3][1], en: LM.levels[3][2], icon: LM.levels[3][0], desc: "Listen only, close look-alikes, longer sentences.", band: [60, 999], choices: 5 },
+    { id: "fro", no: LM.levels[0][1], en: LM.levels[0][2], icon: "🌱", desc: "First words. Pictures and 3 choices.", band: [0, 10], choices: 3 },
+    { id: "spire", no: LM.levels[1][1], en: LM.levels[1][2], icon: "🌿", desc: `Everyday words. ${LM.en} → English, 4 choices.`, band: [0, 40], choices: 4 },
+    { id: "tre", no: LM.levels[2][1], en: LM.levels[2][2], icon: "🌳", desc: `English → ${LM.en}, listening, short sentences.`, band: [25, 90], choices: 4 },
+    { id: "ygg", no: LM.levels[3][1], en: LM.levels[3][2], icon: LM.levels[3][0], desc: "Listen only, close look-alikes, longer sentences.", band: [50, 9999], choices: 5 },
   ];
   const ACTS = [
     { id: "cards", no: "Flashcards", desc: "Flip, rate, repeat. Spaced repetition.", icon: "🃏" },
@@ -17,15 +17,22 @@
   const P = () => (store.practice = store.practice || { level: "fro", sets: [] });
   const lvl = () => LEVELS.find(l => l.id === P().level) || LEVELS[0];
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const rankOf = (() => { const r = {}, c = {}; WORDS.forEach(w => { c[w.cat] = c[w.cat] || 0; r[w.id] = c[w.cat]++; }); return w => r[w.id]; })();
+  // difficulty rank: beginner-path words (greetings, numbers, family, food…) are rank 0; others follow their set's order from 10 up
+  const rankOf = (() => { const r = {}, c = {}; WORDS.forEach(w => { c[w.cat] = c[w.cat] || 0; const i = c[w.cat]++; r[w.id] = (typeof coreRank === "function" && coreRank(w) < 9999) ? 0 : 10 + i; }); return w => r[w.id]; })();
   const chosenSets = () => { const s = P().sets.filter(id => cat(id)); return s.length ? s : CATS.filter(c => !c.adultOnly).map(c => c.id); };
   function pool(filter) {
     const sets = chosenSets(), [a, b] = lvl().band;
     const all = WORDS.filter(w => sets.includes(w.cat) && (!filter || filter(w)));
-    const band = all.filter(w => rankOf(w) >= a && rankOf(w) < b);
-    return band.length >= 12 ? band : all;
+    // widen the band step by step if the chosen sets are too small (never jump straight to everything)
+    for (let hi = b; hi < 2000; hi += 20) { const band = all.filter(w => rankOf(w) >= a && rankOf(w) < hi); if (band.length >= 12) return band; }
+    return all;
   }
-  const isPhrase = w => w.no.trim().split(/\s+/).length >= 2;
+  const isPhrase = w => LANG === "ja" ? /[すかねよ。？！?!]$/.test(w.no) && w.no.length >= 4 : w.no.trim().split(/\s+/).length >= 2;
+  // Japanese has no spaces: cut before particles that follow kanji/katakana, and before polite endings
+  const jaTiles = s => s.replace(/[。？！?!、]/g, "").replace(/([\u4e00-\u9fff\u30a0-\u30ffー])(は|が|を|に|で(?!す|し)|へ|と|も|から|まで)(?=[^\s])/g, "$1 $2 ").replace(/(?<=[ぁ-ん])(は|を|が|で(?!す)|も)(?=[\u4e00-\u9fff\u30a0-\u30ff])/g, " $1 ").replace(/(です|ます|ません|ください|でした|ましょう)(か?)$/, " $1$2").trim().split(/\s+/);
+  const tilesOf = w => LANG === "ja" ? jaTiles(w.no) : w.no.replace(/[!?.,¡¿]/g, "").trim().split(/\s+/);
+  const SENT_SETS = ["phrases", "daily", "talk", "restaurant", "shopping", "travel", "emergency", "business", "love", "feelings", "small", "health", "school", "city"];
+  const isSentence = w => isPhrase(w) && tilesOf(w).length >= 2 && (/[?!.。？！]$/.test(w.no.trim()) || SENT_SETS.includes(w.cat) || LANG === "ja");
   const words1 = w => !isPhrase(w);
 
   // ---------- hub ----------
@@ -84,7 +91,9 @@
       if (x.sub && x.sub === w.sub) s += 6; if (x.cat === w.cat) s += 3;
       if (b[0] === a[0]) s += 2; if (Math.abs(b.length - a.length) <= 2) s += 1; if (b.slice(-2) === a.slice(-2)) s += 1;
       if (isPhrase(x) !== isPhrase(w)) s -= 4; return s; };
-    const cands = pool.filter(x => x.id !== w.id && x[key].toLowerCase() !== a).map(x => [score(x), x]).sort((p, q) => q[0] - p[0]);
+    const core = s => String(s).toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").split(/[\/,;]/)[0].replace(/[!?.…¡¿。！？]/g, "").trim();
+    const same = x => core(x.en) === core(w.en) || core(x.no) === core(w.no);
+    const cands = pool.filter(x => x.id !== w.id && x[key].toLowerCase() !== a && !same(x)).map(x => [score(x), x]).sort((p, q) => q[0] - p[0]);
     const picked = []; for (const [, x] of cands) { if (picked.length >= n - 1) break; if (!picked.some(y => y[key].toLowerCase() === x[key].toLowerCase())) picked.push(x); }
     return shuffle([w].concat(picked));
   };
@@ -202,15 +211,15 @@
   // Build a sentence: tap the words in order.
   function startBuild() {
     const L = lvl(), [mn, mx] = { fro: [2, 3], spire: [2, 4], tre: [3, 5], ygg: [4, 9] }[L.id];
-    const len = w => w.no.replace(/[!?.,]/g, "").trim().split(/\s+/).length;
-    let src = WORDS.filter(w => chosenSets().includes(w.cat) && isPhrase(w) && len(w) >= mn && len(w) <= mx);
-    if (src.length < 5) src = WORDS.filter(w => ["phrases", "daily", "business", "love", "feelings"].includes(w.cat) && isPhrase(w) && len(w) >= mn && len(w) <= mx);
-    if (src.length < 3) src = WORDS.filter(w => isPhrase(w));
+    const len = w => tilesOf(w).length;
+    let src = WORDS.filter(w => chosenSets().includes(w.cat) && isSentence(w) && !cat(w.cat).adultOnly && len(w) >= mn && len(w) <= mx);
+    if (src.length < 5) src = WORDS.filter(w => isSentence(w) && !cat(w.cat).adultOnly && len(w) >= mn && len(w) <= mx);
+    if (src.length < 3) src = WORDS.filter(w => isSentence(w) && !cat(w.cat).adultOnly && len(w) >= 2);
     begin("Build a sentence", shuffle(src).slice(0, 6), renderBuild);
     S.act = "build";
   }
   function renderBuild(w) {
-    const target = w.no.replace(/[!?.,]/g, "").trim().split(/\s+/), extra = lvl().id === "ygg" ? shuffle(WORDS.filter(x => !isPhrase(x) && !target.includes(x.no))).slice(0, 2).map(x => x.no) : [];
+    const target = tilesOf(w), extra = lvl().id === "ygg" ? shuffle(WORDS.filter(x => !isPhrase(x) && !target.includes(x.no))).slice(0, 2).map(x => x.no) : [];
     const tiles = shuffle(target.concat(extra));
     $("pArea").innerHTML = `<p class="qq">Build it in ${LM.en}:</p><div class="qword en">${w.en}</div>
       <div class="bline" id="bLine"></div><div class="btiles" id="bTiles">${tiles.map((t, k) => `<button class="btile" data-k="${k}">${t}</button>`).join("")}</div>
