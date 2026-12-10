@@ -32,8 +32,8 @@
   const isPhrase = w => LANG === "ja" ? /[すかねよ。？！?!]$/.test(w.no) && w.no.length >= 4 : w.no.trim().split(/\s+/).length >= 2;
   // Japanese has no spaces: cut before particles that follow kanji/katakana, and before polite endings
   const jaTiles = s => s.replace(/[。？！?!、]/g, "").replace(/([\u4e00-\u9fff\u30a0-\u30ffー])(は|が|を|に|で(?!す|し)|へ|と|も|から|まで)(?=[^\s])/g, "$1 $2 ").replace(/(?<=[ぁ-ん])(は|を|が|で(?!す)|も)(?=[\u4e00-\u9fff\u30a0-\u30ff])/g, " $1 ").replace(/(です|ます|ません|ください|でした|ましょう)(か?)$/, " $1$2").trim().split(/\s+/);
-  const tilesOf = w => LANG === "ja" ? jaTiles(w.no) : w.no.replace(/[!?.,¡¿]/g, "").trim().split(/\s+/);
-  const SENT_SETS = ["phrases", "daily", "talk", "restaurant", "shopping", "travel", "emergency", "business", "love", "feelings", "small", "health", "school", "city"];
+  const tilesOf = w => w.tiles ? w.tiles.split("|") : LANG === "ja" ? jaTiles(w.no) : w.no.replace(/[!?.,¡¿]/g, "").trim().split(/\s+/);
+  const SENT_SETS = ["sentences", "phrases", "daily", "talk", "restaurant", "shopping", "travel", "emergency", "business", "love", "feelings", "small", "health", "school", "city"];
   const isSentence = w => isPhrase(w) && tilesOf(w).length >= 2 && (/[?!.。？！]$/.test(w.no.trim()) || SENT_SETS.includes(w.cat) || LANG === "ja");
   const words1 = w => !isPhrase(w);
 

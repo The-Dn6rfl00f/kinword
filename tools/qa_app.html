@@ -59,6 +59,12 @@ function checkLang(win, L) {
   // 5. country facts: emergency numbers must be that country's real ones
   const okNum = EMERGENCY[L] || ["112"];
   WORDS.forEach(w => { const m = String(w.no + " " + (w.hook || "")).match(/\b(11\d|1[59]\d|15|17|18|911)\b/g); if (m && /(ring|call|ligue|chiama|ruf|appel|llama|bel|電話|番)/i.test(w.no + w.en)) m.forEach(n => { if (!okNum.includes(n)) E(`wrong emergency number ${n} in "${w.no}" (${w.en})`); }); });
+  // 5b. real sentences for Build a sentence: the everyday set exists, and Japanese tiles rebuild the sentence
+  const sents = WORDS.filter(w => w.cat === "sentences");
+  if (sents.length < 100) E(`only ${sents.length} everyday sentences (need 100+)`);
+  sents.filter(w => !/[.?!。？！]$/.test(String(w.no).trim())).slice(0, 3).forEach(w => E(`sentence without end punctuation: ${w.no}`));
+  WORDS.filter(w => w.tiles).forEach(w => { if (w.tiles.split("|").join("") !== w.no) E(`tiles don't rebuild the sentence: ${w.no}`); });
+  if (L === "ja" && sents.some(w => !w.tiles)) E(`${sents.filter(w => !w.tiles).length} Japanese sentences have no hand-checked tiles`);
   // 6. the language's own setup exists
   ["greet", "levels", "chapters", "speech", "title", "motto"].forEach(k => { if (!LM[k]) E(`language setup missing '${k}'`); });
   if (!(W.ALPHABET && W.ALPHABET[L])) E("no alphabet for this language");

@@ -144,6 +144,7 @@ function HJEM_PACK(P) {
   // keep only groups that still have words in this language
   Object.keys(SUBS).forEach(k => { const used = new Set(WORDS.filter(w => w.cat === k).map(w => w.sub)); SUBS[k] = SUBS[k].filter(s => used.has(s.id)); });
   window.KANA = P.kana || {}; WORDS.forEach(w => { if (KANA[w.no]) w.kana = KANA[w.no]; });
+  const TILES = P.tiles || {}; WORDS.forEach(w => { if (TILES[w.no]) w.tiles = TILES[w.no]; }); // hand-checked word tiles (Japanese has no spaces)
   window.CULTURE_SETS = culture.map(c => c.id);
   window.PACK_PHOTOS = P.photos || {};
 }
