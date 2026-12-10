@@ -485,7 +485,7 @@
   .hub-note { color: var(--dim); font-size: 13.5px; line-height: 1.45; margin: 22px 4px 8px; text-align: center; }
   .logo[role="button"] { cursor: pointer; }
   /* ---- per-language looks ---- */
-  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it { display: block; }
+  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it, [data-lang="ja"] .hero .scene.sc-ja { display: block; }
   [data-lang="fr"] .brand::after { content: " ⚜"; letter-spacing: 0; font-size: 14px; } [data-lang="es"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; }
   [data-lang="fr"] .bunad { background: linear-gradient(90deg, #1f3a8a 0 33.3%, #fff 33.3% 66.6%, #e1262d 66.6%); }
   [data-lang="es"] .bunad { background: repeating-linear-gradient(90deg, #c60b1e 0 12px, #f1bf00 12px 24px); height: 12px; }
@@ -539,7 +539,7 @@
   @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* ---- each language's own decorative motif (no runes) ---- */
-  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "⚜"; } [data-lang="es"] { --motif: "✺"; } [data-lang="de"] { --motif: "✠"; } [data-lang="it"] { --motif: "❦"; }
+  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "⚜"; } [data-lang="es"] { --motif: "✺"; } [data-lang="de"] { --motif: "✠"; } [data-lang="it"] { --motif: "❦"; } [data-lang="ja"] { --motif: "❀"; }
   .dedic { text-align: center; margin: 40px 0 24px; line-height: 1.7; font-family: "Segoe UI Historic", "Noto Sans Runic", var(--font); font-size: 18px; color: var(--amber-d); letter-spacing: .14em; text-shadow: 0 0 12px rgba(233,185,73,.35); }
   .dedic span { display: block; font-family: var(--font); font-size: 12.5px; color: var(--dim); letter-spacing: .12em; }
   [data-theme="dark"] .dedic { color: var(--amber); }
@@ -778,6 +778,12 @@
   #hub .install-card .ii { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; display: grid; place-items: center; }
   #hub .install-card b { font-size: 13px; display: block; } #hub .install-card button { padding: 6px 12px; font-size: 12.5px; }
   #hub .hub-flag { justify-self: start; }
+  [data-lang="ja"] .brand::after { content: " ❀"; letter-spacing: 0; font-size: 14px; }
+  [data-lang="ja"] .bunad { background: radial-gradient(circle at 50% 50%, #bc002d 0 35%, #fff 36%) center/18px 12px repeat-x, #fff; }
+  [data-lang="ja"] .runes { letter-spacing: .06em; font-family: var(--display); }
+  [data-lang="ja"] .logo { background: linear-gradient(160deg, #d7263d, #bc002d) !important; } [data-lang="ja"] .logo text { fill: #bc002d; }
+  [data-lang="ja"] body::before { filter: hue-rotate(-25deg) saturate(.9); }
+  [data-lang="ja"] { --display: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", Georgia, serif; }
 </style>
 
 
@@ -887,6 +893,19 @@
         <g fill="#5b6f8f"><path d="M168 46 l9 -20 l9 20Z"/><path d="M196 58 l8 -16 l8 16Z"/><path d="M138 86 l8 -14 l8 14Z"/><path d="M150 72 h62 l-6 -8 h-50Z"/></g>
         <g fill="#e9b949"><rect x="174" y="60" width="5" height="8" rx="2"/><rect x="158" y="86" width="5" height="8" rx="2"/><rect x="186" y="86" width="5" height="8" rx="2"/><rect x="200" y="74" width="5" height="8" rx="2"/></g>
         <rect y="146" width="120" height="4" fill="#111"/><rect x="120" y="146" width="120" height="4" fill="#dd0000"/><rect x="240" y="146" width="120" height="4" fill="#ffce00"/>
+      </svg>
+      <svg class="scene sc-ja" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="jasky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9d3"/><stop offset=".6" stop-color="#fde4dc"/><stop offset="1" stop-color="#fff4ea"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#jasky)"/>
+        <circle cx="276" cy="46" r="20" fill="#d7263d" opacity=".92"/>
+        <path d="M120 120 L180 40 L240 120Z" fill="#7a8fb0"/><path d="M164 62 L180 40 L196 62 Q188 58 180 66 Q172 58 164 62Z" fill="#fff"/>
+        <path d="M0 124 Q90 104 180 120 T360 116 V150 H0Z" fill="#9fc28a"/><path d="M0 136 Q110 122 220 134 T360 130 V150 H0Z" fill="#7aa86a"/>
+        <g fill="#c8102e"><rect x="52" y="82" width="6" height="48"/><rect x="88" y="82" width="6" height="48"/><rect x="42" y="74" width="62" height="7" rx="2"/><rect x="48" y="88" width="50" height="5"/></g>
+        <rect x="40" y="70" width="66" height="5" rx="2" fill="#222"/>
+        <g fill="#f4a7b9"><circle cx="300" cy="104" r="12"/><circle cx="314" cy="98" r="10"/><circle cx="288" cy="96" r="9"/><circle cx="326" cy="108" r="9"/></g>
+        <rect x="305" y="108" width="4" height="22" fill="#6b4a3a"/>
+        <g fill="#f8bfcc"><circle cx="150" cy="96" r="2"/><circle cx="214" cy="84" r="2"/><circle cx="250" cy="104" r="2"/><circle cx="130" cy="80" r="1.6"/></g>
+        <rect y="146" width="360" height="4" fill="#bc002d"/>
       </svg>
       <svg class="scene sc-it" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs><linearGradient id="itsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a5c"/><stop offset=".55" stop-color="#f5c27a"/><stop offset="1" stop-color="#fbe7c2"/></linearGradient></defs>
@@ -1206,7 +1225,7 @@ const nordic = e => !seg ? e : [...seg.segment(e)].map(({ segment: s }) => {
 }).join("");
 const art = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const e = nordic(w.e); return isDuo(e) ? `<span class="duo">${e}</span>` : e; };
 // Real photo when there is one (falls back to the drawing/emoji if it can't load).
-const sayOf = w => w.say ? "say: " + w.say : (LANG === "no" && typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
+const sayOf = w => w.kana && w.kana !== w.no ? w.kana + " · " + w.say : w.say ? "say: " + w.say : (LANG === "no" && typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null;
 // Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
@@ -1261,7 +1280,8 @@ function speak(text, rate) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   // speak only the word: drop gender tags like (m) (f) (n) (m/f), slashes and dots
-  const clean = String(text).replace(/\s*\((m|f|n|m\/f|f\/m|m\.|f\.|pl)\)/gi, "").replace(/…/g, "").replace(/\s*\/\s*/g, ", ").trim();
+  const kn = window.KANA && KANA[String(text)];
+  const clean = String(kn || text).replace(/\s*\((m|f|n|m\/f|f\/m|m\.|f\.|pl)\)/gi, "").replace(/…/g, "").replace(/\s*\/\s*/g, ", ").trim();
   const u = new SpeechSynthesisUtterance(clean);
   const v = pickVoice(); if (v) u.voice = v;
   u.lang = v ? v.lang : LM.speech;
@@ -1276,6 +1296,9 @@ function saveVoice() { store.voice = $("voiceSel").value; save(); }
 function alphaEx(L) {
   const kid = alphaKid;
   const bare = s => s.toLowerCase().replace(/^(le |la |les |l'|el |los |las |un |une |una )/, "").replace(/ \((m|f)\)$/, "");
+  const hira = s => String(s || "").replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  if (LANG === "ja") { for (const no of L[3]) { const w = WORDS.find(x => x.kana && hira(x.kana) === hira(no)); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
+    return WORDS.find(w => w.kana && hira(w.kana).startsWith(L[0]) && hasPicture(w) && (!kid || forChild(w))) || null; }
   for (const no of L[3]) { const w = WORDS.find(x => bare(x.no) === no.toLowerCase()); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
   const first = L[0].toLowerCase();
   return WORDS.find(w => bare(w.no).startsWith(first) && !bare(w.no).includes(" ") && hasPicture(w) && (!kid || forChild(w))) || null;
@@ -1284,14 +1307,14 @@ let alphaKid = false;
 function openAlpha(kid) {
   alphaKid = kid; const A = ALPHABET[LANG];
   $("alphaBack").onclick = () => kid ? show("childCats") : openAdultHub();
-  $("alphaTitle").textContent = kid ? "ABC" : A.title;
+  $("alphaTitle").textContent = kid ? (A.kidTitle || "ABC") : A.title;
   $("alphaSub").textContent = kid ? "Tap a letter" : `${A.en} · ${A.count} letters`;
   $("alphaIntro").textContent = kid ? "" : A.intro;
   $("alphaGrid").className = "alpha-grid" + (kid ? " kid" : "");
   $("alphaGrid").innerHTML = A.letters.map((L, i) => {
     const w = alphaEx(L), rare = L[4] ? " rare" : "", nord = LANG === "no" && i >= 26 ? " nord" : "";
-    if (kid) return `<button class="atile${nord}" style="--h:${(i * 37) % 360}" onclick="alphaTap(${i})"><b>${L[0]}${L[0].toLowerCase()}</b>${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
-    return `<button class="arow${rare}${nord}" onclick="alphaTap(${i})"><b class="al">${L[0]}<small>${L[0].toLowerCase()}</small></b>
+    if (kid) return `<button class="atile${nord}" style="--h:${(i * 37) % 360}" onclick="alphaTap(${i})"><b>${L[0]}${LANG === "ja" ? "" : L[0].toLowerCase()}</b>${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
+    return `<button class="arow${rare}${nord}" onclick="alphaTap(${i})"><b class="al">${L[0]}<small>${LANG === "ja" ? (L[6] || "") : L[0].toLowerCase()}</small></b>
       <span class="ai"><span class="an">say: <b>${L[1]}</b></span><span class="as">${L[2]}</span>${w ? `<span class="aw">${w.no} · <i>${w.en.split(" / ")[0]}</i></span>` : ""}</span>
       ${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
   }).join("");
@@ -1304,7 +1327,7 @@ function alphaTap(i) {
   speak(L[5] || L[0], alphaKid ? .8 : undefined);
   if (w) setTimeout(() => speak(w.no, alphaKid ? .75 : undefined), 1100);
   if (!alphaKid) return;
-  $("alphaPopBody").innerHTML = `<div class="big-l">${L[0]}${L[0].toLowerCase()}</div>${w ? `<div class="pop-pic">${pic(w)}</div><div class="pop-w">${w.no}</div><div class="pop-en">${w.en.split(" / ")[0]}</div>` : ""}`;
+  $("alphaPopBody").innerHTML = `<div class="big-l">${L[0]}${LANG === "ja" ? "" : L[0].toLowerCase()}</div>${w ? `<div class="pop-pic">${pic(w)}</div><div class="pop-w">${w.no}</div><div class="pop-en">${w.en.split(" / ")[0]}</div>` : ""}`;
   $("alphaPop").classList.remove("hidden");
 }
 
@@ -1323,7 +1346,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Spain & Mexico: tiles, tacos & fiestas", "#c60b1e"], de: ["Castles, forests & Brezeln", "#1d1d1d"], it: ["Piazzas, pasta & Tuscan hills", "#009246"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Spain & Mexico: tiles, tacos & fiestas", "#c60b1e"], de: ["Castles, forests & Brezeln", "#1d1d1d"], it: ["Piazzas, pasta & Tuscan hills", "#009246"], ja: ["Cherry blossoms, temples & Mount Fuji", "#bc002d"] };
 function openHub() {
   try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
   const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
@@ -1657,7 +1680,8 @@ function confetti() { if (pref("motion") === "calm") return;
 function buildCats() {
   let i = 0;
   $("catGrid").innerHTML = CHAPTERS.map(([rn, no, en, ids], k) => {
-    const cs = ids.map(cat).filter(c => c && !c.adultOnly && !c.noChild); if (!cs.length) return "";
+    const kc = {}; WORDS.forEach(w => { if (forChild(w)) kc[w.cat] = (kc[w.cat] || 0) + 1; });
+    const cs = ids.map(cat).filter(c => c && !c.adultOnly && !c.noChild && (kc[c.id] || 0) >= 4); if (!cs.length) return "";
     return subHead("div", { id: "ch" + k, no, en }, cs, `${en} · ${cs.length} sets`, "kid") +
       cs.map(c => `<div class="tile" data-g="ch${k}" style="animation-delay:${Math.min(i++, 12) * 40}ms" onclick="openCat('${c.id}')"><span class="cb" style="--c:${tone(c.id)}">${catIcon(c)}</span><small>${c.no}</small><small>${c.en}</small></div>`).join("");
   }).join("");
