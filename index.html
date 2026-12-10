@@ -672,6 +672,25 @@
   .tgrow[aria-checked="true"] .tg { background: linear-gradient(180deg, #43d391, #22a565); border-color: rgba(255,255,255,.5); box-shadow: 0 0 16px rgba(46,200,120,.55), inset 0 1px 0 rgba(255,255,255,.45); }
   input[type=range] { accent-color: var(--red); }
   @media (prefers-reduced-transparency: reduce) { :root { --glass: rgba(255,255,255,.88); --glass-2: rgba(255,255,255,.92); } [data-theme="dark"] { --glass: rgba(20,26,40,.92); --glass-2: rgba(28,36,52,.94); } }
+
+  /* ---- v60 language sheet ---- */
+  button.lang { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .lsheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgba(5,10,20,0); pointer-events: none; transition: background .2s; }
+  .lsheet.open { background: rgba(5,10,20,.45); pointer-events: auto; }
+  .lsheet-card { width: min(100%, 520px); margin: 0 8px 8px; padding: 14px 14px 16px; border-radius: 26px; transform: translateY(110%); transition: transform .25s ease;
+    background-color: var(--glass-2); background-image: var(--sheen); -webkit-backdrop-filter: blur(30px) saturate(190%); backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid var(--glass-line); box-shadow: 0 -10px 40px rgba(0,0,0,.3), var(--rim); color: var(--ink); }
+  [data-theme="dark"] .lsheet-card { background-color: rgba(22,28,44,.82); }
+  .lsheet.open .lsheet-card { transform: none; }
+  .lsheet-head { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 10px; } .lsheet-head b { font-family: var(--display); font-size: 20px; }
+  .lsheet-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font-weight: 900; }
+  .lsheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .lopt { display: grid; justify-items: center; gap: 1px; padding: 10px 4px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--ink); box-shadow: var(--rim); }
+  .lopt span { font-size: 28px; line-height: 1.1; } .lopt b { font-size: 14px; } .lopt small { font-size: 11px; color: var(--dim); font-weight: 700; }
+  .lopt.on { border-color: var(--red); box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 45%, transparent), var(--rim); }
+  .lsheet-all { width: 100%; margin-top: 10px; padding: 11px; border-radius: 16px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font-weight: 800; font-size: 14px; }
+  .lsheet-soon { margin-top: 12px; text-align: center; } .lsheet-soon small { display: block; color: var(--dim); font-weight: 800; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  .lsheet-soon div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: 20px; opacity: .55; }
 </style>
 
 
@@ -1251,16 +1270,28 @@ const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian"], ["fr", "🇫🇷", "Fra
   ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇵🇹", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
   ["tr", "🇹🇷", "Türkçe", "Turkish"], ["ja", "🇯🇵", "日本語", "Japanese"], ["ko", "🇰🇷", "한국어", "Korean"], ["zh", "🇨🇳", "中文", "Chinese"],
   ["ru", "🇷🇺", "Русский", "Russian"], ["hi", "🇮🇳", "हिन्दी", "Hindi"], ["ar", "🇸🇦", "العربية", "Arabic"]];
-const isLive = id => !!LANG_META[id];
+const isLive = id => LANG_META_IDS().includes(id);
 function langPicker() {
-  const opts = `<option value="hub">🏠 All languages</option>` + LANGS.map(([id, f, n, en]) => `<option value="${id}" ${id === LANG ? "selected" : ""} ${isLive(id) ? "" : "disabled"}>${f} ${n}${isLive(id) ? "" : " · " + en + " (coming soon)"}</option>`).join("");
   document.querySelectorAll("section .top").forEach(top => {
     if (top.querySelector(".lang") || top.closest("#hub")) return;
-    const l = document.createElement("label"); l.className = "lang"; l.title = "Language";
-    l.innerHTML = `<span class="lang-face" aria-hidden="true">${LM.flag} <b>${LM.name}</b> <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><select aria-label="Language">${opts}</select>`;
-    l.querySelector("select").onchange = e => { const v = e.target.value; e.target.value = LANG; if (v === "hub") openHub(); else setLang(v); };
+    const l = document.createElement("button"); l.className = "lang"; l.type = "button"; l.setAttribute("aria-label", "Change language");
+    l.innerHTML = `<span class="lang-face" aria-hidden="true">${LM.flag} <b>${LM.name}</b> <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+    l.onclick = openLangSheet;
     const gear = top.querySelector(".gear"); gear ? top.insertBefore(l, gear) : top.appendChild(l);
   });
+}
+// A small sheet instead of the phone's long system list: live languages as big buttons, the rest as one row of flags.
+function openLangSheet() {
+  let s = document.getElementById("langSheet");
+  if (!s) { s = document.createElement("div"); s.id = "langSheet"; s.className = "lsheet"; s.onclick = e => { if (e.target === s) s.classList.remove("open"); }; document.body.appendChild(s); }
+  const live = LANGS.filter(l => isLive(l[0])), soon = LANGS.filter(l => !isLive(l[0]));
+  s.innerHTML = `<div class="lsheet-card" role="dialog" aria-label="Choose a language">
+    <div class="lsheet-head"><b>Language</b><button class="lsheet-x" aria-label="Close" onclick="document.getElementById('langSheet').classList.remove('open')">✕</button></div>
+    <div class="lsheet-grid">${live.map(([id, f, n, en]) => `<button class="lopt ${id === LANG ? "on" : ""}" onclick="document.getElementById('langSheet').classList.remove('open'); ${id === LANG ? "" : `setLang('${id}')`}"><span>${f}</span><b>${n}</b><small>${en}</small></button>`).join("")}</div>
+    <button class="lsheet-all" onclick="document.getElementById('langSheet').classList.remove('open'); openHub()">🏠 All languages · Wordstead home</button>
+    <div class="lsheet-soon"><small>Coming soon</small><div>${soon.map(([id, f, n, en]) => `<span title="${en}">${f}</span>`).join("")}</div></div>
+  </div>`;
+  requestAnimationFrame(() => s.classList.add("open"));
 }
 langPicker();
 // ---------- THEME: auto / light / dark ----------

@@ -5,7 +5,7 @@
 // Pictures stay tied to the base word (w.src), so every language reuses the same checked photos and cartoons.
 
 const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return LANG_META_IDS().includes(l) ? l : "no"; } catch (e) { return "no"; } })();
-function LANG_META_IDS() { return ["no", "fr", "es"]; }
+function LANG_META_IDS() { return ["no", "fr", "es", "de", "it"]; }
 
 // Everything about a language that isn't a word: names, voice, greetings, look and feel.
 const LANG_META = {
@@ -41,6 +41,28 @@ const LANG_META = {
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Español (España)</b>.",
     soundGuide: "<li><b>th</b> is the Spain z/ce/ci sound (like \"think\"). In <b>Mexico</b> and the US it is a plain <b>s</b>, and both are correct · <b>kh</b> is the throaty j/ge/gi sound · <b>rr</b> means a rolled r · <b>h</b> in Spanish words is always silent · 🇲🇽 marks the word Mexico uses</li>",
     theme: "spanish",
+  },
+  de: {
+    flag: "🇩🇪", name: "Deutsch", en: "German", title: "Deutsch Daheim", tagline: "German for Parent &amp; Child", speech: "de-DE", voiceRe: /^de\b/i,
+    hello: "Hallo", greet: { morning: ["Guten Morgen", "Good morning"], day: ["Guten Tag", "Good day"], evening: ["Guten Abend", "Good evening"] },
+    goodjob: ["Gut gemacht", "Good job"], right: "Richtig", notquite: "Fast", passed: "Geschafft", practice: "Üben",
+    levels: [["🌱", "Samen", "Seed"], ["🌿", "Spross", "Sprout"], ["🌳", "Baum", "Tree"], ["🌳", "Eiche", "Mighty oak"]],
+    chapters: { first: ["Erste Schritte", "First steps"], home: ["Zuhause", "At home"], out: ["Unterwegs", "Out & about"], nature: ["Die Natur", "Nature & seasons"], free: ["Freizeit", "Free time"], saga: ["Sagen und Geschichte", "Legends & history"], adult: ["Nur für Erwachsene", "Adults only"] },
+    motto: ["✠ Einigkeit und Recht und Freiheit ✠", "Unity and justice and freedom"], sample: "Hallo! Ich spreche Deutsch.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Deutsch (Deutschland)</b>.",
+    soundGuide: "<li><b>ü</b> is German ü (say \"ee\" with rounded lips) · <b>uh</b> is German ö · <b>kh</b> is the throaty ch in Bach · <b>ts</b> is German z</li>",
+    theme: "german",
+  },
+  it: {
+    flag: "🇮🇹", name: "Italiano", en: "Italian", title: "L'Italiano a Casa", tagline: "Italian for Parent &amp; Child", speech: "it-IT", voiceRe: /^it\b/i,
+    hello: "Ciao", greet: { morning: ["Buongiorno", "Good morning"], day: ["Buon pomeriggio", "Good afternoon"], evening: ["Buonasera", "Good evening"] },
+    goodjob: ["Bravo", "Well done"], right: "Esatto", notquite: "Quasi", passed: "Superato", practice: "Esercizio",
+    levels: [["🌱", "Seme", "Seed"], ["🌿", "Germoglio", "Sprout"], ["🌳", "Albero", "Tree"], ["🫒", "Ulivo", "Olive tree"]],
+    chapters: { first: ["Primi passi", "First steps"], home: ["In casa", "At home"], out: ["Fuori nel mondo", "Out & about"], nature: ["La natura", "Nature & seasons"], free: ["Tempo libero", "Free time"], saga: ["Leggende e storia", "Legends & history"], adult: ["Solo adulti", "Adults only"] },
+    motto: ["❦ Chi va piano va sano e va lontano ❦", "Slow and steady goes far"], sample: "Ciao! Parlo italiano.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Italiano (Italia)</b>.",
+    soundGuide: "<li><b>rr</b> means a rolled r · double letters are held a little longer · <b>ch</b> is the c in cena, <b>k</b> the c in casa</li>",
+    theme: "italian",
   },
 };
 const LM = LANG_META[LANG];
