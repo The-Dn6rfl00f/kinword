@@ -213,3 +213,46 @@ ALPHABET.it = {
     ["gn", "ny in canyon", "gnomo", "gnome"], ["sc", "sh before e/i", "pesce", "fish"], ["double letters", "hold the sound longer", "gatto", "cat"],
   ],
 };
+
+// Japanese: the 46 hiragana, in the あいうえお order Japanese children learn. L[6] is the katakana twin.
+// Examples are the classic picture-book words, matched against each word's kana reading.
+ALPHABET.ja = {
+  title: "ひらがな", en: "Hiragana", count: 46, kidTitle: "あいうえお",
+  intro: "Japanese is written with two sound alphabets plus kanji. Children start with the 46 hiragana, read in the あいうえお order. Each one is a whole syllable, and the smaller sign next to it is its katakana twin, used for borrowed words.",
+  letters: [
+    ["あ", "a", "'ah' in father", ["あり", "あめ", "あひる"], "", "", "ア"], ["い", "i", "'ee' in see", ["いぬ", "いちご", "いか"], "", "", "イ"],
+    ["う", "u", "'oo', short and soft", ["うさぎ", "うし", "うみ"], "", "", "ウ"], ["え", "e", "'eh' in bed", ["えんぴつ", "えび", "えき"], "", "", "エ"],
+    ["お", "o", "'oh'", ["おにぎり", "おばけ", "おの"], "", "", "オ"],
+    ["か", "ka", "'kah'", ["かさ", "かめ", "かに"], "", "", "カ"], ["き", "ki", "'kee'", ["きつね", "き", "きりん"], "", "", "キ"],
+    ["く", "ku", "'koo'", ["くま", "くつ", "くるま"], "", "", "ク"], ["け", "ke", "'keh'", ["けむし", "けいさつ"], "", "", "ケ"],
+    ["こ", "ko", "'koh'", ["こま", "こども", "こあら"], "", "", "コ"],
+    ["さ", "sa", "'sah'", ["さかな", "さる", "さくら"], "", "", "サ"], ["し", "shi", "'shee'", ["しか", "しお", "しんぶん"], "", "", "シ"],
+    ["す", "su", "'soo', the u is almost silent", ["すいか", "すし", "すずめ"], "", "", "ス"], ["せ", "se", "'seh'", ["せみ", "せんせい"], "", "", "セ"],
+    ["そ", "so", "'soh'", ["そら", "そり"], "", "", "ソ"],
+    ["た", "ta", "'tah'", ["たまご", "たこ", "たいこ"], "", "", "タ"], ["ち", "chi", "'chee'", ["ちょう", "ちず"], "", "", "チ"],
+    ["つ", "tsu", "'tsoo', like the end of 'cats'", ["つき", "つくえ", "つる"], "", "", "ツ"], ["て", "te", "'teh'", ["て", "てがみ", "てんとうむし"], "", "", "テ"],
+    ["と", "to", "'toh'", ["とけい", "とり", "とまと"], "", "", "ト"],
+    ["な", "na", "'nah'", ["なす", "なべ"], "", "", "ナ"], ["に", "ni", "'nee'", ["にんじん", "にわとり"], "", "", "ニ"],
+    ["ぬ", "nu", "'noo'", ["ぬいぐるみ"], "", "", "ヌ"], ["ね", "ne", "'neh'", ["ねこ", "ねずみ"], "", "", "ネ"],
+    ["の", "no", "'noh'", ["のり", "のこぎり"], "", "", "ノ"],
+    ["は", "ha", "'hah' (said 'wa' when it joins words)", ["はな", "はさみ", "はし"], "", "", "ハ"], ["ひ", "hi", "'hee'", ["ひこうき", "ひよこ"], "", "", "ヒ"],
+    ["ふ", "fu", "a soft breathy 'foo', between h and f", ["ふね", "ふうせん"], "", "", "フ"], ["へ", "he", "'heh' (said 'eh' when it means 'to')", ["へび", "へや"], "", "", "ヘ"],
+    ["ほ", "ho", "'hoh'", ["ほし", "ほん"], "", "", "ホ"],
+    ["ま", "ma", "'mah'", ["まど", "まめ"], "", "", "マ"], ["み", "mi", "'mee'", ["みかん", "みみ", "みず"], "", "", "ミ"],
+    ["む", "mu", "'moo'", ["むし"], "", "", "ム"], ["め", "me", "'meh'", ["めがね", "め"], "", "", "メ"],
+    ["も", "mo", "'moh'", ["もも", "もり", "もち"], "", "", "モ"],
+    ["や", "ya", "'yah'", ["やま", "やさい"], "", "", "ヤ"], ["ゆ", "yu", "'yoo'", ["ゆき", "ゆび"], "", "", "ユ"],
+    ["よ", "yo", "'yoh'", ["よる", "ようふく"], "", "", "ヨ"],
+    ["ら", "ra", "a light tap, between 'lah' and 'rah'", ["らいおん", "らっぱ"], "", "", "ラ"], ["り", "ri", "tapped 'ree'", ["りんご", "りす"], "", "", "リ"],
+    ["る", "ru", "tapped 'roo'", ["るすばん"], "", "", "ル"], ["れ", "re", "tapped 'reh'", ["れいぞうこ", "れもん"], "", "", "レ"],
+    ["ろ", "ro", "tapped 'roh'", ["ろうそく", "ろけっと"], "", "", "ロ"],
+    ["わ", "wa", "'wah'", ["わに"], "", "", "ワ"], ["を", "o", "said 'o'; only used to join words", [], "rare", "を", "ヲ"],
+    ["ん", "n", "a hummed 'n'; never starts a word", [], "rare", "ん", "ン"],
+  ],
+  combos: [
+    ["゛ dakuten", "two dots change k→g, s→z, t→d, h→b", "がっこう", "school"], ["゜ handakuten", "a small circle changes h→p", "えんぴつ", "pencil"],
+    ["きゃ きゅ きょ", "a small ゃゅょ blends: kya, kyu, kyo", "きょう", "today"], ["っ small tsu", "a tiny pause that doubles the next sound", "きって", "stamp"],
+    ["ー long mark", "holds the vowel longer, in katakana", "ケーキ", "cake"], ["は as 'wa'", "は is said 'wa' when it marks the topic", "こんにちは", "hello"],
+    ["katakana", "the same sounds with sharper shapes, for borrowed words", "テレビ", "TV"], ["kanji", "picture characters; the kana line shows how to read them", "山", "mountain"],
+  ],
+};

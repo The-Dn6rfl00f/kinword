@@ -5,7 +5,7 @@
 // Pictures stay tied to the base word (w.src), so every language reuses the same checked photos and cartoons.
 
 const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return LANG_META_IDS().includes(l) ? l : "no"; } catch (e) { return "no"; } })();
-function LANG_META_IDS() { return ["no", "fr", "es", "de", "it"]; }
+function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja"]; }
 
 // Everything about a language that isn't a word: names, voice, greetings, look and feel.
 const LANG_META = {
@@ -64,6 +64,17 @@ const LANG_META = {
     soundGuide: "<li><b>rr</b> means a rolled r · double letters are held a little longer · <b>ch</b> is the c in cena, <b>k</b> the c in casa</li>",
     theme: "italian",
   },
+  ja: {
+    flag: "🇯🇵", name: "日本語", en: "Japanese", title: "おうちで日本語", tagline: "Japanese for Parent &amp; Child", speech: "ja-JP", voiceRe: /^ja\b/i,
+    hello: "こんにちは", greet: { morning: ["おはようございます", "Good morning"], day: ["こんにちは", "Good afternoon"], evening: ["こんばんは", "Good evening"] },
+    goodjob: ["よくできました", "Well done"], right: "せいかい", notquite: "おしい", passed: "ごうかく", practice: "れんしゅう",
+    levels: [["🌱", "種", "Seed"], ["🌿", "芽", "Sprout"], ["🌳", "木", "Tree"], ["🌸", "桜", "Cherry tree"]],
+    chapters: { first: ["はじめの一歩", "First steps"], home: ["おうち", "At home"], out: ["おでかけ", "Out & about"], nature: ["しぜん", "Nature & seasons"], free: ["あそび", "Free time"], saga: ["むかしばなし", "Legends & history"], adult: ["おとなだけ", "Adults only"] },
+    motto: ["❀ 七転び八起き ❀", "Fall seven times, stand up eight"], sample: "こんにちは！日本語を話します。",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>日本語 (日本)</b>.",
+    soundGuide: "<li>The sound guide is <b>romaji</b>, Japanese in English letters. Vowels are always <b>a</b> 'ah', <b>i</b> 'ee', <b>u</b> 'oo', <b>e</b> 'eh', <b>o</b> 'oh'.</li><li><b>ō</b> and <b>ū</b> are held twice as long · <b>r</b> is a light tap between r and l · keep every syllable even, with no strong stress.</li><li>The small kana line shows how the word is read; the voice reads from it.</li>",
+    theme: "japanese",
+  },
 };
 const LM = LANG_META[LANG];
 document.documentElement.lang = LANG === "no" ? "nb" : LANG;
@@ -107,6 +118,7 @@ function HJEM_PACK(P) {
   (P.culture || []).forEach(s => { SUBS[s.id] = s.subs.map(([id, no, en]) => ({ id, no, en })); });
   // keep only groups that still have words in this language
   Object.keys(SUBS).forEach(k => { const used = new Set(WORDS.filter(w => w.cat === k).map(w => w.sub)); SUBS[k] = SUBS[k].filter(s => used.has(s.id)); });
+  window.KANA = P.kana || {}; WORDS.forEach(w => { if (KANA[w.no]) w.kana = KANA[w.no]; });
   window.CULTURE_SETS = culture.map(c => c.id);
   window.PACK_PHOTOS = P.photos || {};
 }
