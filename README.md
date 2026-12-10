@@ -1,8 +1,8 @@
-# Wordstead · a home for words
+# Kinword · words for the whole family
 
 Norwegian (Bokmål) for a parent and child. An installable web app (PWA), built for Chrome on Android.
 
-**Live:** https://the-dn6rfl00f.github.io/wordstead/ (GitHub Pages, from `main`, root folder). A push to `main` updates it in about 1 minute.
+**Live:** https://the-dn6rfl00f.github.io/kinword/ (GitHub Pages, from `main`, root folder). A push to `main` updates it in about 1 minute.
 
 - **Adult mode:** 5 cards per session, spaced repetition (comes back after 0, 1, 3, 7, 14 days), no streaks.
 - **Child mode:** tap a big picture, hear the word. No reading needed.

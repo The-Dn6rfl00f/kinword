@@ -572,7 +572,7 @@
   [data-theme="dark"] .hub-tag { color: var(--amber); }
   .hub-magic { font-size: 15.5px; line-height: 1.45; font-weight: 700; color: var(--dim); margin-top: 6px; }
 
-  /* ---- Wordstead homepage v52 ---- */
+  /* ---- Kinword homepage v52 ---- */
   .hub-bar { display: flex; align-items: center; gap: 10px; padding: 10px 2px 4px; }
   .hub-bar b { font-family: var(--display); font-size: 22px; flex: 1; } .hub-logo svg { width: 36px; height: 36px; display: block; }
   .hub-hero { text-align: center; margin: 6px 0 14px; } .hub-art { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--glass-sh); }
@@ -973,14 +973,14 @@
   </section>
   <section id="hub" class="hidden">
     <div class="hub-bar"><span class="hub-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 22L24 9l16 13v17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2Z" fill="var(--red)"/><path d="M18 41V29h12v12" fill="#fff" opacity=".9"/><circle cx="35" cy="11" r="3" fill="var(--amber)"/><circle cx="41" cy="17" r="1.6" fill="var(--amber)"/></svg></span>
-      <b>Wordstead</b><button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
+      <b>Kinword</b><button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
     <div class="hub-hero">
       <svg class="hub-art" viewBox="0 0 320 120" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#3d2f5c"/></linearGradient></defs>
         <rect width="320" height="120" rx="22" fill="url(#hsky)"/><g fill="#ffe7a3"><circle cx="40" cy="22" r="1.6"/><circle cx="92" cy="14" r="1.2"/><circle cx="150" cy="26" r="1.4"/><circle cx="214" cy="12" r="1.2"/><circle cx="276" cy="24" r="1.6"/><circle cx="300" cy="44" r="1"/></g>
         <path d="M0 98 Q80 70 160 92 T320 86 V120 H0Z" fill="#2a2140"/><path d="M118 104V64l42-26 42 26v40Z" fill="#f4eee3"/><path d="M110 66l50-32 50 32" fill="none" stroke="#c8102e" stroke-width="7" stroke-linejoin="round"/>
         <rect x="150" y="80" width="20" height="24" rx="3" fill="#e9b949"/><rect x="128" y="74" width="14" height="12" rx="2" fill="#e9b949"/><rect x="178" y="74" width="14" height="12" rx="2" fill="#e9b949"/>
         <g font-family="Georgia, serif" font-weight="700" fill="#ffe7a3"><text x="44" y="70" font-size="15" opacity=".9">hei</text><text x="232" y="62" font-size="14" opacity=".9">hola</text><text x="64" y="44" font-size="12" opacity=".75">bonjour</text><text x="246" y="38" font-size="11" opacity=".7">ciao</text><text x="28" y="96" font-size="10" opacity=".6">hallo</text></g></svg>
-      <h1>A home for words</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p>
+      <h1>Words for the whole family</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p>
     </div>
     <div id="hubContinue"></div>
     <div class="hub-stats" id="hubStats"></div>
@@ -1297,7 +1297,7 @@ function openLangSheet() {
   s.innerHTML = `<div class="lsheet-card" role="dialog" aria-label="Choose a language">
     <div class="lsheet-head"><b>Language</b><button class="lsheet-x" aria-label="Close" onclick="document.getElementById('langSheet').classList.remove('open')">✕</button></div>
     <div class="lsheet-grid">${live.map(([id, f, n, en]) => `<button class="lopt ${id === LANG ? "on" : ""}" onclick="document.getElementById('langSheet').classList.remove('open'); ${id === LANG ? "" : `setLang('${id}')`}"><span>${f}</span><b>${n}</b><small>${en}</small></button>`).join("")}</div>
-    <button class="lsheet-all" onclick="document.getElementById('langSheet').classList.remove('open'); openHub()">🏠 All languages · Wordstead home</button>
+    <button class="lsheet-all" onclick="document.getElementById('langSheet').classList.remove('open'); openHub()">🏠 All languages · Kinword home</button>
     <div class="lsheet-soon"><small>Coming soon</small><div>${soon.map(([id, f, n, en]) => `<span title="${en}">${f}</span>`).join("")}</div></div>
   </div>`;
   requestAnimationFrame(() => s.classList.add("open"));
@@ -1334,7 +1334,7 @@ function resetProgress() { if (confirm("Reset all progress on this phone?")) { s
 const SCROLL = {}; let curScreen = "home", popping = false;
 function show(id) {
   const prev = curScreen;
-  document.title = id === "hub" ? "Wordstead" : LM.title;
+  document.title = id === "hub" ? "Kinword" : LM.title;
   if (prev && prev !== id) SCROLL[prev] = scrollY;
   document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== id));
   if (id === "home") drawHome();
@@ -1601,7 +1601,7 @@ load();
 applyTheme(); applyPrefs(); $("rate").value = store.rate; $("rateVal").textContent = store.rate + "×";
 if ("speechSynthesis" in window) { refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; } else refreshVoices();
 (function () {
-  // The app always opens on the Wordstead homepage. Picking a language (which reloads) goes straight into that language.
+  // The app always opens on the Kinword homepage. Picking a language (which reloads) goes straight into that language.
   let go = null; try { go = sessionStorage.getItem("hjem.go"); sessionStorage.removeItem("hjem.go"); localStorage.setItem("hjem.lang", LANG); } catch (e) {}
   if (go === "home") show("home"); else openHub();
 })();
