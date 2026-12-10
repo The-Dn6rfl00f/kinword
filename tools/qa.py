@@ -41,6 +41,11 @@ for l in sorted(LANGS):
         for s in Pk.get("culture", []):
             for w in s["words"]:
                 if kanji.search(w[1]) and w[1] not in kana: E(f"ja: culture '{w[1]}' has kanji but no kana")
+# 4. learning checks per language live in tools/qa_app.html (needs a browser): make sure they exist
+idx = R("index.html")
+if "CORE_PATH" not in idx: E("beginner path (CORE_PATH) missing from index.html")
+if not os.path.exists(os.path.join(APP, "tools", "qa_app.html")): E("tools/qa_app.html (per-language learning QA) is missing")
+print("Also run: http://localhost:8765/tools/qa_app.html (title must say QA PASS)")
 print(f"QA: {len(errs)} errors, {len(warns)} warnings")
 for e in errs[:60]: print("  ERROR", e)
 for w in warns[:25]: print("  warn ", w)

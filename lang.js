@@ -122,7 +122,10 @@ function HJEM_PACK(P) {
   (P.christmas || []).forEach((c, i) => keep.push({ id: LANG + ":jul:" + i, cat: "jul", sub: "local", no: c[0], en: c[1], say: c[2], hook: c[3], noChild: !c[5] }));
   (P.culture || []).forEach(s => s.words.forEach((c, i) => keep.push({ id: LANG + ":" + s.id + ":" + i, cat: s.id, sub: c[0], no: c[1], en: c[2], say: c[3], hook: c[4], noChild: s.child === false })));
   (P.bad || []).forEach((c, i) => keep.push({ id: LANG + ":bad:" + i, cat: "bad", sub: c[0] === "strong" ? "strong" : c[0] === "medium" ? "insult" : "mild", no: c[1], en: c[2], say: c[3], hook: c[4], level: c[0] === "strong" ? 3 : c[0] === "medium" ? 2 : 1, noChild: true }));
-  WORDS.length = 0; keep.forEach(w => WORDS.push(w));
+  // two Norwegian words can share one translation: teach each word only once per set
+  const once = new Set(), norm = s => String(s).toLowerCase().replace(/[!?.…¡¿。！？、\s]+$/g, "").replace(/\s+/g, " ").trim();
+  const uniq = keep.filter(w => { const k = w.cat + "|" + norm(w.no); if (once.has(k)) return false; once.add(k); return true; });
+  WORDS.length = 0; uniq.forEach(w => WORDS.push(w));
 
   // sets: rename, drop the Norse ones, add this country's culture sets where Sagaen was
   const at = CATS.findIndex(c => CULT.has(c.id) && c.id !== "bad");

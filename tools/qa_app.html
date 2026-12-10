@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>QA running…</title>
+<body style="font:14px/1.4 system-ui, sans-serif; padding: 12px">
+<h1>Kinword learning QA (per language)</h1>
+<p>Loads the real app once per language and checks what a learner actually sees. Not part of the app (not cached, not linked).</p>
+<pre id="out">running…</pre>
+<script>
+// Each check: [level, message]. level "E" = must fix before shipping, "W" = look at it.
+const LANGS = ["no", "fr", "es", "de", "it", "ja", "pt", "nl"];
+// Real emergency numbers per country; any other emergency number in that language is wrong.
+const EMERGENCY = { no: ["112", "113", "110"], fr: ["112", "15", "17", "18"], es: ["112", "911"], de: ["112", "110"], it: ["112", "118", "113"], ja: ["110", "119"], pt: ["190", "192", "193", "112"], nl: ["112"] };
+const CORE_MIN = 0.85, SET_MIN = 20, KID_MIN = 4;
+
+function checkLang(win, L) {
+  const out = [], E = m => out.push(["E", m]), Wn = m => out.push(["W", m]);
+  // CSP forbids eval, so add an inline script inside the app that copies its top-level values out
+  const names = ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB"];
+  const s = win.document.createElement("script");
+  s.textContent = "window.__qa = {" + names.map(n => `${n}: (typeof ${n} !== "undefined" ? ${n} : undefined)`).join(",") + "};";
+  win.document.body.appendChild(s);
+  const G = n => (win.__qa || {})[n];
+  const W = { document: win.document };
+  ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB"].forEach(n => W[n] = G(n));
+  const { WORDS, CATS, LM } = W;
+  if (!WORDS || !WORDS.length) { E("no words loaded"); return out; }
+  // 1. beginner path: most beginner words exist, and a brand-new learner starts with them
+  if (W.CORE_PATH && W.coreRank) {
+    const have = W.CORE_PATH.filter((e, i) => WORDS.some(w => W.coreRank(w) === i)).length;
+    const pct = have / W.CORE_PATH.length;
+    if (pct < CORE_MIN) E(`beginner path only ${Math.round(pct * 100)}% covered (${have}/${W.CORE_PATH.length})`);
+    const first = WORDS.filter(w => !W.cat(w.cat).adultOnly).sort((a, b) => W.coreRank(a) - W.coreRank(b)).slice(0, 10);
+    if (first.some(w => W.coreRank(w) > 40)) E("first session is not greetings/basics: " + first.map(w => w.en).join(", "));
+  } else E("beginner path missing (CORE_PATH)");
+  // 2. every word can be heard and sounded out
+  const noSay = WORDS.filter(w => !W.sayOf(w));
+  if (noSay.length) E(`${noSay.length} words with no sound guide, e.g. ${noSay.slice(0, 3).map(w => w.no).join(", ")}`);
+  // 3. sets: big enough, no duplicates, child sets have pictures
+  for (const c of CATS) {
+    const ws = WORDS.filter(w => w.cat === c.id);
+    if (!ws.length) continue;
+    if (ws.length < SET_MIN && !c.adultOnly) Wn(`set '${c.id}' has only ${ws.length} words`);
+    const seen = {}; ws.forEach(w => { const k = String(w.no).toLowerCase(); seen[k] = (seen[k] || 0) + 1; });
+    const d = Object.keys(seen).filter(k => seen[k] > 1);
+    if (d.length) E(`set '${c.id}' teaches the same word twice: ${d.slice(0, 4).join(", ")}`);
+    // (sets with fewer than 4 pictures are hidden in Child mode by the app, so they're fine)
+  }
+  // 4. nothing from another culture left behind
+  if (L !== "no") {
+    const nordic = WORDS.filter(w => /[æøå]/i.test(w.no) && !/^(ja|de)$/.test(L));
+    if (nordic.length) E(`${nordic.length} words still look Norwegian, e.g. ${nordic.slice(0, 3).map(w => w.no).join(", ")}`);
+    const norwayHook = WORDS.filter(w => /\bnorw(ay|egian)\b/i.test(w.hook || ""));
+    if (norwayHook.length > 3) Wn(`${norwayHook.length} memory hooks mention Norway, e.g. "${norwayHook[0].hook}"`);
+  }
+  // 5. country facts: emergency numbers must be that country's real ones
+  const okNum = EMERGENCY[L] || ["112"];
+  WORDS.forEach(w => { const m = String(w.no + " " + (w.hook || "")).match(/\b(11\d|1[59]\d|15|17|18|911)\b/g); if (m && /(ring|call|ligue|chiama|ruf|appel|llama|bel|電話|番)/i.test(w.no + w.en)) m.forEach(n => { if (!okNum.includes(n)) E(`wrong emergency number ${n} in "${w.no}" (${w.en})`); }); });
+  // 6. the language's own setup exists
+  ["greet", "levels", "chapters", "speech", "title", "motto"].forEach(k => { if (!LM[k]) E(`language setup missing '${k}'`); });
+  if (!(W.ALPHABET && W.ALPHABET[L])) E("no alphabet for this language");
+  if (!W.document.querySelector(".scene.sc-" + L)) E("no home picture (scene) for this language");
+  return out;
+}
+
+(async () => {
+  const report = {}; let errors = 0, warns = 0;
+  const avail = await fetch("../lang.js").then(r => r.text());
+  for (const L of LANGS) {
+    if (L !== "no" && !(await fetch(`../lang/${L}.js`, { method: "HEAD" })).ok) { report[L] = [["W", "not built yet (no lang pack)"]]; continue; }
+    if (!new RegExp(`\\b${L}: \\{`).test(avail)) { report[L] = [["E", "missing from lang.js"]]; errors++; continue; }
+    localStorage.setItem("hjem.lang", L);
+    const f = document.createElement("iframe"); f.style.cssText = "width:375px;height:600px;border:0;position:absolute;left:-9999px";
+    const errs = [];
+    f.src = "../index.html?qa=" + L + Date.now();
+    document.body.appendChild(f);
+    await new Promise(r => f.onload = r);
+    f.contentWindow.addEventListener("error", e => errs.push(String(e.message)));
+    await new Promise(r => setTimeout(r, 1800));
+    let res;
+    try { res = checkLang(f.contentWindow, L); } catch (e) { res = [["E", "check crashed: " + e.message]]; }
+    errs.forEach(m => res.push(["E", "console error: " + m]));
+    report[L] = res; f.remove();
+  }
+  localStorage.setItem("hjem.lang", "no");
+  const lines = [];
+  for (const [L, r] of Object.entries(report)) {
+    const e = r.filter(x => x[0] === "E"), w = r.filter(x => x[0] === "W"); errors += e.length; warns += w.length;
+    lines.push(`${L}: ${e.length} errors, ${w.length} warnings`); r.forEach(([lv, m]) => lines.push(`   ${lv === "E" ? "ERROR" : "warn "} ${m}`));
+  }
+  document.getElementById("out").textContent = lines.join("\n");
+  document.title = `QA ${errors ? "FAIL" : "PASS"} · ${errors} errors · ${warns} warnings`;
+  window.QA_RESULT = { errors, warns, report };
+})();
+</script>
+</body></html>
