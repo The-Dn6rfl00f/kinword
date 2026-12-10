@@ -27,6 +27,8 @@
     for (let hi = b; hi < 2000; hi += 20) { const band = all.filter(w => rankOf(w) >= a && rankOf(w) < hi); if (band.length >= 12) return band; }
     return all;
   }
+  // Japanese beginners can't read kanji yet: show the kana reading under it (not on the top level)
+  window.kanaLine = (w, always) => (LANG === "ja" && w.kana && w.kana !== w.no && (always || (store.practice || {}).level !== "ygg")) ? `<small class="kana-r">${w.kana}</small>` : "";
   const isPhrase = w => LANG === "ja" ? /[すかねよ。？！?!]$/.test(w.no) && w.no.length >= 4 : w.no.trim().split(/\s+/).length >= 2;
   // Japanese has no spaces: cut before particles that follow kanji/katakana, and before polite endings
   const jaTiles = s => s.replace(/[。？！?!、]/g, "").replace(/([\u4e00-\u9fff\u30a0-\u30ffー])(は|が|を|に|で(?!す|し)|へ|と|も|から|まで)(?=[^\s])/g, "$1 $2 ").replace(/(?<=[ぁ-ん])(は|を|が|で(?!す)|も)(?=[\u4e00-\u9fff\u30a0-\u30ff])/g, " $1 ").replace(/(です|ます|ません|ください|でした|ましょう)(か?)$/, " $1$2").trim().split(/\s+/);
@@ -134,7 +136,7 @@
       const choices = opts(w, D.choices, src, "no");
       $("pArea").innerHTML = (D.secs ? `<div class="tbar"><i id="tFill"></i><span id="tNum">${D.secs}</span></div>` : "") + `<p class="phint">Drag the right word onto the picture</p>
         <div class="drop" id="dropZone">${pic(w)}</div>
-        <div class="dragrow">${choices.map(c => `<button class="dchip" data-id="${esc(c.id)}">${c.no}</button>`).join("")}</div>`;
+        <div class="dragrow">${choices.map(c => `<button class="dchip" data-id="${esc(c.id)}">${c.no}${kanaLine(c)}</button>`).join("")}</div>`;
       armDrag(w, choices);
       if (D.secs) {
         const t0 = Date.now();
@@ -197,7 +199,7 @@
       listen2en: `<p class="qq">Listen. What does it mean?</p><button class="speak big" onclick="speak(S_w())">🔊</button>`,
       listen2no: `<p class="qq">Listen. Which word did you hear?</p><button class="speak big" onclick="speak(S_w())">🔊</button>` }[t];
     window.S_w = () => w.no;
-    $("pArea").innerHTML = prompt + `<div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c[key]}</button>`).join("")}</div>`;
+    $("pArea").innerHTML = prompt + `<div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c[key]}${key === "no" ? kanaLine(c) : ""}</button>`).join("")}</div>`;
     if (t.startsWith("listen") || (t === "pic2no" && pref("auto") === "on")) setTimeout(() => speak(w.no), 250);
     document.querySelectorAll(".qopt").forEach(b => b.onclick = () => {
       if ($("pFeed").classList.contains("good") || $("pFeed").classList.contains("bad")) return;

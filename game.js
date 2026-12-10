@@ -123,7 +123,7 @@
       <div class="duel-score">${D.names.map((nm, k) => `<div class="ds ${k === p ? "turn" : ""}"><b>${esc(nm)}</b><span>${D.score[k]}</span>${D.streak[k] >= 3 ? `<em class="hot">🔥${D.streak[k]}</em>` : ""}</div>`).join('<i>vs</i>')}</div>
       <p class="duel-who">${esc(D.names[p])}'s turn · ${D.tie ? "⚡ Tiebreaker" : `round ${round} of ${total}`}</p>
       <div class="card duel-card">${hard ? `<p class="qq">Which word means…</p><div class="qword en">${esc(w.en)}</div>` : `<div class="qpic">${pic(w)}</div><p class="qq">Which word is this?</p>`}
-      <div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c.no}</button>`).join("")}</div></div>
+      <div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c.no}${D.lv !== "hard" && window.kanaLine ? kanaLine(c, true) : ""}</button>`).join("")}</div></div>
       <div class="pfeed" id="dFeed"></div>`;
     $("duelPlay").querySelectorAll(".qopt").forEach(b => b.onclick = () => {
       if ($("dFeed").textContent) return;
