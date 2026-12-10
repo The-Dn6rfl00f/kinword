@@ -564,6 +564,35 @@
   .hub-tag { font-family: var(--display); font-style: italic; font-size: 17px; color: var(--amber-d); margin: -2px 0 4px; }
   [data-theme="dark"] .hub-tag { color: var(--amber); }
   .hub-magic { font-size: 15.5px; line-height: 1.45; font-weight: 700; color: var(--dim); margin-top: 6px; }
+
+  /* ---- Wordstead homepage v52 ---- */
+  .hub-bar { display: flex; align-items: center; gap: 10px; padding: 10px 2px 4px; }
+  .hub-bar b { font-family: var(--display); font-size: 22px; flex: 1; } .hub-logo svg { width: 36px; height: 36px; display: block; }
+  .hub-hero { text-align: center; margin: 6px 0 14px; } .hub-art { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--glass-sh); }
+  .hub-hero h1 { font-family: var(--display); font-size: 30px; margin: 14px 0 2px; } .hub-hero .hub-magic { margin: 0; }
+  .hub-cont { width: 100%; display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 24px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, var(--glass)), var(--glass)); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); }
+  .ring { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--s2) 0); }
+  .ring span { width: 50px; height: 50px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 26px; }
+  .hc-t { display: grid; gap: 1px; } .hc-t small { font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .hc-t b { font-family: var(--display); font-size: 22px; } .hc-t b i { font-family: var(--font); font-style: normal; font-size: 14px; color: var(--dim); } .hc-t em { font-style: normal; font-weight: 700; font-size: 13.5px; color: var(--dim); }
+  .hub-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 0; }
+  .hub-stats div { text-align: center; padding: 10px 6px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); }
+  .hub-stats b { display: block; font-size: 20px; font-weight: 900; } .hub-stats small { color: var(--dim); font-weight: 700; font-size: 11.5px; }
+  .hub-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hq { display: grid; justify-items: center; gap: 2px; padding: 12px 4px 10px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh); color: var(--ink); }
+  .hq span { font-size: 26px; } .hq b { font-size: 13px; } .hq small { font-size: 10.5px; color: var(--dim); font-weight: 700; text-align: center; }
+  .wotd { display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: center; padding: 12px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); }
+  .wotd-pic { width: 84px; height: 84px; border-radius: 16px; overflow: hidden; display: grid; place-items: center; background: var(--s2); }
+  .wotd-pic .ph, .wotd-pic svg, .wotd-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .wotd-t { display: grid; gap: 1px; } .wotd-t small { color: var(--dim); font-weight: 800; font-size: 12px; } .wotd-t b { font-family: var(--display); font-size: 24px; }
+  .wotd-t i { font-style: normal; color: var(--teal); font-weight: 700; font-size: 13px; } .wotd-t em { font-style: normal; color: var(--dim); font-weight: 700; }
+  .hub-t .bar { display: block; height: 6px; border-radius: 99px; background: var(--s2); margin: 6px 0 2px; overflow: hidden; } .hub-t .bar span { display: block; height: 100%; background: var(--c); border-radius: 99px; }
+  .hub-how { margin: 0; padding: 0 0 0 4px; list-style: none; counter-reset: h; display: grid; gap: 8px; }
+  .hub-how li { counter-increment: h; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.45; color: var(--dim); }
+  .hub-how li::before { content: counter(h); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--red); }
+  .hub-how b { color: var(--ink); }
+  [data-theme="dark"] .wotd-t i { color: #6fd0db; }
 </style>
 
 
@@ -812,12 +841,29 @@
     <div id="duelSetup"></div><div id="duelPlay" class="hidden"></div>
   </section>
   <section id="hub" class="hidden">
-    <div class="hub-top"><div class="hub-mark" aria-hidden="true">🏡</div><h1>Wordstead</h1><p class="hub-tag">A home for words</p><p class="hub-magic">Every word is a little magic.<br>Discover it together.</p></div>
-    <div class="hub-label">Live now</div>
+    <div class="hub-bar"><span class="hub-logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 22L24 9l16 13v17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2Z" fill="var(--red)"/><path d="M18 41V29h12v12" fill="#fff" opacity=".9"/><circle cx="35" cy="11" r="3" fill="var(--amber)"/><circle cx="41" cy="17" r="1.6" fill="var(--amber)"/></svg></span>
+      <b>Wordstead</b><button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
+    <div class="hub-hero">
+      <svg class="hub-art" viewBox="0 0 320 120" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#3d2f5c"/></linearGradient></defs>
+        <rect width="320" height="120" rx="22" fill="url(#hsky)"/><g fill="#ffe7a3"><circle cx="40" cy="22" r="1.6"/><circle cx="92" cy="14" r="1.2"/><circle cx="150" cy="26" r="1.4"/><circle cx="214" cy="12" r="1.2"/><circle cx="276" cy="24" r="1.6"/><circle cx="300" cy="44" r="1"/></g>
+        <path d="M0 98 Q80 70 160 92 T320 86 V120 H0Z" fill="#2a2140"/><path d="M118 104V64l42-26 42 26v40Z" fill="#f4eee3"/><path d="M110 66l50-32 50 32" fill="none" stroke="#c8102e" stroke-width="7" stroke-linejoin="round"/>
+        <rect x="150" y="80" width="20" height="24" rx="3" fill="#e9b949"/><rect x="128" y="74" width="14" height="12" rx="2" fill="#e9b949"/><rect x="178" y="74" width="14" height="12" rx="2" fill="#e9b949"/>
+        <g font-family="Georgia, serif" font-weight="700" fill="#ffe7a3"><text x="44" y="70" font-size="15" opacity=".9">hei</text><text x="232" y="62" font-size="14" opacity=".9">hola</text><text x="64" y="44" font-size="12" opacity=".75">bonjour</text><text x="246" y="38" font-size="11" opacity=".7">ciao</text><text x="28" y="96" font-size="10" opacity=".6">hallo</text></g></svg>
+      <h1>A home for words</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p>
+    </div>
+    <div id="hubContinue"></div>
+    <div class="hub-stats" id="hubStats"></div>
+    <div class="hub-label">Play together</div>
+    <div class="hub-quick" id="hubQuick"></div>
+    <div class="hub-label">Word of the day</div>
+    <div id="hubWotd"></div>
+    <div class="hub-label">Your languages</div>
     <div class="hub-grid" id="hubLive"></div>
     <div class="hub-label">Coming soon</div>
     <div class="hub-soon" id="hubSoon"></div>
-    <p class="hub-note">Each language is its own little home: its own words, sounds, culture sets and look. Your progress is saved separately for every language, on this phone only.</p>
+    <div class="hub-label">How it works</div>
+    <ol class="hub-how"><li><b>Pick a language.</b> Each one is its own home with its own words, sounds and culture.</li><li><b>Learn side by side.</b> Adult mode for you, Child mode with pictures for the little one.</li><li><b>Play.</b> Quizzes, picture match and Duel turn practice into a game.</li></ol>
+    <p class="hub-note">No account, no ads, no subscription. Progress stays on this phone, separately for every language.</p>
   </section>
   <section id="alpha" class="hidden">
     <div class="top"><button class="back" id="alphaBack" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
@@ -1046,12 +1092,31 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Sun, tiles & flamenco", "#c60b1e"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Spain & Mexico: tiles, tacos & fiestas", "#c60b1e"] };
 function openHub() {
-  $("hubLive").innerHTML = LANG_META_IDS().map(id => { const m = LANG_META[id];
+  try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
+  const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
+  const stat = id => { const s = read(id), pr = Object.values(s.progress || {}), t0 = today();
+    return { known: pr.filter(p => p.box >= 1).length, due: pr.filter(p => p.due <= t0).length, xp: (s.game && s.game.xp) || 0, total: +localStorage.getItem("hjem.total." + id) || 0, started: pr.length > 0 }; };
+  const ids = LANG_META_IDS(), S = Object.fromEntries(ids.map(id => [id, stat(id)])), m = LM, cur = S[LANG];
+  const pct = cur.total ? Math.round(100 * cur.known / cur.total) : 0;
+  $("hubContinue").innerHTML = `<button class="hub-cont" style="--c:${HUB_LOOK[LANG][1]}" onclick="show('home')">
+    <span class="ring" style="--p:${pct}"><span>${m.flag}</span></span>
+    <span class="hc-t"><small>Continue learning</small><b>${m.name} <i>· ${m.en}</i></b><em>${cur.known} words known${cur.due ? " · " + cur.due + " due today" : ""}</em></span>
+    <span class="hub-go">Go ›</span></button>`;
+  const tot = ids.reduce((a, id) => a + S[id].known, 0), pts = ids.reduce((a, id) => a + S[id].xp, 0), started = ids.filter(id => S[id].started).length;
+  $("hubStats").innerHTML = [[tot, "words known"], [pts, "points"], [started + " / " + ids.length, "languages started"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
+  $("hubQuick").innerHTML = [["⚔️", "Duel", "2 players", "openDuel()"], ["🧒", "Child mode", "Tap & hear", "show('childCats')"], ["🌳", "Practice", "Quiz & match", "openPractice()"], ["🔤", "Alphabet", "Letters & sounds", "openAlpha(true)"]]
+    .map(([e, n, s, f]) => `<button class="hq" onclick="${f}"><span>${e}</span><b>${n}</b><small>${s}</small></button>`).join("");
+  const pool = WORDS.filter(w => hasPicture(w) && forChild(w)), d = today(), w = pool.length ? pool[(d * 7919) % pool.length] : null;
+  window.WOTD = w;
+  $("hubWotd").innerHTML = w ? `<div class="wotd"><span class="wotd-pic">${pic(w)}</span><span class="wotd-t"><small>${m.flag} ${m.name}</small><b>${w.no}</b><i>${sayOf(w)}</i><em>${w.en}</em></span>
+    <button class="speak" onclick="speak(WOTD.no)" aria-label="Hear it"><svg class="ic"><use href="#i-sound"/></svg></button></div>` : "";
+  $("hubLive").innerHTML = ids.map(id => { const mm = LANG_META[id], s = S[id], p2 = s.total ? Math.round(100 * s.known / s.total) : 0;
     return `<button class="hub-card ${id === LANG ? "cur" : ""}" style="--c:${HUB_LOOK[id][1]}" onclick="${id === LANG ? "show('home')" : `setLang('${id}')`}">
-      <span class="hub-flag">${m.flag}</span><span class="hub-t"><b>${m.name}</b><small>${m.en} · ${m.title}</small><i>${HUB_LOOK[id][0]}</i></span>
-      <span class="hub-go">${id === LANG ? "Continue" : "Open"} ›</span></button>`; }).join("");
+      <span class="hub-flag">${mm.flag}</span><span class="hub-t"><b>${mm.name}</b><small>${mm.en} · ${mm.title}</small><i>${HUB_LOOK[id][0]}</i>
+      <span class="bar"><span style="width:${p2}%"></span></span><small>${s.known} known${s.total ? " of " + s.total : ""}${s.xp ? " · " + s.xp + " pts" : ""}</small></span>
+      <span class="hub-go">${id === LANG ? "Continue" : s.started ? "Open" : "Start"} ›</span></button>`; }).join("");
   $("hubSoon").innerHTML = LANGS.filter(l => !isLive(l[0])).map(([id, f, n, en]) => `<span class="hub-chip">${f} ${n}<small>${en}</small></span>`).join("");
   show("hub");
 }
