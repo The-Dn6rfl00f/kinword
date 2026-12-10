@@ -42,7 +42,7 @@
       <li><b>+10 points</b> for every right answer: flashcards ("Got it"), quizzes, picture match, sentences and tests.</li>
       <li><b>Combo ×2</b> after 5 right in a row (20 each). <b>Combo ×3</b> after 10 in a row (30 each). One miss resets the combo.</li>
       <li>Wrong answers never take points away. Skipped cards score nothing.</li>
-      <li><b>Duel</b> keeps its own score: 1 per right answer, 2 when a player is on a streak of 3 or more.</li>
+      <li><b>Duel</b> keeps its own score: 1 per right answer, 2 when a player is on a streak of 3 or more. Pick Family, Classic or Hard; a tie goes to a sudden-death tiebreaker.</li>
       <li>Points are saved per language, on this phone. Your best combo so far: <b>${g.best || 0}</b>.</li></ul>
       <table class="ranks">${RANKS.map((n, i) => `<tr class="${i === r ? "me" : ""}"><td>${i + 1}</td><td><b>${n}</b> <small>${RANK_EN[i]}</small></td><td>${STEP[i].toLocaleString()}+ pts</td></tr>`).join("")}</table>
       <p class="hint">You: <b>${RANKS[r]}</b> with ${g.xp} points${STEP[r + 1] ? ", " + (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : ""}.</p>`;
@@ -53,16 +53,30 @@
   // ---------- DUEL: two players, one phone, take turns naming the picture ----------
   let D = null;
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // ---------- DUEL: two players, one phone ----------
+  const DLV = {
+    family: { icon: "🧒", name: "Family", desc: "Child-mode pictures, 3 choices", n: 3 },
+    classic: { icon: "🙂", name: "Classic", desc: "Pictures, 4 choices", n: 4 },
+    hard: { icon: "🔥", name: "Hard", desc: "English only, 5 tricky choices", n: 5 }
+  };
+  const coreEn = s => String(s).toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").split(/[\/,;]/)[0].replace(/[!?.…¡¿。！？]/g, "").trim();
+  const setPos = (() => { const r = {}, c = {}; WORDS.forEach(w => { c[w.cat] = c[w.cat] || 0; r[w.id] = c[w.cat]++; }); return w => r[w.id]; })();
+  const diff = w => (typeof coreRank === "function" && coreRank(w) < 9999) ? 0 : 10 + setPos(w);
+  const okFor = (lv, w) => !cat(w.cat).adultOnly && (lv === "hard" ? true : lv === "family" ? forChild(w) : hasPicture(w));
   window.openDuel = function () {
-    const sets = CATS.filter(c => !c.adultOnly && WORDS.some(w => w.cat === c.id && hasPicture(w)));
+    const lv = store.duelLevel || "classic";
+    const sets = CATS.filter(c => WORDS.some(w => w.cat === c.id && okFor(lv, w)));
     $("duelSetup").innerHTML = `
       <div class="duel-names"><label>Player 1<input id="dn1" maxlength="14" value="${esc((store.duelNames || [])[0] || "Player 1")}"></label>
       <label>Player 2<input id="dn2" maxlength="14" value="${esc((store.duelNames || [])[1] || "Player 2")}"></label></div>
+      <div class="label">Level</div>
+      <div class="dlv" id="dLevel">${Object.entries(DLV).map(([id, v]) => `<button class="${id === lv ? "on" : ""}" data-l="${id}"><span>${v.icon}</span><b>${v.name}</b><small>${v.desc}</small></button>`).join("")}</div>
       <div class="label">Rounds each</div>
-      <div class="seg" id="dRounds">${[5, 10, 15].map(n => `<button class="${n === 10 ? "on" : ""}" data-n="${n}">${n}</button>`).join("")}</div>
+      <div class="seg" id="dRounds">${[5, 10, 15].map(n => `<button class="${n === (store.duelRounds || 10) ? "on" : ""}" data-n="${n}">${n}</button>`).join("")}</div>
       <div class="label">Words from</div>
       <div class="pchips" id="dSets"><button class="pchip on" data-s="all">All sets</button>${sets.map(c => `<button class="pchip" data-s="${c.id}">${c.no}</button>`).join("")}</div>
       <button class="btn pink" onclick="startDuel()">Start the duel</button>`;
+    $("dLevel").onclick = e => { const b = e.target.closest("button"); if (!b) return; store.duelLevel = b.dataset.l; save(); openDuel(); };
     $("dRounds").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("dRounds").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); };
     $("dSets").onclick = e => { const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.s === "all") $("dSets").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
@@ -70,44 +84,72 @@
     $("duelSetup").classList.remove("hidden"); $("duelPlay").classList.add("hidden");
     show("duel");
   };
+  // fair rounds: both players' words come from the same set and a similar difficulty
+  function pairs(src, n) {
+    const by = {}; src.forEach(w => (by[w.cat] = by[w.cat] || []).push(w));
+    Object.values(by).forEach(a => a.sort((x, y) => diff(x) - diff(y)));
+    const used = new Set(), out = [], cats = Object.keys(by).filter(k => by[k].length >= 2);
+    for (let r = 0; r < n && cats.length; r++) {
+      const c = cats[Math.floor(Math.random() * cats.length)], a = by[c].filter(w => !used.has(w.id));
+      if (a.length < 2) { cats.splice(cats.indexOf(c), 1); r--; continue; }
+      const i = Math.floor(Math.random() * (a.length - 1)), two = shuffle([a[i], a[i + 1]]);
+      two.forEach(w => used.add(w.id)); out.push(...two);
+    }
+    return out;
+  }
   window.startDuel = function () {
-    const names = [$("dn1").value.trim() || "Player 1", $("dn2").value.trim() || "Player 2"]; store.duelNames = names; save();
-    const n = +$("dRounds").querySelector(".on").dataset.n;
+    const names = [$("dn1").value.trim() || "Player 1", $("dn2").value.trim() || "Player 2"]; store.duelNames = names;
+    const lv = store.duelLevel || "classic", n = +$("dRounds").querySelector(".on").dataset.n; store.duelRounds = n; save();
     const picked = [...$("dSets").querySelectorAll('.on:not([data-s="all"])')].map(b => b.dataset.s);
-    let src = WORDS.filter(w => !cat(w.cat).adultOnly && hasPicture(w) && (!picked.length || picked.includes(w.cat)));
-    if (src.length < n * 2 + 4) src = WORDS.filter(w => !cat(w.cat).adultOnly && hasPicture(w));
-    const qs = shuffle(src).slice(0, n * 2);
-    D = { names, score: [0, 0], streak: [0, 0], i: 0, qs, src };
+    let src = WORDS.filter(w => okFor(lv, w) && (!picked.length || picked.includes(w.cat)));
+    if (src.length < n * 2 + 6) src = WORDS.filter(w => okFor(lv, w));
+    D = { names, lv, score: [0, 0], streak: [0, 0], miss: [[], []], i: 0, qs: pairs(src, n), src, tie: false };
     $("duelSetup").classList.add("hidden"); $("duelPlay").classList.remove("hidden"); duelTurn();
   };
+  function choicesFor(w) {
+    const lv = DLV[D.lv], bad = x => x.id === w.id || x.no === w.no || coreEn(x.en) === coreEn(w.en);
+    const pool = D.src.filter(x => !bad(x));
+    const score = x => { let s = Math.random() * 1.5; if (x.cat === w.cat) s += 3; if (x.sub && x.sub === w.sub) s += 3;
+      if (D.lv === "hard") { const a = w.no.toLowerCase(), b = x.no.toLowerCase(); if (a[0] === b[0]) s += 2; if (Math.abs(a.length - b.length) <= 2) s += 1; }
+      return s; };
+    const picked = []; for (const x of pool.map(x => [score(x), x]).sort((p, q) => q[0] - p[0]).map(p => p[1])) { if (picked.length >= lv.n - 1) break; if (!picked.some(y => y.no === x.no || coreEn(y.en) === coreEn(x.en))) picked.push(x); }
+    return shuffle([w, ...picked]);
+  }
   function duelTurn() {
     if (D.i >= D.qs.length) return duelEnd();
-    const p = D.i % 2, w = D.qs[D.i];
-    const same = D.src.filter(x => x !== w && x.no !== w.no);
-    const near = shuffle(same.filter(x => x.cat === w.cat)).slice(0, 2), rest = shuffle(same.filter(x => !near.includes(x))).slice(0, 3 - near.length);
-    const choices = shuffle([w, ...near, ...rest]);
+    const p = D.i % 2, w = D.qs[D.i], choices = choicesFor(w), hard = D.lv === "hard";
+    const round = Math.floor(D.i / 2) + 1, total = D.qs.length / 2;
     $("duelPlay").innerHTML = `
-      <div class="duel-score">${D.names.map((nm, k) => `<div class="ds ${k === p ? "turn" : ""}"><b>${esc(nm)}</b><span>${D.score[k]}</span></div>`).join('<i>vs</i>')}</div>
-      <p class="duel-who">${esc(D.names[p])}'s turn · round ${Math.floor(D.i / 2) + 1} of ${D.qs.length / 2}</p>
-      <div class="card duel-card"><div class="qpic">${pic(w)}</div><p class="qq">Which word is this?</p>
+      <div class="duel-score">${D.names.map((nm, k) => `<div class="ds ${k === p ? "turn" : ""}"><b>${esc(nm)}</b><span>${D.score[k]}</span>${D.streak[k] >= 3 ? `<em class="hot">🔥${D.streak[k]}</em>` : ""}</div>`).join('<i>vs</i>')}</div>
+      <p class="duel-who">${esc(D.names[p])}'s turn · ${D.tie ? "⚡ Tiebreaker" : `round ${round} of ${total}`}</p>
+      <div class="card duel-card">${hard ? `<p class="qq">Which word means…</p><div class="qword en">${esc(w.en)}</div>` : `<div class="qpic">${pic(w)}</div><p class="qq">Which word is this?</p>`}
       <div class="qopts">${choices.map(c => `<button class="qopt" data-id="${esc(c.id)}">${c.no}</button>`).join("")}</div></div>
       <div class="pfeed" id="dFeed"></div>`;
     $("duelPlay").querySelectorAll(".qopt").forEach(b => b.onclick = () => {
       if ($("dFeed").textContent) return;
       const ok = b.dataset.id === w.id;
       $("duelPlay").querySelectorAll(".qopt").forEach(x => { x.disabled = true; if (x.dataset.id === w.id) x.classList.add("right"); });
-      if (!ok) b.classList.add("wrong");
+      if (!ok) { b.classList.add("wrong"); D.miss[p].push(w); }
       if (ok) { D.streak[p]++; D.score[p] += D.streak[p] >= 3 ? 2 : 1; } else D.streak[p] = 0;
       speak(w.no);
+      const last = D.i + 1 >= D.qs.length;
       $("dFeed").className = "pfeed " + (ok ? "good" : "bad");
-      $("dFeed").innerHTML = `<span class="pf-txt"><span>${ok ? "✓ " + LM.right + "!" + (D.streak[p] >= 3 ? " Hot streak: +2" : " +1") : "✗ It's " + w.no + " (" + w.en + ")"}</span>${window.sayChip ? sayChip(w) : ""}</span><button class="btn ${ok ? "green" : "orange"}" onclick="duelNext()">${D.i + 1 < D.qs.length ? "Pass to " + esc(D.names[1 - p]) : "See who won"}</button>`;
+      $("dFeed").innerHTML = `<span class="pf-txt"><span>${ok ? "✓ " + LM.right + "!" + (D.streak[p] >= 3 ? " Hot streak: +2" : " +1") : "✗ It's " + w.no + " (" + esc(w.en) + ")"}</span>${window.sayChip ? sayChip(w) : ""}</span><button class="btn ${ok ? "green" : "orange"}" onclick="duelNext()">${last ? "See who won" : "Pass to " + esc(D.names[1 - p]) + " ›"}</button>`;
     });
   }
   window.duelNext = () => { D.i++; duelTurn(); };
   function duelEnd() {
-    const [a, b] = D.score, win = a === b ? -1 : a > b ? 0 : 1;
+    const [a, b] = D.score;
+    if (a === b && !D.tieDone) { // sudden death: one more fair pair, as many times as needed (max 3)
+      D.tie = true; D.tieN = (D.tieN || 0) + 1; if (D.tieN > 3) D.tieDone = true;
+      const more = pairs(D.src.filter(w => !D.qs.includes(w)), 1);
+      if (more.length === 2 && !D.tieDone) { D.qs.push(...more); return duelTurn(); }
+    }
+    const win = a === b ? -1 : a > b ? 0 : 1;
+    const missList = k => D.miss[k].length ? `<ul class="dmiss">${D.miss[k].slice(0, 8).map(w => `<li><button class="say-mini" onclick="speak('${esc(w.no).replace(/'/g, "\\'")}')">🔊</button><b>${w.no}</b> <span>${esc(w.en)}</span></li>`).join("")}</ul>` : `<p class="dperfect">No misses! ⭐</p>`;
     $("duelPlay").innerHTML = `<div class="card done"><div class="e">${win < 0 ? "🤝" : "🏆"}</div>
       <h2>${win < 0 ? "A tie!" : esc(D.names[win]) + " wins!"}</h2><p>${esc(D.names[0])} ${a} · ${esc(D.names[1])} ${b}</p>
+      <div class="dreview"><h3>Words to practice</h3>${[0, 1].map(k => `<div><h4>${esc(D.names[k])}</h4>${missList(k)}</div>`).join("")}</div>
       <div class="row"><button class="btn ghost" onclick="openDuel()">New duel</button><button class="btn pink" onclick="startDuel()">Rematch</button></div></div>`;
     if (win >= 0) confetti();
   }

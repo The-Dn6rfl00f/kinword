@@ -990,6 +990,16 @@
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.say, .subchips, .chjump, .fab, #fab, .back.float) { background: rgba(14, 20, 40, .94) !important; } }
   .say::before, .say::after, .fab::before, .fab::after, #fab::before, #fab::after { opacity: 0 !important; }
   .fab, #fab, .back.float { color: var(--ink) !important; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent) !important; }
+
+  /* ---- v95 Duel: levels, streak badge, end review ---- */
+  .dlv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+  .dlv button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 16px; border: 2px solid var(--line, rgba(0,0,0,.12)); background: var(--glass, rgba(255,255,255,.6)); color: inherit; font: inherit; cursor: pointer; }
+  .dlv button span { font-size: 24px; } .dlv button b { font-size: 14px; } .dlv button small { font-size: 11px; opacity: .75; text-align: center; line-height: 1.2; }
+  .dlv button.on { border-color: var(--red, #c8102e); box-shadow: 0 0 0 3px color-mix(in srgb, var(--red, #c8102e) 22%, transparent); }
+  .duel-score .ds { position: relative; } .duel-score .hot { position: absolute; top: -8px; right: -6px; font-style: normal; font-size: 12px; font-weight: 800; background: #ff8a00; color: #fff; border-radius: 10px; padding: 1px 6px; }
+  .dreview { text-align: left; margin: 10px 0; } .dreview h3 { font-size: 15px; margin: 0 0 6px; } .dreview h4 { margin: 8px 0 4px; font-size: 13px; opacity: .8; }
+  .dmiss { list-style: none; padding: 0; margin: 0; } .dmiss li { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 14px; } .dmiss li span { opacity: .7; }
+  .say-mini { border: 0; background: none; font-size: 16px; cursor: pointer; padding: 0; } .dperfect { margin: 2px 0; font-size: 14px; }
 </style>
 
 
