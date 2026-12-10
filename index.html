@@ -743,6 +743,8 @@
   .kw-about { margin: 18px 0 6px; padding: 14px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-line); text-align: center; }
   .kw-about .kw-brand { margin: 0 0 6px; } .kw-about p { margin: 0; font-size: 13px; color: var(--dim); line-height: 1.45; }
   .kw-mini { width: 20px; height: 20px; border-radius: 5px; vertical-align: -5px; margin-right: 6px; }
+  .kw-story { margin: 10px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--glass-line); text-align: left; font-size: 12.5px !important; }
+  .kw-story b { color: var(--ink); }
 </style>
 
 
@@ -934,7 +936,7 @@
         <li>Only words with a clear picture show up here. Bad words, phrases and hard-to-picture words stay in Adult mode.</li>
       </ul>
     </details>
-    <div class="foot"><span class="runes" id="motto">Hei · Norsk Hjem</span>Hear it, tap it, say it together.<button class="kw-part" onclick="openHub()"><img src="icons/icon-192.png" alt="">Part of <b>Kinword</b></button></div>
+    <div class="foot"><span class="runes" id="motto">Hei · Norsk Hjem</span>Hear it, tap it, say it together.<button class="kw-part" onclick="openHub()"><img src="icons/icon-192.png" data-kw alt="">Part of <b>Kinword</b></button></div>
   </section>
 
   <!-- ============ ADULT: hub ============ -->
@@ -1017,14 +1019,14 @@
     <div id="duelSetup"></div><div id="duelPlay" class="hidden"></div>
   </section>
   <section id="hub" class="hidden">
-    <div class="hub-bar"><img class="hub-logo" src="icons/icon-192.png" alt="" title="ᛗ">
+    <div class="hub-bar"><img class="hub-logo" src="icons/icon-192.png" data-kw alt="" title="ᛗ">
       <b>Kinword</b><button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
     <div class="hub-hero">
       <svg class="hub-art" viewBox="0 0 320 120" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#3d2f5c"/></linearGradient></defs>
         <rect width="320" height="120" rx="22" fill="url(#hsky)"/><g fill="#ffe7a3"><circle cx="40" cy="22" r="1.6"/><circle cx="92" cy="14" r="1.2"/><circle cx="150" cy="26" r="1.4"/><circle cx="214" cy="12" r="1.2"/><circle cx="276" cy="24" r="1.6"/><circle cx="300" cy="44" r="1"/></g>
         <path d="M0 98 Q80 70 160 92 T320 86 V120 H0Z" fill="#2a2140"/><path d="M118 104V64l42-26 42 26v40Z" fill="#f4eee3"/><path d="M110 66l50-32 50 32" fill="none" stroke="#c8102e" stroke-width="7" stroke-linejoin="round"/>
         <rect x="150" y="80" width="20" height="24" rx="3" fill="#e9b949"/><rect x="128" y="74" width="14" height="12" rx="2" fill="#e9b949"/><rect x="178" y="74" width="14" height="12" rx="2" fill="#e9b949"/>
-        <g font-family="Georgia, serif" font-weight="700" fill="#ffe7a3"><text x="44" y="70" font-size="15" opacity=".9">hei</text><text x="232" y="62" font-size="14" opacity=".9">hola</text><text x="64" y="44" font-size="12" opacity=".75">bonjour</text><text x="246" y="38" font-size="11" opacity=".7">ciao</text><text x="28" y="96" font-size="10" opacity=".6">hallo</text></g></svg>
+        <g font-family="Georgia, serif" font-weight="700" fill="#ffe7a3"><text x="44" y="70" font-size="15" opacity=".9">Hi!</text><text x="232" y="62" font-size="14" opacity=".9">hola</text><text x="64" y="44" font-size="12" opacity=".75">bonjour</text><text x="246" y="38" font-size="11" opacity=".7">ciao</text><text x="28" y="96" font-size="10" opacity=".6">hallo</text></g></svg>
       <h1>Words for the whole family</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p>
     </div>
     <div id="hubContinue"></div>
@@ -1043,7 +1045,7 @@
     <div class="hub-label">How it works</div>
     <ol class="hub-how"><li><b>Pick a language.</b> Each one is its own home with its own words, sounds and culture.</li><li><b>Learn side by side.</b> Adult mode for you, Child mode with pictures for the little one.</li><li><b>Play.</b> Quizzes, picture match and Duel turn practice into a game.</li></ol>
     <p class="hub-note">No account, no ads, no subscription. Progress stays on this phone, separately for every language.</p>
-    <div class="kw-brand"><img src="icons/icon-192.png" alt=""><span><b>Kinword</b><small>Words for the whole family</small></span></div>
+    <div class="kw-brand"><img src="icons/icon-192.png" data-kw alt=""><span><b>Kinword</b><small>Words for the whole family</small></span></div>
   </section>
   <section id="alpha" class="hidden">
     <div class="top"><button class="back" id="alphaBack" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
@@ -1120,7 +1122,7 @@
       <button class="btn ghost" onclick="resetProgress()">Reset my progress</button>
     </details>
       <div class="install-note" id="installNote"></div>
-    <div class="kw-about"><div class="kw-brand"><img src="icons/icon-192.png" alt=""><span><b>Kinword</b><small>Words for the whole family</small></span></div><p>One purchase, every language, forever. No account, no ads, no tracking. Made by a parent, for learning together.</p></div>
+    <div class="kw-about"><div class="kw-brand"><img src="icons/icon-192.png" data-kw alt=""><span><b>Kinword</b><small>Words for the whole family</small></span></div><p>One purchase, every language, forever. No account, no ads, no tracking. Made by a parent, for learning together.</p><p class="kw-story"><b>About our logo.</b> It's a <i>stabbur</i>, the little storehouse Norwegian farms raised on stone legs to keep their most precious things safe. Ours keeps words, so its door is a speech bubble, and the north star is for finding your way home. Look closely at the timber frame: the posts and crossed braces form the rune <b>ᛗ</b> (Mannaz), meaning "person" and "family". ᛗ is also the rune for M, for the boy this app was made for. The scene changes with the seasons, like a real farm.</p></div>
     <div class="dedic" role="note" aria-label="Dedicated to my son, Magnus. 12/2026" title="Dedicated to my son, Magnus · 12/2026">ᛞᛖᛞᛁᚲᚨᛏᛖᛞ ᛏᛟ ᛗᛃ ᛊᛟᚾ · ᛗᚨᚷᚾᚢᛊ<span>12 / 2026</span></div>
   </section>
 
@@ -1353,7 +1355,7 @@ function openLangSheet() {
   s.innerHTML = `<div class="lsheet-card" role="dialog" aria-label="Choose a language">
     <div class="lsheet-head"><b>Language</b><button class="lsheet-x" aria-label="Close" onclick="document.getElementById('langSheet').classList.remove('open')">✕</button></div>
     <div class="lsheet-grid">${live.map(([id, f, n, en]) => `<button class="lopt ${id === LANG ? "on" : ""}" onclick="document.getElementById('langSheet').classList.remove('open'); ${id === LANG ? "" : `setLang('${id}')`}"><span>${f}</span><b>${n}</b><small>${en}</small></button>`).join("")}</div>
-    <button class="lsheet-all" onclick="document.getElementById('langSheet').classList.remove('open'); openHub()"><img src="icons/icon-192.png" alt="" class="kw-mini">All languages · Kinword home</button>
+    <button class="lsheet-all" onclick="document.getElementById('langSheet').classList.remove('open'); openHub()"><img src="icons/icon-192.png" data-kw alt="" class="kw-mini">All languages · Kinword home</button>
     <div class="lsheet-soon"><small>Coming soon</small><div>${soon.map(([id, f, n, en]) => `<span title="${en}">${f}</span>`).join("")}</div></div>
   </div>`;
   requestAnimationFrame(() => s.classList.add("open"));
@@ -1662,6 +1664,15 @@ if ("speechSynthesis" in window) { refreshVoices(); speechSynthesis.onvoiceschan
   if (go === "home") show("home"); else openHub();
 })();
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<script>
+/* Kinword seasonal logos: the month picks the set, every page load picks one at random. */
+(function () {
+  const m = new Date().getMonth(), S = m === 11 ? ["jul", "jul", "winter-night", "winter-dusk"] : m <= 1 ? ["winter-night", "winter-dusk"] : m <= 4 ? ["spring-day", "spring-dusk"] : m <= 7 ? ["summer-midnight-sun", "summer-day"] : m <= 10 ? ["autumn-dusk", "autumn-night"] : ["winter-night"];
+  const pick = "icons/logo/" + S[Math.floor(Math.random() * S.length)] + ".png";
+  const apply = () => document.querySelectorAll("img[data-kw]").forEach(i => { if (i.getAttribute("src") !== pick) i.src = pick; });
+  apply(); new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
