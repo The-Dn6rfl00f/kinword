@@ -1926,5 +1926,28 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
 })();
 </script>
 <script>(() => { const fill = () => { const d = document.getElementById("doneMascot"); if (d && window.mascot && !d.innerHTML) d.innerHTML = mascot("cheer", 120); }; fill(); new MutationObserver(fill).observe(document.getElementById("adultDone"), { attributes: true }); })();</script>
+<script>
+// v81 rotating hellos over the homepage village (no Hebrew, Arabic or Muslim-majority-country languages, Alex's rule)
+(() => {
+  const HELLO = ["Hi!", "Hei", "Bonjour", "Hola", "Hallo", "Ciao", "こんにちは", "Olá", "Hej", "Moi", "안녕하세요", "你好", "Привет", "नमस्ते", "Γεια σου", "Cześć", "Ahoj", "Salut", "Xin chào", "Kia ora", "Aloha", "Sveiki", "Szia", "Dia dhuit", "สวัสดี", "Halò", "Bună", "Zdravo"];
+  const COLORS = ["#fff", "#ffd166", "#3ee0a1", "#ffb3c1", "#b9c3e6", "#fff"];
+  const wide = s => /[\u3040-\u9fff\uac00-\ud7af]/.test(s);
+  const fit = (g, word) => { const r = g.querySelector("rect"), x = g.querySelector("text"); const w = Math.max(44, Math.round(word.length * (wide(word) ? 13.5 : 8.4) + 20));
+    r.setAttribute("width", w); x.setAttribute("x", w / 2); if (!g.dataset.x) { const m = /translate\(([\d.]+) ([\d.]+)\)/.exec(g.getAttribute("transform")); g.dataset.x = m[1]; g.dataset.y = m[2]; } g.setAttribute("transform", `translate(${Math.min(+g.dataset.x, 394 - w)} ${g.dataset.y})`); x.setAttribute("font-size", wide(word) && word.length > 3 ? 11.5 : 13); x.textContent = word; };
+  const pick = (n, avoid) => { const pool = HELLO.filter(h => !avoid.includes(h)); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } return pool.slice(0, n); };
+  const go = () => {
+    const gs = [...document.querySelectorAll("#hub .kw-bub > g")]; if (!gs.length) return;
+    const first = pick(gs.length, []); gs.forEach((g, i) => { fit(g, first[i]); g.querySelector("rect").setAttribute("fill", COLORS[i % COLORS.length]); });
+    const calm = () => document.documentElement.classList.contains("calm") || document.body.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setInterval(() => {
+      if (calm() || document.hidden || document.getElementById("hub").classList.contains("hidden")) return;
+      const g = gs[Math.floor(Math.random() * gs.length)], now = gs.map(x => x.querySelector("text").textContent);
+      g.style.transition = "opacity .4s"; g.style.opacity = "0";
+      setTimeout(() => { fit(g, pick(1, now)[0]); g.style.opacity = "1"; }, 420);
+    }, 3200);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
 </body>
 </html>
