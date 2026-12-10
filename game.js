@@ -95,7 +95,7 @@
       if (ok) { D.streak[p]++; D.score[p] += D.streak[p] >= 3 ? 2 : 1; } else D.streak[p] = 0;
       speak(w.no);
       $("dFeed").className = "pfeed " + (ok ? "good" : "bad");
-      $("dFeed").innerHTML = `<span>${ok ? "✓ " + LM.right + "!" + (D.streak[p] >= 3 ? " Hot streak: +2" : " +1") : "✗ It's " + w.no + " (" + w.en + ")"}</span><button class="btn ${ok ? "green" : "orange"}" onclick="duelNext()">${D.i + 1 < D.qs.length ? "Pass to " + esc(D.names[1 - p]) : "See who won"}</button>`;
+      $("dFeed").innerHTML = `<span class="pf-txt"><span>${ok ? "✓ " + LM.right + "!" + (D.streak[p] >= 3 ? " Hot streak: +2" : " +1") : "✗ It's " + w.no + " (" + w.en + ")"}</span>${window.sayChip ? sayChip(w) : ""}</span><button class="btn ${ok ? "green" : "orange"}" onclick="duelNext()">${D.i + 1 < D.qs.length ? "Pass to " + esc(D.names[1 - p]) : "See who won"}</button>`;
     });
   }
   window.duelNext = () => { D.i++; duelTurn(); };

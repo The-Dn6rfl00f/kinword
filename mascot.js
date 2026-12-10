@@ -56,19 +56,20 @@
       </g>${extra}</svg>`;
   };
 
+  const lname = () => (typeof LM !== "undefined" && LM.en) ? LM.en : "the new language";
   const TIPS = [
-    "Say each word out loud. Your mouth learns too!",
-    "Five minutes a day beats an hour once a week.",
-    "Missed a word? No problem. I'll bring it back tomorrow.",
-    "Point at real things and say their name. Try it at dinner!",
-    "Child mode is my favorite. Tap a picture together!",
-    "Turn the phone sideways for bigger pictures.",
-    "Tap the speaker as many times as you like.",
-    "Picture match on Hard is fast. Can you beat it?",
-    "Stuck on a sound? Read the say: line slowly.",
-    "Every word you learn is a little magic."
+    () => "Say each new word out loud. Your mouth remembers too!",
+    () => "Five minutes every day works better than one long hour.",
+    () => "Missed a word? No worries. It comes back tomorrow for another try.",
+    () => `Point at things around the house and name them in ${lname()}!`,
+    () => "Try Child mode together: tap a picture and say the word.",
+    () => "Turn your phone sideways for bigger pictures.",
+    () => "Tap a word twice quickly to hear it slowly. 🐢",
+    () => "Not sure how to say a word? The blue guide under it spells out the sounds. The CAPITAL part is said strongest.",
+    () => "Picture match on Hard is fast. Think you can beat it?",
+    () => "Every word you learn is a little magic."
   ];
-  window.magnusTip = () => TIPS[Math.floor(Math.random() * TIPS.length)];
+  window.magnusTip = () => TIPS[Math.floor(Math.random() * TIPS.length)]();
   // where Magnus appears, what he holds, and what he says
   const SPOTS = {
     home: ["hi", "", true],

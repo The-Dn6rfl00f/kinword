@@ -947,6 +947,14 @@
   .mag-say { position: relative; flex: 1; background: var(--card, rgba(255,255,255,.08)); border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-radius: 18px; padding: 10px 12px; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
   .mag-say::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; margin-top: -6px; background: inherit; border-left: inherit; border-bottom: inherit; transform: rotate(45deg); }
   @media (orientation: landscape) and (max-height: 540px) { .mag-spot { margin: 2px 0 6px; } .mag-pic, .mag-pic svg { width: 44px; height: 44px; } }
+
+  /* v83 sound-out tools: slow replay, say chips */
+  .slow-toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -20px); opacity: 0; z-index: 99; background: var(--card, #1d2357); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); padding: 6px 14px; border-radius: 99px; font: 800 14px var(--font); transition: .2s; pointer-events: none; }
+  .slow-toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .say-chip { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .say-chip i { font-style: normal; font-weight: 700; color: var(--sayc, #4fb6d8); font-size: 14px; }
+  .sc-b { border: 0; background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); width: 34px; height: 34px; border-radius: 12px; font-size: 16px; cursor: pointer; }
+  .pfeed .pf-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 </style>
 
 
@@ -1139,8 +1147,10 @@
       <div class="legend"><span><i class="dot new"></i>new</span><span><i class="dot learn"></i>learning</span><span><i class="dot known"></i>known</span></div>
     </details>
     <details>
-      <summary>How to read the sound guide</summary>
+      <summary>How to sound out words</summary>
       <ul>
+        <li><b>Hear it slowly:</b> tap any speaker (or any word) <b>twice quickly</b> and it plays again slowly. 🐢 buttons after quiz and Duel answers do the same.</li>
+        <li><b>Three steps:</b> read the blue sound guide under the word out loud, tap to hear it, then say it again together with the voice.</li>
         <li>Under each word you'll see how to say it, like <b>skrutrekker</b> → <i>SKROO-trek-er</i>. The <b>CAPITAL</b> part gets the stress.</li>
         <li><b>ah</b> as in father · <b>ay</b> as in day · <b>ee</b> as in see · <b>oo</b> as in moon · <b>aw</b> as in saw</li>
         <span id="soundGuide"><li><b>uh</b> is Norwegian ø (like "fur" without the r) · <b>ew</b> is Norwegian y (say "ee" with rounded lips)</li></span>
@@ -1419,6 +1429,7 @@ const nordic = e => !seg ? e : [...seg.segment(e)].map(({ segment: s }) => {
 const art = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const e = nordic(w.e); return isDuo(e) ? `<span class="duo">${e}</span>` : e; };
 // Real photo when there is one (falls back to the drawing/emoji if it can't load).
 const sayOf = w => w.kana && w.kana !== w.no ? w.kana + " · " + w.say : w.say ? "say: " + w.say : (LANG === "no" && typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
+window.sayChip = w => `<span class="say-chip"><button class="sc-b" onclick="event.stopPropagation();speak(${esc(JSON.stringify(w.no))})" aria-label="Hear it">🔊</button><button class="sc-b" onclick="event.stopPropagation();speak(${esc(JSON.stringify(w.no))},0.55);slowToast()" aria-label="Hear it slowly">🐢</button><i>${sayOf(w)}</i></span>`;
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null;
 // Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
@@ -1469,8 +1480,12 @@ function refreshVoices() {
 function voiceNote(html) { $("voiceNote").innerHTML = html; $("voiceNote").classList.toggle("hidden", !html); }
 // Mexico's everyday word, shown under Spain's (Spanish pack only)
 function mxLine(w) { return w && w.mx ? `<span class="mx" title="In Mexico">🇲🇽 <b>${w.mx[0]}</b> · ${w.mx[1]}</span>` : ""; }
+let lastSpoken = "", lastAt = 0;
+function slowToast() { let el = document.getElementById("slowToast"); if (!el) { el = document.createElement("div"); el.id = "slowToast"; el.className = "slow-toast"; document.body.appendChild(el); }
+  el.textContent = "🐢 Slow"; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1100); }
 function speak(text, rate) {
   if (!("speechSynthesis" in window)) return;
+  const now = Date.now(); if (!rate && String(text) === lastSpoken && now - lastAt < 5000) { rate = 0.55; slowToast(); lastAt = 0; } else { lastSpoken = String(text); lastAt = now; }
   speechSynthesis.cancel();
   // speak only the word: drop gender tags like (m) (f) (n) (m/f), slashes and dots
   const kn = window.KANA && KANA[String(text)];
