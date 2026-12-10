@@ -1,4 +1,4 @@
-// Real photos: lead images of English Wikipedia articles (Wikimedia Commons, free licenses). Checked by eye 2026-12-09.
+// Real photos (objects, animals, places only; no real people): lead images of English Wikipedia articles, free licenses. Checked by eye.
 const PHOTOS = {
 "Balder": {
 "u": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Each_arrow_overshot_his_head_by_Elmer_Boyd_Smith.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -989,8 +989,8 @@ const PHOTOS = {
 "t": "Dress"
 },
 "kjæledyr": {
-"u": "https://upload.wikimedia.org/wikipedia/commons/d/df/The_usual_suspects%2C_redux_._._._Plus_one_additional_dog._%283587242113%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-"t": "Pet"
+"u": "https://upload.wikimedia.org/wikipedia/commons/0/06/Blue_merle_koolie_short_coat_heading_sheep_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+"t": "Dog"
 },
 "kjøkken": {
 "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Julie_child_kitchen.jpg/330px-Julie_child_kitchen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2047,5 +2047,121 @@ const PHOTOS = {
 "øyebryn": {
 "u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jeremy_Cadot%27s_eyebrow.jpg/330px-Jeremy_Cadot%27s_eyebrow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
 "t": "Eyebrow"
+},
+"himmel": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/GoldenMedows.jpg/330px-GoldenMedows.jpg",
+"t": "Cumulus cloud"
+},
+"julebukk": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Yule_Goat_on_the_christmas_tree_2.JPG/330px-Yule_Goat_on_the_christmas_tree_2.JPG",
+"t": "Yule goat"
+},
+"vann": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg/330px-Clean_water_for_a_village_in_West_Lombok_%2810686572086%29.jpg",
+"t": "Drinking water"
+},
+"fisk": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Atlantic_Cod%2C_Atlantischer_Kabeljau_%28Gadus_morhua%29.jpg/330px-Atlantic_Cod%2C_Atlantischer_Kabeljau_%28Gadus_morhua%29.jpg",
+"t": "Atlantic cod"
+},
+"ovn": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Tabletop_convection_oven.jpg/330px-Tabletop_convection_oven.jpg",
+"t": "Convection oven"
+},
+"bake": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Freshly_baked_bread_loaves.jpg/330px-Freshly_baked_bread_loaves.jpg",
+"t": "Baking"
+},
+"røre": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Schneebesen1.JPG/330px-Schneebesen1.JPG",
+"t": "Whisk"
+},
+"eplekake": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Apple_juicy_cake_%282%29.jpg/330px-Apple_juicy_cake_%282%29.jpg",
+"t": "Apple cake"
+},
+"sjåfør": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/TAXI.jpg/330px-TAXI.jpg",
+"t": "Taxi"
+},
+"skog": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Jack_London_Lake_by_bartosh.jpg/330px-Jack_London_Lake_by_bartosh.jpg",
+"t": "Taiga"
+},
+"apotek": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Pharmacie%2C_Paris_2010.jpg/330px-Pharmacie%2C_Paris_2010.jpg",
+"t": "Pharmacy (shop)"
+},
+"julemiddag": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Christmas_Dinner_Setting.jpg/330px-Christmas_Dinner_Setting.jpg",
+"t": "Christmas dinner"
+},
+"server": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Datove_centrum_TCP.jpg/330px-Datove_centrum_TCP.jpg",
+"t": "Server room"
+},
+"strøm": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Anchor_tower_of_overhead_power_line.jpg/330px-Anchor_tower_of_overhead_power_line.jpg",
+"t": "Transmission tower"
+},
+"radio": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Icom_IC-R7000_radio_receiver.jpg/330px-Icom_IC-R7000_radio_receiver.jpg",
+"t": "Radio receiver"
+},
+"vår": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Arboretum_Robert_Lenoir_-_Jardin_des_m%C3%A9llif%C3%A8res.jpg/330px-Arboretum_Robert_Lenoir_-_Jardin_des_m%C3%A9llif%C3%A8res.jpg",
+"t": "Spring (season)"
+},
+"sommer": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Field_Hamois_Belgium_Luc_Viatour.jpg/330px-Field_Hamois_Belgium_Luc_Viatour.jpg",
+"t": "Summer"
+},
+"høst": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/D%C3%BClmen%2C_Wildpark_--_2014_--_3808_color_balanced.jpg/330px-D%C3%BClmen%2C_Wildpark_--_2014_--_3808_color_balanced.jpg",
+"t": "Autumn"
+},
+"lue": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Entrelac-hat.jpg/330px-Entrelac-hat.jpg",
+"t": "Knit cap"
+},
+"hatt": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/A_fedora_hat%2C_made_by_Borsalino.jpg/330px-A_fedora_hat%2C_made_by_Borsalino.jpg",
+"t": "Fedora"
+},
+"sverd": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Viking_swords_closeup.jpg/330px-Viking_swords_closeup.jpg",
+"t": "Viking sword"
+},
+"friluftsliv": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/At_the_top_of_Kinder_Downfall_-_geograph.org.uk_-_2943490.jpg/330px-At_the_top_of_Kinder_Downfall_-_geograph.org.uk_-_2943490.jpg",
+"t": "Freedom to roam"
+},
+"skiløype": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Trip_to_Skorafjell_1.jpg/330px-Trip_to_Skorafjell_1.jpg",
+"t": "Cross-country skiing"
+},
+"badeplass": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Lake_Idro_Italy_2005-08-16.jpg/330px-Lake_Idro_Italy_2005-08-16.jpg",
+"t": "Lake"
+},
+"julebord": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Ny_nordisk_mat_%2812%29.jpg/330px-Ny_nordisk_mat_%2812%29.jpg",
+"t": "Smorgasbord"
+},
+"barnerom": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Baby_nursery_room.jpg/330px-Baby_nursery_room.jpg",
+"t": "Nursery (room)"
+},
+"gang": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Luhrs_Tower_Hallway.jpg/330px-Luhrs_Tower_Hallway.jpg",
+"t": "Hallway"
+},
+"spill": {
+"u": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Nintendo-Switch-Pro-Controller-FL.jpg/330px-Nintendo-Switch-Pro-Controller-FL.jpg",
+"t": "Gamepad"
+},
+"sykle": {
+"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Left_side_of_Flying_Pigeon.jpg/330px-Left_side_of_Flying_Pigeon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"t": "Bicycle"
 }
 };

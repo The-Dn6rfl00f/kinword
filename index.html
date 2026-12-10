@@ -286,7 +286,12 @@
   .be, .set .e, .cb { overflow: hidden; }
   img.ph.cov { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; max-height: none !important; object-fit: cover; border-radius: inherit; display: block; margin: 0; }
   .set .e:has(img.cov), .be:has(img.cov), .cb:has(img.cov) { padding: 0; box-shadow: 0 0 0 2px var(--c), 0 4px 12px rgba(0,0,0,.35); }
+  /* ---- v19: cartoons fill their frame like photos ---- */
+  .pic.toon { display: block; width: 100%; height: 100%; line-height: 0; }
+  .pic.toon svg { width: 100% !important; height: 100% !important; display: block; border-radius: 14px; }
+  #wordList .e .pic.toon svg, .tile .pic.toon svg { border-radius: 12px; }
 </style>
+
 
 
 </head>
@@ -517,6 +522,7 @@
 <script src="words.js"></script>
 <script src="photos.js"></script>
 <script src="say.js"></script>
+<script src="toons.js"></script>
 <script>
 // ---------- SAVED PROGRESS (on this phone only) ----------
 // Each word has a "box" 0-4. Higher box = you know it better = it comes back later.
@@ -548,7 +554,13 @@ const art = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const 
 const sayOf = w => (typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.no]) || null;
-const pic = w => { const p = photo(w); return p ? `<img class="ph" src="${p.u}" alt="${esc(w.en)}" loading="lazy" data-f="${esc(art(w))}" onerror="this.outerHTML=this.dataset.f">` : art(w); };
+// Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
+const toon = w => (typeof toonFor === "function" && toonFor(w)) || null;
+const card = w => `<span class="pic toon">${wordCard(w, tone(w.cat))}</span>`;
+const fallback = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; if (w.svg) return `<span class="pic">${w.svg}</span>`; return card(w); };
+const pic = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; const p = photo(w);
+  return p ? `<img class="ph" src="${p.u}" alt="${esc(w.en)}" loading="lazy" data-f="${esc(fallback(w))}" onerror="this.outerHTML=this.dataset.f">` : fallback(w); };
+const hasPicture = w => !!(toon(w) || photo(w) || w.svg);
 const TONES = ["#d42a3c", "#2f8a6a", "#c98a2b", "#8a63d2", "#2a8f9d", "#9a5b2e"];
 const tone = id => TONES[CATS.findIndex(c => c.id === id) % TONES.length];
 const COVER = { tools: "hammer", space: "rakett", jul: "juletre", food: "eple", tech: "telefon", love: "rose", kids: "bamse", family: "familie",
@@ -560,7 +572,7 @@ const COVER_URL = { daily: "https://upload.wikimedia.org/wikipedia/commons/thumb
 const catIcon = c => { const p = COVER_URL[c.id] || (typeof PHOTOS !== "undefined" && PHOTOS[COVER[c.id]] || {}).u;
   return p ? `<img class="ph cov" src="${p}" alt="" loading="lazy" data-f="${esc(c.e)}" onerror="this.outerHTML=this.dataset.f">` : c.e; };
 const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${catIcon(c)}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
-const forChild = w => !w.noChild && !cat(w.cat).adultOnly && !cat(w.cat).noChild;
+const forChild = w => !w.noChild && !cat(w.cat).adultOnly && !cat(w.cat).noChild && hasPicture(w);
 const known = () => WORDS.filter(isKnown).length;
 
 // ---------- SPEECH (the phone's own Norwegian voice) ----------
