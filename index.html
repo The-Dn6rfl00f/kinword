@@ -1058,7 +1058,7 @@
       <button class="btn pink" onclick="speak(LM.sample)">Test the voice<small id="sampleTxt"></small></button>
     </div>
     <div class="note warn"><b>No <span class="L-en">Norwegian</span> voice?</b> On Android (Samsung): <span id="voiceFix"></span></div>
-    <div class="note info"><b>Photo credits.</b> Photos are the lead images of English Wikipedia articles, from Wikimedia Commons under their own free licenses (mostly CC BY-SA). Tap the credit under a photo in Adult mode to see its source. Photos load once, then work offline.</div>
+    <div class="note info"><b>Photo credits.</b> Photos come from Wikimedia Commons under free licenses (CC BY, CC BY-SA, CC0, public domain and similar). Each photo is credited with its author and license under the photo in Adult mode; tap the credit to open the original file page and full license. Photos may be cropped to a square. Cartoons, drawings and code are original to this app.</div>
     <details>
       <summary>Start over</summary>
       <p>Clears what you've learned on this phone. Words stay; only your progress resets.</p>
@@ -1124,7 +1124,10 @@ const card = w => `<span class="pic toon">${wordCard(w, tone(w.cat))}</span>`;
 const fallback = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; if (w.svg) return `<span class="pic">${w.svg}</span>`; return card(w); };
 const pic = w => { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; const p = photo(w);
   return p ? `<img class="ph" src="${p.u}" alt="${esc(w.en)}" loading="lazy" data-f="${esc(fallback(w))}" onerror="this.outerHTML=this.dataset.f">` : fallback(w); };
-const hasPicture = w => !!(toon(w) || photo(w) || w.svg);
+// Clear single emoji kept for Child mode where a GFDL photo was removed (2026-12-10).
+const CLEAR_EMOJI = { elefant: "🐘", eple: "🍎", fly: "✈️", sjiraff: "🦒", sebra: "🦓", brokkoli: "🥦", kjeks: "🍪", "kål": "🥬", salat: "🥗", solsikke: "🌻", mygg: "🦟", vase: "🏺", bro: "🌉" };
+WORDS.forEach(w => { const e = CLEAR_EMOJI[w.src || w.id] || CLEAR_EMOJI[w.id]; if (e && !w.svg) { w.e = e; w.clearEmoji = true; } });
+const hasPicture = w => !!(toon(w) || photo(w) || w.svg || w.clearEmoji);
 const TONES = ["#d42a3c", "#2f8a6a", "#c98a2b", "#8a63d2", "#2a8f9d", "#9a5b2e"];
 const tone = id => TONES[CATS.findIndex(c => c.id === id) % TONES.length];
 const COVER = { tools: "hammer", space: "rakett", jul: "juletre", food: "eple", tech: "telefon", love: "rose", kids: "bamse", family: "familie",
@@ -1494,7 +1497,7 @@ function showCard() {
   $("cardEmoji").innerHTML = pic(current);
   const ph = photo(current);
   $("cardCredit").classList.toggle("hidden", !ph);
-  if (ph) { $("cardCredit").textContent = "Photo: Wikipedia · " + ph.t; $("cardCredit").href = "https://en.wikipedia.org/wiki/" + encodeURIComponent(ph.t.replace(/ /g, "_")); }
+  if (ph) { $("cardCredit").textContent = "Photo: " + (ph.a ? ph.a + " · " : "") + (ph.l || "free license") + " · Wikimedia Commons"; $("cardCredit").href = ph.f ? (ph.w === "enwiki" ? "https://en.wikipedia.org/wiki/File:" : "https://commons.wikimedia.org/wiki/File:") + encodeURIComponent(ph.f.replace(/ /g, "_")) : "https://en.wikipedia.org/wiki/" + encodeURIComponent(ph.t.replace(/ /g, "_")); }
   const d = pref("dir"); enFirst = d === "en" || (d === "mix" && Math.random() < .5);
   $("cardNo").textContent = enFirst ? current.en : current.no;
   $("cardSay").textContent = enFirst ? "" : sayOf(current);
