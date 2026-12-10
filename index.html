@@ -871,8 +871,6 @@
       <div class="theme-pick" data-pref="text"><button data-v="normal">Normal</button><button data-v="large">Large</button></div>
       <label>Motion<small>Calm turns off bounces, flips and confetti.</small></label>
       <div class="theme-pick" data-pref="motion"><button data-v="full">Full</button><button data-v="calm">Calm</button></div>
-      <label>Voice type<small>Pick the voice that is easiest for you to hear. If your phone has only one <span class="L-en">Norwegian</span> voice, the app makes it deeper or lighter instead.</small></label>
-      <div class="theme-pick" data-pref="gender"><button data-v="female">♀ Female</button><button data-v="male">♂ Male</button></div>
       <label for="voiceSel"><span class="L-en">Norwegian</span> voice<small>The phone's own text-to-speech voice for <span class="L-name">Norsk</span>.</small></label>
       <select id="voiceSel" onchange="saveVoice()"></select>
       <label for="rate">Adult mode speed: <span id="rateVal"></span><small>Child mode always speaks a bit slower.</small></label>
@@ -963,17 +961,11 @@ let voices = [];
 const FEM = /female|kvinne|femme|mujer|iselin|pernille|hulda|nora|liv\b|ingrid|amelie|amélie|audrey|marie|julie|denise|monica|mónica|paulina|helena|laura|elvira|cfs|tfs|-f\b/i, MAL = /(^|[^e])male|mann|homme|hombre|finn|jon\b|henrik|thomas|paul\b|henri|jorge|pablo|diego|alvaro|álvaro|cmj|tmg|-m\b/i;
 const genderOf = v => MAL.test(v.name) ? "male" : FEM.test(v.name) ? "female" : "";
 function pickVoice() {
-  const g = pref("gender");
-  return voices.find(v => v.name === store.voice && (!g || genderOf(v) === g || !voices.some(x => genderOf(x) === g)))
-    || voices.find(v => genderOf(v) === g && LM.voiceRe.test(v.lang)) || voices.find(v => genderOf(v) === g)
+  // the voice you picked in Settings, else the phone's own voice for this language (natural voices only, no pitch tricks)
+  return voices.find(v => v.name === store.voice) || voices.find(v => LM.voiceRe.test(v.lang) && genderOf(v) !== "male")
     || voices.find(v => LM.voiceRe.test(v.lang)) || voices[0] || null;
 }
-function voicePitch(v) {
-  // Only one voice of the wrong kind: shift the pitch so it reads as the chosen voice.
-  const g = pref("gender"), has = v && genderOf(v);
-  if (has === g) return 1;
-  return g === "male" ? .72 : (has === "male" ? 1.3 : 1);
-}
+function voicePitch() { return 1; }
 function refreshVoices() {
   if (!("speechSynthesis" in window)) { voiceNote("This browser can't speak. Open the app in Chrome."); return; }
   voices = speechSynthesis.getVoices().filter(v => LM.voiceRe.test(v.lang.replace("_", "-")));
@@ -1157,11 +1149,13 @@ function drawHome() {
 
 // ---------- ADULT: hub + set view ----------
 const RUNE_ICONS = LANG === "no" ? ["✶", "⌂", "⚓", "❄", "⛵", "✕"] : LANG === "fr" ? ["⚜", "✿", "❦", "❀", "♛", "✕"] : ["✦", "❂", "✧", "☀", "♜", "✕"];
+const GC = window.GROW_CHAPTERS || {};
 const CHAPTERS = [
-  [RUNE_ICONS[0], ...LM.chapters.first, ["daily", "phrases", "feelings", "family", "numbers", "colors", "verbs"]],
-  [RUNE_ICONS[1], ...LM.chapters.home, ["home", "food", "baking", "clothes", "body", "kids", "love"]],
-  [RUNE_ICONS[2], ...LM.chapters.out, ["places", "things", "travel", "shopping", "health", "school", "business", "people", "tools", "tech"]],
+  [RUNE_ICONS[0], ...LM.chapters.first, ["daily", "phrases", "feelings", "family", "numbers", "colors", "verbs", ...(GC.first || [])]],
+  [RUNE_ICONS[1], ...LM.chapters.home, ["home", "food", "baking", "clothes", "body", "kids", "love", ...(GC.home || [])]],
+  [RUNE_ICONS[2], ...LM.chapters.out, ["places", "things", "travel", "shopping", "health", "school", "business", "people", "tools", "tech", ...(GC.out || [])]],
   [RUNE_ICONS[3], ...LM.chapters.nature, ["animals", "nature", "outdoors", "space", "jul"]],
+  ["♫", ...(LM.chapters.free || ["Fritid", "Free time"]), ["hobbies", "music", "holidays"]],
   [RUNE_ICONS[4], ...LM.chapters.saga, LANG === "no" ? ["gods", "vikings", "creatures"] : (window.CULTURE_SETS || [])],
   [RUNE_ICONS[5], ...LM.chapters.adult, ["bad"]],
 ];

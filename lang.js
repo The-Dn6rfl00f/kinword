@@ -14,7 +14,7 @@ const LANG_META = {
     hello: "Hei", greet: { morning: ["God morgen", "Good morning"], day: ["God dag", "Good day"], evening: ["God kveld", "Good evening"] },
     goodjob: ["Bra jobba", "Good job"], right: "Riktig", notquite: "Ikke helt", passed: "Bestått", practice: "Øving",
     levels: [["🌱", "Frø", "Seed"], ["🌿", "Spire", "Sprout"], ["🌳", "Tre", "Tree"], ["🌌", "Yggdrasil", "World Tree"]],
-    chapters: { first: ["Første steg", "First steps"], home: ["Hjemme", "At home"], out: ["Ute i verden", "Out & about"], nature: ["Naturen", "Nature & seasons"], saga: ["Sagaen", "The saga"], adult: ["Bare voksne", "Adults only"] },
+    chapters: { first: ["Første steg", "First steps"], home: ["Hjemme", "At home"], out: ["Ute i verden", "Out & about"], nature: ["Naturen", "Nature & seasons"], free: ["Fritid", "Free time"], saga: ["Sagaen", "The saga"], adult: ["Bare voksne", "Adults only"] },
     motto: ["✶ Hei · Norsk Hjem ✶", "Hello · Norwegian Home"], sample: "Hei! Jeg snakker norsk.",
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Norsk bokmål</b>.",
     soundGuide: "<li><b>uh</b> is Norwegian ø (like \"fur\" without the r) · <b>ew</b> is Norwegian y (say \"ee\" with rounded lips)</li>",
@@ -25,7 +25,7 @@ const LANG_META = {
     hello: "Salut", greet: { morning: ["Bonjour", "Good morning"], day: ["Bonjour", "Good day"], evening: ["Bonsoir", "Good evening"] },
     goodjob: ["Bravo", "Well done"], right: "C'est juste", notquite: "Pas tout à fait", passed: "Réussi", practice: "Entraînement",
     levels: [["🌱", "Graine", "Seed"], ["🌿", "Pousse", "Sprout"], ["🌳", "Arbre", "Tree"], ["🌳", "Chêne", "Mighty oak"]],
-    chapters: { first: ["Premiers pas", "First steps"], home: ["À la maison", "At home"], out: ["En ville", "Out & about"], nature: ["La nature", "Nature & seasons"], saga: ["Légendes et histoire", "Legends & history"], adult: ["Pour adultes", "Adults only"] },
+    chapters: { first: ["Premiers pas", "First steps"], home: ["À la maison", "At home"], out: ["En ville", "Out & about"], nature: ["La nature", "Nature & seasons"], free: ["Temps libre", "Free time"], saga: ["Légendes et histoire", "Legends & history"], adult: ["Pour adultes", "Adults only"] },
     motto: ["⚜ Liberté · Égalité · Fraternité ⚜", "Liberty · Equality · Fraternity"], sample: "Bonjour ! Je parle français.",
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Français (France)</b>.",
     soundGuide: "<li><b>uh</b> is the soft French e (le) · <b>ü</b> is French u (say \"ee\" with rounded lips) · <b>(n)</b> means a nasal sound: let the air go through your nose</li>",
@@ -36,7 +36,7 @@ const LANG_META = {
     hello: "Hola", greet: { morning: ["Buenos días", "Good morning"], day: ["Buenas tardes", "Good afternoon"], evening: ["Buenas noches", "Good evening"] },
     goodjob: ["¡Muy bien", "Very good"], right: "¡Correcto", notquite: "Casi", passed: "Aprobado", practice: "Práctica",
     levels: [["🌱", "Semilla", "Seed"], ["🌿", "Brote", "Sprout"], ["🌳", "Árbol", "Tree"], ["🫒", "Olivo", "Olive tree"]],
-    chapters: { first: ["Primeros pasos", "First steps"], home: ["En casa", "At home"], out: ["Por ahí", "Out & about"], nature: ["La naturaleza", "Nature & seasons"], saga: ["Leyendas e historia", "Legends & history"], adult: ["Solo adultos", "Adults only"] },
+    chapters: { first: ["Primeros pasos", "First steps"], home: ["En casa", "At home"], out: ["Por ahí", "Out & about"], nature: ["La naturaleza", "Nature & seasons"], free: ["Tiempo libre", "Free time"], saga: ["Leyendas e historia", "Legends & history"], adult: ["Solo adultos", "Adults only"] },
     motto: ["✦ Plus Ultra ✦", "Further beyond"], sample: "¡Hola! Hablo español.",
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Español (España)</b>.",
     soundGuide: "<li><b>th</b> is the Spain z/ce/ci sound (like \"think\"). In <b>Mexico</b> and the US it is a plain <b>s</b>, and both are correct · <b>kh</b> is the throaty j/ge/gi sound · <b>rr</b> means a rolled r · <b>h</b> in Spanish words is always silent · 🇲🇽 marks the word Mexico uses</li>",
@@ -75,6 +75,8 @@ function HJEM_PACK(P) {
   for (let i = CATS.length - 1; i >= 0; i--) if (["gods", "vikings", "creatures"].includes(CATS[i].id)) CATS.splice(i, 1);
   CATS.splice(Math.max(0, at), 0, ...culture);
   CATS.forEach(c => { const s = P.sets && P.sets[c.id]; if (s) { c.no = s[0]; if (s[1]) c.desc = s[1]; } });
+  // a set with no words in this language yet (still being translated) is hidden, not shown empty
+  for (let i = CATS.length - 1; i >= 0; i--) if (!keep.some(w => w.cat === CATS[i].id)) CATS.splice(i, 1);
   const bad = CATS.find(c => c.id === "bad"); if (bad && P.badName) { bad.no = P.badName[0]; bad.desc = P.badName[1]; }
   // groups
   Object.keys(SUBS).forEach(k => { if (["gods", "vikings", "creatures"].includes(k)) delete SUBS[k]; });
