@@ -593,6 +593,9 @@
   .hub-how li::before { content: counter(h); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--red); }
   .hub-how b { color: var(--ink); }
   [data-theme="dark"] .wotd-t i { color: #6fd0db; }
+  .ranks { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; } .ranks td { padding: 7px 6px; border-bottom: 1px solid var(--glass-line); }
+  .ranks td:first-child { width: 26px; color: var(--dim); font-weight: 900; } .ranks td:last-child { text-align: right; color: var(--dim); font-weight: 800; white-space: nowrap; }
+  .ranks small { color: var(--dim); } .ranks tr.me td { background: color-mix(in srgb, var(--amber) 22%, transparent); } .xpbar { cursor: pointer; }
 </style>
 
 
@@ -709,6 +712,7 @@
     </div>
 
     <button class="btn pink start" onclick="startAdult(null)">Start today's five<small>Mixed session · about 5 minutes</small></button>
+    <div id="xpBox"></div>
     <div id="voiceNote" class="note warn hidden"></div>
 
     <div class="label">Modes</div>
@@ -717,7 +721,6 @@
       <span><h2>Adult mode</h2><p>Flashcards that come back right before you forget. 5 cards, about 5 minutes.</p></span>
       <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
     </button>
-    <div id="xpBox"></div>
     <button class="mode duel" onclick="openDuel()"><span class="e">⚔️</span><span><h2>Duel <small>· 2 players</small></h2><p>Pass the phone. Who knows more words? Streaks score double.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <button class="mode practice" onclick="openPractice()">
       <span class="e">🌳</span>
@@ -731,6 +734,10 @@
     </button>
 
     <div class="label">Help</div>
+    <details id="pointsHelp">
+      <summary>How points and ranks work</summary>
+      <div id="pointsInfo"></div>
+    </details>
     <details>
       <summary>How Adult mode works</summary>
       <ul>

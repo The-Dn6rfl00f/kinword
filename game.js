@@ -23,8 +23,23 @@
   window.gameBar = function () {
     const g = G(), r = rankOf(g.xp), lo = STEP[r], hi = STEP[r + 1] || lo + 5000, pct = Math.round(100 * (g.xp - lo) / (hi - lo));
     return `<div class="xpbar"><div class="xp-r"><b>${RANKS[r]}</b><small>${RANK_EN[r]} · ${g.xp} points</small></div>
-      <div class="xp-track"><i style="width:${pct}%"></i></div><small class="xp-next">${STEP[r + 1] ? (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : "Top rank!"}</small></div>`;
+      <div class="xp-track"><i style="width:${pct}%"></i></div><small class="xp-next">${STEP[r + 1] ? (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : "Top rank!"} · <u>how points work</u></small></div>`;
   };
+
+  // ---------- the breakdown shown under Home > How points and ranks work ----------
+  window.pointsInfo = function () {
+    const g = G(), r = rankOf(g.xp);
+    return `<ul>
+      <li><b>+10 points</b> for every right answer: flashcards ("Got it"), quizzes, picture match, sentences and tests.</li>
+      <li><b>Combo ×2</b> after 5 right in a row (20 each). <b>Combo ×3</b> after 10 in a row (30 each). One miss resets the combo.</li>
+      <li>Wrong answers never take points away. Skipped cards score nothing.</li>
+      <li><b>Duel</b> keeps its own score: 1 per right answer, 2 when a player is on a streak of 3 or more.</li>
+      <li>Points are saved per language, on this phone. Your best combo so far: <b>${g.best || 0}</b>.</li></ul>
+      <table class="ranks">${RANKS.map((n, i) => `<tr class="${i === r ? "me" : ""}"><td>${i + 1}</td><td><b>${n}</b> <small>${RANK_EN[i]}</small></td><td>${STEP[i].toLocaleString()}+ pts</td></tr>`).join("")}</table>
+      <p class="hint">You: <b>${RANKS[r]}</b> with ${g.xp} points${STEP[r + 1] ? ", " + (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : ""}.</p>`;
+  };
+  document.addEventListener("click", e => { if (e.target.closest(".xpbar")) { const d = document.getElementById("pointsHelp"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" }); } } });
+  document.addEventListener("toggle", e => { if (e.target.id === "pointsHelp" && e.target.open) document.getElementById("pointsInfo").innerHTML = pointsInfo(); }, true);
 
   // ---------- DUEL: two players, one phone, take turns naming the picture ----------
   let D = null;
@@ -87,4 +102,6 @@
       <div class="row"><button class="btn ghost" onclick="openDuel()">New duel</button><button class="btn pink" onclick="startDuel()">Rematch</button></div></div>`;
     if (win >= 0) confetti();
   }
+  // game.js loads after Home is first drawn, so fill the points bar now
+  const xb = document.getElementById("xpBox"); if (xb) xb.innerHTML = gameBar();
 })();
