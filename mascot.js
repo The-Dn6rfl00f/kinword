@@ -61,8 +61,8 @@
     () => "Missed a word? No worries. It comes back tomorrow for another try.",
     () => `Point at things around the house and name them in ${lname()}!`,
     () => "Try Child mode together: tap a picture and say the word.",
-    () => "Turn your phone sideways for bigger pictures.",
-    () => "Tap a word twice quickly to hear it slowly. 🐢",
+    () => "Turn your phone sideways to see more pictures at once.",
+    () => "Tap 🔊 twice quickly to hear a word slowly. 🐢",
     () => "Not sure how to say a word? The blue guide under it spells out the sounds. The CAPITAL part is said strongest.",
     () => "Picture match on Hard is fast. Think you can beat it?",
     () => "Every word you learn is a little magic."
@@ -71,22 +71,36 @@
   // where Magnus appears, what he holds, and what he says
   const SPOTS = {
     home: ["hi", "", true],
-    adultHub: ["think", "book", "Pick a set, or mix them all!"],
-    childCats: ["cheer", "balloon", "Tap a picture with me!"],
-    duel: ["hi", "shield", "Ready? Take turns. Best of luck!"],
-    alpha: ["hi", "block", "Let's learn the letters!"],
-    settings: ["hi", "cup", "Thanks for being here."],
-    practice: ["think", "book", "Pick a game. I'll cheer you on!"]
+    adultHub: ["think", "book", ["Pick a set, or mix them all!", "Each set is split into groups. Tap a group's title to fold it away.", "Tap 🔊 next to any word to hear it."]],
+    childCats: ["cheer", "balloon", ["Tap a picture with me!", "Point at the picture and say the word together.", "Pick a set with pictures you both like."]],
+    duel: ["hi", "shield", ["Ready? Take turns. Best of luck!", "Pass the phone after each turn.", "Three right in a row scores double!"]],
+    alpha: ["hi", "block", ["Let's learn the letters!", "Tap a letter to hear how it sounds.", "Every letter comes with a word that starts with it."]],
+    settings: ["hi", "cup", ["Thanks for being here.", "No voice? The steps under Voice show how to add one.", "A slower speed helps with brand-new sounds."]],
+    practice: ["think", "book", ["Pick a game. I'll cheer you on!", "Choose your sets first, then a game.", "Picture match on Hard is fast. Think you can beat it?"]]
   };
+  const lineFor = (spot, el) => { if (spot[2] === true) return magnusTip(); const L = spot[2]; el && (el._k = ((el._k || 0) + 1) % L.length); return L[el ? el._k : 0]; };
   const place = id => {
     const sec = document.getElementById(id), spot = SPOTS[id];
     if (!sec || !spot || sec.classList.contains("hidden")) return;
     let el = sec.querySelector(":scope > .mag-spot");
     if (!el) { el = document.createElement("div"); el.className = "mag-spot"; el.setAttribute("role", "button"); el.tabIndex = 0;
       const top = sec.querySelector(":scope > .top"); (top ? top.nextSibling : sec.firstChild) ? sec.insertBefore(el, top ? top.nextSibling : sec.firstChild) : sec.appendChild(el);
-      el.onclick = () => { el.querySelector(".mag-say").textContent = magnusTip(); el.querySelector(".mag-pic").innerHTML = mascot("cheer", 64, spot[1]); setTimeout(() => el.querySelector(".mag-pic").innerHTML = mascot(spot[0], 64, spot[1]), 1400); }; }
-    el.innerHTML = `<span class="mag-pic" aria-hidden="true">${mascot(spot[0], 64, spot[1])}</span><span class="mag-say">${spot[2] === true ? magnusTip() : spot[2]}</span>`;
+      el.onclick = () => { el.querySelector(".mag-say").textContent = lineFor(spot, el); el.querySelector(".mag-pic").innerHTML = mascot("cheer", 64, spot[1]); setTimeout(() => el.querySelector(".mag-pic").innerHTML = mascot(spot[0], 64, spot[1]), 1400); }; }
+    el.innerHTML = `<span class="mag-pic" aria-hidden="true">${mascot(spot[0], 64, spot[1])}</span><span class="mag-say">${spot[2] === true ? magnusTip() : spot[2][0]}</span>`;
   };
   const watch = () => Object.keys(SPOTS).forEach(id => { const s = document.getElementById(id); if (s) new MutationObserver(() => place(id)).observe(s, { attributes: true, attributeFilter: ["class"] }); place(id); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else setTimeout(watch, 0);
+})();
+// Magnus wanders a little now and then (transform only, so nothing on the page moves or shifts).
+(function () {
+  const MOVES = ["m-hop", "m-stroll", "m-peek", "m-wiggle"];
+  setInterval(() => {
+    if (document.hidden || document.documentElement.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.documentElement.dataset.motion === "calm") return;
+    const pics = [...document.querySelectorAll(".mag-pic, #hubMag")].filter(p => p.offsetParent);
+    const p = pics[Math.floor(Math.random() * pics.length)]; if (!p || p.dataset.moving) return;
+    const mv = MOVES[Math.floor(Math.random() * MOVES.length)];
+    p.dataset.moving = 1; p.classList.add(mv);
+    setTimeout(() => { p.classList.remove(mv); delete p.dataset.moving; }, 2600);
+  }, 14000);
 })();
