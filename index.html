@@ -261,6 +261,19 @@
   .tabs { background: rgba(20,26,23,.55); border-top: 1px solid rgba(255,255,255,.1); }
   .say { background: rgba(15,20,18,.6); }
   .chip, .banner .count, .speak { background: rgba(255,255,255,.08); }
+  /* ---- v16: Adult word list as separate button cards in two columns ---- */
+  .panel:has(#wordList) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #wordList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #wordList li { position: relative; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px;
+    background: linear-gradient(160deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 6px 16px rgba(0,0,0,.3); transition: transform .1s, background .15s; }
+  #wordList li:active { transform: scale(.97); background: rgba(255,255,255,.14); }
+  #wordList .e { width: 100%; height: auto; aspect-ratio: 4 / 3; display: grid; place-items: center; font-size: 58px; border-radius: 12px; background: rgba(255,255,255,.06); overflow: hidden; }
+  #wordList .e .ph { width: 100%; height: 100%; border-radius: 12px; }
+  #wordList .e .pic svg { width: 64px; height: 64px; }
+  #wordList .t b { font-size: 17px; overflow-wrap: anywhere; }
+  #wordList .t small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+  #wordList .dot { position: absolute; top: 16px; right: 16px; width: 10px; height: 10px; box-shadow: 0 0 0 2px rgba(0,0,0,.5); }
 </style>
 </head>
 <body>
