@@ -97,9 +97,10 @@ const person = (o) => {
   if (o.hair === "pig") s += `<circle cx="27" cy="52" r="7" fill="${o.hc}"/><circle cx="73" cy="52" r="7" fill="${o.hc}"/><circle cx="31" cy="47" r="2" fill="${RED}"/><circle cx="69" cy="47" r="2" fill="${RED}"/>`;
   if (o.hair && o.hair !== "none") s += `<path d="M31 42C30 25 41 21 50 21S70 25 69 42C66 33 59 30 50 30S35 33 31 42Z" fill="${o.hc}"/>`;
   if (o.hair === "long") s += `<path d="M31 42C31 30 40 25 47 25L40 36Z" fill="${o.hc}"/>`;
-  if (o.beard) s += `<path d="M32 47C33 62 43 67 50 67S67 62 68 47C64 55 58 58 50 58S36 55 32 47Z" fill="${o.hc}"/>`;
+  const bd = o.beard && !(typeof LANG !== "undefined" && LANG === "ja" && o.hat !== "viking");
+  if (bd) s += `<path d="M32 47C33 62 43 67 50 67S67 62 68 47C64 55 58 58 50 58S36 55 32 47Z" fill="${o.hc}"/>`;
   s += eyes + `<circle cx="38" cy="51" r="3.2" fill="#f4a5a0" opacity=".55"/><circle cx="62" cy="51" r="3.2" fill="#f4a5a0" opacity=".55"/>`;
-  s += `<path d="M44 52Q50 57 56 52" stroke="${o.beard ? "#6b3a20" : DK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  s += `<path d="M44 52Q50 57 56 52" stroke="${bd ? "#6b3a20" : DK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
   if (o.mus) s += `<path d="M42 52.5Q50 47 58 52.5Q50 55 42 52.5Z" fill="${o.hc}"/>`;
   if (o.glasses) s += `<g fill="none" stroke="#3a3a3a" stroke-width="1.6"><circle cx="43" cy="45" r="5"/><circle cx="57" cy="45" r="5"/><path d="M48 45h4"/></g>`;
   if (o.hat && HATS[o.hat]) s += HATS[o.hat];
