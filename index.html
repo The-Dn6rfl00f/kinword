@@ -263,6 +263,12 @@
   .subhead.closed .peek { display: block; }
   .folded { display: none !important; }
   .subchip.fold { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* ---- no bottom bar: settings gear top right on Home; Back button sits at the bottom ---- */
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+  .gear { margin-left: auto; width: 46px; height: 46px; border-radius: 14px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); display: grid; place-items: center; flex: none; color: var(--ink); }
+  .gear:active { transform: translateY(3px); box-shadow: none; } .gear .ic { width: 24px; height: 24px; }
+  .fab { bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
 </style>
 
 
@@ -293,6 +299,7 @@
     <div class="top">
       <div class="logo"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" fill="#fff"/><path d="M8.5 7v6M8.5 10h3.5M12 7v6M15.5 9.5V13M15.5 7.2v.1" stroke="#d42a3c" stroke-width="1.8" stroke-linecap="round"/></svg></div>
       <div><h1 class="brand">Norsk Hjem</h1><p>Norwegian for parent &amp; child</p></div>
+      <button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
     </div>
     <div class="greet"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
 
@@ -493,12 +500,6 @@
 </div>
 
 <button id="fab" class="fab hidden" onclick="goBack()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg>Back</button>
-<nav class="tabs" aria-label="Main">
-  <button data-t="home" onclick="show('home')"><span class="pill"><svg class="ic"><use href="#i-home"/></svg></span>Home</button>
-  <button data-t="learn" onclick="openAdultHub()"><span class="pill"><svg class="ic"><use href="#i-cards"/></svg></span>Adult</button>
-  <button data-t="play" onclick="show('childCats')"><span class="pill"><svg class="ic"><use href="#i-play"/></svg></span>Child</button>
-  <button data-t="settings" onclick="show('settings')"><span class="pill"><svg class="ic"><use href="#i-gear"/></svg></span>Settings</button>
-</nav>
 
 <script src="words.js"></script>
 <script src="photos.js"></script>
@@ -568,7 +569,7 @@ function refreshVoices() {
   $("voiceSel").innerHTML = voices.length
     ? voices.map(v => `<option ${v === pickVoice() ? "selected" : ""}>${v.name}</option>`).join("")
     : "<option>No Norwegian voice found</option>";
-  voiceNote(voices.length ? "" : "No Norwegian voice on this phone yet. Open the <b>Settings</b> tab for the 2-minute fix.");
+  voiceNote(voices.length ? "" : "No Norwegian voice on this phone yet. Open the <b>⚙️ Settings</b> (top right of Home) for the 2-minute fix.");
 }
 function voiceNote(html) { $("voiceNote").innerHTML = html; $("voiceNote").classList.toggle("hidden", !html); }
 function speak(text, rate) {
