@@ -327,7 +327,7 @@ const flag = k => S(FL[k] + `<path d="M8 20v66" stroke="#5a3a2a" stroke-width="4
 
 // ---------- word card (for phrases and abstract words) ----------
 const lines = (t, max) => { const out = []; let cur = ""; t.split(" ").forEach(w => { if ((cur + " " + w).trim().length > max && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }); if (cur) out.push(cur); return out; };
-const bubble = (text, c) => { const L = lines(text, 11).slice(0, 3), m = Math.max(...L.map(l => l.length)), fs = Math.max(9, Math.min(17, 78 / (0.58 * m)));
+const bubble = (text, c) => { const L = lines(text, text.length > 30 ? 15 : 11).slice(0, 4), m = Math.max(...L.map(l => l.length)), fs = Math.max(9, Math.min(17, 78 / (0.58 * m)));
   const y0 = 46 - (L.length - 1) * fs * .6;
   return S(`<rect width="100" height="100" rx="16" fill="${c}"/><path d="M0 84h100v4H0z" fill="#fff" opacity=".22"/>${[10, 24, 38, 52, 66, 80].map(x => `<path d="M${x} 92l3 3-3 3-3-3z" fill="#fff" opacity=".35"/>`).join("")}<path d="M16 14h68a10 10 0 0 1 10 10v38a10 10 0 0 1-10 10H44l-16 12 3-12H16A10 10 0 0 1 6 62V24a10 10 0 0 1 10-10z" fill="#fff"/>` +
     L.map((l, i) => `<text x="50" y="${(y0 + i * fs * 1.2 + fs * .35).toFixed(1)}" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="${fs.toFixed(1)}" fill="#1e2622">${esc(l)}</text>`).join(""), c); };
@@ -438,7 +438,7 @@ const SCENE = {
 const wakeUp = () => S(`<rect x="62" y="8" width="30" height="26" rx="3" fill="#bfe3ff" stroke="${WH}" stroke-width="3"/>` + sun(77, 24, 6) + kid("girl", 18, 22, .62) + arm("M30 72L18 46", GRN, 7) + arm("M70 72L82 46", GRN, 7) + hand(17, 44) + hand(83, 44) + `<rect x="4" y="74" width="92" height="22" rx="6" fill="#e9b949"/><path d="M4 80h92" stroke="#c99a2e" stroke-width="2"/><rect x="0" y="62" width="8" height="38" rx="2" fill="${BR}"/>`, "#fbeee0");
 const sitScene = () => S(`<rect x="22" y="22" width="8" height="74" rx="2" fill="${BR}"/><rect x="70" y="58" width="8" height="38" rx="2" fill="${BR}"/>` + kid("boy", 24, 16, .56) + `<rect x="16" y="72" width="66" height="9" rx="3" fill="#a8743a"/><rect x="22" y="80" width="7" height="18" fill="${BR}"/><rect x="70" y="80" width="7" height="18" fill="${BR}"/><path d="M34 76h14v18h-6v-12h-8z" fill="${NAVY}"/>`, "#fbeee0");
 window.toonFor = (w, toneColor) => { if (KEEP_PHOTO.has(w.no)) return null; if (SCENE[w.no]) return SCENE[w.no](); const code = T[w.no]; if (code) return render(code, w); return null; };
-window.wordCard = (w, toneColor) => bubble(gist(w.en), w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
+window.wordCard = (w, toneColor) => bubble(w.no, w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
 window.coverToon = { phrases: () => ppl("gpa.nisse.noprop+dad!shake"), business: () => ppl("dad.tie.suitcase+woman.tie.clip") };
 })();
