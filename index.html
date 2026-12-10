@@ -983,6 +983,13 @@
   .mag-word.rune { font-size: 30px; color: #ffcf5a; text-shadow: 0 0 14px #ffb300; }
   @keyframes magWord { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); } }
   @media (prefers-reduced-motion: reduce) { .m-spin, .m-dance, .m-flip, .mag-word { animation: none; } }
+
+  /* v88 readable floating panels: solid frosted backing so pictures never show through the text */
+  .say, .subchips, .chjump, .fab, #fab, .back.float { background: rgba(250, 246, 238, .94) !important; -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 10px 28px rgba(0,0,0,.35) !important; }
+  [data-theme="dark"] .say, [data-theme="dark"] .subchips, [data-theme="dark"] .chjump, [data-theme="dark"] .fab, [data-theme="dark"] #fab, [data-theme="dark"] .back.float { background: rgba(14, 20, 40, .94) !important; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.say, .subchips, .chjump, .fab, #fab, .back.float) { background: rgba(14, 20, 40, .94) !important; } }
+  .say::before, .say::after, .fab::before, .fab::after, #fab::before, #fab::after { opacity: 0 !important; }
+  .fab, #fab, .back.float { color: var(--ink) !important; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent) !important; }
 </style>
 
 
