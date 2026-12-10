@@ -269,6 +269,16 @@
   .gear { margin-left: auto; width: 46px; height: 46px; border-radius: 14px; background: var(--s1); border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line2); display: grid; place-items: center; flex: none; color: var(--ink); }
   .gear:active { transform: translateY(3px); box-shadow: none; } .gear .ic { width: 24px; height: 24px; }
   .fab { bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
+
+  /* ---- collapsible chapters (fjord map) ---- */
+  .chap-h { width: 100%; text-align: left; } .chap-h .chev { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); box-shadow: none; color: #fff; }
+  .chapter.closed .chev { transform: rotate(-90deg); }
+  .chapter.closed .path { display: none; }
+  .ch-peek { display: none; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 10px; border-radius: 14px; background: var(--s1); border: 2px dashed var(--line); }
+  .chapter.closed .ch-peek { display: flex; }
+  .ch-peek span { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: var(--s2); border: 1.5px solid var(--line); }
+  .chapter.closed { margin-bottom: 16px; }
+  #catGrid .subhead .peek { display: none; font-weight: 600; } #catGrid .subhead.closed .peek { display: block; }
 </style>
 
 
@@ -637,13 +647,21 @@ const CHAPTERS = [
   ["ᛟ", "Sagaen", "The saga", ["gods", "vikings", "creatures"]],
   ["ᛞ", "Bare voksne", "Adults only", ["bad"]],
 ];
+function toggleCh(btn) {
+  const ch = btn.parentElement, shut = !ch.classList.contains("closed"), name = ch.dataset.ch;
+  ch.classList.toggle("closed", shut); btn.setAttribute("aria-expanded", String(!shut));
+  store.closedCh = (store.closedCh || []).filter(n => n !== name).concat(shut ? [name] : []); save();
+}
 function openAdultHub() {
   const X = [50, 76, 50, 24], STEP = 150; let html = "", nextMarked = false;
   CHAPTERS.forEach(([rn, no, en, ids]) => {
     const cs = ids.map(cat).filter(Boolean); if (!cs.length) return;
     const pts = cs.map((c, i) => [X[i % 4], 60 + i * STEP]), H = cs.length * STEP;
     const d = pts.map(([x, y], i) => i ? `C ${pts[i - 1][0]} ${pts[i - 1][1] + STEP / 2} ${x} ${y - STEP / 2} ${x} ${y}` : `M ${x} ${y}`).join(" ");
-    html += `<div class="chapter ${ids[0] === "bad" ? "adult" : ""}"><div class="chap-h"><span class="rn">${rn}</span><span><b>${no}</b><small>${en} · ${cs.length} sets</small></span></div>
+    const known = cs.reduce((a, c) => a + WORDS.filter(w => w.cat === c.id && isKnown(w)).length, 0), total = cs.reduce((a, c) => a + WORDS.filter(w => w.cat === c.id).length, 0);
+    const shut = (store.closedCh || []).includes(no);
+    html += `<div class="chapter ${ids[0] === "bad" ? "adult" : ""} ${shut ? "closed" : ""}" data-ch="${no}"><button class="chap-h" onclick="toggleCh(this)" aria-expanded="${!shut}"><span class="rn">${rn}</span><span><b>${no}</b><small>${en} · ${cs.length} sets · ${known}/${total} known</small></span><i class="chev" aria-hidden="true">▾</i></button>
+      <div class="ch-peek">${cs.map(c => `<span>${c.no}</span>`).join("")}</div>
       <div class="path" style="height:${H}px"><svg class="trail" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#d8c9b0" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
       cs.map((c, i) => { const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length, pct = Math.round(100 * k / Math.max(1, ws.length));
         let cls = pct >= 100 ? "done" : ""; if (!nextMarked && pct < 100 && !c.adultOnly) { cls += " next"; nextMarked = true; }
@@ -771,8 +789,12 @@ function confetti() {
 
 // ---------- CHILD MODE (bad words never appear here) ----------
 function buildCats() {
-  $("catGrid").innerHTML = CATS.filter(c => !c.adultOnly && !c.noChild).map((c, i) =>
-    `<div class="tile" style="animation-delay:${i * 40}ms" onclick="openCat('${c.id}')"><span class="cb" style="--c:${tone(c.id)}">${catIcon(c)}</span><small>${c.no}</small><small>${c.en}</small></div>`).join("");
+  let i = 0;
+  $("catGrid").innerHTML = CHAPTERS.map(([rn, no, en, ids], k) => {
+    const cs = ids.map(cat).filter(c => c && !c.adultOnly && !c.noChild); if (!cs.length) return "";
+    return subHead("div", { id: "ch" + k, no, en }, cs, `${en} · ${cs.length} sets`, "kid") +
+      cs.map(c => `<div class="tile" data-g="ch${k}" style="animation-delay:${Math.min(i++, 12) * 40}ms" onclick="openCat('${c.id}')"><span class="cb" style="--c:${tone(c.id)}">${catIcon(c)}</span><small>${c.no}</small><small>${c.en}</small></div>`).join("");
+  }).join("");
 }
 function openCat(id) {
   const c = cat(id);
