@@ -6,7 +6,9 @@
     : LANG === "it" ? ["Apprendista", "Viandante", "Poeta", "Cavaliere", "Duca", "Re"]
     : LANG === "ja" ? ["見習い", "旅人", "歌人", "侍", "大名", "将軍"]
     : ["Aprendiz", "Viajero", "Poeta", "Caballero", "Duque", "Rey"];
-  const RANK_EN = ["Apprentice", "Scout", "Poet", "Chief", "Noble", "Royal"];
+  const RANK_EN = LANG === "no" ? ["Apprentice", "Scout", "Poet", "Chieftain", "Earl", "King"]
+    : LANG === "ja" ? ["Apprentice", "Traveler", "Poet", "Samurai", "Feudal lord", "Shogun"]
+    : ["Apprentice", "Traveler", "Poet", "Knight", "Duke", "King"];
   const STEP = [0, 200, 600, 1500, 3500, 7000];
   const G = () => (store.game = store.game || { xp: 0, best: 0 });
   let combo = 0;

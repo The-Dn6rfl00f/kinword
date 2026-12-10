@@ -4,12 +4,10 @@
   const W = "#ffffff", WS = "#e7e9f2", INK = "#1c1d2b", HORN = "#23232e", HORN2 = "#4a4a5c", PINK = "#ff9db2", RED = "#d7263d";
   const wool = (cx, cy, r, n, f, seed) => { let s = "", k = seed; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; k = (k * 16807) % 2147483647; const rr = r * (0.9 + (k % 100) / 500); s += `<circle cx="${(cx + Math.cos(a) * r * .82).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .72).toFixed(1)}" r="${(rr * .42).toFixed(1)}" fill="${f}"/>`; } return s; };
   const horn = (x, flip) => `<g transform="translate(${x} 34) scale(${flip} 1)"><path d="M0 0 C-14 -10 -30 0 -27 15 C-25 26 -12 28 -9 19 C-7 12 -14 9 -17 13" fill="none" stroke="${HORN}" stroke-width="9" stroke-linecap="round"/><path d="M-4 -3 C-14 -8 -26 0 -24 12" fill="none" stroke="${HORN2}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>`;
+  // Scarf in each country's own colors (main, stripe). Only Norway keeps a hat: the knit lue is everyday winter wear there.
+  const SCARF = { no: ["#d7263d", "#ffffff"], fr: ["#1f4fa8", "#ffffff"], es: ["#c60b1e", "#ffc400"], de: ["#1d1d1d", "#ffce00"], it: ["#008c45", "#ffffff"], ja: ["#ffffff", "#bc002d"] };
   const HAT = {
     no: `<path d="M44 26 q20 -26 40 0z" fill="#c8102e"/><rect x="42" y="23" width="44" height="7" rx="3.5" fill="#fff"/><path d="M50 23 h28" stroke="#1f3a8a" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="64" cy="4" r="5.5" fill="#fff"/>`,
-    fr: `<ellipse cx="62" cy="19" rx="23" ry="8" fill="#1f2a5a" transform="rotate(-8 62 19)"/><path d="M60 11 q1 -5 4 -6" stroke="#1f2a5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
-    es: `<g transform="translate(84 22)"><circle r="5" fill="#d7263d"/><circle cx="-5" cy="-3" r="4.5" fill="#e83e5a"/><circle cx="4" cy="-5" r="4.5" fill="#e83e5a"/><circle cx="-1" cy="4" r="4.5" fill="#c41e3a"/><circle r="2.4" fill="#ffd166"/><path d="M-6 6 q-6 4 -10 2" stroke="#2f7d3a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`,
-    de: `<path d="M44 24 q4 -16 20 -17 q16 1 20 17z" fill="#3f6b3a"/><rect x="40" y="22" width="48" height="5" rx="2.5" fill="#2f5229"/><rect x="45" y="20" width="38" height="3" fill="#8a5a3a"/><path d="M80 20 q8 -14 3 -22 q-1 10 -5 20z" fill="#d7263d"/>`,
-    it: `<ellipse cx="64" cy="23" rx="28" ry="5" fill="#e9c77b"/><rect x="48" y="11" width="32" height="12" rx="3" fill="#e9c77b"/><rect x="48" y="17" width="32" height="4" fill="#c8102e"/>`,
     ja: `<rect x="41" y="25" width="46" height="7" rx="3" fill="#fff" stroke="#e6e6ee"/><circle cx="64" cy="28.5" r="3.2" fill="#bc002d"/><path d="M86 28 l9 -4 M86 30 l8 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
   };
   const PROP = {
@@ -40,7 +38,7 @@
       <g class="m-body">
         <rect x="46" y="104" width="9" height="14" rx="4" fill="${INK}"/><rect x="73" y="104" width="9" height="14" rx="4" fill="${INK}"/>
         ${wool(64, 92, 30, 11, WS, 7)}<ellipse cx="64" cy="92" rx="27" ry="20" fill="${W}"/>${wool(64, 90, 22, 9, W, 3)}
-        <path d="M44 80 q20 12 40 0 l-2 9 q-18 9 -36 0z" fill="${RED}"/><path d="M76 84 l6 16 -8 -2z" fill="${RED}"/>
+        ${(() => { const c = SCARF[lang] || SCARF.no; return `<path d="M44 80 q20 12 40 0 l-2 9 q-18 9 -36 0z" fill="${c[0]}" stroke="${c[0] === "#ffffff" ? "#d9dbe6" : "none"}"/><path d="M47 85 q17 8 34 0" stroke="${c[1]}" stroke-width="2.2" fill="none"/><path d="M76 84 l6 16 -8 -2z" fill="${c[0]}"/><path d="M77.5 91 l3.5 1" stroke="${c[1]}" stroke-width="2"/>`; })()}
         ${armL}${armR}
         <g class="m-head">
           ${wool(64, 38, 26, 10, WS, 11)}${wool(64, 36, 22, 9, W, 5)}
