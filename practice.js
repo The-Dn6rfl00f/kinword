@@ -2,10 +2,10 @@
 // Uses helpers from index.html: WORDS, CATS, cat, pic, hasPicture, speak, sayOf, show, store, save, prog, today, esc, $, tone, catIcon, confetti, pref
 (function () {
   const LEVELS = [
-    { id: "fro", no: "Frø", en: "Seed", icon: "🌱", desc: "First words. Pictures and 3 choices.", band: [0, 30], choices: 3 },
-    { id: "spire", no: "Spire", en: "Sprout", icon: "🌿", desc: "Everyday words. Norwegian → English, 4 choices.", band: [15, 60], choices: 4 },
-    { id: "tre", no: "Tre", en: "Tree", icon: "🌳", desc: "English → Norwegian, listening, short sentences.", band: [40, 90], choices: 4 },
-    { id: "ygg", no: "Yggdrasil", en: "World Tree", icon: "🌌", desc: "Listen only, close look-alikes, longer sentences.", band: [60, 999], choices: 5 },
+    { id: "fro", no: LM.levels[0][1], en: LM.levels[0][2], icon: "🌱", desc: "First words. Pictures and 3 choices.", band: [0, 30], choices: 3 },
+    { id: "spire", no: LM.levels[1][1], en: LM.levels[1][2], icon: "🌿", desc: `Everyday words. ${LM.en} → English, 4 choices.`, band: [15, 60], choices: 4 },
+    { id: "tre", no: LM.levels[2][1], en: LM.levels[2][2], icon: "🌳", desc: `English → ${LM.en}, listening, short sentences.`, band: [40, 90], choices: 4 },
+    { id: "ygg", no: LM.levels[3][1], en: LM.levels[3][2], icon: LM.levels[3][0], desc: "Listen only, close look-alikes, longer sentences.", band: [60, 999], choices: 5 },
   ];
   const ACTS = [
     { id: "cards", no: "Flashcards", desc: "Flip, rate, repeat. Spaced repetition.", icon: "🃏" },
@@ -61,7 +61,7 @@
   function result(ok, w, msg) {
     if (ok) S.right++; else if (w) { S.missed.push(w); const p = prog(w) || { box: 0 }; p.box = 0; p.due = today(); store.progress[w.id] = p; save(); }
     $("pFeed").className = "pfeed " + (ok ? "good" : "bad");
-    $("pFeed").innerHTML = `<span>${ok ? "✓ Riktig!" : "✗ Ikke helt."} ${msg || ""}</span>` + `<button class="btn ${ok ? "green" : "orange"}" onclick="pNext()">${S.i + 1 < S.rounds.length ? "Next" : "See result"}</button>`;
+    $("pFeed").innerHTML = `<span>${ok ? "✓ " + LM.right + "!" : "✗ " + LM.notquite + "."} ${msg || ""}</span>` + `<button class="btn ${ok ? "green" : "orange"}" onclick="pNext()">${S.i + 1 < S.rounds.length ? "Next" : "See result"}</button>`;
     if (pref("auto") === "on" && w) speak(w.no);
   }
   window.pNext = () => { S.i++; next(); };
@@ -69,9 +69,9 @@
     const pct = Math.round(100 * S.right / S.rounds.length), pass = pct >= 80;
     $("pDots").innerHTML = S.rounds.map(() => `<i class="on"></i>`).join(""); $("pSub").textContent = "Done";
     $("pArea").innerHTML = `<div class="done"><div class="e">${pass ? "🏅" : "🌱"}</div><h2>${S.right} / ${S.rounds.length}</h2>
-      <p>${pct}% · ${pass ? "Bestått! (Passed)" : "Bra jobba! (Good job.) Keep practicing."}</p>
+      <p>${pct}% · ${pass ? LM.passed + "! (Passed)" : LM.goodjob[0] + "! (" + LM.goodjob[1] + ".) Keep practicing."}</p>
       ${S.missed.length ? `<p class="miss-h">Practice these again (added to your flashcards):</p><div class="miss">${S.missed.map(w => `<button class="pchip" onclick="speak('${esc(w.no).replace(/'/g, "\\'")}')"><b>${w.no}</b> · ${w.en}</button>`).join("")}</div>` : ""}
-      <div class="row"><button class="btn ghost" onclick="openPractice()">Back to Øving</button><button class="btn pink" onclick="startAct('${S.act}')">Again</button></div></div>`;
+      <div class="row"><button class="btn ghost" onclick="openPractice()">Back to ${LM.practice}</button><button class="btn pink" onclick="startAct('${S.act}')">Again</button></div></div>`;
     $("pFeed").className = "pfeed"; $("pFeed").innerHTML = "";
     if (pass) confetti();
   }
@@ -181,9 +181,9 @@
   function renderQ(w, t, src) {
     if (t === "pic2no" && !hasPicture(w)) t = "no2en";
     const key = t.endsWith("2en") ? "en" : "no", choices = opts(w, lvl().choices, src, key, lvl().id === "fro");
-    const prompt = { pic2no: `<div class="qpic">${pic(w)}</div><p class="qq">What is this in Norwegian?</p>`,
+    const prompt = { pic2no: `<div class="qpic">${pic(w)}</div><p class="qq">What is this in ${LM.en}?</p>`,
       no2en: `<p class="qq">What does this mean?</p><div class="qword">${w.no}</div><div class="sayit">${sayOf(w)}</div>`,
-      en2no: `<p class="qq">How do you say this in Norwegian?</p><div class="qword en">${w.en}</div>`,
+      en2no: `<p class="qq">How do you say this in ${LM.en}?</p><div class="qword en">${w.en}</div>`,
       listen2en: `<p class="qq">Listen. What does it mean?</p><button class="speak big" onclick="speak(S_w())">🔊</button>`,
       listen2no: `<p class="qq">Listen. Which word did you hear?</p><button class="speak big" onclick="speak(S_w())">🔊</button>` }[t];
     window.S_w = () => w.no;
@@ -211,7 +211,7 @@
   function renderBuild(w) {
     const target = w.no.replace(/[!?.,]/g, "").trim().split(/\s+/), extra = lvl().id === "ygg" ? shuffle(WORDS.filter(x => !isPhrase(x) && !target.includes(x.no))).slice(0, 2).map(x => x.no) : [];
     const tiles = shuffle(target.concat(extra));
-    $("pArea").innerHTML = `<p class="qq">Build it in Norwegian:</p><div class="qword en">${w.en}</div>
+    $("pArea").innerHTML = `<p class="qq">Build it in ${LM.en}:</p><div class="qword en">${w.en}</div>
       <div class="bline" id="bLine"></div><div class="btiles" id="bTiles">${tiles.map((t, k) => `<button class="btile" data-k="${k}">${t}</button>`).join("")}</div>
       <div class="row"><button class="btn ghost" onclick="bClear()">Clear</button><button class="btn pink" id="bCheck" onclick="bCheck()">Check</button></div>`;
     const line = $("bLine");

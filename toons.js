@@ -437,7 +437,7 @@ const SCENE = {
 };
 const wakeUp = () => S(`<rect x="62" y="8" width="30" height="26" rx="3" fill="#bfe3ff" stroke="${WH}" stroke-width="3"/>` + sun(77, 24, 6) + kid("girl", 18, 22, .62) + arm("M30 72L18 46", GRN, 7) + arm("M70 72L82 46", GRN, 7) + hand(17, 44) + hand(83, 44) + `<rect x="4" y="74" width="92" height="22" rx="6" fill="#e9b949"/><path d="M4 80h92" stroke="#c99a2e" stroke-width="2"/><rect x="0" y="62" width="8" height="38" rx="2" fill="${BR}"/>`, "#fbeee0");
 const sitScene = () => S(`<rect x="22" y="22" width="8" height="74" rx="2" fill="${BR}"/><rect x="70" y="58" width="8" height="38" rx="2" fill="${BR}"/>` + kid("boy", 24, 16, .56) + `<rect x="16" y="72" width="66" height="9" rx="3" fill="#a8743a"/><rect x="22" y="80" width="7" height="18" fill="${BR}"/><rect x="70" y="80" width="7" height="18" fill="${BR}"/><path d="M34 76h14v18h-6v-12h-8z" fill="${NAVY}"/>`, "#fbeee0");
-window.toonFor = (w, toneColor) => { if (KEEP_PHOTO.has(w.no)) return null; if (SCENE[w.no]) return SCENE[w.no](); const code = T[w.no]; if (code) return render(code, w); return null; };
+window.toonFor = (w, toneColor) => { const k = w.src || w.no; if (KEEP_PHOTO.has(k)) return null; if (SCENE[k]) return SCENE[k](); const code = T[k]; if (code) return render(code, w); return null; };
 window.wordCard = (w, toneColor) => bubble(w.no, w.cat === "bad" ? "#7a1a24" : toneColor || "#22385e");
 window.toonCode = no => T[no];
 window.coverToon = { phrases: () => ppl("gpa.nisse.noprop+dad!shake"), business: () => ppl("dad.tie.suitcase+woman.tie.clip") };

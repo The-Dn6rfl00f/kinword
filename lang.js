@@ -1,0 +1,88 @@
+// ===== Language packs: one engine, many languages. =====
+// The Norwegian data in words.js is the base: every word has an id, a set (cat), a group (sub) and a picture.
+// A pack (lang/xx.js) swaps in its own word, sound guide and hook per id, removes what doesn't exist in that
+// language, replaces the Norse culture sets with its own country's culture, and renames sets and groups.
+// Pictures stay tied to the base word (w.src), so every language reuses the same checked photos and cartoons.
+
+const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return LANG_META_IDS().includes(l) ? l : "no"; } catch (e) { return "no"; } })();
+function LANG_META_IDS() { return ["no", "fr", "es"]; }
+
+// Everything about a language that isn't a word: names, voice, greetings, look and feel.
+const LANG_META = {
+  no: {
+    flag: "🇳🇴", name: "Norsk", en: "Norwegian", title: "Norsk Hjem", tagline: "Norwegian for Parent &amp; Child", speech: "nb-NO", voiceRe: /^(nb|no|nn)\b/i,
+    hello: "Hei", greet: { morning: ["God morgen", "Good morning"], day: ["God dag", "Good day"], evening: ["God kveld", "Good evening"] },
+    goodjob: ["Bra jobba", "Good job"], right: "Riktig", notquite: "Ikke helt", passed: "Bestått", practice: "Øving",
+    levels: [["🌱", "Frø", "Seed"], ["🌿", "Spire", "Sprout"], ["🌳", "Tre", "Tree"], ["🌌", "Yggdrasil", "World Tree"]],
+    chapters: { first: ["Første steg", "First steps"], home: ["Hjemme", "At home"], out: ["Ute i verden", "Out & about"], nature: ["Naturen", "Nature & seasons"], saga: ["Sagaen", "The saga"], adult: ["Bare voksne", "Adults only"] },
+    motto: ["ᚺᛖᛁ · ᚾᛟᚱᛊᚲ ᚺᛃᛖᛗ", "Hei · Norsk Hjem"], runic: true, sample: "Hei! Jeg snakker norsk.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Norsk bokmål</b>.",
+    soundGuide: "<li><b>uh</b> is Norwegian ø (like \"fur\" without the r) · <b>ew</b> is Norwegian y (say \"ee\" with rounded lips)</li>",
+    theme: "nordic",
+  },
+  fr: {
+    flag: "🇫🇷", name: "Français", en: "French", title: "Maison Française", tagline: "French for Parent &amp; Child", speech: "fr-FR", voiceRe: /^fr\b/i,
+    hello: "Salut", greet: { morning: ["Bonjour", "Good morning"], day: ["Bonjour", "Good day"], evening: ["Bonsoir", "Good evening"] },
+    goodjob: ["Bravo", "Well done"], right: "C'est juste", notquite: "Pas tout à fait", passed: "Réussi", practice: "Entraînement",
+    levels: [["🌱", "Graine", "Seed"], ["🌿", "Pousse", "Sprout"], ["🌳", "Arbre", "Tree"], ["🌳", "Chêne", "Mighty oak"]],
+    chapters: { first: ["Premiers pas", "First steps"], home: ["À la maison", "At home"], out: ["En ville", "Out & about"], nature: ["La nature", "Nature & seasons"], saga: ["Légendes et histoire", "Legends & history"], adult: ["Pour adultes", "Adults only"] },
+    motto: ["⚜ Liberté · Égalité · Fraternité ⚜", "Liberty · Equality · Fraternity"], sample: "Bonjour ! Je parle français.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Français (France)</b>.",
+    soundGuide: "<li><b>uh</b> is the soft French e (le) · <b>ü</b> is French u (say \"ee\" with rounded lips) · <b>(n)</b> means a nasal sound: let the air go through your nose</li>",
+    theme: "french",
+  },
+  es: {
+    flag: "🇪🇸", name: "Español", en: "Spanish", title: "Casa Española", tagline: "Spanish for Parent &amp; Child", speech: "es-ES", voiceRe: /^es\b/i,
+    hello: "Hola", greet: { morning: ["Buenos días", "Good morning"], day: ["Buenas tardes", "Good afternoon"], evening: ["Buenas noches", "Good evening"] },
+    goodjob: ["¡Muy bien", "Very good"], right: "¡Correcto", notquite: "Casi", passed: "Aprobado", practice: "Práctica",
+    levels: [["🌱", "Semilla", "Seed"], ["🌿", "Brote", "Sprout"], ["🌳", "Árbol", "Tree"], ["🫒", "Olivo", "Olive tree"]],
+    chapters: { first: ["Primeros pasos", "First steps"], home: ["En casa", "At home"], out: ["Por ahí", "Out & about"], nature: ["La naturaleza", "Nature & seasons"], saga: ["Leyendas e historia", "Legends & history"], adult: ["Solo adultos", "Adults only"] },
+    motto: ["✦ Plus Ultra ✦", "Further beyond"], sample: "¡Hola! Hablo español.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Español (España)</b>.",
+    soundGuide: "<li><b>th</b> is the Spain z/ce/ci sound (like \"think\") · <b>rr</b> means a rolled r · <b>h</b> in Spanish words is always silent</li>",
+    theme: "spanish",
+  },
+};
+const LM = LANG_META[LANG];
+document.documentElement.lang = LANG === "no" ? "nb" : LANG;
+document.documentElement.dataset.lang = LANG;
+
+function setLang(id) {
+  if (!LANG_META[id] || id === LANG) return;
+  try { localStorage.setItem("hjem.lang", id); } catch (e) {}
+  location.reload();
+}
+
+// ---------- apply a pack: called by lang/xx.js ----------
+function HJEM_PACK(P) {
+  const CULT = new Set(["gods", "vikings", "creatures", "bad"]);
+  const keep = [];
+  WORDS.forEach(w => {
+    if (CULT.has(w.cat)) return;
+    const t = P.words[w.id];
+    if (!t) return;                                   // no natural word in this language: skip it
+    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; keep.push(w);
+  });
+  // country-specific Christmas words join the jul set; culture sets replace the Norse ones
+  (P.christmas || []).forEach((c, i) => keep.push({ id: LANG + ":jul:" + i, cat: "jul", sub: "local", no: c[0], en: c[1], say: c[2], hook: c[3], noChild: !c[5] }));
+  (P.culture || []).forEach(s => s.words.forEach((c, i) => keep.push({ id: LANG + ":" + s.id + ":" + i, cat: s.id, sub: c[0], no: c[1], en: c[2], say: c[3], hook: c[4], noChild: s.child === false })));
+  (P.bad || []).forEach((c, i) => keep.push({ id: LANG + ":bad:" + i, cat: "bad", sub: c[0] === "strong" ? "strong" : c[0] === "medium" ? "insult" : "mild", no: c[1], en: c[2], say: c[3], hook: c[4], level: c[0] === "strong" ? 3 : c[0] === "medium" ? 2 : 1, noChild: true }));
+  WORDS.length = 0; keep.forEach(w => WORDS.push(w));
+
+  // sets: rename, drop the Norse ones, add this country's culture sets where Sagaen was
+  const at = CATS.findIndex(c => CULT.has(c.id) && c.id !== "bad");
+  const culture = (P.culture || []).map(s => ({ id: s.id, e: s.e, no: s.name[0], en: s.name[1], desc: s.desc, noChild: s.child === false }));
+  for (let i = CATS.length - 1; i >= 0; i--) if (["gods", "vikings", "creatures"].includes(CATS[i].id)) CATS.splice(i, 1);
+  CATS.splice(Math.max(0, at), 0, ...culture);
+  CATS.forEach(c => { const s = P.sets && P.sets[c.id]; if (s) { c.no = s[0]; if (s[1]) c.desc = s[1]; } });
+  const bad = CATS.find(c => c.id === "bad"); if (bad && P.badName) { bad.no = P.badName[0]; bad.desc = P.badName[1]; }
+  // groups
+  Object.keys(SUBS).forEach(k => { if (["gods", "vikings", "creatures"].includes(k)) delete SUBS[k]; });
+  Object.entries(P.subs || {}).forEach(([cid, m]) => (SUBS[cid] || []).forEach(s => { if (m[s.id]) s.no = m[s.id]; }));
+  if (P.christmas && P.christmas.length && SUBS.jul) SUBS.jul.unshift({ id: "local", no: P.christmasSub ? P.christmasSub[0] : "Traditions", en: P.christmasSub ? P.christmasSub[1] : "Local traditions" });
+  (P.culture || []).forEach(s => { SUBS[s.id] = s.subs.map(([id, no, en]) => ({ id, no, en })); });
+  // keep only groups that still have words in this language
+  Object.keys(SUBS).forEach(k => { const used = new Set(WORDS.filter(w => w.cat === k).map(w => w.sub)); SUBS[k] = SUBS[k].filter(s => used.has(s.id)); });
+  window.CULTURE_SETS = culture.map(c => c.id);
+  window.PACK_PHOTOS = P.photos || {};
+}

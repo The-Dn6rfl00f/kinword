@@ -450,12 +450,45 @@
   .big-l { font-family: var(--display); font-size: 96px; line-height: 1; color: var(--red); } .pop-pic { width: 70%; aspect-ratio: 1; margin: 10px auto; border-radius: 22px; overflow: hidden; display: grid; place-items: center; background: var(--s2); } .pop-pic svg { width: 100%; height: 100%; }
   .pop-w { font-family: var(--display); font-size: 34px; font-weight: 800; } .pop-en { color: var(--dim); font-weight: 700; margin-bottom: 14px; }
   @keyframes pop { from { transform: scale(.85); opacity: 0; } }
+
+  /* ---- hub (all languages) ---- */
+  .hub-top { text-align: center; padding: 18px 8px 8px; }
+  .hub-mark { width: 74px; height: 74px; margin: 0 auto 8px; border-radius: 24px; display: grid; place-items: center; font-size: 40px;
+    background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .hub-top h1 { font-family: var(--display); font-size: 38px; margin: 0; letter-spacing: .01em; }
+  .hub-top p { color: var(--dim); font-weight: 700; margin: 4px 0 0; }
+  .hub-label { font-weight: 900; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 22px 4px 10px; }
+  .hub-grid { display: grid; gap: 12px; }
+  .hub-card { display: grid; grid-template-columns: 58px 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 16px; border-radius: 24px; position: relative; overflow: hidden;
+    background: var(--glass) !important; border: 1px solid var(--glass-line) !important; box-shadow: var(--glass-sh), var(--hi) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .hub-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c); }
+  .hub-card.cur { outline: 2px solid color-mix(in srgb, var(--c) 55%, transparent); }
+  .hub-flag { font-size: 44px; line-height: 1; text-align: center; }
+  .hub-t { display: grid; gap: 2px; } .hub-t b { font-family: var(--display); font-size: 24px; } .hub-t small { color: var(--dim); font-weight: 700; } .hub-t i { font-size: 13px; color: var(--ink); opacity: .8; }
+  .hub-go { font-weight: 900; color: #fff; background: var(--c); padding: 8px 12px; border-radius: 99px; font-size: 13.5px; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+  .hub-soon { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hub-chip { display: inline-flex; gap: 6px; align-items: baseline; padding: 8px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; opacity: .72;
+    background: var(--glass-2); border: 1px dashed var(--glass-line); } .hub-chip small { color: var(--dim); font-weight: 700; font-size: 11.5px; }
+  .hub-note { color: var(--dim); font-size: 13.5px; line-height: 1.45; margin: 22px 4px 8px; text-align: center; }
+  .logo[role="button"] { cursor: pointer; }
+  /* ---- per-language looks ---- */
+  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es { display: block; }
+  [data-lang="fr"] .brand::after { content: " ⚜"; letter-spacing: 0; font-size: 14px; } [data-lang="es"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; }
+  [data-lang="fr"] .bunad { background: linear-gradient(90deg, #1f3a8a 0 33.3%, #fff 33.3% 66.6%, #e1262d 66.6%); }
+  [data-lang="es"] .bunad { background: repeating-linear-gradient(90deg, #c60b1e 0 12px, #f1bf00 12px 24px); height: 12px; }
+  [data-lang="fr"] .runes, [data-lang="es"] .runes { letter-spacing: .06em; font-family: var(--display); }
+  [data-lang="fr"] .logo { background: linear-gradient(160deg, #2f4fae, #1f3a8a) !important; }
+  [data-lang="fr"] .logo text { fill: #1f3a8a; }
+  [data-lang="es"] .logo { background: linear-gradient(160deg, #e3263a, #c60b1e) !important; }
+  [data-lang="es"] .logo text { fill: #c60b1e; }
+  [data-lang="fr"] body::before { filter: hue-rotate(160deg) saturate(.7); }
+  [data-lang="es"] body::before { filter: hue-rotate(-40deg) saturate(1.1); }
 </style>
 
 
 
 <script>
-(function () { var s = {}; try { s = JSON.parse(localStorage.getItem("norsk.v1")) || {}; } catch (e) {}
+(function () { var s = {}; try { var L = localStorage.getItem("hjem.lang") || "no"; s = JSON.parse(localStorage.getItem(L === "no" ? "norsk.v1" : "hjem." + L + ".v1")) || {}; } catch (e) {}
   var m = s.theme || "auto", d = m === "dark" || (m === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme = d ? "dark" : "light"; })();
 </script>
@@ -478,15 +511,15 @@
   <!-- ============ HOME ============ -->
   <section id="home">
     <div class="top">
-      <div class="logo"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" fill="#fff"/><text x="12" y="12.6" text-anchor="middle" font-size="7.4" font-weight="900" fill="#c8102e" font-family="system-ui, sans-serif">Hei</text></svg></div>
-      <div><h1 class="brand">Norsk Hjem</h1><p>Norwegian for Parent &amp; Child</p></div>
+      <div class="logo" role="button" tabindex="0" title="All languages" onclick="openHub()"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z" fill="#fff"/><text x="12" y="12.6" text-anchor="middle" font-size="7.4" font-weight="900" fill="#c8102e" font-family="system-ui, sans-serif" id="logoHello">Hei</text></svg></div>
+      <div><h1 class="brand" id="appTitle">Norsk Hjem</h1><p id="appTag">Norwegian for Parent &amp; Child</p></div>
       <button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
     </div>
     <div class="greet"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
 
     <div class="hero">
       <div class="bunad"></div>
-      <svg class="scene" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <svg class="scene sc-no" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1714"/><stop offset="1" stop-color="#1f302a"/></linearGradient>
           <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fcf7f" stop-opacity="0"/><stop offset=".4" stop-color="#3fcf7f" stop-opacity=".6"/><stop offset="1" stop-color="#a084ff" stop-opacity=".3"/></linearGradient>
@@ -518,6 +551,37 @@
         <g transform="translate(120 92)"><rect x="17" y="0" width="1.6" height="21" fill="#cdb48f"/><path d="M8 2 H28 L26 18 H10Z" fill="#eef1ec"/><path d="M13 2h3.5l-.5 16h-3.5z M20 2h3.5l.5 16h-3.5z" fill="#d42a3c"/><path d="M0 21 Q3 28 10 28 H26 Q33 28 36 21Z" fill="#8b5a2b"/><path d="M33 22 Q39 15 36 10 Q34 9 33 11 Q35 15 31 21Z M3 22 Q-2 16 1 11 Q3 10 4 12 Q2 16 5 21Z" fill="#8b5a2b"/><g fill="#e9b949"><circle cx="11" cy="24" r="1.6"/><circle cx="18" cy="24" r="1.6"/><circle cx="25" cy="24" r="1.6"/></g><path d="M2 33 H34" stroke="#eef1ec" stroke-opacity=".22" stroke-width="1.5"/><path d="M7 37 H29" stroke="#eef1ec" stroke-opacity=".12" stroke-width="1.5"/></g>
         <g stroke="#eef1ec" stroke-opacity=".1" stroke-width="1.5"><path d="M20 128h40M200 136h50M70 142h30M250 130h30"/></g>
       </svg>
+      <svg class="scene sc-fr" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="frsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a5e"/><stop offset=".6" stop-color="#7d5aa6"/><stop offset="1" stop-color="#f2a07b"/></linearGradient>
+          <linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e6cc9"/><stop offset="1" stop-color="#4b3a86"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#frsky)"/>
+        <g fill="#fff" opacity=".8"><circle cx="40" cy="18" r="1"/><circle cx="96" cy="10" r=".8"/><circle cx="300" cy="14" r="1"/><circle cx="330" cy="30" r=".7"/><circle cx="250" cy="8" r=".8"/></g>
+        <circle cx="290" cy="40" r="12" fill="#fbe7c6" opacity=".9"/>
+        <path d="M0 104 C50 92 90 98 140 92 S260 86 360 96 L360 150 L0 150Z" fill="#3a2f63"/>
+        <g fill="#1a1838">
+          <path d="M178 22 L180 22 L183 58 L190 92 L205 120 L194 120 C190 108 186 102 179 102 C172 102 168 108 164 120 L153 120 L168 92 L175 58Z"/>
+          <rect x="166" y="78" width="26" height="4" rx="1"/><rect x="171" y="56" width="16" height="3" rx="1"/><rect x="178.4" y="14" width="1.2" height="9"/>
+          <path d="M40 122 L40 96 L48 90 L56 96 L56 122Z M60 122 L60 100 L76 100 L76 122Z M64 100 L68 92 L72 100Z M250 122 L250 98 L262 92 L274 98 L274 122Z M282 122 L282 104 L298 104 L298 122Z"/>
+        </g>
+        <g fill="#f6d27a" opacity=".9"><rect x="44" y="102" width="3" height="4"/><rect x="66" y="106" width="3" height="4"/><rect x="256" y="104" width="3" height="4"/><rect x="286" y="110" width="3" height="4"/></g>
+        <path d="M0 126 L360 118 L360 150 L0 150Z" fill="url(#lav)"/>
+        <g stroke="#b99be8" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M10 150 L90 124"/><path d="M60 150 L140 123"/><path d="M110 150 L190 122"/><path d="M160 150 L240 121"/><path d="M210 150 L290 120"/><path d="M260 150 L340 119"/><path d="M310 150 L380 120"/></g>
+      </svg>
+      <svg class="scene sc-es" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="essky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f28b3c"/><stop offset=".55" stop-color="#f6c15a"/><stop offset="1" stop-color="#fde6a8"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#essky)"/>
+        <circle cx="270" cy="58" r="26" fill="#fff3c4" opacity=".95"/>
+        <path d="M0 98 C60 76 120 90 180 80 S300 70 360 84 L360 150 L0 150Z" fill="#c9773b"/>
+        <g fill="#7a3b1f">
+          <path d="M70 92 L70 64 L74 60 L78 64 L78 92Z"/><path d="M74 62 L58 46 M74 62 L90 46 M74 62 L58 78 M74 62 L90 78" stroke="#7a3b1f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M108 90 L108 70 L111 67 L114 70 L114 90Z"/><path d="M111 68 L100 57 M111 68 L122 57 M111 68 L100 79 M111 68 L122 79" stroke="#7a3b1f" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <path d="M0 118 L360 110 L360 150 L0 150Z" fill="#f4ead8"/>
+        <g fill="#c4572a"><path d="M150 150 L150 116 Q166 96 182 116 L182 150Z"/><path d="M192 150 L192 116 Q208 96 224 116 L224 150Z"/><path d="M234 150 L234 116 Q250 96 266 116 L266 150Z"/></g>
+        <g fill="#f4ead8"><path d="M156 150 L156 120 Q166 106 176 120 L176 150Z"/><path d="M198 150 L198 120 Q208 106 218 120 L218 150Z"/><path d="M240 150 L240 120 Q250 106 260 120 L260 150Z"/></g>
+        <g fill="#1f5aa6" opacity=".85"><rect x="0" y="140" width="10" height="10"/><rect x="20" y="140" width="10" height="10"/><rect x="40" y="140" width="10" height="10"/><rect x="60" y="140" width="10" height="10"/><rect x="80" y="140" width="10" height="10"/><rect x="100" y="140" width="10" height="10"/><rect x="120" y="140" width="10" height="10"/><rect x="280" y="140" width="10" height="10"/><rect x="300" y="140" width="10" height="10"/><rect x="320" y="140" width="10" height="10"/><rect x="340" y="140" width="10" height="10"/></g>
+        <g fill="#f1bf00"><rect x="10" y="140" width="10" height="10"/><rect x="30" y="140" width="10" height="10"/><rect x="50" y="140" width="10" height="10"/><rect x="70" y="140" width="10" height="10"/><rect x="90" y="140" width="10" height="10"/><rect x="110" y="140" width="10" height="10"/><rect x="270" y="140" width="10" height="10"/><rect x="290" y="140" width="10" height="10"/><rect x="310" y="140" width="10" height="10"/><rect x="330" y="140" width="10" height="10"/></g>
+      </svg>
       <div class="stats">
         <div class="ring">
           <svg width="84" height="84" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" stroke="#2b3530" stroke-width="8" fill="none"/>
@@ -544,12 +608,12 @@
     </button>
     <button class="mode practice" onclick="openPractice()">
       <span class="e">🌳</span>
-      <span><h2>Øving <small>· Practice</small></h2><p>Quizzes, picture match, build sentences and tests. 4 levels from Frø to Yggdrasil.</p></span>
+      <span><h2><span class="L-practice">Øving</span> <small>· Practice</small></h2><p>Quizzes, picture match, build sentences and tests. 4 levels from <span class="L-lv0">Frø</span> to <span class="L-lv3">Yggdrasil</span>.</p></span>
       <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
     </button>
     <button class="mode child" onclick="show('childCats')">
       <span class="e"><svg class="ic"><use href="#i-play"/></svg></span>
-      <span><h2>Child mode</h2><p>Big pictures. Tap one and the phone says it in Norwegian. No reading needed.</p></span>
+      <span><h2>Child mode</h2><p>Big pictures. Tap one and the phone says it in <span class="L-en">Norwegian</span>. No reading needed.</p></span>
       <span class="go"><svg class="ic"><use href="#i-next"/></svg></span>
     </button>
 
@@ -569,7 +633,7 @@
       <ul>
         <li>Under each word you'll see how to say it, like <b>skrutrekker</b> → <i>SKROO-trek-er</i>. The <b>CAPITAL</b> part gets the stress.</li>
         <li><b>ah</b> as in father · <b>ay</b> as in day · <b>ee</b> as in see · <b>oo</b> as in moon · <b>aw</b> as in saw</li>
-        <li><b>uh</b> is Norwegian ø (like "fur" without the r) · <b>ew</b> is Norwegian y (say "ee" with rounded lips)</li>
+        <span id="soundGuide"><li><b>uh</b> is Norwegian ø (like "fur" without the r) · <b>ew</b> is Norwegian y (say "ee" with rounded lips)</li></span>
         <li><b>sh</b> covers kj/skj sounds · the r is a quick tap · listen to the voice for the music of the word.</li>
       </ul>
     </details>
@@ -581,7 +645,7 @@
         <li>Only words with a clear picture show up here. Bad words, phrases and hard-to-picture words stay in Adult mode.</li>
       </ul>
     </details>
-    <div class="foot"><span class="runes">ᚺᛖᛁ · ᚾᛟᚱᛊᚲ ᚺᛃᛖᛗ</span>Hear it, tap it, say it together.</div>
+    <div class="foot"><span class="runes" id="motto">ᚺᛖᛁ · ᚾᛟᚱᛊᚲ ᚺᛃᛖᛗ</span>Hear it, tap it, say it together.</div>
     <div class="dedic" role="note" aria-label="Dedicated to my son, Magnus. 12/2026" title="Dedicated to my son, Magnus · 12/2026">ᛞᛖᛞᛁᚲᚨᛏᛖᛞ ᛏᛟ ᛗᛃ ᛊᛟᚾ · ᛗᚨᚷᚾᚢᛊ<span>12 / 2026</span></div>
   </section>
 
@@ -638,7 +702,7 @@
   <!-- ============ ADULT: done ============ -->
   <section id="practice" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
-      <div><h1>Øving</h1><p>Practice · pick a level, your sets, then an activity</p></div></div>
+      <div><h1 class="L-practice">Øving</h1><p>Practice · pick a level, your sets, then an activity</p></div></div>
     <div class="label">Level</div>
     <div class="lvls" id="lvlPick"></div>
     <div class="label">Words from</div>
@@ -649,10 +713,18 @@
   </section>
   <section id="pplay" class="hidden">
     <div class="top"><button class="back" onclick="openPractice()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
-      <div><h1 id="pTitle">Øving</h1><p id="pSub"></p></div></div>
+      <div><h1 id="pTitle" class="L-practice">Øving</h1><p id="pSub"></p></div></div>
     <div class="progress" id="pDots"></div>
     <div class="card parea" id="pArea"></div>
     <div class="pfeed" id="pFeed"></div>
+  </section>
+  <section id="hub" class="hidden">
+    <div class="hub-top"><div class="hub-mark" aria-hidden="true">🏡</div><h1>Hearth</h1><p>Languages for Parent &amp; Child · buy once, learn together</p></div>
+    <div class="hub-label">Live now</div>
+    <div class="hub-grid" id="hubLive"></div>
+    <div class="hub-label">Coming soon</div>
+    <div class="hub-soon" id="hubSoon"></div>
+    <p class="hub-note">Each language is its own little home: its own words, sounds, culture sets and look. Your progress is saved separately for every language, on this phone only.</p>
   </section>
   <section id="alpha" class="hidden">
     <div class="top"><button class="back" id="alphaBack" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
@@ -666,9 +738,9 @@
     <div class="done">
       <svg class="orn done-orn" aria-hidden="true"><use href="#orn"/></svg>
       <div class="e"><svg class="ic"><use href="#i-check"/></svg></div>
-      <h2>Done. Bra jobba!</h2>
+      <h2>Done. <span class="L-goodjob">Bra jobba</span>!</h2>
       <p id="doneMsg"></p>
-      <p style="font-size:13px">"Bra jobba" = good job.</p>
+      <p style="font-size:13px">"<span class="L-goodjob">Bra jobba</span>" = <span class="L-goodjobEn">good job</span>.</p>
       <div class="row"><button class="btn ghost" onclick="openAdultHub()">Sets</button><button class="btn pink" onclick="startAdult(lastSet)">5 more</button></div>
     </div>
   </section>
@@ -700,7 +772,7 @@
       <label>Cards per session<small>How many cards one practice round has.</small></label>
       <div class="theme-pick" data-pref="size"><button data-v="5">5</button><button data-v="10">10</button><button data-v="20">20</button></div>
       <label>Card direction<small>Which side you see first. English first is harder and builds speaking.</small></label>
-      <div class="theme-pick" data-pref="dir"><button data-v="no">Norsk first</button><button data-v="en">English first</button><button data-v="mix">Mix</button></div>
+      <div class="theme-pick" data-pref="dir"><button data-v="no"><span class="L-name">Norsk</span> first</button><button data-v="en">English first</button><button data-v="mix">Mix</button></div>
       <label>Play the word out loud<small>Say each new card automatically.</small></label>
       <div class="theme-pick" data-pref="auto"><button data-v="on">On</button><button data-v="off">Off</button></div>
       <label>Sound guide<small>Show "say: SKROO-trek-er" under words.</small></label>
@@ -709,15 +781,15 @@
       <div class="theme-pick" data-pref="text"><button data-v="normal">Normal</button><button data-v="large">Large</button></div>
       <label>Motion<small>Calm turns off bounces, flips and confetti.</small></label>
       <div class="theme-pick" data-pref="motion"><button data-v="full">Full</button><button data-v="calm">Calm</button></div>
-      <label>Voice type<small>Pick the voice that is easiest for you to hear. If your phone has only one Norwegian voice, the app makes it deeper or lighter instead.</small></label>
+      <label>Voice type<small>Pick the voice that is easiest for you to hear. If your phone has only one <span class="L-en">Norwegian</span> voice, the app makes it deeper or lighter instead.</small></label>
       <div class="theme-pick" data-pref="gender"><button data-v="female">♀ Female</button><button data-v="male">♂ Male</button></div>
-      <label for="voiceSel">Norwegian voice<small>The phone's own text-to-speech voice for Norsk bokmål.</small></label>
+      <label for="voiceSel"><span class="L-en">Norwegian</span> voice<small>The phone's own text-to-speech voice for <span class="L-name">Norsk</span>.</small></label>
       <select id="voiceSel" onchange="saveVoice()"></select>
       <label for="rate">Adult mode speed: <span id="rateVal"></span><small>Child mode always speaks a bit slower.</small></label>
       <input type="range" id="rate" min="0.5" max="1.2" step="0.1" oninput="saveRate()">
       <div class="row"><button class="btn pink" onclick="speak('Hei! Takk for maten.')">Test the voice<small>"Hei! Takk for maten."</small></button></div>
     </div>
-    <div class="note warn"><b>No Norwegian voice?</b> On Android (Samsung): Settings → General management → Text-to-speech → pick <b>Google</b> as the engine → tap ⚙️ → Install voice data → <b>Norsk bokmål</b>. Then close and reopen this app.</div>
+    <div class="note warn"><b>No <span class="L-en">Norwegian</span> voice?</b> On Android (Samsung): <span id="voiceFix"></span></div>
     <div class="note info"><b>Photo credits.</b> Photos are the lead images of English Wikipedia articles, from Wikimedia Commons under their own free licenses (mostly CC BY-SA). Tap the credit under a photo in Adult mode to see its source. Photos load once, then work offline.</div>
     <details>
       <summary>Start over</summary>
@@ -730,7 +802,9 @@
 
 <button id="fab" class="fab hidden" onclick="goBack()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg>Back</button>
 
+<script src="lang.js"></script>
 <script src="words.js"></script>
+<script>if (LANG !== "no") document.write('<script src="lang/' + LANG + '.js"><\/script>');</script>
 <script src="photos.js"></script>
 <script src="say.js"></script>
 <script src="toons.js"></script>
@@ -739,7 +813,7 @@
 <script>
 // ---------- SAVED PROGRESS (on this phone only) ----------
 // Each word has a "box" 0-4. Higher box = you know it better = it comes back later.
-const KEY = "norsk.v1";
+const KEY = LANG === "no" ? "norsk.v1" : "hjem." + LANG + ".v1";
 const DAYS = [0, 1, 3, 7, 14];
 let store = { progress: {}, voice: "", rate: 0.9 };
 function load() { try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {} }
@@ -764,9 +838,9 @@ const nordic = e => !seg ? e : [...seg.segment(e)].map(({ segment: s }) => {
 }).join("");
 const art = w => { if (w.svg) return `<span class="pic">${w.svg}</span>`; const e = nordic(w.e); return isDuo(e) ? `<span class="duo">${e}</span>` : e; };
 // Real photo when there is one (falls back to the drawing/emoji if it can't load).
-const sayOf = w => (typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
+const sayOf = w => w.say ? "say: " + w.say : (LANG === "no" && typeof SAY !== "undefined" && SAY[w.no]) ? "say: " + SAY[w.no] : "";
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.no]) || null;
+const photo = w => (typeof PHOTOS !== "undefined" && PHOTOS[w.src || w.no]) || (window.PACK_PHOTOS && PACK_PHOTOS[w.id]) || null;
 // Picture priority: Norwegian cartoon → real photo (objects/places only) → older drawing → word card. No emoji.
 const toon = w => (typeof toonFor === "function" && toonFor(w)) || null;
 const card = w => `<span class="pic toon">${wordCard(w, tone(w.cat))}</span>`;
@@ -781,7 +855,7 @@ const COVER = { tools: "hammer", space: "rakett", jul: "juletre", food: "eple", 
   colors: "fargestift", numbers: "terning", feelings: "glad", clothes: "votter", home: "kjøkken", outdoors: "bål", baking: "kanelbolle",
   daily: "god morgen", phrases: "melding", verbs: "løpe", travel: "fly", shopping: "butikk", health: "lege", school: "skole", creatures: "troll" };
 // Set icon: the cover word's cartoon or photo (never emoji)
-const catIcon = c => { const w = WORDS.find(x => x.no === COVER[c.id]) || WORDS.find(x => x.cat === c.id && (toon(x) || photo(x)));
+const catIcon = c => { const w = WORDS.find(x => (x.src || x.no) === COVER[c.id]) || WORDS.find(x => x.cat === c.id && (toon(x) || photo(x)));
   if (c.id === "bad") return card(WORDS.find(x => x.cat === "bad"));
   if (typeof coverToon !== "undefined" && coverToon[c.id]) return `<span class="pic toon">${coverToon[c.id]()}</span>`;
   if (w) { const t = toon(w); if (t) return `<span class="pic toon">${t}</span>`; const p = photo(w);
@@ -793,13 +867,13 @@ const known = () => WORDS.filter(isKnown).length;
 
 // ---------- SPEECH (the phone's own Norwegian voice) ----------
 let voices = [];
-const FEM = /female|kvinne|iselin|pernille|hulda|nora|liv\b|ingrid|cfs|tfs|-f\b/i, MAL = /(^|[^e])male|mann|finn|jon\b|henrik|cmj|tmg|-m\b/i;
+const FEM = /female|kvinne|femme|mujer|iselin|pernille|hulda|nora|liv\b|ingrid|amelie|amélie|audrey|marie|julie|denise|monica|mónica|paulina|helena|laura|elvira|cfs|tfs|-f\b/i, MAL = /(^|[^e])male|mann|homme|hombre|finn|jon\b|henrik|thomas|paul\b|henri|jorge|pablo|diego|alvaro|álvaro|cmj|tmg|-m\b/i;
 const genderOf = v => MAL.test(v.name) ? "male" : FEM.test(v.name) ? "female" : "";
 function pickVoice() {
   const g = pref("gender");
   return voices.find(v => v.name === store.voice && (!g || genderOf(v) === g || !voices.some(x => genderOf(x) === g)))
-    || voices.find(v => genderOf(v) === g && /^nb/i.test(v.lang)) || voices.find(v => genderOf(v) === g)
-    || voices.find(v => /^nb/i.test(v.lang)) || voices[0] || null;
+    || voices.find(v => genderOf(v) === g && LM.voiceRe.test(v.lang)) || voices.find(v => genderOf(v) === g)
+    || voices.find(v => LM.voiceRe.test(v.lang)) || voices[0] || null;
 }
 function voicePitch(v) {
   // Only one voice of the wrong kind: shift the pitch so it reads as the chosen voice.
@@ -809,11 +883,11 @@ function voicePitch(v) {
 }
 function refreshVoices() {
   if (!("speechSynthesis" in window)) { voiceNote("This browser can't speak. Open the app in Chrome."); return; }
-  voices = speechSynthesis.getVoices().filter(v => /^(nb|no|nn)\b/i.test(v.lang.replace("_", "-")));
+  voices = speechSynthesis.getVoices().filter(v => LM.voiceRe.test(v.lang.replace("_", "-")));
   $("voiceSel").innerHTML = voices.length
     ? voices.map(v => `<option value="${esc(v.name)}" ${v === pickVoice() ? "selected" : ""}>${genderOf(v) === "male" ? "♂ " : genderOf(v) === "female" ? "♀ " : ""}${esc(v.name)}</option>`).join("")
-    : "<option>No Norwegian voice found</option>";
-  voiceNote(voices.length ? "" : "No Norwegian voice on this phone yet. Open the <b>⚙️ Settings</b> (top right of Home) for the 2-minute fix.");
+    : `<option>No ${LM.en} voice found</option>`;
+  voiceNote(voices.length ? "" : "No " + LM.en + " voice on this phone yet. Open the <b>⚙️ Settings</b> (top right of Home) for the 2-minute fix.");
 }
 function voiceNote(html) { $("voiceNote").innerHTML = html; $("voiceNote").classList.toggle("hidden", !html); }
 function speak(text, rate) {
@@ -821,7 +895,7 @@ function speak(text, rate) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace("…", ""));
   const v = pickVoice(); if (v) u.voice = v;
-  u.lang = v ? v.lang : "nb-NO";
+  u.lang = v ? v.lang : LM.speech;
   u.pitch = voicePitch(v);
   u.rate = rate || store.rate;
   speechSynthesis.speak(u);
@@ -832,20 +906,21 @@ function saveVoice() { store.voice = $("voiceSel").value; save(); }
 // ---------- ALFABETET (adult list + child tiles) ----------
 function alphaEx(L) {
   const kid = alphaKid;
-  for (const no of L[3]) { const w = WORDS.find(x => x.no.toLowerCase() === no.toLowerCase()); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
+  const bare = s => s.toLowerCase().replace(/^(le |la |les |l'|el |los |las |un |une |una )/, "").replace(/ \((m|f)\)$/, "");
+  for (const no of L[3]) { const w = WORDS.find(x => bare(x.no) === no.toLowerCase()); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
   const first = L[0].toLowerCase();
-  return WORDS.find(w => w.no.toLowerCase().startsWith(first) && !w.no.includes(" ") && hasPicture(w) && (!kid || forChild(w))) || null;
+  return WORDS.find(w => bare(w.no).startsWith(first) && !bare(w.no).includes(" ") && hasPicture(w) && (!kid || forChild(w))) || null;
 }
 let alphaKid = false;
 function openAlpha(kid) {
-  alphaKid = kid; const A = ALPHABET.no;
+  alphaKid = kid; const A = ALPHABET[LANG];
   $("alphaBack").onclick = () => kid ? show("childCats") : openAdultHub();
   $("alphaTitle").textContent = kid ? "ABC" : A.title;
   $("alphaSub").textContent = kid ? "Tap a letter" : `${A.en} · ${A.count} letters`;
   $("alphaIntro").textContent = kid ? "" : A.intro;
   $("alphaGrid").className = "alpha-grid" + (kid ? " kid" : "");
   $("alphaGrid").innerHTML = A.letters.map((L, i) => {
-    const w = alphaEx(L), rare = L[4] ? " rare" : "", nord = i >= 26 ? " nord" : "";
+    const w = alphaEx(L), rare = L[4] ? " rare" : "", nord = LANG === "no" && i >= 26 ? " nord" : "";
     if (kid) return `<button class="atile${nord}" style="--h:${(i * 37) % 360}" onclick="alphaTap(${i})"><b>${L[0]}${L[0].toLowerCase()}</b>${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
     return `<button class="arow${rare}${nord}" onclick="alphaTap(${i})"><b class="al">${L[0]}<small>${L[0].toLowerCase()}</small></b>
       <span class="ai"><span class="an">say: <b>${L[1]}</b></span><span class="as">${L[2]}</span>${w ? `<span class="aw">${w.no} · <i>${w.en.split(" / ")[0]}</i></span>` : ""}</span>
@@ -856,25 +931,48 @@ function openAlpha(kid) {
   show("alpha");
 }
 function alphaTap(i) {
-  const L = ALPHABET.no.letters[i], w = alphaEx(L);
-  speak(L[0].toLowerCase() === "w" ? "dobbelt-ve" : L[0], alphaKid ? .8 : undefined);
+  const L = ALPHABET[LANG].letters[i], w = alphaEx(L);
+  speak(L[5] || L[0], alphaKid ? .8 : undefined);
   if (w) setTimeout(() => speak(w.no, alphaKid ? .75 : undefined), 1100);
   if (!alphaKid) return;
   $("alphaPopBody").innerHTML = `<div class="big-l">${L[0]}${L[0].toLowerCase()}</div>${w ? `<div class="pop-pic">${pic(w)}</div><div class="pop-w">${w.no}</div><div class="pop-en">${w.en.split(" / ")[0]}</div>` : ""}`;
   $("alphaPop").classList.remove("hidden");
 }
+
+// ---------- LOCALIZE the static page for the chosen language ----------
+(function localize() {
+  document.title = LM.title.replace("&amp;", "&");
+  $("appTitle").textContent = LM.title; const lh = $("logoHello"); if (lh) { lh.textContent = LM.hello; lh.setAttribute("font-size", LM.hello.length > 4 ? "5.6" : "7.4"); } $("appTag").innerHTML = LM.tagline;
+  const set = (cls, txt) => document.querySelectorAll("." + cls).forEach(e => e.textContent = txt);
+  set("L-practice", LM.practice); set("L-lv0", LM.levels[0][1]); set("L-lv3", LM.levels[3][1]); set("L-en", LM.en); set("L-name", LM.name);
+  set("L-goodjob", LM.goodjob[0].replace(/^¡/, LANG === "es" ? "¡" : "")); set("L-goodjobEn", LM.goodjob[1].toLowerCase());
+  $("soundGuide").innerHTML = LM.soundGuide; $("voiceFix").innerHTML = LM.voiceFix; $("motto").textContent = LM.motto[0]; $("motto").title = LM.motto[1];
+  if (typeof ALPHABET !== "undefined" && !ALPHABET[LANG]) document.querySelectorAll(".mode.abc").forEach(b => b.remove());
+})();
+
+// ---------- HUB: the main homepage that holds every language ----------
+const HUB_LOOK = { no: ["Fjords, runes & northern lights", "#c8102e"], fr: ["Fleur-de-lis, cafés & castles", "#1f3a8a"], es: ["Sun, tiles & flamenco", "#c60b1e"] };
+function openHub() {
+  $("hubLive").innerHTML = LANG_META_IDS().map(id => { const m = LANG_META[id];
+    return `<button class="hub-card ${id === LANG ? "cur" : ""}" style="--c:${HUB_LOOK[id][1]}" onclick="${id === LANG ? "show('home')" : `setLang('${id}')`}">
+      <span class="hub-flag">${m.flag}</span><span class="hub-t"><b>${m.name}</b><small>${m.en} · ${m.title}</small><i>${HUB_LOOK[id][0]}</i></span>
+      <span class="hub-go">${id === LANG ? "Continue" : "Open"} ›</span></button>`; }).join("");
+  $("hubSoon").innerHTML = LANGS.filter(l => !isLive(l[0])).map(([id, f, n, en]) => `<span class="hub-chip">${f} ${n}<small>${en}</small></span>`).join("");
+  show("hub");
+}
 // ---------- LANGUAGE PICKER (on every page; more languages coming) ----------
-const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian", 1], ["es", "🇪🇸", "Español", "Spanish"], ["fr", "🇫🇷", "Français", "French"], ["de", "🇩🇪", "Deutsch", "German"],
+const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian"], ["fr", "🇫🇷", "Français", "French"], ["es", "🇪🇸", "Español", "Spanish"], ["de", "🇩🇪", "Deutsch", "German"],
   ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇵🇹", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
   ["tr", "🇹🇷", "Türkçe", "Turkish"], ["ja", "🇯🇵", "日本語", "Japanese"], ["ko", "🇰🇷", "한국어", "Korean"], ["zh", "🇨🇳", "中文", "Chinese"],
   ["ru", "🇷🇺", "Русский", "Russian"], ["hi", "🇮🇳", "हिन्दी", "Hindi"], ["ar", "🇸🇦", "العربية", "Arabic"]];
+const isLive = id => !!LANG_META[id];
 function langPicker() {
-  const opts = LANGS.map(([id, f, n, en, live]) => `<option value="${id}" ${live ? "selected" : "disabled"}>${f} ${n}${live ? "" : " · " + en + " (coming soon)"}</option>`).join("");
+  const opts = `<option value="hub">🏠 All languages</option>` + LANGS.map(([id, f, n, en]) => `<option value="${id}" ${id === LANG ? "selected" : ""} ${isLive(id) ? "" : "disabled"}>${f} ${n}${isLive(id) ? "" : " · " + en + " (coming soon)"}</option>`).join("");
   document.querySelectorAll("section .top").forEach(top => {
-    if (top.querySelector(".lang")) return;
+    if (top.querySelector(".lang") || top.closest("#hub")) return;
     const l = document.createElement("label"); l.className = "lang"; l.title = "Language";
-    l.innerHTML = `<span class="lang-face" aria-hidden="true">🇳🇴 <b>Norsk</b> <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><select aria-label="Language">${opts}</select>`;
-    l.querySelector("select").onchange = e => { e.target.value = "no"; };
+    l.innerHTML = `<span class="lang-face" aria-hidden="true">${LM.flag} <b>${LM.name}</b> <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><select aria-label="Language">${opts}</select>`;
+    l.querySelector("select").onchange = e => { const v = e.target.value; e.target.value = LANG; if (v === "hub") openHub(); else setLang(v); };
     const gear = top.querySelector(".gear"); gear ? top.insertBefore(l, gear) : top.appendChild(l);
   });
 }
@@ -898,7 +996,7 @@ function applyPrefs() {
   const n = pref("size");
   const sb = document.querySelector(".btn.start"); if (sb) sb.innerHTML = `Start today's ${n}<small>Mixed session · about ${Math.round(n * 0.8) + 1} minutes</small>`;
 }
-function setPref(k, v) { store.prefs = Object.assign({}, store.prefs, { [k]: v }); save(); applyPrefs(); if (k === "size") drawHome(); if (k === "gender") { store.voice = ""; save(); refreshVoices(); speak("Hei! Jeg snakker norsk."); } }
+function setPref(k, v) { store.prefs = Object.assign({}, store.prefs, { [k]: v }); save(); applyPrefs(); if (k === "size") drawHome(); if (k === "gender") { store.voice = ""; save(); refreshVoices(); speak(LM.sample); } }
 document.addEventListener("click", e => { const b = e.target.closest("[data-pref] button"); if (b) setPref(b.closest("[data-pref]").dataset.pref, b.dataset.v); });
 if (darkQ) (darkQ.addEventListener ? darkQ.addEventListener("change", applyTheme) : darkQ.addListener(applyTheme));
 function saveRate() { store.rate = +$("rate").value; $("rateVal").textContent = store.rate + "×"; save(); }
@@ -926,8 +1024,8 @@ function goBack() {
 window.addEventListener("popstate", goBack);
 function drawHome() {
   const hr = new Date().getHours();
-  const g = hr < 5 ? ["God kveld", "Good evening"] : hr < 10 ? ["God morgen", "Good morning"] : hr < 18 ? ["God dag", "Good day"] : ["God kveld", "Good evening"];
-  $("greetNo").textContent = g[0] + "!";
+  const G = LM.greet, g = hr < 5 ? G.evening : hr < 10 ? G.morning : hr < 18 ? G.day : G.evening;
+  $("greetNo").textContent = g[0] + (LANG === "fr" ? " !" : "!");
   $("greetEn").textContent = `${g[1]}. Ready for ${pref("size")} words?`;
   const k = known(), total = WORDS.length;
   $("knownCount").textContent = k;
@@ -938,13 +1036,14 @@ function drawHome() {
 }
 
 // ---------- ADULT: hub + set view ----------
+const RUNE_ICONS = LANG === "no" ? ["ᚠ", "ᚺ", "ᚱ", "ᚾ", "ᛟ", "ᛞ"] : LANG === "fr" ? ["⚜", "✿", "❦", "❀", "♛", "✕"] : ["✦", "❂", "✧", "☀", "♜", "✕"];
 const CHAPTERS = [
-  ["ᚠ", "Første steg", "First steps", ["daily", "phrases", "feelings", "family", "numbers", "colors", "verbs"]],
-  ["ᚺ", "Hjemme", "At home", ["home", "food", "baking", "clothes", "body", "kids", "love"]],
-  ["ᚱ", "Ute i verden", "Out & about", ["places", "things", "travel", "shopping", "health", "school", "business", "people", "tools", "tech"]],
-  ["ᚾ", "Naturen", "Nature & seasons", ["animals", "nature", "outdoors", "space", "jul"]],
-  ["ᛟ", "Sagaen", "The saga", ["gods", "vikings", "creatures"]],
-  ["ᛞ", "Bare voksne", "Adults only", ["bad"]],
+  [RUNE_ICONS[0], ...LM.chapters.first, ["daily", "phrases", "feelings", "family", "numbers", "colors", "verbs"]],
+  [RUNE_ICONS[1], ...LM.chapters.home, ["home", "food", "baking", "clothes", "body", "kids", "love"]],
+  [RUNE_ICONS[2], ...LM.chapters.out, ["places", "things", "travel", "shopping", "health", "school", "business", "people", "tools", "tech"]],
+  [RUNE_ICONS[3], ...LM.chapters.nature, ["animals", "nature", "outdoors", "space", "jul"]],
+  [RUNE_ICONS[4], ...LM.chapters.saga, LANG === "no" ? ["gods", "vikings", "creatures"] : (window.CULTURE_SETS || [])],
+  [RUNE_ICONS[5], ...LM.chapters.adult, ["bad"]],
 ];
 function toggleCh(btn) {
   const ch = btn.parentElement, shut = !ch.classList.contains("closed"), name = ch.dataset.ch;
@@ -1126,7 +1225,7 @@ function tapWord(el, i) {
 load();
 applyTheme(); applyPrefs(); $("rate").value = store.rate; $("rateVal").textContent = store.rate + "×";
 if ("speechSynthesis" in window) { refreshVoices(); speechSynthesis.onvoiceschanged = refreshVoices; } else refreshVoices();
-show("home");
+(function () { let seen = null; try { seen = localStorage.getItem("hjem.lang"); } catch (e) {} if (seen) show("home"); else { try { localStorage.setItem("hjem.lang", LANG); } catch (e) {} openHub(); } })();
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
