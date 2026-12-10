@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>alpha…</title><body><pre id="o">running…</pre><script>
+(async()=>{const out={};for(const L of ["no","fr","es","de","it","ja"]){localStorage.setItem("hjem.lang",L);const f=document.createElement("iframe");f.style.cssText="width:375px;height:600px;position:absolute;left:-9999px";f.src="../index.html?a="+L+Date.now();document.body.appendChild(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,1500));
+const s=f.contentDocument.createElement("script");s.textContent=`(function(){const A=ALPHABET[LANG];const res={listed:0,fallback:[],none:[],kidNone:[]};
+const L3=A.letters.filter(l=>l[3]&&l[3].length);
+L3.forEach(l=>{alphaKid=false;const w=alphaEx(l);const inList=w&&l[3].some(n=>String(w.no).toLowerCase().includes(n.toLowerCase())||(w.kana&&w.kana.includes(n)));if(!w)res.none.push(l[0]);else if(inList)res.listed++;else res.fallback.push(l[0]+"→"+w.no);alphaKid=true;if(!alphaEx(l))res.kidNone.push(l[0]);});
+alphaKid=false;res.total=L3.length;window.__a=res;})();`;f.contentDocument.body.appendChild(s);out[L]=f.contentWindow.__a;f.remove();}
+localStorage.setItem("hjem.lang","no");document.getElementById("o").textContent=JSON.stringify(out,null,1);document.title="alpha done";})();
+</script>

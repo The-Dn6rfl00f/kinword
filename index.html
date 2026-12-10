@@ -1222,6 +1222,10 @@
         <li><b>sh</b> covers kj/skj sounds · the r is a quick tap · listen to the voice for the music of the word.</li>
       </ul>
     </details>
+    <details id="grammarBox">
+      <summary>How it works</summary>
+      <ul></ul>
+    </details>
     <details>
       <summary>Playing with your child</summary>
       <ul>
@@ -1457,6 +1461,7 @@
 <script src="toons.js"></script>
 <script src="mascot.js"></script>
 <script src="alphabet.js"></script>
+<script src="grammar.js"></script>
 <script src="practice.js" defer></script>
 <script src="game.js" defer></script>
 <script>
@@ -1568,10 +1573,11 @@ function saveVoice() { store.voice = $("voiceSel").value; save(); }
 // ---------- ALFABETET (adult list + child tiles) ----------
 function alphaEx(L) {
   const kid = alphaKid;
-  const bare = s => s.toLowerCase().replace(/^(le |la |les |l'|el |los |las |un |une |una )/, "").replace(/ \((m|f)\)$/, "");
+  // strip the article in every language (le/el/der/il/o/de/het…) and the (m)/(f) note, so "der Apfel" matches "Apfel"
+  const bare = s => s.toLowerCase().replace(/^(le |la |les |l'|l’|el |los |las |un |une |una |uno |der |die |das |ein |eine |il |lo |gli |i |o |a |os |as |de |het |een )/, "").replace(/ \((m|f|n)\)$/, "").trim();
   const hira = s => String(s || "").replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
-  if (LANG === "ja") { for (const no of L[3]) { const w = WORDS.find(x => x.kana && hira(x.kana) === hira(no)); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
-    return WORDS.find(w => w.kana && hira(w.kana).startsWith(L[0]) && hasPicture(w) && (!kid || forChild(w))) || null; }
+  if (LANG === "ja") { for (const no of L[3]) { const w = WORDS.find(x => hira(x.kana || x.no) === hira(no)); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
+    return WORDS.find(w => hira(w.kana || w.no).startsWith(L[0]) && hasPicture(w) && (!kid || forChild(w))) || null; }
   for (const no of L[3]) { const w = WORDS.find(x => bare(x.no) === no.toLowerCase()); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
   const first = L[0].toLowerCase();
   return WORDS.find(w => bare(w.no).startsWith(first) && !bare(w.no).includes(" ") && hasPicture(w) && (!kid || forChild(w))) || null;
@@ -1611,7 +1617,7 @@ function alphaTap(i) {
   const set = (cls, txt) => document.querySelectorAll("." + cls).forEach(e => e.textContent = txt);
   set("L-practice", LM.practice); set("L-lv0", LM.levels[0][1]); set("L-lv3", LM.levels[3][1]); set("L-en", LM.en); set("L-name", LM.name);
   set("L-goodjob", LM.goodjob[0].replace(/^¡/, LANG === "es" ? "¡" : "")); set("L-goodjobEn", LM.goodjob[1].toLowerCase());
-  $("soundGuide").innerHTML = LM.soundGuide; $("voiceFix").innerHTML = LM.voiceFix; $("motto").textContent = LM.motto[0]; $("motto").title = LM.motto[1];
+  $("soundGuide").innerHTML = LM.soundGuide; if (window.fillGrammar) fillGrammar(); $("voiceFix").innerHTML = LM.voiceFix; $("motto").textContent = LM.motto[0]; $("motto").title = LM.motto[1];
   if ($("sampleTxt")) $("sampleTxt").textContent = "\u201c" + LM.sample + "\u201d";
   if (typeof ALPHABET !== "undefined" && ALPHABET[LANG]) { const A = ALPHABET[LANG]; $("abcT").textContent = A.title;
     $("abcP").textContent = `All ${A.count} letters, how to say them, and the letter teams like ${A.combos.slice(0, 2).map(c => c[0].split(" ")[0]).join(" and ")}.`; }

@@ -554,6 +554,7 @@ const SAY = {
 "geit": "YAYT",
 "høne": "HUH-neh",
 "and": "AHN",
+"ærfugl": "AIR-fool",
 "ugle": "OO-gleh",
 "ekorn": "AY-koorn",
 "hare": "HAH-reh",
