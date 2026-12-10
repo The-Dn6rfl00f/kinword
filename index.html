@@ -483,6 +483,36 @@
   [data-lang="es"] .logo text { fill: #c60b1e; }
   [data-lang="fr"] body::before { filter: hue-rotate(160deg) saturate(.7); }
   [data-lang="es"] body::before { filter: hue-rotate(-40deg) saturate(1.1); }
+
+  /* ---- hub tools ---- */
+  .hubtools { display: flex; gap: 8px; align-items: center; margin: 14px 0 10px; }
+  .search { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 44px; border-radius: 16px; min-width: 0;
+    background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .search svg { width: 18px; height: 18px; flex: none; color: var(--dim); }
+  .search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); outline: none; }
+  .viewsw { display: flex; padding: 3px; border-radius: 14px; background: var(--glass-2); border: 1px solid var(--glass-line); flex: none; }
+  .viewsw button { padding: 8px 11px; border-radius: 11px; font-weight: 800; font-size: 13px; color: var(--dim); background: transparent; box-shadow: none; }
+  .viewsw button.on { background: var(--teal); color: #fff; }
+  .chjump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 8px 2px; margin: 0 -2px 6px; scrollbar-width: none;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .chjump::-webkit-scrollbar { display: none; }
+  .chjump button { flex: none; display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; white-space: nowrap;
+    background: var(--glass-2); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh); color: var(--ink); }
+  .chjump button span { color: var(--red); font-weight: 900; }
+  .hit { display: grid; grid-template-columns: 58px 1fr auto; gap: 10px; align-items: center; padding: 8px; margin-bottom: 8px; border-radius: 18px;
+    background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh); }
+  .hit-pic { width: 58px; height: 58px; border-radius: 14px; overflow: hidden; padding: 0; display: grid; place-items: center; background: var(--s2); box-shadow: none; }
+  .hit-pic .ph, .hit-pic svg { width: 100%; height: 100%; object-fit: cover; }
+  .hit-t { display: grid; gap: 1px; min-width: 0; } .hit-t b { font-size: 17px; } .hit-t small { color: var(--teal); font-weight: 700; font-size: 12.5px; } .hit-t i { color: var(--dim); font-size: 13px; }
+  .hit-set { font-size: 12px; font-weight: 800; padding: 7px 10px; border-radius: 99px; background: var(--glass-2); box-shadow: none; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* grid view: chapters become compact 2-column tile grids */
+  #setList.grid-view .path { height: auto !important; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0 4px; }
+  #setList.grid-view .trail { display: none; }
+  #setList.grid-view .node { position: static !important; transform: none !important; width: auto; display: grid; justify-items: center; gap: 2px; padding: 12px 8px 10px; border-radius: 20px;
+    background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-sh), var(--hi); }
+  #setList.grid-view .node .stone { width: 70px; height: 70px; }
+  #setList.grid-view .node.next { outline: 2px solid var(--gold); }
+  [data-theme="dark"] .hit-t small { color: #6fd0db; }
 </style>
 
 
@@ -654,8 +684,13 @@
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1>Adult mode</h1><p>Mix everything, or pick one set</p></div></div>
     <button class="btn pink" onclick="startAdult(null)">Start a mixed session<small>5 cards from every set (not bad words) · due words first</small></button>
-    <button class="mode abc" onclick="openAlpha(false)"><span class="e">Aa</span><span><h2>Alfabetet <small>· The alphabet</small></h2><p>All 29 letters, how to say them, and the letter teams like kj and skj.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
-    <div class="label">Pick a set</div>
+    <button class="mode abc" onclick="openAlpha(false)"><span class="e">Aa</span><span><h2><span id="abcT">Alfabetet</span> <small>· The alphabet</small></h2><p id="abcP">All 29 letters, how to say them, and the letter teams like kj and skj.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
+    <div class="hubtools">
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="findBox" type="search" placeholder="Find any word (English or the language)" oninput="findWords(this.value)" autocomplete="off" aria-label="Find a word"></label>
+      <div class="viewsw" role="group" aria-label="View"><button data-v="map" onclick="setHubView('map')">Map</button><button data-v="grid" onclick="setHubView('grid')">Grid</button></div>
+    </div>
+    <div id="findOut" class="hidden"></div>
+    <div class="chjump" id="chJump"></div>
     <div id="setList"></div>
     <div class="legend"><span><i class="dot new"></i>new</span><span><i class="dot learn"></i>learning</span><span><i class="dot known"></i>known</span></div>
   </section>
@@ -947,6 +982,8 @@ function alphaTap(i) {
   set("L-practice", LM.practice); set("L-lv0", LM.levels[0][1]); set("L-lv3", LM.levels[3][1]); set("L-en", LM.en); set("L-name", LM.name);
   set("L-goodjob", LM.goodjob[0].replace(/^¡/, LANG === "es" ? "¡" : "")); set("L-goodjobEn", LM.goodjob[1].toLowerCase());
   $("soundGuide").innerHTML = LM.soundGuide; $("voiceFix").innerHTML = LM.voiceFix; $("motto").textContent = LM.motto[0]; $("motto").title = LM.motto[1];
+  if (typeof ALPHABET !== "undefined" && ALPHABET[LANG]) { const A = ALPHABET[LANG]; $("abcT").textContent = A.title;
+    $("abcP").textContent = `All ${A.count} letters, how to say them, and the letter teams like ${A.combos.slice(0, 2).map(c => c[0].split(" ")[0]).join(" and ")}.`; }
   if (typeof ALPHABET !== "undefined" && !ALPHABET[LANG]) document.querySelectorAll(".mode.abc").forEach(b => b.remove());
 })();
 
@@ -1058,7 +1095,7 @@ function openAdultHub() {
     const d = pts.map(([x, y], i) => i ? `C ${pts[i - 1][0]} ${pts[i - 1][1] + STEP / 2} ${x} ${y - STEP / 2} ${x} ${y}` : `M ${x} ${y}`).join(" ");
     const known = cs.reduce((a, c) => a + WORDS.filter(w => w.cat === c.id && isKnown(w)).length, 0), total = cs.reduce((a, c) => a + WORDS.filter(w => w.cat === c.id).length, 0);
     const shut = (store.closedCh || []).includes(no);
-    html += `<div class="chapter ${ids[0] === "bad" ? "adult" : ""} ${shut ? "closed" : ""}" data-ch="${no}"><button class="chap-h" onclick="toggleCh(this)" aria-expanded="${!shut}"><span class="rn">${rn}</span><span><b>${no}</b><small>${en} · ${cs.length} sets · ${known}/${total} known</small></span><i class="chev" aria-hidden="true">▾</i></button>
+    html += `<div class="chapter ${ids[0] === "bad" ? "adult" : ""} ${shut ? "closed" : ""}" data-ch="${no}" id="ch-${CHAPTERS.findIndex(c => c[1] === no)}"><button class="chap-h" onclick="toggleCh(this)" aria-expanded="${!shut}"><span class="rn">${rn}</span><span><b>${no}</b><small>${en} · ${cs.length} sets · ${known}/${total} known</small></span><i class="chev" aria-hidden="true">▾</i></button>
       <div class="ch-peek">${cs.map(c => `<span>${c.no}</span>`).join("")}</div>
       <div class="path" style="height:${H}px"><svg class="trail" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#d8c9b0" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>` +
       cs.map((c, i) => { const ws = WORDS.filter(w => w.cat === c.id), k = ws.filter(isKnown).length, pct = Math.round(100 * k / Math.max(1, ws.length));
@@ -1066,7 +1103,31 @@ function openAdultHub() {
         return `<button class="node ${cls}" style="left:${pts[i][0]}%;top:${pts[i][1] - 50}px" onclick="openSet('${c.id}')"><span class="stone" style="--p:${pct}"><span>${catIcon(c)}</span></span><b>${c.no}</b><small>${c.en}</small><span class="cnt">${k}/${ws.length}</span></button>`; }).join("") + `</div></div>`;
   });
   $("setList").innerHTML = html;
+  $("setList").classList.toggle("grid-view", (store.hubView || "map") === "grid");
+  document.querySelectorAll(".viewsw button").forEach(b => b.classList.toggle("on", b.dataset.v === (store.hubView || "map")));
+  $("chJump").innerHTML = CHAPTERS.map(([rn, no, en, ids], i) => ids.some(id => cat(id)) ? `<button onclick="jumpCh(${i})"><span>${rn}</span>${no}</button>` : "").join("");
+  $("findBox").value = ""; $("findOut").classList.add("hidden"); $("setList").classList.remove("hidden");
   show("adultHub");
+}
+
+// ---------- HUB TOOLS: map/grid view, chapter jump, word search ----------
+function setHubView(v) { store.hubView = v; save(); openAdultHub(); }
+function jumpCh(i) {
+  const el = $("ch-" + i); if (!el) return;
+  if (el.classList.contains("closed")) el.querySelector(".chap-h").click();
+  window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: pref("motion") === "calm" ? "auto" : "smooth" });
+}
+function findWords(q) {
+  q = q.trim().toLowerCase(); const out = $("findOut");
+  if (q.length < 2) { out.classList.add("hidden"); $("setList").classList.remove("hidden"); $("chJump").classList.remove("hidden"); return; }
+  const strip = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const qs = strip(q), hits = WORDS.filter(w => !cat(w.cat).adultOnly || cat(w.cat).id === "bad").filter(w => strip(w.no).includes(qs) || strip(w.en).includes(qs))
+    .sort((a, b) => (strip(a.no).startsWith(qs) || strip(a.en).startsWith(qs) ? 0 : 1) - (strip(b.no).startsWith(qs) || strip(b.en).startsWith(qs) ? 0 : 1)).slice(0, 40);
+  out.innerHTML = hits.length ? `<div class="label">${hits.length === 40 ? "First 40 matches" : hits.length + " match" + (hits.length > 1 ? "es" : "")}</div>` + hits.map(w => {
+    const i = WORDS.indexOf(w), c = cat(w.cat);
+    return `<div class="hit"><button class="hit-pic" onclick="speak(WORDS[${i}].no)" aria-label="Hear it">${pic(w)}</button><span class="hit-t"><b>${w.no}</b><small>${sayOf(w)}</small><i>${w.en}</i></span><button class="hit-set" onclick="openSet('${c.id}')">${c.no} ›</button></div>`; }).join("")
+    : `<p class="hint">No word matches "${esc(q)}" yet.</p>`;
+  out.classList.remove("hidden"); $("setList").classList.add("hidden"); $("chJump").classList.add("hidden");
 }
 // ---------- SUBSECTIONS: group a set's words (SUBS + w.sub come from words.js) ----------
 function groups(id, ws) {
