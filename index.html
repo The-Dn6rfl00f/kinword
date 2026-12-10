@@ -745,6 +745,39 @@
   .kw-mini { width: 20px; height: 20px; border-radius: 5px; vertical-align: -5px; margin-right: 6px; }
   .kw-story { margin: 10px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--glass-line); text-align: left; font-size: 12.5px !important; }
   .kw-story b { color: var(--ink); }
+
+  /* ===== v70 compact homepage: same content, about 40% less height ===== */
+  #hub .hub-bar { padding: 6px 2px 2px; } #hub .hub-bar b { font-size: 20px; } #hub img.hub-logo { width: 30px; height: 30px; border-radius: 8px; }
+  #hub .hub-bar .gear { width: 38px; height: 38px; }
+  #hub .hub-hero { margin: 4px 0 10px; } #hub .hub-hero .hub-art { max-height: 92px; border-radius: 18px; }
+  #hub .hub-hero h1 { font-size: 19px !important; margin: 8px 0 1px !important; } #hub .hub-hero .hub-magic { font-size: 12.5px; }
+  #hub .hub-cont, #hub .hub-goal { grid-template-columns: 44px 1fr auto; gap: 10px; padding: 9px 12px; border-radius: 18px; margin: 0 0 8px; }
+  #hub .ring { width: 44px; height: 44px; } #hub .ring span { width: 34px; height: 34px; font-size: 18px; }
+  #hub .hub-goal .ring.g { width: 44px; height: 44px; } #hub .hub-goal .ring.g > span { width: 34px; height: 34px; font-size: 14px; }
+  #hub .hc-t small, #hub .hg-t small { font-size: 10px; letter-spacing: .1em; } #hub .hc-t b { font-size: 17px; } #hub .hc-t b i { font-size: 12px; }
+  #hub .hc-t em, #hub .hg-t em { font-size: 11.5px; } #hub .hg-t b { font-size: 14px; } #hub .hg-t em { display: none; }
+  #hub .hub-go { padding: 6px 11px; font-size: 12.5px; }
+  #hub .hub-stats { display: flex; gap: 0; margin: 0 0 4px; padding: 7px 4px; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-line); }
+  #hub .hub-stats div { flex: 1; padding: 0 4px; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #hub .hub-stats div + div { border-left: 1px solid var(--glass-line) !important; }
+  #hub .hub-stats div b { font-size: 16px; } #hub .hub-stats div small { font-size: 10.5px; }
+  #hub .install-card { padding: 8px 10px; border-radius: 16px; margin: 8px 0 0; } #hub .install-card p, #hub .install-card small { font-size: 11.5px; }
+  #hub .hub-label { margin: 16px 2px 8px !important; font-size: 11px !important; }
+  #hub .hq { padding: 8px 2px 7px; border-radius: 14px; } #hub .hq span { font-size: 20px; } #hub .hq b { font-size: 11.5px; } #hub .hq small { display: none; }
+  #hub .wotd { grid-template-columns: 60px 1fr auto; padding: 9px; border-radius: 18px; } #hub .wotd-pic, #hub .wotd-pic .pic, #hub .wotd-pic img { width: 60px !important; height: 60px !important; }
+  #hub .hub-card { grid-template-columns: 40px 1fr auto; gap: 10px; padding: 10px 12px; border-radius: 18px; } #hub .hub-flag { font-size: 26px; }
+  #hub .hub-card .hub-t i { display: none; }
+  #hub .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #hub .hub-card { grid-template-columns: 1fr; gap: 4px; padding: 10px 10px 10px 14px; border-radius: 16px; min-width: 0; }
+  #hub .hub-card .hub-go { display: none; } #hub .hub-flag { font-size: 13px; font-weight: 900; color: var(--dim); }
+  #hub .hub-card .hub-t { min-width: 0; } #hub .hub-card .hub-t b { font-size: 16px; }
+  #hub .hub-card .hub-t small { display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hub .hub-card .bar { margin: 5px 0 3px; }
+  #hub .hub-hero .hub-art { width: 100%; height: 92px; max-height: none; }
+  #hub .install-card { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; }
+  #hub .install-card .ii { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; display: grid; place-items: center; }
+  #hub .install-card b { font-size: 13px; display: block; } #hub .install-card button { padding: 6px 12px; font-size: 12.5px; }
+  #hub .hub-flag { justify-self: start; }
 </style>
 
 
@@ -1022,7 +1055,7 @@
     <div class="hub-bar"><img class="hub-logo" src="icons/icon-192.png" data-kw alt="" title="ᛗ">
       <b>Kinword</b><button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button></div>
     <div class="hub-hero">
-      <svg class="hub-art" viewBox="0 0 320 120" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#3d2f5c"/></linearGradient></defs>
+      <svg class="hub-art" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#3d2f5c"/></linearGradient></defs>
         <rect width="320" height="120" rx="22" fill="url(#hsky)"/><g fill="#ffe7a3"><circle cx="40" cy="22" r="1.6"/><circle cx="92" cy="14" r="1.2"/><circle cx="150" cy="26" r="1.4"/><circle cx="214" cy="12" r="1.2"/><circle cx="276" cy="24" r="1.6"/><circle cx="300" cy="44" r="1"/></g>
         <path d="M0 98 Q80 70 160 92 T320 86 V120 H0Z" fill="#2a2140"/><path d="M118 104V64l42-26 42 26v40Z" fill="#f4eee3"/><path d="M110 66l50-32 50 32" fill="none" stroke="#c8102e" stroke-width="7" stroke-linejoin="round"/>
         <rect x="150" y="80" width="20" height="24" rx="3" fill="#e9b949"/><rect x="128" y="74" width="14" height="12" rx="2" fill="#e9b949"/><rect x="178" y="74" width="14" height="12" rx="2" fill="#e9b949"/>
