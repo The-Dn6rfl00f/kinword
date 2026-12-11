@@ -21,7 +21,8 @@
   window.gameHit = function (ok) {
     const g = G(); if (window.answerFx) answerFx(ok);
     try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"), d = today(); if (ok) localStorage.setItem("hjem.today", JSON.stringify({ d, n: (T.d === d ? T.n : 0) + 1 })); } catch (e) {}
-    if (!ok) { combo = 0; return; }
+    try { const d = today(), D = store.days = store.days || {}; const e = D[d] = D[d] || [0, 0]; e[ok ? 0 : 1]++; const ks = Object.keys(D).sort(); while (ks.length > 400) delete D[ks.shift()]; } catch (e) {}
+    if (!ok) { combo = 0; save(); return; }
     combo++; const gain = 10 * Math.min(3, 1 + Math.floor(combo / 5));
     const before = rankOf(g.xp); g.xp += gain; g.best = Math.max(g.best, combo); save();
     toast(`+${gain}` + (combo >= 5 ? ` · combo ×${Math.min(3, 1 + Math.floor(combo / 5))} 🔥` : ""));
@@ -149,6 +150,7 @@
     const g = G(), r = rankOf(g.xp), lo = STEP[r], hi = STEP[r + 1] || lo + 5000, pct = Math.round(100 * (g.xp - lo) / (hi - lo));
     return `<div class="xpbar"><div class="xp-r"><b>${RANKS[r]}</b><small>${RANK_EN[r]} · ${g.xp} points</small></div>
       <div class="xp-track"><i style="width:${pct}%"></i></div><small class="xp-next">${STEP[r + 1] ? (STEP[r + 1] - g.xp) + " to " + RANKS[r + 1] : "Top rank!"} · <u>how points work</u></small></div>
+      <button class="stk-strip prog-strip" onclick="openProgress()"><span>📈</span><b>My progress</b><small>stats & charts</small><i>›</i></button>
       <button class="stk-strip" onclick="openStickers()"><span>${STICKERS.filter(s => ST()[s[0]]).slice(-5).map(s => s[1]).join("") || "🔒"}</span><b>Sticker book</b><small>${STICKERS.filter(s => ST()[s[0]]).length}/${STICKERS.length}</small><i>›</i></button>`;
   };
 
@@ -277,8 +279,44 @@
   }
   // game.js loads after Home is first drawn, so fill the points bar now
   const xb = document.getElementById("xpBox"); if (xb) xb.innerHTML = gameBar();
+  // ---------- My progress: a calm, detailed tracker for people who love numbers (Alex's idea, 2026-12-10) ----------
+  window.openProgress = function () {
+    const D = store.days || {}, GOAL = Number(pref("goal")) || 20, g = G(), r = rankOf(g.xp);
+    const dayStr = off => { const x = new Date(); x.setDate(x.getDate() - off); return x.toISOString().slice(0, 10); };
+    const days = []; for (let i = 29; i >= 0; i--) { const k = dayStr(i), e = D[k] || [0, 0]; days.push({ k, ok: e[0], miss: e[1] }); }
+    const sum = (a, b) => days.slice(a, b).reduce((s, x) => s + x.ok, 0);
+    const thisWk = sum(23, 30), lastWk = sum(16, 23), active = Object.values(D).filter(e => e[0] > 0).length;
+    const allOk = Object.values(D).reduce((s, e) => s + e[0], 0), allTry = Object.values(D).reduce((s, e) => s + e[0] + e[1], 0);
+    const goalDays = (store.goalDays || []).length, kn = WORDS.filter(isKnown).length, tot = WORDS.length;
+    const max = Math.max(GOAL, ...days.map(x => x.ok)), W = 300, H = 110, bw = W / 30;
+    const bars = days.map((x, i) => { const h = Math.round(H * x.ok / max); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${H - h}" width="${(bw - 2).toFixed(1)}" height="${h}" rx="2" class="${x.ok >= GOAL ? "hit" : ""}"><title>${x.k}: ${x.ok} right</title></rect>`; }).join("");
+    const gy = H - Math.round(H * GOAL / max);
+    const sets = CATS.filter(c => !c.adultOnly || true).map(c => { const ws = WORDS.filter(w => w.cat === c.id); const k = ws.filter(isKnown).length; return { c, k, n: ws.length, p: ws.length ? Math.round(100 * k / ws.length) : 0 }; })
+      .filter(s => s.n).sort((a, b) => (b.p < 100) - (a.p < 100) || b.p - a.p || b.k - a.k);
+    const started = sets.filter(s => s.k), rest = sets.filter(s => !s.k);
+    const row = s => `<button class="pg-set" onclick="openSet('${s.c.id}')"><span class="pg-ic">${catIcon(s.c)}</span><span class="pg-nm"><b lang="${LANG === "no" ? "nb" : LANG}">${s.c.no}</b><i><s style="width:${s.p}%"></s></i></span><small>${s.k}/${s.n}${s.p >= 100 ? " ⭐" : ""}</small></button>`;
+    const tile = (big, lab) => `<div class="pg-tile"><b>${big}</b><small>${lab}</small></div>`;
+    const o = document.createElement("div"); o.className = "celebrate pg-wrap";
+    o.innerHTML = `<div class="cel-card pg-card"><div class="pg-head"><h2>📈 My progress</h2><button class="pg-x" aria-label="Close">✕</button></div>
+      <p class="cel-en">${LM.name} · everything stays on this phone</p>
+      <div class="pg-tiles">${tile(kn.toLocaleString(), `words known · ${tot ? Math.round(100 * kn / tot) : 0}% of ${tot.toLocaleString()}`)}${tile(g.xp.toLocaleString(), `points · ${RANKS[r]}`)}
+        ${tile(allTry ? Math.round(100 * allOk / allTry) + "%" : "–", "answers right")}${tile(active, active === 1 ? "day practiced" : "days practiced")}
+        ${tile(goalDays, "goal days")}${tile(g.best || 0, "best combo")}</div>
+      <h3 class="pg-h">Last 30 days <small>right answers · line = your goal (${GOAL})</small></h3>
+      <svg class="pg-chart" viewBox="0 0 ${W} ${H + 2}" role="img" aria-label="Right answers per day for the last 30 days">${bars}<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" /></svg>
+      <div class="pg-axis"><small>${days[0].k.slice(5)}</small><small>today</small></div>
+      <p class="pg-week">This week <b>${thisWk}</b> right · last week <b>${lastWk}</b>${lastWk && thisWk > lastWk ? " · up 🌱" : ""}</p>
+      <p class="pg-week">${STEP[r + 1] ? `<b>${STEP[r + 1] - g.xp}</b> points to ${RANKS[r + 1]} (${RANK_EN[r + 1]})` : "Top rank reached 👑"}</p>
+      <h3 class="pg-h">Your sets <small>closest to done first · tap to practice</small></h3>
+      <div class="pg-sets">${started.length ? started.map(row).join("") : `<p class="pg-empty">Practice any set and it shows up here.</p>`}</div>
+      ${rest.length ? `<details class="pg-more"><summary>Not started yet (${rest.length})</summary><div class="pg-sets">${rest.map(row).join("")}</div></details>` : ""}
+      </div>`;
+    o.onclick = e => { if (e.target === o || e.target.closest(".pg-x") || e.target.closest(".pg-set")) o.remove(); };
+    document.body.appendChild(o);
+  };
 })();
 (() => { // draw quests now and whenever the homepage or a language home is drawn
   ["openHub", "drawHome"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { const r = f.apply(this, arguments); drawQuests(); return r; }; });
   drawQuests();
+
 })();
