@@ -7,10 +7,12 @@
     : LANG === "ja" ? ["見習い", "旅人", "歌人", "侍", "大名", "将軍"]
     : LANG === "pt" ? ["Aprendiz", "Viajante", "Poeta", "Mestre", "Sábio", "Lenda"]
     : LANG === "nl" ? ["Leerling", "Reiziger", "Dichter", "Meester", "Wijze", "Legende"]
+    : LANG === "ro" ? ["Ucenic", "Călător", "Poet", "Maestru", "Înțelept", "Legendă"]
+    : LANG === "ru" ? ["Ученик", "Путник", "Поэт", "Мастер", "Мудрец", "Легенда"]
     : ["Aprendiz", "Viajero", "Poeta", "Caballero", "Duque", "Rey"];
   const RANK_EN = LANG === "no" ? ["Apprentice", "Scout", "Poet", "Chieftain", "Earl", "King"]
     : LANG === "ja" ? ["Apprentice", "Traveler", "Poet", "Samurai", "Feudal lord", "Shogun"]
-    : LANG === "pt" || LANG === "nl" ? ["Apprentice", "Traveler", "Poet", "Master", "Sage", "Legend"]
+    : LANG === "pt" || LANG === "nl" || LANG === "ro" || LANG === "ru" ? ["Apprentice", "Traveler", "Poet", "Master", "Sage", "Legend"]
     : ["Apprentice", "Traveler", "Poet", "Knight", "Duke", "King"];
   const STEP = [0, 200, 600, 1500, 3500, 7000];
   const G = () => (store.game = store.game || { xp: 0, best: 0 });
@@ -117,7 +119,14 @@
     const q = questsToday(), all = q.done.length === 3;
     return `<div class="quests ${all ? "all" : ""}"><div class="q-head"><b>🗺️ Today's quests</b><small>${all ? "All done! See you tomorrow" : "Optional · new ones every day"}</small></div>
       ${q.ids.map(id => { const Q = QUESTS.find(z => z[0] === id), n = Math.min(Q[3], q.p[id] || 0), ok = q.done.includes(id);
-        return `<div class="q-row ${ok ? "ok" : ""}"><span class="q-e">${ok ? "✓" : Q[1]}</span><span class="q-t">${Q[2]}<i><s style="width:${Math.round(100 * n / Q[3])}%"></s></i></span><small>${n}/${Q[3]}</small></div>`; }).join("")}</div>`;
+        return ok ? `<div class="q-row ok"><span class="q-e">✓</span><span class="q-t">${Q[2]}<i><s style="width:100%"></s></i></span><small>${n}/${Q[3]}</small></div>`
+          : `<button class="q-row q-go" onclick="questGo('${id}')" aria-label="${Q[2]}: start"><span class="q-e">${Q[1]}</span><span class="q-t">${Q[2]}<i><s style="width:${Math.round(100 * n / Q[3])}%"></s></i></span><small>${n}/${Q[3]} <b class="q-arrow">›</b></small></button>`; }).join("")}</div>`;
+  };
+  // tap a quest to go straight to the screen that completes it (Alex's idea, 2026-12-10)
+  window.questGo = function (id) {
+    const P = (act) => { openPractice(); setTimeout(() => startAct(act), 60); };
+    ({ hear: () => quickStart(), right: () => quickStart(), round: () => quickStart(), match: () => P("match"), quiz: () => P("quiz"),
+       build: () => P("build"), cards: () => P("cards"), duel: () => openDuel() })[id]?.();
   };
   function drawQuests() { ["hubQuests", "homeQuests"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = questCard(); }); }
   window.drawQuests = drawQuests;

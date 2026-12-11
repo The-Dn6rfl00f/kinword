@@ -485,7 +485,7 @@
   .hub-note { color: var(--dim); font-size: 13.5px; line-height: 1.45; margin: 22px 4px 8px; text-align: center; }
   .logo[role="button"] { cursor: pointer; }
   /* ---- per-language looks ---- */
-  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ja"] .hero .scene.sc-ja, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl { display: block; }
+  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ja"] .hero .scene.sc-ja, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ro"] .hero .scene.sc-ro, [data-lang="ru"] .hero .scene.sc-ru { display: block; }
   [data-lang="fr"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; } [data-lang="es"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; }
   [data-lang="fr"] .bunad { background: linear-gradient(90deg, #1f3a8a 0 33.3%, #fff 33.3% 66.6%, #e1262d 66.6%); }
   [data-lang="es"] .bunad { background: repeating-linear-gradient(90deg, #c60b1e 0 12px, #f1bf00 12px 24px); height: 12px; }
@@ -1112,6 +1112,8 @@
   [data-lang="ja"] { --red: #7b3fa0; --red-d: #522868; }   /* murasaki, the classic Japanese purple */
   [data-lang="pt"] { --red: #0284a8; --red-d: #015a73; }   /* Atlantic blue */
   [data-lang="nl"] { --red: #ef6c00; --red-d: #a64b00; }   /* Dutch orange */
+  [data-lang="ro"] { --red: #2e7d32; --red-d: #1b5e20; }   /* Carpathian forest green */
+  [data-lang="ru"] { --red: #9c2b4a; --red-d: #6d1d33; }   /* rowan berry */
   #hub .qs-btn { background: linear-gradient(135deg, #5b4bdb, #8e3fc4); box-shadow: 0 10px 24px rgba(91,75,219,.35), inset 0 1px 0 rgba(255,255,255,.25); }
   .hub-goal { background-image: var(--sheen), linear-gradient(135deg, rgba(224,165,38,.22), transparent 70%) !important; }
   .hub-goal .ring.g { background: conic-gradient(#e0a526 calc(var(--p) * 1%), rgba(127,140,160,.25) 0); }
@@ -1193,6 +1195,11 @@
     #adult #frontBtns, #adult #backBtns, #adult #skipRow { position: static !important; box-shadow: none !important; }
     .buddy { display: none !important; }
   }
+
+  /* v119 tappable quests */
+  .q-row.q-go { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 44px; border-radius: 12px; }
+  .q-row.q-go:active { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .q-arrow { font-size: 18px; margin-left: 4px; color: var(--dim); }
 </style>
 
 
@@ -1347,6 +1354,31 @@
         <g transform="translate(46 100)"><rect x="-2" y="0" width="4" height="38" fill="#7a5235"/><path d="M0 0 q-16 -2 -22 8 M0 0 q16 -2 22 8 M0 0 q-10 -12 -18 -14 M0 0 q10 -12 18 -14 M0 0 q0 -14 -2 -20" stroke="#2f7d32" stroke-width="4" fill="none" stroke-linecap="round"/></g>
         <g transform="translate(96 30)" fill="#fff" opacity=".9"><ellipse rx="18" ry="6"/><ellipse cx="12" cy="-4" rx="10" ry="6"/></g>
         <rect y="146" width="180" height="4" fill="#009b3a"/><rect x="180" y="146" width="180" height="4" fill="#fedf00"/>
+      </svg>
+      <svg class="scene sc-ro" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="rosky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2e5"/><stop offset="1" stop-color="#e8f1fa"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#rosky)"/><circle cx="300" cy="30" r="13" fill="#ffd54f"/>
+        <path d="M0 96 L46 52 L78 74 L124 30 L166 70 L200 50 L244 84 L290 46 L360 88 V150 H0Z" fill="#5b7a8c"/>
+        <path d="M124 30 L136 42 L129 43 L139 52 L124 46 L111 50Z M290 46 L300 55 L294 56 L282 52Z" fill="#fff" opacity=".85"/>
+        <path d="M0 112 C60 92 120 104 180 98 S300 92 360 104 V150 H0Z" fill="#4c8c3f"/>
+        <path d="M0 128 C70 114 150 126 220 118 S320 116 360 124 V150 H0Z" fill="#6aa84f"/>
+        <g transform="translate(250 64)"><path d="M10 0 L13 34 H7Z" fill="#5d3b22"/><rect x="0" y="34" width="20" height="16" fill="#7a4b2a"/><path d="M-4 36 L10 26 L24 36Z" fill="#4a2d18"/><rect x="7" y="40" width="6" height="10" fill="#3b2412"/><path d="M10 -6 v6 M7 -3 h6" stroke="#e0b44c" stroke-width="1.4"/></g>
+        <g fill="#c9a24a"><path d="M60 128 q8 -22 16 0z"/><path d="M84 126 q7 -18 14 0z"/></g><path d="M68 106 v-6 M90 108 v-5" stroke="#8a6a2a" stroke-width="1.2"/>
+        <g fill="#fff"><ellipse cx="160" cy="132" rx="6" ry="4"/><ellipse cx="176" cy="135" rx="6" ry="4"/><ellipse cx="190" cy="131" rx="5" ry="3.6"/></g>
+        <g fill="#2a2a2a"><circle cx="155" cy="131" r="2"/><circle cx="171" cy="134" r="2"/><circle cx="186" cy="130" r="1.8"/></g>
+      </svg>
+      <svg class="scene sc-ru" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="rusky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7fb8"/><stop offset=".7" stop-color="#f3c6c9"/><stop offset="1" stop-color="#fbe3d0"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#rusky)"/>
+        <path d="M0 116 C80 104 160 112 240 106 S330 104 360 110 V150 H0Z" fill="#f4f6fb"/>
+        <g transform="translate(150 54)"><rect x="0" y="30" width="40" height="34" fill="#8a5a33"/><path d="M-4 32 L20 16 L44 32Z" fill="#5e3b20"/><rect x="15" y="44" width="10" height="20" fill="#4a2d18"/>
+          <rect x="16" y="6" width="8" height="12" fill="#8a5a33"/><path d="M20 -8 C30 0 26 8 20 8 C14 8 10 0 20 -8Z" fill="#2f6fb5"/><path d="M20 -14 v6 M17 -11 h6" stroke="#e0b44c" stroke-width="1.4"/>
+          <path d="M6 22 C12 26 10 30 6 30 C2 30 0 26 6 22Z M34 22 C40 26 38 30 34 30 C30 30 28 26 34 22Z" fill="#e0b44c"/></g>
+        <g transform="translate(232 82)"><rect x="0" y="12" width="34" height="26" fill="#9a6a3c"/><path d="M-4 14 L17 0 L38 14Z" fill="#6b4425"/><rect x="11" y="20" width="12" height="9" fill="#ffd27a"/><path d="M11 24.5 h12 M17 20 v9" stroke="#6b4425"/></g>
+        <g stroke-linecap="round"><g transform="translate(40 50)"><path d="M0 0 V70" stroke="#f4f4f0" stroke-width="5"/><path d="M-2 14 h4 M-2 30 h3 M-2 47 h4" stroke="#333" stroke-width="1.6"/><path d="M0 4 q-14 8 -18 22 M0 10 q14 6 18 20" stroke="#8aa36b" stroke-width="5" opacity=".7"/></g>
+          <g transform="translate(76 60)"><path d="M0 0 V60" stroke="#f4f4f0" stroke-width="4"/><path d="M-2 18 h4 M-2 36 h3" stroke="#333" stroke-width="1.5"/><path d="M0 4 q-12 6 -15 18 M0 8 q12 6 15 18" stroke="#8aa36b" stroke-width="4" opacity=".7"/></g>
+          <g transform="translate(316 56)"><path d="M0 0 V62" stroke="#f4f4f0" stroke-width="4.5"/><path d="M-2 16 h4 M-2 34 h3 M-2 50 h4" stroke="#333" stroke-width="1.5"/><path d="M0 4 q-12 8 -16 20 M0 8 q12 6 16 18" stroke="#8aa36b" stroke-width="4.5" opacity=".7"/></g></g>
+        <g fill="#fff"><circle cx="110" cy="30" r="1.6"/><circle cx="200" cy="22" r="1.2"/><circle cx="280" cy="40" r="1.4"/><circle cx="60" cy="24" r="1.1"/></g>
       </svg>
       <svg class="scene sc-nl" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs><linearGradient id="nlsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6e0"/><stop offset=".6" stop-color="#cfe0f1"/><stop offset="1" stop-color="#f4efe2"/></linearGradient></defs>
@@ -1864,7 +1896,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#2f4fb5"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#d81b78"], de: ["Castles, forests & Christmas markets", "#b7791f"], it: ["Piazzas, pasta & Tuscan hills", "#00897b"], ja: ["Cherry blossoms, temples & Mount Fuji", "#7b3fa0"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#0284a8"], nl: ["Canals, bikes, tulips & windmills", "#ef6c00"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#2f4fb5"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#d81b78"], de: ["Castles, forests & Christmas markets", "#b7791f"], it: ["Piazzas, pasta & Tuscan hills", "#00897b"], ja: ["Cherry blossoms, temples & Mount Fuji", "#7b3fa0"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#0284a8"], nl: ["Canals, bikes, tulips & windmills", "#ef6c00"] , ro: ["Carpathians, painted monasteries & mărțișor", "#2e7d32"], ru: ["Birch forests, fairy tales & matryoshkas", "#9c2b4a"] };
 function openHub() {
   try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
   const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
@@ -1917,7 +1949,7 @@ $("installNote").innerHTML = standalone() ? "" : "<b>Home-screen shortcut:</b> i
 const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian"], ["fr", "🇫🇷", "Français", "French"], ["es", "🇪🇸", "Español", "Spanish"], ["de", "🇩🇪", "Deutsch", "German"],
   ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇧🇷", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
   ["ja", "🇯🇵", "日本語", "Japanese"], ["ko", "🇰🇷", "한국어", "Korean"], ["zh", "🇨🇳", "中文", "Chinese"],
-  ["ru", "🇷🇺", "Русский", "Russian"], ["hi", "🇮🇳", "हिन्दी", "Hindi"]];
+  ["hi", "🇮🇳", "हिन्दी", "Hindi"]];
 const isLive = id => LANG_META_IDS().includes(id);
 function langPicker() {
   document.querySelectorAll("section .top").forEach(top => {
