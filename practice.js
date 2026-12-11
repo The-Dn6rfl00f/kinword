@@ -121,6 +121,12 @@
     medium: { no: "Medium", en: "Middels", icon: "🦊", rounds: 12, choices: 4, secs: 10, desc: "12 pictures · 4 words · 10 seconds each" },
     hard: { no: "Hard", en: "Vanskelig", icon: "🐺", rounds: 20, choices: 5, secs: 6, desc: "20 pictures · 5 words · 6 seconds each" },
   };
+  // the level names in the language being learned (was Norwegian for every language)
+  const DIFF_L = { no: { easy: "Lett", medium: "Middels", hard: "Vanskelig" }, fr: { easy: "Facile", medium: "Moyen", hard: "Difficile" },
+    es: { easy: "Fácil", medium: "Medio", hard: "Difícil" }, de: { easy: "Leicht", medium: "Mittel", hard: "Schwer" }, it: { easy: "Facile", medium: "Medio", hard: "Difficile" },
+    ja: { easy: "かんたん", medium: "ふつう", hard: "むずかしい" }, pt: { easy: "Fácil", medium: "Médio", hard: "Difícil" }, nl: { easy: "Makkelijk", medium: "Gemiddeld", hard: "Moeilijk" },
+    ro: { easy: "Ușor", medium: "Mediu", hard: "Greu" }, ru: { easy: "Легко", medium: "Средне", hard: "Сложно" },
+    sv: { easy: "Lätt", medium: "Medel", hard: "Svår" }, ko: { easy: "쉬움", medium: "보통", hard: "어려움" } };
   let timer = null;
   const stopTimer = () => { if (timer) { clearInterval(timer); timer = null; } };
   function startMatch(d) {
@@ -128,7 +134,7 @@
     if (!d) {
       S = null; $("pTitle").textContent = "Picture match"; $("pSub").textContent = "Pick a speed"; $("pDots").innerHTML = ""; $("pFeed").className = "pfeed"; $("pFeed").innerHTML = "";
       $("pArea").innerHTML = `<p class="qq">How fast do you want to go?</p><div class="qopts">${Object.entries(DIFF).map(([k, v]) =>
-        `<button class="qopt diff" onclick="startAct('match:${k}')"><span class="di">${v.icon}</span><span><b>${v.no}</b> <small>${v.en}</small><br><small>${v.desc}</small></span></button>`).join("")}</div>`;
+        `<button class="qopt diff" onclick="startAct('match:${k}')"><span class="di">${v.icon}</span><span><b>${v.no}</b> <small>${(DIFF_L[typeof LANG !== "undefined" ? LANG : "no"] || DIFF_L.no)[k]}</small><br><small>${v.desc}</small></span></button>`).join("")}</div>`;
       return show("pplay");
     }
     const D = DIFF[d];

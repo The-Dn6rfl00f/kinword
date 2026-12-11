@@ -1284,6 +1284,10 @@
   .pchip.on, .seg button.on { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; box-shadow: none !important; }
 
   #settings .slabel { display: block !important; } #settings .slabel small { display: block; margin-top: 2px; } #settings .slabel b { margin-left: 4px; color: var(--red); }
+
+  /* v127 Child set: the empty word box reads as a quiet hint, not a disabled button */
+  #sayBox.say.empty { background: transparent !important; box-shadow: none !important; border: 1.5px dashed var(--line) !important; min-height: 0 !important; padding: 10px 14px !important; }
+  #sayBox.say.empty .sn { font-family: var(--font) !important; font-size: 15px !important; font-weight: 700 !important; color: var(--dim) !important; }
 </style>
 
 
