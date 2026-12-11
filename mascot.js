@@ -1,4 +1,4 @@
-// Magnus the ram: Kinword's mascot (white wool, black curled horns, red scarf). Named after the boy this app was made for.
+// Magnus the ram: Wordstave's mascot (white wool, black curled horns, red scarf). Named after the boy this app was made for.
 // mascot(pose) returns an SVG string. Poses: "hi" (wave), "cheer" (jump), "think", "sleep", "sad" (gentle, never scolding).
 (() => {
   const W = "#ffffff", WS = "#e7e9f2", INK = "#1c1d2b", HORN = "#23232e", HORN2 = "#4a4a5c", PINK = "#ff9db2", RED = "#d7263d";

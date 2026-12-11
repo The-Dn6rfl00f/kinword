@@ -1,4 +1,4 @@
-"""Kinword QA gate. Run before every ship:  python -I -X utf8 tools/qa.py
+"""Wordstave QA gate. Run before every ship:  python -I -X utf8 tools/qa.py
 Exit code 1 = problems found (do not ship). Checks files, photos, every language pack and Japanese readings."""
 import io, json, os, re, sys
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

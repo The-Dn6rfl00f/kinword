@@ -1,4 +1,4 @@
-# Kinword · words for the whole family
+# Wordstave · words for the whole family
 
 Norwegian (Bokmål) for a parent and child. An installable web app (PWA), built for Chrome on Android.
 

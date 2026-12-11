@@ -8,7 +8,7 @@ Last reviewed: 2026-12-10.
 
 | Asset | Why it matters | Where it lives |
 |---|---|---|
-| The code and content | Someone changing it could ship harmful content to kids | GitHub repo `kinword`, GitHub Pages |
+| The code and content | Someone changing it could ship harmful content to kids | GitHub repo `kinword` (app name Wordstave), GitHub Pages |
 | The owner's GitHub account | Full control of the code and the live site | GitHub |
 | The Google Play developer account + app signing key | Control of the store listing and every update | Play Console (later) |
 | Users' learning progress | Low value, but it's theirs | The user's own phone only |

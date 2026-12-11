@@ -1,7 +1,7 @@
 {
-  "name": "Kinword · Words for the whole family",
-  "short_name": "Kinword",
-  "description": "Kinword: words for the whole family. Every word is a little magic. Discover it together, parent and child.",
+  "name": "Wordstave · Words for the whole family",
+  "short_name": "Wordstave",
+  "description": "Wordstave: words for the whole family. Every word is a little magic. Discover it together, parent and child.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
