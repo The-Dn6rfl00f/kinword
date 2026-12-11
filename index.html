@@ -2027,7 +2027,7 @@ function openHub() {
       <span class="bar"><span style="width:${p2}%"></span></span><small>${s.known} known${s.total ? " of " + s.total : ""}${s.xp ? " · " + s.xp + " pts" : ""}</small></span>
       <span class="hub-go">${id === LANG ? "Continue" : s.started ? "Open" : "Start"} ›</span></button>`; }).join("");
   $("hubSoon").innerHTML = LANGS.filter(l => !isLive(l[0])).map(([id, f, n, en]) => `<span class="hub-chip">${f} ${n}<small>${en}</small></span>`).join("");
-  const hm = $("hubMag"); if (hm && window.mascot) hm.innerHTML = mascot("hi", 84);
+  const hm = $("hubMag"); if (hm && window.mascot) { const hr = new Date().getHours(); hm.innerHTML = mascot(hr >= 22 || hr < 5 ? "sleep" : "hi", 84); }
   show("hub");
 }
 
