@@ -1158,6 +1158,13 @@
   section:not(#hub):not(#adult) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } /* room so the floating Back never hides the last item */
 
   .hub-go, .install-card button, .install-card .btn { min-height: 40px; }
+
+  /* v115 optional daily reminder */
+  .rem-link { display: block; margin: 12px auto 0; min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--dim); font: 700 14px var(--font); text-decoration: underline; cursor: pointer; }
+  .rem-card .btn { width: 100%; margin: 8px 0 0; }
+  .rem-time { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 6px; font-weight: 800; }
+  .rem-time input { font: 800 20px var(--font); padding: 8px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: var(--bg); color: var(--ink); min-height: 44px; }
+  .srow .chev { font-size: 22px; color: var(--dim); }
 </style>
 
 
@@ -1555,6 +1562,7 @@
       <p style="font-size:13px">"<span class="L-goodjob">Bra jobba</span>" = <span class="L-goodjobEn">good job</span>.</p>
       <p class="stop-ok">✅ That counts. You can stop here: your words are saved and will come back when it's time.</p>
       <div class="row"><button class="btn pink" onclick="openHub()">I'm done for now</button><button class="btn ghost" onclick="startAdult(lastSet)">One more round</button></div>
+      <button class="rem-link" onclick="openReminder()">📅 Same time tomorrow? Add a reminder</button>
     </div>
   </section>
 
@@ -1590,6 +1598,10 @@
         <div class="checks" data-pref="size"><button data-v="5"><i></i>5</button><button data-v="10"><i></i>10</button><button data-v="20"><i></i>20</button></div></div>
       <div class="srow col"><span>Card direction<small>English first is harder and builds speaking.</small></span>
         <div class="checks" data-pref="dir"><button data-v="no"><i></i><span class="L-name">Norsk</span></button><button data-v="en"><i></i>English</button><button data-v="mix"><i></i>Mix</button></div></div>
+    </div>
+    <div class="sgroup">
+      <h3>Daily reminder</h3>
+      <button class="srow" onclick="openReminder()"><span>📅 Remind me every day<small>Adds a repeating event to your own calendar. Optional; delete it there any time.</small></span><b class="chev">›</b></button>
     </div>
     <div class="sgroup">
       <h3>Sound &amp; display</h3>
@@ -2137,6 +2149,37 @@ function showCard() {
   $("skipRow").classList.toggle("hidden", !isNew);
   document.querySelectorAll("#prog i").forEach((b, i) => b.classList.toggle("on", i < qi));
   if (!enFirst && pref("auto") === "on") speak(current.no);
+}
+
+// ---------- optional daily reminder: the user's own calendar does the reminding (no account, no server, nothing sent by us) ----------
+function remParts(hhmm) { const [h, m] = hhmm.split(":").map(Number); const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d; }
+const icsStamp = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "T" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "00";
+const REM_TEXT = () => ({ title: "Wordstave: 2 minutes of " + LANG_META[LANG].en, body: "Just 2 minutes. Open Wordstave and tap \"Just 2 minutes\". Skipping a day is fine.\nhttps://the-dn6rfl00f.github.io/kinword/" });
+function remGoogle() {
+  const d = remParts($("remTime").value), e = new Date(d.getTime() + 10 * 60000), T = REM_TEXT();
+  const q = new URLSearchParams({ action: "TEMPLATE", text: T.title, details: T.body, dates: icsStamp(d) + "/" + icsStamp(e), recur: "RRULE:FREQ=DAILY" });
+  window.open("https://calendar.google.com/calendar/render?" + q.toString(), "_blank", "noopener");
+}
+function remIcs() {
+  const d = remParts($("remTime").value), e = new Date(d.getTime() + 10 * 60000), T = REM_TEXT();
+  const esc = s => s.replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wordstave//Reminder//EN", "BEGIN:VEVENT", "UID:ws-" + Date.now() + "@wordstave", "DTSTAMP:" + icsStamp(new Date()), "DTSTART:" + icsStamp(d), "DTEND:" + icsStamp(e),
+    "RRULE:FREQ=DAILY", "SUMMARY:" + esc(T.title), "DESCRIPTION:" + esc(T.body), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(T.title), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "wordstave-reminder.ics";
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function openReminder() {
+  const now = new Date(), mins = Math.ceil((now.getHours() * 60 + now.getMinutes()) / 15) * 15 % 1440;
+  const def = String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0");
+  const o = document.createElement("div"); o.className = "celebrate";
+  o.innerHTML = `<div class="cel-card rem-card"><div class="cel-mag">${window.mascot ? mascot("hi", 90) : "📅"}</div><h2>A gentle nudge</h2>
+    <p class="cel-en">Pick a time. Your own calendar reminds you every day, starting tomorrow. Skipping a day is fine.</p>
+    <label class="rem-time">Time <input type="time" id="remTime" value="${def}"></label>
+    <button class="btn pink" onclick="remGoogle()">Add to Google Calendar</button>
+    <button class="btn ghost" onclick="remIcs()">Other calendar (Samsung, Outlook…)</button>
+    <button class="rem-link" data-close>Not now</button></div>`;
+  o.onclick = e => { if (e.target === o || e.target.closest("[data-close]")) o.remove(); };
+  document.body.appendChild(o);
 }
 // a small, quiet "halfway" moment: no sound, gone in 2 seconds
 function halfCheer() {
