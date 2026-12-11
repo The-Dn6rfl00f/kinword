@@ -14,4 +14,4 @@ Wordstave teaches a language to **English-speaking parents and their young child
 
 **Adult rows** (`adult` = yes) are for parents only; translate them faithfully but keep hooks clean.
 
-**Self-check before writing:** every id present; JSON parses; no hook over 90 characters; no hook mentions Norway. If the English itself says "Norwegian" or "Norway" (like "I speak a little Norwegian"), translate it literally: do not swap in {LANGUAGE}. Proofreaders caught that mistake in 4 languages.
+**Self-check before writing:** every id present; JSON parses; no hook over 90 characters; no hook mentions Norway. Four learner phrases name the language being learned, not Norwegian: "I speak a little Norwegian", "I am learning Norwegian", "what is it called in Norwegian?", "how do you say it in Norwegian?" (French: "je parle un peu français"). Words that are about Norway itself (Norway, a Norwegian man, NRK) stay about Norway.
