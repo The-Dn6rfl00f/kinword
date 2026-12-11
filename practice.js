@@ -118,8 +118,8 @@
   // Picture match: 1 picture, 3 words (1 right + 2 random). Drag a word onto the picture (or tap it).
   const DIFF = {
     easy: { no: "Easy", en: "Lett", icon: "🐢", rounds: 8, choices: 3, secs: 0, desc: "8 pictures · 3 words · no timer" },
-    medium: { no: "Medium", en: "Middels", icon: "🦊", rounds: 12, choices: 4, secs: 10, desc: "12 pictures · 4 words · 10 seconds each" },
-    hard: { no: "Hard", en: "Vanskelig", icon: "🐺", rounds: 20, choices: 5, secs: 6, desc: "20 pictures · 5 words · 6 seconds each" },
+    medium: { no: "Medium", en: "Middels", icon: "🦊", rounds: 12, choices: 4, secs: 12, desc: "12 pictures · 4 words · 12 seconds each" },
+    hard: { no: "Hard", en: "Vanskelig", icon: "🐺", rounds: 20, choices: 5, secs: 8, desc: "20 pictures · 5 words · 8 seconds each" },
   };
   // the level names in the language being learned (was Norwegian for every language)
   const DIFF_L = { no: { easy: "Lett", medium: "Middels", hard: "Vanskelig" }, fr: { easy: "Facile", medium: "Moyen", hard: "Difficile" },
