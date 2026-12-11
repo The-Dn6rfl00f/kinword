@@ -1282,6 +1282,8 @@
   #home .stats .mini > div { text-align: center; font-size: 12px; padding: 8px 4px !important; }
   #home .stats .mini b { display: block; font-size: 20px; margin-top: 2px; }
   .pchip.on, .seg button.on { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; box-shadow: none !important; }
+
+  #settings .slabel { display: block !important; } #settings .slabel small { display: block; margin-top: 2px; } #settings .slabel b { margin-left: 4px; color: var(--red); }
 </style>
 
 
@@ -1563,7 +1565,7 @@
     <button class="btn pink" onclick="startAdult(null)">Start a mixed session<small>5 cards from every set (not bad words) · due words first</small></button>
     <button class="mode abc" onclick="openAlpha(false)"><span class="e">Aa</span><span><h2><span id="abcT">Alfabetet</span> <small>· The alphabet</small></h2><p id="abcP">All 29 letters, how to say them, and the letter teams like kj and skj.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="hubtools">
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="findBox" type="search" placeholder="Find a word" oninput="findWords(this.value)" autocomplete="off" aria-label="Find a word"></label>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="findBox" type="search" placeholder="Search a word or question" oninput="findWords(this.value)" autocomplete="off" aria-label="Find a word"></label>
       <div class="viewsw" role="group" aria-label="View"><button data-v="grid" onclick="setHubView('grid')">Grid</button><button data-v="map" onclick="setHubView('map')">Map</button></div>
     </div>
     <div id="findOut" class="hidden"></div>
@@ -2186,16 +2188,29 @@ function jumpCh(i) {
   if (el.classList.contains("closed")) el.querySelector(".chap-h").click();
   window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: pref("motion") === "calm" ? "auto" : "smooth" });
 }
+// Smart search: a word, a phrase or a whole question in English or the language; typo-tolerant; top 5.
+const SS_STOP = new Set("a an the to of in on at is are am be do does i we it my me for and or how what say can please would like want".split(" "));
+const ssNorm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+function ssDist(a, b, max) { if (Math.abs(a.length - b.length) > max) return max + 1; let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); lo = Math.min(lo, c[j]); } if (lo > max) return max + 1; p = c; } return p[b.length]; }
+function ssScore(qn, qt, text) {
+  const tn = ssNorm(text); if (!tn) return 0; if (tn === qn) return 100; if (tn.startsWith(qn)) return 80; if (tn.includes(qn)) return 62;
+  const tt = tn.split(" ").filter(x => x && !SS_STOP.has(x)); if (!qt.length || !tt.length) return 0;
+  let hit = 0; for (const q of qt) { let best = 0; for (const w of tt) { if (w === q) { best = 1; break; } if (q.length >= 3 && Math.min(q.length, w.length) / Math.max(q.length, w.length) >= .7 && (w.startsWith(q) || q.startsWith(w))) best = Math.max(best, .8);
+      else if (q.length >= 4) { const d = ssDist(q, w, q.length >= 7 ? 2 : 1); if (d <= (q.length >= 7 ? 2 : 1)) best = Math.max(best, .7); } } hit += best; }
+  const cover = hit / qt.length; return cover < .5 ? 0 : 55 * cover - Math.max(0, tt.length - qt.length) * 1.5;
+}
 function findWords(q) {
-  q = q.trim().toLowerCase(); const out = $("findOut");
+  q = q.trim(); const out = $("findOut");
   if (q.length < 2) { out.classList.add("hidden"); $("setList").classList.remove("hidden"); $("chJump").classList.remove("hidden"); return; }
-  const strip = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const qs = strip(q), hits = WORDS.filter(w => !cat(w.cat).adultOnly || cat(w.cat).id === "bad").filter(w => strip(w.no).includes(qs) || strip(w.en).includes(qs))
-    .sort((a, b) => (strip(a.no).startsWith(qs) || strip(a.en).startsWith(qs) ? 0 : 1) - (strip(b.no).startsWith(qs) || strip(b.en).startsWith(qs) ? 0 : 1)).slice(0, 40);
-  out.innerHTML = hits.length ? `<div class="label">${hits.length === 40 ? "First 40 matches" : hits.length + " match" + (hits.length > 1 ? "es" : "")}</div>` + hits.map(w => {
+  const qn = ssNorm(q), qt = qn.split(" ").filter(x => x && !SS_STOP.has(x)); if (!qt.length) qt.push(...qn.split(" "));
+  const pool = WORDS.filter(w => !cat(w.cat).adultOnly || cat(w.cat).id === "bad");
+  const hits = pool.map(w => [w, Math.max(ssScore(qn, qt, w.no), ssScore(qn, qt, w.en), w.kana ? ssScore(qn, qt, w.kana) : 0)]).filter(x => x[1] > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].no.length - b[0].no.length).slice(0, 5);
+  out.innerHTML = hits.length ? `<div class="label">${hits[0][1] >= 80 ? "Best matches" : "Closest matches"}</div>` + hits.map(([w]) => {
     const i = WORDS.indexOf(w), c = cat(w.cat);
-    return `<div class="hit"><button class="hit-pic" onclick="speak(WORDS[${i}].no)" aria-label="Hear it">${pic(w)}</button><span class="hit-t"><b>${w.no}</b><small>${sayOf(w)}</small><i>${w.en}</i></span><button class="hit-set" onclick="openSet('${c.id}')">${c.no} ›</button></div>`; }).join("")
-    : `<p class="hint">No word matches "${esc(q)}" yet.</p>`;
+    return `<div class="hit"><button class="hit-pic" onclick="speak(WORDS[${i}].no)" aria-label="Hear it">${pic(w)}</button><span class="hit-t"><b>${w.no}</b><small>${sayOf(w)}</small><i>${w.en}</i></span><button class="hit-set" onclick="openSet('${c.id}')">${c.en} ›</button></div>`; }).join("")
+    : `<p class="hint">Nothing close to "${esc(q)}" yet. Try one key word, like "hungry" or "train".</p>`;
   out.classList.remove("hidden"); $("setList").classList.add("hidden"); $("chJump").classList.add("hidden");
 }
 // ---------- SUBSECTIONS: group a set's words (SUBS + w.sub come from words.js) ----------
