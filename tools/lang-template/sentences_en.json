@@ -1,0 +1,602 @@
+[
+ {
+  "id": "s:Jeg heter Anna.",
+  "en": "My name is Anna.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Hva heter du?",
+  "en": "What's your name?",
+  "group": "hello"
+ },
+ {
+  "id": "s:Hei, hyggelig å møte deg.",
+  "en": "Hi, nice to meet you.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Jeg bor i Norge.",
+  "en": "I live in Norway.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Hvordan har du det?",
+  "en": "How are you?",
+  "group": "hello"
+ },
+ {
+  "id": "s:Jeg har det bra.",
+  "en": "I'm doing well.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Takk, jeg har det fint.",
+  "en": "Thanks, I'm doing fine.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Ja, det stemmer.",
+  "en": "Yes, that's right.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Nei, det er ikke sant.",
+  "en": "No, that's not true.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Jeg forstår ikke.",
+  "en": "I don't understand.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Kan du si det igjen?",
+  "en": "Can you say it again?",
+  "group": "hello"
+ },
+ {
+  "id": "s:Jeg snakker litt norsk.",
+  "en": "I speak a little Norwegian.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Kan du hjelpe meg?",
+  "en": "Can you help me?",
+  "group": "hello"
+ },
+ {
+  "id": "s:Takk for hjelpen.",
+  "en": "Thanks for the help.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Det var så lite.",
+  "en": "You're welcome.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Unnskyld, jeg tok feil.",
+  "en": "Sorry, I made a mistake.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Ha en fin dag!",
+  "en": "Have a nice day!",
+  "group": "hello"
+ },
+ {
+  "id": "s:Ha det bra!",
+  "en": "Goodbye! Take care!",
+  "group": "hello"
+ },
+ {
+  "id": "s:Vi ses i morgen!",
+  "en": "See you tomorrow!",
+  "group": "hello"
+ },
+ {
+  "id": "s:Jeg er åtte år gammel.",
+  "en": "I am eight years old.",
+  "group": "hello"
+ },
+ {
+  "id": "s:Dette er mamma.",
+  "en": "This is Mom.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Pappa er hjemme.",
+  "en": "Dad is home.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Jeg har en bror.",
+  "en": "I have a brother.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Hun har en søster.",
+  "en": "She has a sister.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Bestemor bor i et hus.",
+  "en": "Grandma lives in a house.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Vi har en katt.",
+  "en": "We have a cat.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Hunden sover i stua.",
+  "en": "The dog sleeps in the living room.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Det er mat på bordet.",
+  "en": "There is food on the table.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Jeg er sulten.",
+  "en": "I am hungry.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Jeg er tørst.",
+  "en": "I am thirsty.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Kan jeg få vann?",
+  "en": "Can I have some water?",
+  "group": "meals"
+ },
+ {
+  "id": "s:Vil du ha melk?",
+  "en": "Do you want milk?",
+  "group": "meals"
+ },
+ {
+  "id": "s:Jeg vil ha brød.",
+  "en": "I want bread.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Maten er god.",
+  "en": "The food is good.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Takk for maten!",
+  "en": "Thanks for the meal!",
+  "group": "meals"
+ },
+ {
+  "id": "s:Vil du ha mer?",
+  "en": "Do you want more?",
+  "group": "meals"
+ },
+ {
+  "id": "s:Jeg drikker te.",
+  "en": "I drink tea.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Barna spiser frokost.",
+  "en": "The children eat breakfast.",
+  "group": "meals"
+ },
+ {
+  "id": "s:Middagen er klar!",
+  "en": "Dinner is ready!",
+  "group": "meals"
+ },
+ {
+  "id": "s:Kan du gi meg saltet?",
+  "en": "Can you pass me the salt?",
+  "group": "meals"
+ },
+ {
+  "id": "s:Jeg står opp klokka sju.",
+  "en": "I get up at seven.",
+  "group": "day"
+ },
+ {
+  "id": "s:Klokka er åtte.",
+  "en": "It is eight o'clock.",
+  "group": "day"
+ },
+ {
+  "id": "s:Hva er klokka?",
+  "en": "What time is it?",
+  "group": "day"
+ },
+ {
+  "id": "s:Jeg pusser tennene.",
+  "en": "I brush my teeth.",
+  "group": "day"
+ },
+ {
+  "id": "s:Vi går på skolen.",
+  "en": "We go to school.",
+  "group": "day"
+ },
+ {
+  "id": "s:Barna leker ute.",
+  "en": "The children are playing outside.",
+  "group": "day"
+ },
+ {
+  "id": "s:Jeg tar bussen hjem.",
+  "en": "I take the bus home.",
+  "group": "day"
+ },
+ {
+  "id": "s:Pappa lager middag.",
+  "en": "Dad is making dinner.",
+  "group": "day"
+ },
+ {
+  "id": "s:Vi leser en bok før leggetid.",
+  "en": "We read a book before bedtime.",
+  "group": "day"
+ },
+ {
+  "id": "s:Jeg går og legger meg nå.",
+  "en": "I am going to bed now.",
+  "group": "day"
+ },
+ {
+  "id": "s:God natt, sov godt!",
+  "en": "Good night, sleep well!",
+  "group": "day"
+ },
+ {
+  "id": "s:Det regner i dag.",
+  "en": "It is raining today.",
+  "group": "day"
+ },
+ {
+  "id": "s:Solen skinner i dag.",
+  "en": "The sun is shining today.",
+  "group": "day"
+ },
+ {
+  "id": "s:Det snør ute.",
+  "en": "It is snowing outside.",
+  "group": "day"
+ },
+ {
+  "id": "s:Det er kaldt i dag.",
+  "en": "It is cold today.",
+  "group": "day"
+ },
+ {
+  "id": "s:Er det varmt ute?",
+  "en": "Is it warm outside?",
+  "group": "day"
+ },
+ {
+  "id": "s:Det blåser mye i dag.",
+  "en": "It is very windy today.",
+  "group": "day"
+ },
+ {
+  "id": "s:I dag er det mandag.",
+  "en": "Today is Monday.",
+  "group": "day"
+ },
+ {
+  "id": "s:Jeg har fri i morgen.",
+  "en": "I am off tomorrow.",
+  "group": "day"
+ },
+ {
+  "id": "s:Hva skal du gjøre i morgen?",
+  "en": "What are you doing tomorrow?",
+  "group": "day"
+ },
+ {
+  "id": "s:Hvor er butikken?",
+  "en": "Where is the shop?",
+  "group": "out"
+ },
+ {
+  "id": "s:Butikken ligger der borte.",
+  "en": "The shop is over there.",
+  "group": "out"
+ },
+ {
+  "id": "s:Hvor bor du?",
+  "en": "Where do you live?",
+  "group": "out"
+ },
+ {
+  "id": "s:Jeg skal til byen.",
+  "en": "I am going to town.",
+  "group": "out"
+ },
+ {
+  "id": "s:Gå rett fram.",
+  "en": "Go straight ahead.",
+  "group": "out"
+ },
+ {
+  "id": "s:Ta til venstre ved lyskrysset.",
+  "en": "Turn left at the traffic lights.",
+  "group": "out"
+ },
+ {
+  "id": "s:Er det langt herfra?",
+  "en": "Is it far from here?",
+  "group": "out"
+ },
+ {
+  "id": "s:Hvor mye koster det?",
+  "en": "How much does it cost?",
+  "group": "out"
+ },
+ {
+  "id": "s:Det koster tjue kroner.",
+  "en": "It costs twenty kroner.",
+  "group": "out"
+ },
+ {
+  "id": "s:Jeg skal kjøpe brød.",
+  "en": "I am going to buy bread.",
+  "group": "out"
+ },
+ {
+  "id": "s:Har dere epler?",
+  "en": "Do you have apples?",
+  "group": "out"
+ },
+ {
+  "id": "s:Jeg tar denne, takk.",
+  "en": "I'll take this one, thanks.",
+  "group": "out"
+ },
+ {
+  "id": "s:Kan jeg betale med kort?",
+  "en": "Can I pay by card?",
+  "group": "out"
+ },
+ {
+  "id": "s:Her er pengene dine.",
+  "en": "Here is your money.",
+  "group": "out"
+ },
+ {
+  "id": "s:Vi tar bussen til sentrum.",
+  "en": "We take the bus to the city centre.",
+  "group": "out"
+ },
+ {
+  "id": "s:Toget går om ti minutter.",
+  "en": "The train leaves in ten minutes.",
+  "group": "out"
+ },
+ {
+  "id": "s:Hvor er toalettet?",
+  "en": "Where is the toilet?",
+  "group": "out"
+ },
+ {
+  "id": "s:Barnehagen er ved siden av huset.",
+  "en": "The kindergarten is next to the house.",
+  "group": "out"
+ },
+ {
+  "id": "s:Jeg sykler til skolen.",
+  "en": "I cycle to school.",
+  "group": "out"
+ },
+ {
+  "id": "s:Vi går til parken.",
+  "en": "We walk to the park.",
+  "group": "out"
+ },
+ {
+  "id": "s:Jeg er glad i deg.",
+  "en": "I love you.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg er veldig glad.",
+  "en": "I am very happy.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg er trist i dag.",
+  "en": "I am sad today.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Er du sint?",
+  "en": "Are you angry?",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg er litt redd.",
+  "en": "I am a little scared.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg er så trøtt.",
+  "en": "I am so tired.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg liker å tegne.",
+  "en": "I like to draw.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Liker du epler?",
+  "en": "Do you like apples?",
+  "group": "fun"
+ },
+ {
+  "id": "s:Vil du leke?",
+  "en": "Do you want to play?",
+  "group": "fun"
+ },
+ {
+  "id": "s:Ja, la oss leke!",
+  "en": "Yes, let's play!",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg vil bygge et tårn.",
+  "en": "I want to build a tower.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Skal vi spille et spill?",
+  "en": "Shall we play a game?",
+  "group": "fun"
+ },
+ {
+  "id": "s:Kan du kaste ballen til meg?",
+  "en": "Can you throw the ball to me?",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg elsker å synge.",
+  "en": "I love to sing.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Se på meg!",
+  "en": "Look at me!",
+  "group": "fun"
+ },
+ {
+  "id": "s:Vi kan tegne sammen.",
+  "en": "We can draw together.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Det var gøy!",
+  "en": "That was fun!",
+  "group": "fun"
+ },
+ {
+  "id": "s:Skal vi lese en bok sammen?",
+  "en": "Shall we read a book together?",
+  "group": "fun"
+ },
+ {
+  "id": "s:Du er veldig flink!",
+  "en": "You are very good!",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg savner bestemor.",
+  "en": "I miss Grandma.",
+  "group": "fun"
+ },
+ {
+  "id": "s:Jeg er glad fordi det er sol.",
+  "en": "I am happy because it is sunny.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg vil gå ut, men det regner.",
+  "en": "I want to go out, but it is raining.",
+  "group": "long"
+ },
+ {
+  "id": "s:Vi spiser og vi snakker sammen.",
+  "en": "We eat and we talk together.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg er trøtt fordi jeg sto opp tidlig.",
+  "en": "I am tired because I got up early.",
+  "group": "long"
+ },
+ {
+  "id": "s:Mamma lager mat, og pappa dekker bordet.",
+  "en": "Mom makes food, and Dad sets the table.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg vil ha is, men det er kaldt.",
+  "en": "I want ice cream, but it is cold.",
+  "group": "long"
+ },
+ {
+  "id": "s:Vi tar bussen fordi det regner.",
+  "en": "We take the bus because it is raining.",
+  "group": "long"
+ },
+ {
+  "id": "s:Leo tegner, og Mia leker ute.",
+  "en": "Leo draws, and Mia plays outside.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg kan ikke komme fordi jeg er syk.",
+  "en": "I can't come because I am sick.",
+  "group": "long"
+ },
+ {
+  "id": "s:Hunden er snill, men katten er redd.",
+  "en": "The dog is kind, but the cat is scared.",
+  "group": "long"
+ },
+ {
+  "id": "s:Vi går hjem når det blir mørkt.",
+  "en": "We go home when it gets dark.",
+  "group": "long"
+ },
+ {
+  "id": "s:Hvis det regner, blir vi hjemme.",
+  "en": "If it rains, we stay home.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg ringer bestemor fordi jeg savner henne.",
+  "en": "I call Grandma because I miss her.",
+  "group": "long"
+ },
+ {
+  "id": "s:Kan vi spise nå, eller må vi vente?",
+  "en": "Can we eat now, or must we wait?",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg har lekser, men jeg vil leke.",
+  "en": "I have homework, but I want to play.",
+  "group": "long"
+ },
+ {
+  "id": "s:Ta på jakken, for det er kaldt.",
+  "en": "Put on your jacket, because it is cold.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg tror at det blir fint i morgen.",
+  "en": "I think it will be nice tomorrow.",
+  "group": "long"
+ },
+ {
+  "id": "s:Vi bakte kaker, og de smakte godt.",
+  "en": "We baked cakes, and they tasted good.",
+  "group": "long"
+ },
+ {
+  "id": "s:Ola er sulten, så han spiser et eple.",
+  "en": "Ola is hungry, so he eats an apple.",
+  "group": "long"
+ },
+ {
+  "id": "s:Jeg liker høsten fordi bladene blir gule.",
+  "en": "I like autumn because the leaves turn yellow.",
+  "group": "long"
+ }
+]

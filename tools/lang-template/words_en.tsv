@@ -1,0 +1,4604 @@
+id	set	subsection	english	adult	norway_only
+skrutrekker	tools	hand	screwdriver		
+hammer	tools	hand	hammer		
+verktoy	tools	meas	tool / tools		
+sag	tools	hand	saw		
+skiftenokkel	tools	hand	wrench (adjustable)		
+skrue	tools	fix	screw		
+rakett	space	craft	rocket		
+stjerne	space	stars	star		
+mane	space	planets	moon		
+sol	space	stars	sun		
+planet	space	planets	planet		
+astronaut	space	people	astronaut		
+julebukk	jul	events	Yule goat		yes
+glogg	jul	food	mulled drink		
+sno	nature	weather	snow		
+juletre	jul	deco	Jul tree		
+pepperkake	jul	food	gingerbread cookie		
+hei	daily	greet	hi	adult	
+godmorgen	daily	greet	good morning	adult	
+takkformaten	daily	polite	thanks for the food	adult	
+godnatt	daily	greet	good night	adult	
+jegelskerdeg	daily	talk	I love you	adult	
+hadet	daily	greet	bye	adult	
+glad	feelings	glad	happy		
+trott	feelings	kropp	tired / sleepy		
+rolig	feelings	glad	calm		
+sulten	feelings	kropp	hungry		
+leiseg	feelings	trist	sad		
+sint	feelings	sint	angry / mad		
+spiker	tools	fix	nail		
+tang	tools	hand	pliers		
+målebånd	tools	meas	measuring tape		
+boremaskin	tools	power	drill		
+lim	tools	paint	glue		
+tau	tools	fix	rope		
+stige	tools	meas	ladder		
+øks	tools	hand	axe		
+magnet	things	home	magnet		
+hjelm	outdoors	utstyr	helmet		
+jorden	space	planets	the Earth		
+himmel	nature	sky	sky		
+romskip	space	craft	spaceship		
+komet	space	phenom	comet		
+teleskop	space	people	telescope		
+satellitt	space	craft	satellite		
+romvesen	space	people	alien		
+Mars	space	planets	Mars		
+stjerneskudd	space	stars	shooting star		
+nedtelling	space	craft	countdown	adult	
+gave	jul	gifts	gift / present		
+lys	jul	deco	candle / light		
+snømann	kids	fun	snowman		
+risgrøt	jul	food	rice porridge		
+julaften	jul	events	Jul Eve (Dec 24)	adult	
+vinter	nature	sky	winter		
+kald	nature	weather	cold		
+akebrett	outdoors	vinter	sled		
+reinsdyr	jul	gifts	reindeer		
+god jul	jul	events	happy Jul	adult	
+ja	daily	polite	yes	adult	
+nei	daily	polite	no	adult	
+takk	daily	polite	thanks	adult	
+vær så snill	daily	polite	please	adult	
+unnskyld	daily	polite	sorry / excuse me	adult	
+god kveld	daily	greet	good evening	adult	
+sove	daily	routine	sleep	adult	
+spise	daily	routine	eat	adult	
+bade	daily	routine	have a bath	adult	
+kle på deg	daily	routine	get dressed	adult	
+redd	feelings	redd	scared		
+overrasket	feelings	sinn	surprised	adult	
+tørst	feelings	kropp	thirsty		
+syk	health	sick	sick		
+stolt	feelings	glad	proud	adult	
+morsom	feelings	glad	funny		
+sjenert	feelings	sinn	shy	adult	
+spent	feelings	glad	excited	adult	
+vondt	feelings	kropp	hurts / pain		
+varm	feelings	kropp	hot / warm		
+eple	food	frukt	apple		
+banan	food	frukt	banana		
+brød	food	brod	bread		
+ost	food	meieri	cheese		
+melk	food	meieri	milk		
+vann	food	drikke	water		
+egg	food	meieri	egg		
+kylling	food	kjott	chicken		
+fisk	food	kjott	fish		
+taco	food	retter	taco		
+pizza	food	retter	pizza		
+nudler	food	brod	noodles		
+jordbær	food	frukt	strawberry		
+gulrot	food	gront	carrot		
+kjøtt	food	kjott	meat		
+datamaskin	tech	enheter	computer		
+telefon	tech	enheter	phone		
+skjerm	tech	enheter	screen		
+tastatur	tech	enheter	keyboard		
+mus	tech	enheter	mouse		
+lader	tech	strom	charger		
+batteri	tech	strom	battery		
+internett	tech	nett	internet	adult	
+passord	tech	sikkerhet	password	adult	
+robot	tech	enheter	robot		
+kamera	tech	enheter	camera		
+lyd	tech	media	sound		
+skriver	tech	enheter	printer		
+oppdatering	tech	program	update	adult	
+kjærlighet	love	folelser	love (the feeling)	adult	
+elske	love	gester	to love	adult	
+klem	love	gester	hug		
+kyss	love	gester	kiss		
+hjerte	love	folelser	heart		
+familie	family	core	family		
+kone	family	couple	wife	adult	
+mann	family	couple	husband / man	adult	
+venn	love	venner	friend		
+jeg savner deg	love	ord	I miss you	adult	
+du er fin	love	ord	you're lovely	adult	
+jeg er glad i deg	love	ord	I love you (warm, everyday)	adult	
+kjæreste	love	romantikk	sweetheart / partner	adult	
+sammen	love	venner	together	adult	
+du er best	love	ord	you're the best	adult	
+god klem	love	gester	big hug	adult	
+barn	kids	kid	child / kids		
+gutt	kids	kid	boy		
+jente	kids	kid	girl		
+baby	kids	kid	baby		
+mamma	family	core	mom		
+pappa	family	core	dad		
+bamse	kids	toys	teddy bear		
+ball	kids	toys	ball		
+leke	kids	move	play		
+lekeplass	kids	place	playground		
+bok	school	supplies	book		
+hoppe	kids	move	jump		
+løpe	kids	move	run		
+tegne	kids	create	draw		
+bestefar	family	grand	grandpa		
+bestemor	family	grand	grandma		
+dukke	kids	toys	doll		
+klosser	kids	toys	building blocks		
+puslespill	kids	toys	puzzle		
+barnehage	kids	place	kindergarten / daycare	adult	
+mel	baking	ingr	flour		
+sukker	baking	ingr	sugar		
+smør	baking	ingr	butter		
+deig	baking	method	dough		
+ovn	baking	tools	oven		
+kake	baking	bakes	cake		
+bolle	baking	bakes	bun		
+kanel	baking	ingr	cinnamon	adult	
+bake	baking	method	to bake		
+røre	baking	method	stir / mix		
+vaffel	baking	bakes	waffle		
+sjokolade	baking	ingr	chocolate		
+brunost	food	meieri	brown cheese	adult	yes
+forsiktig	daily	cmds	careful		
+smake	baking	method	taste		
+kjevle	baking	tools	rolling pin	adult	
+jeg heter …	phrases	intro	my name is …		
+hva heter du?	phrases	intro	what's your name?		
+snakker du engelsk?	phrases	lang	do you speak English?		
+jeg forstår ikke	phrases	lang	I don't understand		
+kan du gjenta?	phrases	lang	can you repeat that?		
+hvor er toalettet?	phrases	needs	where's the toilet?		
+hva koster det?	phrases	needs	how much is it?		
+hvordan går det?	phrases	greet	how's it going?		
+det går bra	phrases	greet	it's going well / I'm fine		
+ha en fin dag	phrases	greet	have a nice day		
+vi ses!	phrases	greet	see you!		
+jeg vet ikke	phrases	lang	I don't know		
+selvfølgelig	daily	polite	of course		
+kanskje	daily	polite	maybe		
+hjelp!	daily	talk	help!		
+takk for sist	phrases	greet	thanks for last time		
+bror	family	sib	brother		
+søster	family	sib	sister		
+sønn	family	core	son	adult	
+datter	family	core	daughter	adult	
+onkel	family	ext	uncle	adult	
+tante	family	ext	aunt	adult	
+fetter	family	ext	cousin (boy)	adult	
+kusine	family	ext	cousin (girl)	adult	
+foreldre	family	core	parents	adult	
+besteforeldre	family	grand	grandparents	adult	
+barnebarn	family	grand	grandchild	adult	
+kjæledyr	animals	farm	pet	adult	
+menneske	people	general	person / human	adult	
+folk	people	general	people	adult	
+lege	people	public	doctor		
+brannmann	people	public	firefighter	adult	
+politi	people	public	police		
+lærer	people	school	teacher		
+kokk	people	service	cook / chef		
+bonde	people	trades	farmer	adult	
+pilot	people	trades	pilot		
+mekaniker	people	trades	mechanic	adult	
+forsker	people	school	scientist	adult	
+kunstner	people	arts	artist	adult	
+sanger	people	arts	singer	adult	
+konge	people	public	king	adult	
+dronning	people	public	queen	adult	
+postbud	people	public	mail carrier		
+hus	places	home	house		
+hjem	places	home	home	adult	
+skole	places	public	school		
+butikk	places	shops	shop / store		
+sykehus	places	public	hospital	adult	
+park	places	nature	park		
+strand	places	nature	beach		
+skog	nature	land	forest		
+fjell	nature	land	mountain		
+fjord	places	nature	fjord		
+hav	nature	water	sea / ocean		
+by	places	town	town / city		
+gård	places	home	farm		
+bibliotek	places	public	library	adult	
+flyplass	places	town	airport	adult	
+Norge	places	countries	Norway	adult	
+bil	things	vehicles	car		
+sykkel	things	vehicles	bike		
+tog	things	vehicles	train		
+buss	things	vehicles	bus		
+båt	things	vehicles	boat		
+fly	things	vehicles	airplane		
+stol	things	home	chair		
+seng	things	home	bed		
+dør	things	home	door		
+vindu	things	home	window		
+lampe	things	home	lamp		
+klokke	things	home	clock		
+nøkkel	things	personal	key		
+paraply	things	personal	umbrella		
+sko	clothes	fot	shoe		
+tannbørste	things	personal	toothbrush		
+lommelykt	things	personal	flashlight		
+kost	home	hjelp	broom		
+bøtte	home	hjelp	bucket		
+saks	things	personal	scissors		
+pensel	tools	paint	paintbrush		
+hansker	clothes	tilbehor	gloves		
+refleksvest	tools	safe	safety vest		
+brannslukker	home	hjelp	fire extinguisher		
+galakse	space	stars	galaxy		
+sort hull	space	stars	black hole		
+asteroide	space	phenom	asteroid		
+nordlys	nature	sky	northern lights		
+fullmåne	space	planets	full moon		
+Saturn	space	planets	Saturn	adult	
+tyngdekraft	space	phenom	gravity	adult	
+soloppgang	nature	sky	sunrise		
+pepperkakehus	jul	food	gingerbread house	adult	
+julekalender	jul	events	Jul countdown calendar		
+ribbe	jul	food	pork belly roast		
+nøtter	jul	food	nuts		
+skøyter	outdoors	vinter	ice skates		
+ski	outdoors	vinter	skis		
+vaske hendene	daily	routine	wash your hands	adult	
+pusse tennene	daily	routine	brush your teeth	adult	
+gå	daily	cmds	walk / go	adult	
+kom hit	daily	cmds	come here	adult	
+vent	daily	cmds	wait	adult	
+se	daily	cmds	look / see	adult	
+høre	daily	cmds	hear / listen	adult	
+drikke	daily	routine	drink	adult	
+do	daily	routine	toilet / potty		
+rydde	daily	routine	tidy up	adult	
+forelsket	feelings	glad	in love	adult	
+nervøs	feelings	redd	nervous	adult	
+forvirret	feelings	sinn	confused	adult	
+flau	feelings	sinn	embarrassed	adult	
+frisk	health	sick	healthy / well		
+modig	feelings	sinn	brave	adult	
+koselig	feelings	glad	cozy	adult	
+kjeder meg	feelings	trist	I'm bored	adult	
+potet	food	gront	potato		
+tomat	food	gront	tomato		
+agurk	food	gront	cucumber		
+ris	food	brod	rice		
+pølse	food	kjott	hot dog / sausage		
+hamburger	food	retter	burger		
+laks	food	kjott	salmon		
+appelsin	food	frukt	orange		
+pannekake	food	retter	pancake		
+matpakke	food	retter	packed lunch	adult	
+app	tech	program	app	adult	
+e-post	tech	nett	email	adult	
+sky	tech	nett	cloud		
+virus	tech	sikkerhet	virus	adult	
+server	tech	nett	server	adult	
+mikrofon	tech	media	microphone		
+spill	tech	media	game		
+lagre	tech	program	save	adult	
+bryllup	love	romantikk	wedding		
+rose	love	romantikk	rose		
+ring	love	romantikk	ring		
+holde hender	love	gester	hold hands	adult	
+smil	love	gester	smile		
+bestevenn	love	venner	best friend	adult	
+takknemlig	love	folelser	grateful	adult	
+pappa elsker deg	love	ord	Daddy loves you	adult	
+sov godt	phrases	greet	sleep well	adult	
+sklie	kids	place	slide		
+ballong	kids	fun	balloon		
+drage	kids	fun	kite (and dragon!)		
+såpebobler	kids	fun	soap bubbles		
+leketøy	kids	toys	toy		
+synge	kids	move	sing		
+danse	kids	move	dance		
+gjemsel	kids	move	hide and seek		
+klatre	kids	move	climb		
+sykle	kids	move	ride a bike		
+storebror	family	sib	big brother	adult	
+lillebror	family	sib	little brother	adult	
+storesøster	family	sib	big sister	adult	
+lillesøster	family	sib	little sister	adult	
+tvillinger	family	core	twins	adult	
+hund	animals	farm	dog		
+katt	animals	farm	cat		
+tannlege	people	public	dentist		
+sykepleier	people	public	nurse		
+fisker	people	trades	fisher		
+sjåfør	people	trades	driver		
+soldat	people	public	soldier		
+frisør	people	service	hairdresser		
+baker	people	service	baker		
+hytte	places	home	cabin		
+museum	places	leisure	museum	adult	
+dyrepark	places	leisure	zoo		
+bensinstasjon	places	town	gas station	adult	
+togstasjon	places	town	train station	adult	
+havn	places	town	harbor		
+øy	places	nature	island		
+isbre	nature	water	glacier	adult	
+kafé	places	shops	café	adult	
+Oslo	places	countries	Oslo (capital)	adult	yes
+sofa	home	mobler	sofa / couch		
+kniv	home	kjokken	knife		
+speil	things	home	mirror		
+dusj	home	bad	shower		
+briller	things	personal	glasses		
+jakke	clothes	ytter	jacket		
+ryggsekk	things	personal	backpack		
+traktor	things	vehicles	tractor		
+helikopter	things	vehicles	helicopter		
+muffins	baking	bakes	muffins		
+krem	baking	ingr	whipped cream		
+blåbær	food	frukt	blueberries		
+kakao	food	drikke	hot cocoa	adult	
+kanelbolle	baking	bakes	cinnamon bun		
+gjær	baking	ingr	yeast	adult	
+lefse	baking	bakes	lefse (soft flatbread)	adult	yes
+vanilje	baking	ingr	vanilla	adult	
+god tur!	phrases	greet	have a good trip!		
+gratulerer med dagen!	phrases	wishes	happy birthday!		
+velkommen!	phrases	greet	welcome!		
+hvor kommer du fra?	phrases	intro	where are you from?		
+jeg kommer fra USA	phrases	intro	I'm from the USA		
+hva er klokka?	phrases	needs	what time is it?		
+lykke til!	phrases	wishes	good luck!		
+god helg!	phrases	greet	have a good weekend!		
+kos deg!	phrases	wishes	enjoy! / have a nice time!		
+ild	nature	land	fire	adult	
+storm	nature	weather	storm	adult	
+skjegg	body	head	beard		
+elg	animals	wild	moose		
+rev	animals	wild	fox		
+ulv	animals	wild	wolf		
+isbjørn	animals	wild	polar bear		
+hval	animals	sea	whale		
+lundefugl	animals	birds	puffin		
+bjørn	animals	wild	bear		
+ku	animals	farm	cow		
+gris	animals	farm	pig		
+sau	animals	farm	sheep		
+hest	animals	farm	horse		
+geit	animals	farm	goat		
+høne	animals	farm	hen		
+and	animals	birds	duck		
+ugle	animals	birds	owl		
+ekorn	animals	wild	squirrel		
+hare	animals	wild	hare		
+sel	animals	sea	seal		
+krabbe	animals	sea	crab		
+frosk	animals	zoo	frog		
+sommerfugl	animals	bugs	butterfly		
+bie	animals	bugs	bee		
+edderkopp	animals	bugs	spider		
+kanin	animals	farm	rabbit		
+delfin	animals	sea	dolphin		
+fugl	animals	birds	bird		
+gran	nature	plants	spruce		
+blomst	nature	plants	flower		
+regn	nature	weather	rain		
+vind	nature	weather	wind		
+tåke	nature	weather	fog		
+lyn	nature	weather	lightning		
+regnbue	nature	weather	rainbow		
+vår	nature	sky	spring	adult	
+sommer	nature	sky	summer	adult	
+høst	nature	sky	autumn	adult	
+torden	nature	weather	thunder	adult	
+gress	nature	plants	grass		
+blad	nature	plants	leaf		
+stein	nature	land	stone		
+elv	nature	water	river		
+innsjø	nature	water	lake	adult	
+bølge	nature	water	wave	adult	
+sand	nature	land	sand		
+sopp	nature	plants	mushroom		
+frost	nature	weather	frost	adult	
+pytt	nature	water	puddle	adult	
+vær	nature	weather	weather	adult	
+foss	nature	water	waterfall		
+bær	nature	plants	berry		
+hode	body	head	head		
+øye	body	head	eye		
+øre	body	head	ear		
+nese	body	head	nose		
+munn	body	head	mouth		
+tunge	body	head	tongue		
+tann	body	head	tooth		
+hår	body	head	hair		
+hals	body	head	neck / throat	adult	
+skulder	body	arms	shoulder	adult	
+arm	body	arms	arm		
+albue	body	arms	elbow	adult	
+hånd	body	arms	hand		
+finger	body	arms	finger		
+tommel	body	arms	thumb		
+mage	body	torso	tummy	adult	
+rygg	body	torso	back	adult	
+ben	body	legs	leg		
+kne	body	legs	knee		
+fot	body	legs	foot		
+tå	body	legs	toe		
+hæl	body	legs	heel		
+hud	body	torso	skin	adult	
+kinn	body	head	cheek	adult	
+hake	body	head	chin	adult	
+panne	body	head	forehead	adult	
+rød	colors	basic	red		
+blå	colors	basic	blue		
+gul	colors	basic	yellow		
+grønn	colors	basic	green		
+oransje	colors	basic	orange		
+lilla	colors	basic	purple		
+rosa	colors	basic	pink		
+brun	colors	basic	brown		
+svart	colors	basic	black		
+hvit	colors	basic	white		
+grå	colors	basic	gray		
+turkis	colors	basic	turquoise		
+sirkel	colors	shapes	circle		
+firkant	colors	shapes	square		
+trekant	colors	shapes	triangle		
+rektangel	colors	shapes	rectangle		
+oval	colors	shapes	oval		
+stjerneform	colors	shapes	star shape		
+hjerteform	colors	shapes	heart shape		
+stripe	colors	pattern	stripe	adult	
+prikk	colors	pattern	dot	adult	
+terning	colors	solids	dice / cube		
+kryss	colors	shapes	cross	adult	
+en	numbers	tall	one (m/f)	adult	
+ett	numbers	tall	one (neuter)	adult	
+to	numbers	tall	two	adult	
+tre	numbers	tall	three	adult	
+fire	numbers	tall	four	adult	
+fem	numbers	tall	five	adult	
+seks	numbers	tall	six	adult	
+syv	numbers	tall	seven	adult	
+åtte	numbers	tall	eight	adult	
+ni	numbers	tall	nine	adult	
+ti	numbers	tall	ten	adult	
+tjue	numbers	tall	twenty	adult	
+hundre	numbers	tall	hundred	adult	
+mandag	numbers	uke	Monday	adult	
+tirsdag	numbers	uke	Tuesday	adult	
+onsdag	numbers	uke	Wednesday	adult	
+torsdag	numbers	uke	Thursday	adult	
+fredag	numbers	uke	Friday	adult	
+lørdag	numbers	uke	Saturday	adult	
+søndag	numbers	uke	Sunday	adult	
+i dag	numbers	tid	today	adult	
+i morgen	numbers	tid	tomorrow	adult	
+i går	numbers	tid	yesterday	adult	
+morgen	numbers	klokke	morning	adult	
+kveld	numbers	klokke	evening	adult	
+natt	numbers	klokke	night	adult	
+lue	clothes	tilbehor	hat (knit)	adult	
+votter	clothes	tilbehor	mittens		
+ullgenser	clothes	topp	wool sweater		
+kjole	clothes	bunn	dress		
+bukse	clothes	bunn	pants		
+sokker	clothes	fot	socks		
+støvler	clothes	fot	boots		
+regntøy	clothes	vaer	rain gear	adult	
+kjeledress	clothes	vaer	coverall suit	adult	
+skjorte	clothes	topp	shirt		
+genser	clothes	topp	sweater		
+skjerf	clothes	tilbehor	scarf		
+pysj	clothes	vaer	pajamas	adult	
+hatt	clothes	tilbehor	hat		
+belte	clothes	tilbehor	belt	adult	
+shorts	clothes	bunn	shorts		
+badedrakt	clothes	vaer	swimsuit		
+sandaler	clothes	fot	sandals		
+tøfler	clothes	fot	slippers	adult	
+gummistøvler	clothes	fot	rubber boots	adult	
+regnjakke	clothes	vaer	rain jacket		
+t-skjorte	clothes	topp	T-shirt		
+skjørt	clothes	bunn	skirt	adult	
+kjøkken	home	rom	kitchen		
+bad	home	rom	bathroom		
+stue	home	rom	living room		
+soverom	home	rom	bedroom		
+bord	home	mobler	table	adult	
+kjøleskap	home	kjokken	fridge	adult	
+komfyr	home	kjokken	stove	adult	
+vaskemaskin	home	hjelp	washing machine		
+toalett	home	bad	toilet		
+badekar	home	bad	bathtub		
+håndkle	home	bad	towel	adult	
+såpe	home	bad	soap		
+teppe	home	mobler	blanket	adult	
+pute	home	mobler	pillow	adult	
+dyne	home	mobler	duvet	adult	
+tallerken	home	kjokken	plate		
+kopp	home	kjokken	cup		
+gaffel	home	kjokken	fork		
+skje	home	kjokken	spoon		
+glass	home	kjokken	glass		
+gryte	home	kjokken	pot		
+hylle	home	mobler	shelf		
+trapp	home	hus	stairs		
+gulv	home	hus	floor	adult	
+tak	home	hus	roof / ceiling	adult	
+vegg	home	hus	wall	adult	
+friluftsliv	outdoors	tur	outdoor life	adult	yes
+tur	outdoors	tur	hike / trip	adult	
+telt	outdoors	tur	tent		
+sovepose	outdoors	tur	sleeping bag	adult	
+bål	outdoors	tur	campfire		
+fiske	outdoors	vann	fishing	adult	
+fotball	outdoors	ball	football (soccer)		
+langrenn	outdoors	vinter	cross-country skiing		
+skihopp	outdoors	vinter	ski jumping		
+svømme	outdoors	vann	swim		
+kvikklunsj	outdoors	tur	Kvikk Lunsj chocolate	adult	yes
+kompass	outdoors	tur	compass	adult	
+kart	outdoors	tur	map	adult	
+termos	outdoors	tur	thermos	adult	
+niste	outdoors	tur	packed lunch	adult	
+kano	outdoors	vann	canoe		
+fiskestang	outdoors	vann	fishing rod		
+skiløype	outdoors	vinter	ski trail	adult	
+skistaver	outdoors	vinter	ski poles		
+sparkesykkel	outdoors	lek	kick scooter		
+gynge	outdoors	lek	swing	adult	
+grill	outdoors	tur	grill		
+kajakk	outdoors	vann	kayak		
+spade	tools	garden	spade		
+rive	tools	garden	rake		
+trillebår	tools	garden	wheelbarrow		
+verktøykasse	tools	meas	toolbox		
+mutter	tools	fix	nut (for a bolt)		
+bolt	tools	fix	bolt		
+teip	tools	paint	tape		
+maling	tools	paint	paint		
+sandpapir	tools	paint	sandpaper		
+vater	tools	meas	level (bubble level)		
+hageslange	home	hage	garden hose		
+vannkanne	home	hage	watering can		
+Jupiter	space	planets	Jupiter		
+Venus	space	planets	Venus		
+Merkur	space	planets	Mercury		
+Uranus	space	planets	Uranus		
+Neptun	space	planets	Neptune		
+Pluto	space	planets	Pluto		
+solsystem	space	planets	solar system	adult	
+romdrakt	space	craft	space suit		
+romstasjon	space	craft	space station		
+Melkeveien	space	stars	the Milky Way		
+krater	space	phenom	crater		
+stjernebilde	space	stars	constellation	adult	
+bjelle	jul	deco	bell		
+engel	jul	story	angel	adult	
+krybbe	jul	story	manger / crib	adult	
+peis	home	hus	fireplace		
+julemarked	jul	events	Christmas market		
+julebord	jul	events	Christmas party (work)	adult	
+julekort	jul	events	Christmas card		
+adventskrans	jul	deco	Advent wreath	adult	
+lyslenke	jul	deco	string lights		
+julesang	jul	events	Christmas carol	adult	
+julemiddag	jul	events	Christmas dinner	adult	
+mandarin	jul	food	mandarin orange		
+nissehue	jul	gifts	elf hat		
+stå opp	daily	routine	get up	adult	
+våkne	daily	routine	wake up	adult	
+ja takk	daily	polite	yes please / yes thanks	adult	
+nei takk	daily	polite	no thanks	adult	
+kom igjen	daily	cmds	come on!	adult	
+stopp	daily	cmds	stop	adult	
+mer	daily	cmds	more	adult	
+ferdig	daily	cmds	done / finished	adult	
+se her	daily	cmds	look here	adult	
+sitt	daily	cmds	sit	adult	
+mett	feelings	kropp	full (after eating)	adult	
+sliten	feelings	kropp	worn out	adult	
+ensom	feelings	trist	lonely	adult	
+fornøyd	feelings	glad	pleased / content	adult	
+bekymret	feelings	redd	worried	adult	
+sur	feelings	sint	grumpy	adult	
+heldig	feelings	glad	lucky	adult	
+våken	feelings	kropp	awake	adult	
+gråte	feelings	trist	to cry	adult	
+le	feelings	glad	to laugh	adult	
+pære	food	frukt	pear		
+druer	food	frukt	grapes		
+vannmelon	food	frukt	watermelon		
+sitron	food	frukt	lemon		
+brokkoli	food	gront	broccoli		
+mais	food	gront	corn		
+suppe	food	retter	soup		
+pasta	food	brod	pasta		
+yoghurt	food	meieri	yogurt		
+kjøttkaker	food	kjott	meat patties		
+nettbrett	tech	enheter	tablet		
+bærbar PC	tech	enheter	laptop		
+hodetelefoner	tech	media	headphones		
+høyttaler	tech	media	speaker		
+fjernkontroll	tech	enheter	remote control		
+kabel	tech	strom	cable		
+strøm	tech	strom	electricity / power	adult	
+bilde	tech	media	picture	adult	
+video	tech	media	video	adult	
+musikk	tech	media	music	adult	
+melding	tech	nett	message	adult	
+drone	tech	enheter	drone		
+radio	tech	media	radio		
+stikkontakt	tech	strom	wall outlet		
+mamma elsker deg	love	ord	Mommy loves you	adult	
+kose	love	gester	to cuddle	adult	
+kjære	love	ord	dear	adult	
+snill	love	egenskaper	kind / good	adult	
+gutten min	love	ord	my boy		
+jenta mi	love	ord	my girl		
+jeg er stolt av deg	love	ord	I'm proud of you	adult	
+kosedyr	kids	toys	cuddly toy		
+lykke	love	folelser	happiness / luck	adult	
+omsorg	love	folelser	care	adult	
+vennskap	love	venner	friendship	adult	
+smokk	kids	gear	pacifier	adult	
+bleie	kids	gear	diaper	adult	
+barnevogn	kids	gear	stroller	adult	
+sandkasse	kids	place	sandbox		
+fargestifter	kids	create	crayons		
+klistremerke	kids	create	sticker	adult	
+trampoline	kids	place	trampoline		
+eventyr	kids	fun	fairy tale	adult	
+godteri	kids	fun	candy	adult	
+badeand	kids	toys	rubber duck		
+farmor	family	grand	grandma (dad's mom)		
+farfar	family	grand	grandpa (dad's dad)		
+mormor	family	grand	grandma (mom's mom)		
+morfar	family	grand	grandpa (mom's dad)		
+mor	family	core	mother		
+far	family	core	father		
+søsken	family	sib	siblings		
+niese	family	ext	niece		
+nevø	family	ext	nephew		
+nabo	people	general	neighbor	adult	
+bursdag	daily	talk	birthday	adult	
+gjest	people	general	guest	adult	
+svigermor	family	inlaw	mother-in-law		
+sjef	people	office	boss	adult	
+kollega	people	office	colleague	adult	
+kunde	people	general	customer	adult	
+turist	people	general	tourist	adult	
+elev	people	school	pupil	adult	
+student	people	school	student	adult	
+snekker	people	trades	carpenter	adult	
+elektriker	people	trades	electrician	adult	
+rørlegger	people	trades	plumber	adult	
+dyrlege	people	public	veterinarian	adult	
+servitør	people	service	waiter	adult	
+ingeniør	people	office	engineer	adult	
+restaurant	places	shops	restaurant		
+apotek	places	shops	pharmacy	adult	
+bakeri	places	shops	bakery	adult	
+kirke	places	public	church	adult	
+slott	places	home	castle	adult	
+bro	places	town	bridge	adult	
+kino	places	leisure	cinema	adult	
+hotell	places	town	hotel	adult	
+svømmehall	places	leisure	swimming pool	adult	
+gate	places	town	street	adult	
+lastebil	things	vehicles	truck		
+brannbil	things	vehicles	fire truck		
+ambulanse	things	vehicles	ambulance		
+motorsykkel	things	vehicles	motorcycle		
+koffert	things	personal	suitcase		
+veske	things	personal	bag / purse		
+penger	shopping	money	money	adult	
+avis	things	misc	newspaper	adult	
+gitar	things	personal	guitar		
+pakke	things	containers	package		
+bakepulver	baking	ingr	baking powder	adult	
+salt	baking	ingr	salt	adult	
+rosiner	baking	ingr	raisins	adult	
+honning	baking	ingr	honey		
+kardemomme	baking	ingr	cardamom	adult	
+kjeks	baking	bakes	cookie / biscuit	adult	
+syltetøy	baking	ingr	jam	adult	
+mandel	baking	ingr	almond	adult	
+vispe	baking	tools	whisk	adult	
+bakeform	baking	tools	baking pan		
+eplekake	baking	bakes	apple cake		
+søt	baking	method	sweet	adult	
+vær så god	phrases	greet	here you go / you're welcome	adult	
+tusen takk	phrases	greet	thanks a lot		
+hyggelig å møte deg	phrases	greet	nice to meet you		
+kan jeg få …?	phrases	needs	can I have …?		
+jeg vil gjerne ha …	phrases	needs	I'd like …		
+snakk saktere, takk	phrases	lang	speak slower, please		
+jeg snakker litt norsk	phrases	intro	I speak a little Norwegian		
+hva betyr det?	phrases	lang	what does that mean?		
+kan du hjelpe meg?	phrases	needs	can you help me?		
+skål!	phrases	wishes	cheers!		
+løve	animals	zoo	lion		
+elefant	animals	zoo	elephant		
+ape	animals	zoo	monkey		
+sjiraff	animals	zoo	giraffe		
+pingvin	animals	birds	penguin		
+slange	animals	zoo	snake		
+skilpadde	animals	zoo	turtle		
+hai	animals	sea	shark		
+ørn	animals	birds	eagle		
+snegle	animals	bugs	snail		
+rot	nature	plants	root	adult	
+bjørk	nature	plants	birch		
+furu	nature	plants	pine		
+bekk	nature	water	small stream		
+dal	nature	land	valley	adult	
+bakke	nature	land	hill / slope	adult	
+mose	nature	plants	moss		
+gren	nature	plants	branch	adult	
+eng	nature	land	meadow	adult	
+solskinn	nature	sky	sunshine	adult	
+kongle	nature	plants	pine cone		
+snøfnugg	nature	weather	snowflake		
+ansikt	body	head	face		
+kropp	body	torso	body	adult	
+leppe	body	head	lip	adult	
+nakke	body	torso	back of the neck	adult	
+negl	body	arms	fingernail	adult	
+øyebryn	body	head	eyebrow	adult	
+ankel	body	legs	ankle	adult	
+lår	body	legs	thigh	adult	
+navle	body	torso	belly button	adult	
+bryst	body	torso	chest	adult	
+farge	colors	basic	color	adult	
+beige	colors	basic	beige	adult	
+lyseblå	colors	shades	light blue	adult	
+mørkeblå	colors	shades	dark blue	adult	
+kule	colors	solids	ball / sphere	adult	
+linje	colors	shapes	line	adult	
+pil	colors	shapes	arrow	adult	
+diamant	colors	shapes	diamond	adult	
+halvmåne	colors	shapes	crescent moon	adult	
+sylinder	colors	solids	cylinder	adult	
+kjegle	colors	solids	cone	adult	
+elleve	numbers	tall	eleven	adult	
+tolv	numbers	tall	twelve	adult	
+tretten	numbers	tall	thirteen	adult	
+femten	numbers	tall	fifteen	adult	
+tretti	numbers	tall	thirty	adult	
+tusen	numbers	tall	thousand	adult	
+uke	numbers	tid	week	adult	
+måned	numbers	tid	month	adult	
+år	numbers	tid	year	adult	
+time	numbers	klokke	hour	adult	
+klær	clothes	deler	clothes	adult	
+joggesko	clothes	fot	sneakers		
+dunjakke	clothes	ytter	puffer jacket		
+frakk	clothes	ytter	overcoat		
+truse	clothes	bunn	underpants	adult	
+undertøy	clothes	bunn	underwear	adult	
+strømpebukse	clothes	bunn	tights		
+lomme	clothes	deler	pocket	adult	
+knapp	clothes	deler	button	adult	
+glidelås	clothes	deler	zipper	adult	
+smekke	clothes	deler	bib		
+regnbukse	clothes	vaer	rain pants		
+hette	clothes	deler	hood		
+hage	home	hage	garden		
+gardin	home	mobler	curtain	adult	
+oppvaskmaskin	home	kjokken	dishwasher	adult	
+mikrobølgeovn	home	kjokken	microwave	adult	
+barnerom	home	rom	child's room	adult	
+gang	home	rom	hallway	adult	
+kjeller	home	rom	basement	adult	
+loft	home	rom	attic	adult	
+balkong	home	hus	balcony	adult	
+vask	home	kjokken	sink	adult	
+piknik	outdoors	tur	picnic	adult	
+solkrem	outdoors	utstyr	sunscreen		
+solbriller	outdoors	utstyr	sunglasses		
+sykkeltur	outdoors	tur	bike ride	adult	
+badeplass	outdoors	vann	swimming spot	adult	
+vannflaske	outdoors	tur	water bottle		
+hengekøye	outdoors	tur	hammock		
+lykt	outdoors	tur	lantern		
+akebakke	outdoors	vinter	sledding hill	adult	
+sti	outdoors	tur	trail / path		
+skateboard	outdoors	lek	skateboard		
+snøball	outdoors	vinter	snowball		
+lese	verbs	talk	to read	adult	
+skrive	verbs	talk	to write	adult	
+snakke	verbs	talk	to speak / talk	adult	
+si	verbs	talk	to say	adult	
+spørre	verbs	talk	to ask	adult	
+svare	verbs	talk	to answer	adult	
+være	verbs	core	to be	adult	
+ha	verbs	core	to have	adult	
+gjøre	verbs	core	to do	adult	
+få	verbs	core	to get / receive	adult	
+ta	verbs	core	to take	adult	
+gi	verbs	core	to give	adult	
+komme	verbs	move	to come	adult	
+kjøpe	verbs	daily	to buy	adult	
+selge	verbs	daily	to sell	adult	
+betale	verbs	daily	to pay	adult	
+bo	verbs	core	to live (reside)	adult	
+jobbe	verbs	daily	to work	adult	
+studere	verbs	mind	to study	adult	
+lære	verbs	mind	to learn / teach	adult	
+forstå	verbs	mind	to understand	adult	
+vite	verbs	mind	to know (a fact)	adult	
+kjenne	verbs	mind	to know (a person) / feel	adult	
+tenke	verbs	mind	to think	adult	
+tro	verbs	mind	to believe	adult	
+huske	verbs	mind	to remember	adult	
+glemme	verbs	mind	to forget	adult	
+like	verbs	mind	to like	adult	
+ville	verbs	core	to want	adult	
+kunne	verbs	core	to be able to / can	adult	
+måtte	verbs	core	to have to / must	adult	
+skulle	verbs	core	to should / be going to	adult	
+trenge	verbs	core	to need	adult	
+hjelpe	verbs	daily	to help	adult	
+prøve	verbs	mind	to try	adult	
+begynne	verbs	daily	to begin	adult	
+slutte	verbs	daily	to stop / finish	adult	
+åpne	verbs	daily	to open	adult	
+lukke	verbs	daily	to close	adult	
+finne	verbs	move	to find	adult	
+miste	verbs	move	to lose / drop	adult	
+vise	verbs	talk	to show	adult	
+bruke	verbs	daily	to use	adult	
+lage	verbs	daily	to make	adult	
+koke	verbs	daily	to cook / boil	adult	
+steke	verbs	daily	to fry / roast	adult	
+vaske	verbs	daily	to wash	adult	
+ringe	verbs	talk	to call / ring	adult	
+sende	verbs	talk	to send	adult	
+møte	verbs	daily	to meet	adult	
+invitere	verbs	talk	to invite	adult	
+besøke	verbs	daily	to visit	adult	
+hente	verbs	move	to fetch / pick up	adult	
+kaste	verbs	move	to throw	adult	
+sitte	verbs	move	to sit	adult	
+stå	verbs	move	to stand	adult	
+ligge	verbs	move	to lie / be lying	adult	
+løfte	verbs	move	to lift	adult	
+falle	verbs	move	to fall	adult	
+vente	verbs	daily	to wait	adult	
+bestille	verbs	daily	to order / book	adult	
+kjøre	verbs	move	to drive	adult	
+hete	verbs	core	to be called	adult	
+smile	verbs	mind	to smile	adult	
+føle	verbs	mind	to feel	adult	
+savne	verbs	mind	to miss (someone)	adult	
+venstre	travel	dir	left	adult	
+høyre	travel	dir	right	adult	
+rett fram	travel	dir	straight ahead	adult	
+sving til venstre	travel	dir	turn left	adult	
+sving til høyre	travel	dir	turn right	adult	
+rundkjøring	travel	road	roundabout	adult	
+veikryss	travel	road	intersection	adult	
+hjørne	travel	dir	corner	adult	
+nord	travel	dir	north	adult	
+sør	travel	dir	south	adult	
+øst	travel	dir	east	adult	
+vest	travel	dir	west	adult	
+nær	travel	dir	near	adult	
+langt	travel	dir	far	adult	
+her	travel	dir	here	adult	
+der	travel	dir	there	adult	
+vei	travel	road	road / way	adult	
+fortau	travel	road	sidewalk	adult	
+trafikklys	travel	road	traffic light	adult	
+fotgjengerovergang	travel	road	pedestrian crossing	adult	
+parkering	travel	road	parking	adult	
+motorvei	travel	road	highway	adult	
+bompenger	travel	road	road toll	adult	
+billett	travel	transit	ticket	adult	
+enkeltbillett	travel	transit	single ticket	adult	
+returbillett	travel	transit	return ticket	adult	
+rutetabell	travel	transit	timetable	adult	
+holdeplass	travel	transit	bus stop	adult	
+perrong	travel	transit	platform	adult	
+avgang	travel	transit	departure	adult	
+ankomst	travel	transit	arrival	adult	
+forsinket	travel	transit	delayed	adult	
+trikk	travel	transit	tram	adult	
+T-bane	travel	transit	metro / subway	adult	
+ferge	travel	transit	ferry	adult	
+drosje	travel	transit	taxi	adult	
+pass	travel	air	passport	adult	
+bagasje	travel	air	luggage	adult	
+innsjekking	travel	air	check-in	adult	
+utgang	travel	air	exit / gate	adult	
+inngang	travel	stay	entrance	adult	
+boardingkort	travel	air	boarding pass	adult	
+toll	travel	air	customs	adult	
+grense	travel	air	border	adult	
+reservasjon	travel	stay	reservation	adult	
+dobbeltrom	travel	stay	double room	adult	
+resepsjon	travel	stay	reception desk	adult	
+frokost	food	retter	breakfast	adult	
+sjekke ut	travel	stay	to check out	adult	
+turistinformasjon	travel	stay	tourist office	adult	
+leiebil	travel	road	rental car	adult	
+førerkort	travel	road	driver's license	adult	
+ladestasjon	travel	road	charging station	adult	
+kø	travel	road	queue / traffic jam	adult	
+stengt	travel	stay	closed	adult	
+åpent	travel	stay	open	adult	
+heis	travel	stay	elevator	adult	
+rolltrapp	travel	stay	escalator	adult	
+ferie	travel	stay	vacation	adult	
+reise	travel	stay	trip / to travel	adult	
+hvor er …?	travel	phr	where is …?	adult	
+hvordan kommer jeg til …?	travel	phr	how do I get to …?	adult	
+er det langt?	travel	phr	is it far?	adult	
+en billett til …, takk	travel	phr	a ticket to …, please	adult	
+når går neste tog?	travel	phr	when does the next train go?	adult	
+kan du vise meg på kartet?	travel	phr	can you show me on the map?	adult	
+kontanter	shopping	money	cash	adult	
+bankkort	shopping	money	debit card	adult	
+pris	shopping	price	price	adult	
+billig	shopping	price	cheap	adult	
+dyr	shopping	price	expensive	adult	
+rabatt	shopping	price	discount	adult	
+tilbud	shopping	price	special offer	adult	
+kvittering	shopping	buy	receipt	adult	
+kasse	shopping	shop	checkout	adult	
+handlekurv	shopping	buy	shopping basket		
+handlevogn	shopping	buy	shopping cart		
+pose	shopping	buy	bag		
+lommebok	shopping	money	wallet		
+mynt	shopping	money	coin		
+seddel	shopping	money	banknote		
+veksle	shopping	money	to change money	adult	
+åpningstider	shopping	shop	opening hours	adult	
+åpen	shopping	shop	open	adult	
+størrelse	shopping	buy	size	adult	
+liten	shopping	buy	small	adult	
+stor	shopping	buy	big	adult	
+middels	shopping	buy	medium	adult	
+prøverom	shopping	shop	fitting room	adult	
+lommetørkle	things	personal	handkerchief		
+dagligvare	shopping	shop	grocery	adult	
+matbutikk	shopping	shop	grocery store	adult	
+kjøpesenter	shopping	shop	shopping mall	adult	
+nettbutikk	shopping	shop	online store	adult	
+Har du ...?	shopping	phr	Do you have ...?	adult	
+Hvor mye koster det?	shopping	phr	How much does it cost?	adult	
+Jeg tar den	shopping	phr	I'll take it	adult	
+Kan jeg betale med kort?	shopping	phr	Can I pay by card?	adult	
+Kan jeg få en pose?	shopping	phr	Can I have a bag?	adult	
+Kan jeg hjelpe deg?	shopping	phr	Can I help you?	adult	
+Jeg bare ser	shopping	phr	I'm just looking	adult	
+Det er for dyrt	shopping	phr	It's too expensive	adult	
+Har du mindre?	shopping	phr	Do you have smaller?	adult	
+Har du større?	shopping	phr	Do you have bigger?	adult	
+Betaler du kontant?	shopping	phr	Are you paying cash?	adult	
+Vil du ha kvittering?	shopping	phr	Do you want a receipt?	adult	
+takk for hjelpen	shopping	phr	thanks for the help	adult	
+pant	shopping	money	bottle deposit	adult	
+sparegris	shopping	money	piggy bank		
+spare	shopping	money	to save	adult	
+gratis	shopping	price	free	adult	
+avgift	shopping	money	fee	adult	
+skatt	shopping	money	tax / treasure	adult	
+regning	shopping	money	bill	adult	
+lønn	shopping	money	salary	adult	
+handleliste	shopping	buy	shopping list	adult	
+vekt	shopping	buy	weight / scale	adult	
+frysedisk	shopping	shop	freezer aisle	adult	
+utsalg	shopping	price	sale	adult	
+feber	health	sick	fever	adult	
+forkjølelse	health	sick	a cold	adult	
+hoste	health	sick	cough	adult	
+snørr	health	sick	snot	adult	
+influensa	health	sick	flu	adult	
+magesyke	health	sick	stomach bug	adult	
+oppkast	health	sick	vomit	adult	
+diaré	health	sick	diarrhea	adult	
+forstoppelse	health	sick	constipation	adult	
+utslett	health	sick	rash	adult	
+allergi	health	sick	allergy	adult	
+smerte	health	sick	pain	adult	
+hodepine	health	sick	headache	adult	
+vondt i magen	health	sick	stomachache	adult	
+tannpine	health	sick	toothache	adult	
+svimmel	health	sick	dizzy	adult	
+legevakt	health	care	urgent care	adult	
+fastlege	health	care	family doctor	adult	
+time hos legen	health	care	doctor's appointment	adult	
+resept	health	meds	prescription	adult	
+medisin	health	meds	medicine	adult	
+tablett	health	meds	pill / tablet	adult	
+smertestillende	health	meds	painkiller	adult	
+hostesaft	health	meds	cough syrup	adult	
+plaster	health	meds	band-aid		
+bandasje	health	meds	bandage		
+termometer	health	meds	thermometer		
+vaksine	health	meds	vaccine	adult	
+sprøyte	health	meds	syringe / shot	adult	
+drops	health	meds	lozenge / drops	adult	
+øredråper	health	meds	ear drops	adult	
+nesespray	health	meds	nose spray	adult	
+førstehjelp	health	care	first aid	adult	
+blødning	health	sick	bleeding	adult	
+brannskade	health	sick	burn	adult	
+brudd	health	sick	fracture	adult	
+sår	health	sick	wound	adult	
+hjertestarter	health	care	defibrillator	adult	
+Ring 113!	health	phr	Call 113 (ambulance)!	adult	
+Jeg trenger en lege	health	phr	I need a doctor	adult	
+Jeg er syk	health	phr	I am sick	adult	
+Jeg har vondt her	health	phr	It hurts here	adult	
+Jeg har feber	health	phr	I have a fever	adult	
+Hvordan har du det?	health	phr	How are you feeling?	adult	
+Jeg er allergisk mot ...	health	phr	I am allergic to ...	adult	
+Barnet er sykt	health	phr	The child is sick	adult	
+Får jeg en time?	health	phr	May I get an appointment?	adult	
+hvile	health	healthy	to rest	adult	
+drikke vann	health	healthy	drink water	adult	
+søvn	health	healthy	sleep	adult	
+trening	health	healthy	exercise	adult	
+sunn	health	healthy	healthy (food)	adult	
+håndvask	health	healthy	handwashing	adult	
+frisk luft	health	healthy	fresh air	adult	
+vitaminer	health	healthy	vitamins	adult	
+frukt og grønt	health	healthy	fruit and veg	adult	
+munnbind	health	meds	face mask	adult	
+kald kompress	health	meds	cold pack	adult	
+lusekam	health	meds	lice comb	adult	
+hodelus	health	sick	head lice	adult	
+blodtrykk	health	sick	blood pressure	adult	
+operasjon	health	care	surgery	adult	
+røntgen	health	care	x-ray	adult	
+klasserom	school	class	classroom	adult	
+klasse	school	class	class	adult	
+friminutt	school	class	break time	adult	
+leksjon	school	learn	lesson	adult	
+lekse	school	learn	homework	adult	
+eksamen	school	learn	exam	adult	
+karakter	school	learn	grade	adult	
+skolesekk	school	supplies	school bag		
+blyant	school	supplies	pencil		
+penn	school	supplies	pen		
+viskelær	school	supplies	eraser		
+linjal	school	supplies	ruler		
+tusj	school	supplies	marker		
+fargeblyant	school	supplies	colored pencil		
+skrivebok	school	supplies	notebook		
+tavle	school	supplies	board		
+kritt	school	supplies	chalk		
+pult	school	supplies	desk		
+regne	school	learn	to calculate	adult	
+spørsmål	school	learn	question	adult	
+svar	school	learn	answer	adult	
+jobb	school	work	job / work	adult	
+kontor	school	work	office	adult	
+avtale	school	work	appointment / deal	adult	
+kontrakt	school	work	contract	adult	
+sykemelding	school	work	sick note	adult	
+overtid	school	work	overtime	adult	
+frist	school	work	deadline	adult	
+oppgave	school	work	task	adult	
+prosjekt	school	work	project	adult	
+rapport	school	work	report	adult	
+presentasjon	school	work	presentation	adult	
+arbeidsplass	school	work	workplace	adult	
+lunsj	school	work	lunch	adult	
+kaffepause	school	work	coffee break	adult	
+fil	tech	program	file	adult	
+mappe	tech	program	folder	adult	
+nettverk	tech	nett	network	adult	
+vedlegg	tech	nett	attachment	adult	
+videomøte	school	work	video meeting	adult	
+hjemmekontor	school	work	home office	adult	
+kalender	school	work	calendar		
+søknad	school	career	application	adult	
+intervju	school	career	interview	adult	
+CV	school	career	resume	adult	
+bedrift	school	career	company	adult	
+ansatt	school	career	employee	adult	
+arbeidsgiver	school	career	employer	adult	
+timeplan	school	class	timetable	adult	
+gymtime	school	class	PE class	adult	
+musikktime	school	class	music class	adult	
+notat	school	supplies	note	adult	
+pause	school	work	break	adult	
+referat	school	work	minutes (of meeting)	adult	
+fagforening	school	work	trade union	adult	
+arbeidstid	school	work	work hours	adult	
+pensum	school	learn	curriculum	adult	
+tall	numbers	tall	number	adult	
+vinkelhake	tools	meas	angle (square)	adult	
+plenklipper	tools	garden	lawn mower		
+motorsag	tools	power	chainsaw	adult	
+fres	tools	power	router / cutter	adult	
+tollekniv	tools	hand	carving knife	adult	
+meisel	tools	hand	chisel		
+mutternøkkel	tools	hand	socket wrench	adult	
+unbrakonøkkel	tools	hand	hex key	adult	
+spett	tools	hand	crowbar		
+kjetting	tools	fix	chain		
+hengelås	things	misc	padlock		
+lås	things	misc	lock		
+ledning	tools	power	wire / cord	adult	
+skjøteledning	tools	power	extension cord		
+gaffateip	tools	paint	duct tape		
+spikerpistol	tools	power	nail gun	adult	
+slipemaskin	tools	power	sander	adult	
+støvsuger	home	hjelp	vacuum cleaner		
+vinkelsliper	tools	power	angle grinder	adult	
+hullsag	tools	power	hole saw	adult	
+høvel	tools	hand	plane		
+skrutvinge	tools	hand	clamp		
+solformørkelse	space	phenom	solar eclipse		
+univers	space	stars	universe	adult	
+bane	space	phenom	orbit	adult	
+måneformørkelse	space	phenom	lunar eclipse		
+verdensrommet	space	stars	outer space		
+solstråle	nature	sky	sunbeam		
+oksygen	nature	land	oxygen	adult	
+stjernehimmel	space	stars	starry sky		
+meteor	space	phenom	meteor		
+meteoritt	space	phenom	meteorite		
+romferd	space	craft	space flight	adult	
+månelanding	space	craft	moon landing		
+romsonde	space	craft	space probe		
+rover	space	craft	rover		
+oppskyting	space	craft	launch		
+solenergi	tech	strom	solar energy	adult	
+lysår	space	stars	light-year	adult	
+solflekk	space	phenom	sunspot		
+månelys	space	phenom	moonlight		
+stjernelys	space	stars	starlight		
+dagslys	nature	sky	daylight		
+mørketid	nature	sky	dark season	adult	yes
+julepynt	jul	deco	Christmas decorations		
+julekake	jul	food	Christmas cake		
+førjul	jul	events	the days before Christmas	adult	
+adventslys	jul	deco	advent candle		
+lussekatt	jul	food	saffron bun		yes
+pinnekjøtt	jul	food	cured lamb ribs		yes
+lutefisk	jul	food	lye-cured fish		yes
+medisterkaker	jul	food	pork patties	adult	yes
+multekrem	jul	food	cloudberry cream		yes
+marsipan	jul	food	marzipan		
+juleøl	jul	food	Christmas beer	adult	
+brus	jul	food	soda		
+stjerne på treet	jul	deco	star on the tree		
+slede	jul	gifts	sleigh		
+nyttår	jul	newyear	New Year	adult	
+nyttårsaften	jul	newyear	New Year's Eve	adult	
+fyrverkeri	jul	newyear	fireworks		
+godt nyttår!	jul	newyear	Happy New Year!	adult	
+pakkepapir	jul	gifts	wrapping paper		
+sløyfeband	jul	gifts	ribbon		
+tomten	jul	gifts	Santa / the gnome		
+juletid	jul	events	Christmas time	adult	
+bare bra	daily	talk	just fine	adult	
+ha det bra	daily	greet	goodbye	adult	
+beklager	daily	polite	sorry	adult	
+ingen årsak	daily	polite	you're welcome	adult	
+sikkert	daily	polite	sure / certainly	adult	
+akkurat	daily	polite	exactly	adult	
+jeg forstår	daily	polite	I understand	adult	
+nå	daily	time	now	adult	
+senere	daily	time	later	adult	
+snart	daily	time	soon	adult	
+alltid	daily	time	always	adult	
+aldri	daily	time	never	adult	
+noen ganger	daily	time	sometimes	adult	
+ofte	daily	time	often	adult	
+kjempefint	daily	talk	really nice	adult	
+ikke noe problem	daily	polite	no problem	adult	
+vent litt	daily	cmds	wait a moment	adult	
+jeg har det bra	daily	talk	I'm doing well	adult	
+hei hei	daily	greet	bye bye	adult	
+hallo	daily	greet	hello	adult	
+sjelden	daily	time	rarely	adult	
+jeg trenger hjelp	daily	talk	I need help	adult	
+ikke så verst	daily	talk	not so bad	adult	
+hva skjer?	daily	talk	what's up?	adult	
+hva sa du?	daily	talk	what did you say?	adult	
+sjalu	feelings	sint	jealous	adult	
+alene	feelings	trist	alone	adult	
+tålmodig	feelings	sinn	patient	adult	
+utålmodig	feelings	sint	impatient	adult	
+skuffet	feelings	trist	disappointed	adult	
+fornærmet	feelings	sint	insulted	adult	
+lei	feelings	trist	fed up / bored	adult	
+kjedelig	feelings	trist	boring	adult	
+bekymring	feelings	redd	worry	adult	
+glede	feelings	glad	joy	adult	
+sorg	feelings	trist	grief	adult	
+frykt	feelings	redd	fear	adult	
+sinne	feelings	sint	anger	adult	
+tillit	feelings	glad	trust	adult	
+håp	feelings	glad	hope	adult	
+anger	feelings	trist	regret	adult	
+mot	feelings	sinn	courage	adult	
+stress	feelings	redd	stress	adult	
+avslappet	feelings	glad	relaxed	adult	
+begeistret	feelings	glad	thrilled	adult	
+utrygg	feelings	redd	unsafe	adult	
+trygg	feelings	glad	safe	adult	
+oppgitt	feelings	sint	exasperated	adult	
+lettet	feelings	glad	relieved	adult	
+ydmyk	feelings	sinn	humble	adult	
+selvsikker	feelings	sinn	confident	adult	
+usikker	feelings	sinn	unsure	adult	
+sårbar	feelings	sinn	vulnerable	adult	
+irritert	feelings	sint	irritated	adult	
+rømme	food	meieri	sour cream		
+skinke	food	kjott	ham		
+torsk	food	kjott	cod		
+reker	food	kjott	shrimp		
+løk	food	gront	onion		
+salat	food	gront	salad		
+iskrem	food	retter	ice cream		
+pepper	food	gront	pepper		
+saft	food	drikke	juice		
+kaffe	food	drikke	coffee		
+te	food	drikke	tea		
+svinekjøtt	food	kjott	pork		
+oksekjøtt	food	kjott	beef		
+lam	food	kjott	lamb		
+bacon	food	kjott	bacon		
+ørret	food	kjott	trout		
+sild	food	kjott	herring		
+makrell	food	kjott	mackerel		
+spekemat	food	kjott	cured meats	adult	
+lapskaus	food	retter	stew		
+knekkebrød	food	brod	crispbread		
+rundstykke	food	brod	bread roll		
+pålegg	food	retter	sandwich topping	adult	
+leverpostei	food	kjott	liver pâté		
+kaviar	food	kjott	caviar spread		yes
+havregrøt	food	brod	oatmeal		
+müsli	food	brod	muesli		
+cornflakes	food	brod	cornflakes		
+ladekabel	tech	strom	charging cable		
+nettside	tech	nett	website	adult	
+nettleser	tech	nett	web browser	adult	
+bruker	tech	sikkerhet	user	adult	
+konto	tech	sikkerhet	account	adult	
+programvare	tech	program	software	adult	
+maskinvare	tech	enheter	hardware	adult	
+nedlasting	tech	nett	download	adult	
+opplasting	tech	nett	upload	adult	
+wifi	tech	nett	wifi	adult	
+trådløs	tech	nett	wireless	adult	
+film	tech	media	movie		
+tv	tech	media	TV		
+søk	tech	nett	search	adult	
+skjermbilde	tech	media	screenshot	adult	
+smarttelefon	tech	enheter	smartphone		
+smartklokke	tech	enheter	smartwatch		
+minnepinne	tech	enheter	USB stick		
+harddisk	tech	enheter	hard drive		
+skanner	tech	enheter	scanner		
+projektor	tech	enheter	projector		
+ladeport	tech	strom	charging port	adult	
+strømbryter	tech	strom	power switch		
+sikkerhetskopi	tech	program	backup	adult	
+brannmur	tech	sikkerhet	firewall	adult	
+forlovet	love	romantikk	engaged	adult	
+vennlig	love	egenskaper	friendly	adult	
+omtenksom	love	egenskaper	thoughtful	adult	
+raus	love	egenskaper	generous	adult	
+tilgi	love	gester	to forgive	adult	
+tilgivelse	love	folelser	forgiveness	adult	
+respekt	love	folelser	respect	adult	
+hjertelig	love	folelser	heartfelt	adult	
+blomsterbukett	love	romantikk	bouquet		
+overraskelse	love	romantikk	surprise	adult	
+savn	love	folelser	longing / missing	adult	
+elskling	love	ord	darling	adult	
+omtanke	love	folelser	consideration	adult	
+hjelpsom	love	egenskaper	helpful	adult	
+ærlig	love	egenskaper	honest	adult	
+hyggelig	love	egenskaper	nice / pleasant	adult	
+hygge	love	folelser	cozy time	adult	
+ekte	love	egenskaper	real / genuine	adult	
+gaveeske	love	romantikk	gift box		
+omfavne	love	gester	to embrace	adult	
+kjærtegn	love	gester	caress	adult	
+støtte	love	gester	support	adult	
+glede deg	love	gester	enjoy / look forward	adult	
+ta vare på	love	gester	to look after	adult	
+dele	love	gester	to share	adult	
+vippe	kids	place	seesaw		
+lego	kids	toys	Lego		
+tegning	kids	create	drawing		
+sang	kids	create	song	adult	
+tåteflaske	kids	gear	baby bottle		
+lekekamerat	kids	kid	playmate	adult	
+tegnefilm	kids	fun	cartoon		
+fingermaling	kids	create	finger paint		
+leire	kids	create	clay		
+perler	kids	create	beads		
+spøkelse	kids	fun	ghost		
+tryllekunst	kids	fun	magic trick	adult	
+karusell	kids	place	carousel		
+tivoli	kids	fun	amusement park		
+sirkus	kids	fun	circus		
+klovn	kids	fun	clown		
+svigerfar	family	inlaw	father-in-law	adult	
+svigerdatter	family	inlaw	daughter-in-law	adult	
+svigersønn	family	inlaw	son-in-law	adult	
+svoger	family	inlaw	brother-in-law	adult	
+svigerinne	family	inlaw	sister-in-law	adult	
+stefar	family	step	stepfather	adult	
+stemor	family	step	stepmother	adult	
+stebarn	family	step	stepchild	adult	
+halvbror	family	sib	half brother	adult	
+halvsøster	family	sib	half sister	adult	
+adoptivbarn	family	step	adopted child	adult	
+ektefelle	family	couple	spouse	adult	
+samboer	family	couple	live-in partner	adult	
+brud	love	romantikk	bride	adult	
+brudgom	love	romantikk	groom	adult	
+gudfar	family	step	godfather	adult	
+gudmor	family	step	godmother	adult	
+oldemor	family	grand	great-grandmother	adult	
+oldefar	family	grand	great-grandfather	adult	
+slekt	family	ext	relatives / extended family	adult	
+slektning	family	ext	relative	adult	
+tenåring	people	general	teenager	adult	
+voksen	people	general	adult	adult	
+nyfødt	kids	kid	newborn	adult	
+spedbarn	kids	kid	infant	adult	
+småbarn	kids	kid	toddler		
+gravid	health	care	pregnant	adult	
+fødsel	health	care	birth	adult	
+sekretær	people	office	secretary	adult	
+advokat	people	office	lawyer	adult	
+regnskapsfører	people	office	accountant	adult	
+bibliotekar	people	school	librarian	adult	
+journalist	people	office	journalist	adult	
+arkitekt	people	office	architect	adult	
+vaktmester	people	trades	caretaker / janitor	adult	
+renholder	people	trades	cleaner	adult	
+kasserer	people	service	cashier	adult	
+bartender	people	service	bartender	adult	
+musiker	people	arts	musician	adult	
+skuespiller	people	arts	actor	adult	
+forfatter	people	arts	author	adult	
+fotograf	people	arts	photographer	adult	
+maler	people	trades	painter	adult	
+murer	people	trades	bricklayer	adult	
+selger	people	service	salesperson	adult	
+rektor	people	school	school principal	adult	
+barnehagelærer	people	school	kindergarten teacher	adult	
+tolk	people	office	interpreter	adult	
+prest	people	public	priest	adult	
+politiker	people	public	politician	adult	
+trener	people	school	coach	adult	
+fysioterapeut	people	public	physical therapist	adult	
+psykolog	people	public	psychologist	adult	
+programmerer	people	office	programmer	adult	
+vakt	people	public	guard	adult	
+torg	places	town	town square / market	adult	
+sentrum	places	town	city center	adult	
+rådhus	places	public	city hall	adult	
+postkontor	places	public	post office	adult	
+bank	places	public	bank	adult	
+kiosk	places	shops	kiosk / corner shop	adult	
+supermarked	places	shops	supermarket	adult	
+parkeringsplass	places	town	parking lot	adult	
+busstopp	places	town	bus stop		
+fotballbane	places	leisure	soccer field	adult	
+stadion	places	leisure	stadium	adult	
+tunnel	places	town	tunnel		
+kyst	places	nature	coast	adult	
+vulkan	nature	land	volcano		
+grotte	nature	land	cave		
+landsby	places	town	village	adult	
+leilighet	places	home	apartment	adult	
+fabrikk	places	public	factory	adult	
+brannstasjon	places	public	fire station		
+politistasjon	places	public	police station	adult	
+legekontor	places	public	doctor's office	adult	
+Sverige	places	countries	Sweden	adult	
+Danmark	places	countries	Denmark	adult	
+Bergen	places	countries	Bergen	adult	yes
+Trondheim	places	countries	Trondheim	adult	yes
+USA	places	countries	USA	adult	
+boks	things	containers	box / can		
+flaske	things	containers	bottle		
+kurv	things	containers	basket		
+eske	things	containers	small box		
+skilt	things	misc	sign		
+papir	things	misc	paper		
+kam	things	personal	comb		
+tannkrem	things	personal	toothpaste		
+skip	things	vehicles	ship		
+bobil	things	vehicles	motorhome		
+moped	things	vehicles	moped		
+ubåt	things	vehicles	submarine		
+sykkelhjelm	things	parts	bike helmet		
+dekk	things	parts	tire		
+ratt	things	parts	steering wheel		
+sykkelbane	travel	road	bike path	adult	
+mobilcover	tech	enheter	phone case		
+rotte	animals	wild	rat		
+maur	animals	bugs	ant		
+flue	animals	bugs	fly		
+mygg	animals	bugs	mosquito		
+marihøne	animals	bugs	ladybug		
+kråke	animals	birds	crow		
+due	animals	birds	pigeon / dove		
+måke	animals	birds	seagull		
+svane	animals	birds	swan		
+gås	animals	birds	goose		
+spurv	animals	birds	sparrow		
+hjort	animals	wild	deer		
+bever	animals	wild	beaver		
+grevling	animals	wild	badger		
+okse	animals	farm	ox / bull		
+kalv	animals	farm	calf		
+hane	animals	farm	rooster		
+kalkun	animals	farm	turkey		
+tiger	animals	zoo	tiger		
+sebra	animals	zoo	zebra		
+flodhest	animals	zoo	hippo		
+neshorn	animals	zoo	rhino		
+kamel	animals	zoo	camel		
+kenguru	animals	zoo	kangaroo		
+panda	animals	zoo	panda		
+krokodille	animals	zoo	crocodile		
+blekksprut	animals	sea	octopus / squid		
+pinnsvin	animals	wild	hedgehog		
+busk	nature	plants	bush		
+løvetann	nature	plants	dandelion		
+tulipan	nature	plants	tulip		
+eik	nature	plants	oak		
+lyng	nature	plants	heather		
+frø	nature	plants	seed		
+knopp	nature	plants	bud		
+bark	nature	plants	bark		
+hagl	nature	weather	hail		
+sludd	nature	weather	sleet		
+tordenvær	nature	weather	thunderstorm		
+solnedgang	nature	sky	sunset		
+dugg	nature	weather	dew		
+rim	nature	weather	hoarfrost		
+flom	nature	weather	flood		
+tørke	nature	weather	drought		
+jordskjelv	nature	land	earthquake		
+skyet	nature	weather	cloudy	adult	
+årstid	nature	sky	season	adult	
+natur	nature	land	nature	adult	
+luft	nature	land	air	adult	
+jord	nature	land	soil / earth		
+klippe	nature	land	cliff / rock		
+sjø	nature	water	sea		
+bukt	nature	water	bay		
+dam	nature	water	pond		
+kilde	nature	water	spring / source		
+myr	nature	land	bog		
+trestamme	nature	plants	tree trunk		
+daggry	nature	sky	dawn		
+håndledd	body	arms	wrist	adult	
+håndflate	body	arms	palm	adult	
+pekefinger	body	arms	index finger		
+ringfinger	body	arms	ring finger		
+lillefinger	body	arms	pinky		
+legg	body	legs	calf		
+hofte	body	torso	hip	adult	
+midje	body	torso	waist	adult	
+rumpe	body	torso	bottom		
+armhule	body	arms	armpit	adult	
+hjerne	body	inside	brain	adult	
+lunge	body	inside	lung	adult	
+tarm	body	inside	intestine	adult	
+nyre	body	inside	kidney	adult	
+lever	body	inside	liver	adult	
+blod	body	inside	blood	adult	
+skjelett	body	inside	skeleton	adult	
+muskel	body	inside	muscle	adult	
+ledd	body	inside	joint	adult	
+kjeve	body	head	jaw	adult	
+pupill	body	head	pupil	adult	
+øyevipper	body	head	eyelashes		
+øyelokk	body	head	eyelid	adult	
+ribbein	body	inside	rib	adult	
+ryggrad	body	inside	spine	adult	
+puls	body	inside	pulse	adult	
+skalle	body	inside	skull	adult	
+tannkjøtt	body	head	gums	adult	
+nesebor	body	head	nostril		
+fiolett	colors	basic	violet		
+marineblå	colors	shades	navy blue		
+himmelblå	colors	shades	sky blue		
+lysegrå	colors	shades	light gray		
+mørkegrå	colors	shades	dark gray		
+knallrød	colors	shades	bright red		
+knallgul	colors	shades	bright yellow		
+kremhvit	colors	shades	cream white		
+lyserosa	colors	shades	light pink		
+olivengrønn	colors	shades	olive green		
+bordeaux	colors	shades	burgundy		
+mørk	colors	shades	dark	adult	
+stripete	colors	pattern	striped		
+rutete	colors	pattern	checkered	adult	
+prikkete	colors	pattern	dotted	adult	
+pyramide	colors	solids	pyramid		
+rund	colors	look	round	adult	
+rett	colors	look	straight	adult	
+buet	colors	look	curved	adult	
+flat	colors	look	flat	adult	
+spiss	colors	look	pointed	adult	
+gjennomsiktig	colors	look	transparent	adult	
+glitrende	colors	look	sparkling	adult	
+mønster	colors	pattern	pattern	adult	
+mørkegrønn	colors	shades	dark green		
+fargerik	colors	basic	colorful	adult	
+bølgete	colors	pattern	wavy	adult	
+kantet	colors	look	angular	adult	
+turkisgrønn	colors	shades	teal		
+lysegrønn	colors	shades	light green		
+førti	numbers	tall	forty	adult	
+femti	numbers	tall	fifty	adult	
+seksti	numbers	tall	sixty	adult	
+sytti	numbers	tall	seventy	adult	
+åtti	numbers	tall	eighty	adult	
+nitti	numbers	tall	ninety	adult	
+million	numbers	tall	million	adult	
+minutt	numbers	klokke	minute	adult	
+sekund	numbers	klokke	second (time)	adult	
+halv	numbers	klokke	half	adult	
+kvart	numbers	klokke	quarter hour	adult	
+januar	numbers	mnd	January	adult	
+februar	numbers	mnd	February	adult	
+mars	numbers	mnd	March	adult	
+april	numbers	mnd	April	adult	
+mai	numbers	mnd	May	adult	
+juni	numbers	mnd	June	adult	
+juli	numbers	mnd	July	adult	
+august	numbers	mnd	August	adult	
+september	numbers	mnd	September	adult	
+oktober	numbers	mnd	October	adult	
+november	numbers	mnd	November	adult	
+desember	numbers	mnd	December	adult	
+ettermiddag	numbers	klokke	afternoon	adult	
+første	numbers	rekke	first	adult	
+andre	numbers	rekke	second (order)	adult	
+tredje	numbers	rekke	third	adult	
+siste	numbers	rekke	last	adult	
+dobbel	numbers	rekke	double	adult	
+dusin	numbers	rekke	dozen	adult	
+ulltrøye	clothes	topp	wool undershirt		
+ullbukse	clothes	bunn	wool pants		
+flyverdress	clothes	vaer	snowsuit		
+skalljakke	clothes	ytter	shell jacket		
+vindjakke	clothes	ytter	windbreaker		
+fleecejakke	clothes	ytter	fleece jacket		
+badehette	clothes	vaer	swim cap		
+badebukse	clothes	vaer	swim trunks		
+bikini	clothes	vaer	bikini		
+sløyfe	clothes	tilbehor	bow tie		
+pannebånd	clothes	tilbehor	headband		
+hårstrikk	clothes	tilbehor	hair tie		
+armbåndsur	clothes	tilbehor	wristwatch		
+halskjede	clothes	tilbehor	necklace		
+øredobb	clothes	tilbehor	earring		
+singlet	clothes	topp	tank top		
+kardigan	clothes	topp	cardigan		
+turstøvler	clothes	fot	hiking boots		
+ringer	clothes	tilbehor	rings		
+caps	clothes	tilbehor	cap		
+slips	clothes	tilbehor	tie		
+hettegenser	clothes	topp	hoodie		
+vinterjakke	clothes	ytter	winter jacket		
+ullsokker	clothes	fot	wool socks		
+spisebord	home	mobler	dining table		
+spisestue	home	rom	dining room		
+kjøkkenbenk	home	kjokken	kitchen counter		
+kaffetrakter	home	kjokken	coffee maker		
+vannkoker	home	kjokken	electric kettle		
+brødrister	home	kjokken	toaster		
+oppvaskmiddel	home	kjokken	dish soap		
+tørketrommel	home	hjelp	dryer		
+strykejern	home	hjelp	iron		
+strykebrett	home	hjelp	ironing board		
+klesskap	home	mobler	wardrobe		
+knagg	home	hus	hook		
+dørmatte	home	hus	doormat		
+dørklokke	home	hus	doorbell		
+postkasse	home	hus	mailbox		
+gjerde	home	hage	fence		
+terrasse	home	hage	patio		
+pipe	home	hus	chimney		
+kran	home	bad	faucet		
+servant	home	bad	bathroom sink		
+toalettpapir	home	bad	toilet paper		
+hårføner	home	bad	hair dryer		
+vekkerklokke	home	mobler	alarm clock		
+nattbord	home	mobler	bedside table		
+kommode	home	mobler	dresser		
+bokhylle	home	mobler	bookshelf		
+lyspære	home	hus	light bulb		
+radiator	home	hus	radiator		
+mopp	home	hjelp	mop		
+søppeldunk	home	hjelp	trash bin		
+fjelltur	outdoors	tur	mountain hike	adult	
+skibakke	outdoors	vinter	ski slope		
+snowboard	outdoors	vinter	snowboard		
+ishockey	outdoors	vinter	ice hockey		
+robåt	outdoors	vann	rowboat		
+seilbåt	outdoors	vann	sailboat		
+padle	outdoors	vann	to paddle	adult	
+fyr	places	nature	lighthouse		
+tjern	nature	water	small lake		
+åker	nature	land	field		
+topp	nature	land	peak		
+utsikt	outdoors	tur	view	adult	
+kikkert	outdoors	tur	binoculars		
+lommekniv	outdoors	tur	pocketknife		
+volleyball	outdoors	ball	volleyball		
+rulleskøyter	outdoors	lek	roller skates		
+mål	outdoors	ball	goal	adult	
+dommer	outdoors	ball	referee	adult	
+skitur	outdoors	vinter	ski trip	adult	
+håndball	outdoors	ball	handball		
+basketball	outdoors	ball	basketball		
+tennis	outdoors	ball	tennis		
+golf	outdoors	ball	golf		
+treningssenter	places	leisure	gym		
+brødform	baking	tools	bread pan		
+hevedeig	baking	method	yeast dough		
+mørdeig	baking	method	shortcrust dough		
+kakeform	baking	tools	cake pan		
+fløtekake	baking	bakes	cream cake		
+sjokoladekake	baking	bakes	chocolate cake		
+tørrgjær	baking	ingr	dry yeast		
+vaniljekrem	baking	ingr	vanilla custard		
+hasselnøtter	baking	ingr	hazelnuts		
+valnøtter	baking	ingr	walnuts		
+kokosmel	baking	ingr	shredded coconut		
+sirup	baking	ingr	syrup		
+bakeplate	baking	tools	baking sheet		
+bakehansker	baking	tools	oven mitts		
+kjøkkenvekt	baking	tools	kitchen scale		
+desiliter	baking	measure	deciliter	adult	
+teskje	baking	measure	teaspoon		
+spiseskje	baking	measure	tablespoon		
+lompe	baking	bakes	potato flatbread		yes
+vaniljesaus	baking	ingr	vanilla sauce		
+kardemommeboller	baking	bakes	cardamom buns		
+sukkerbrød	baking	bakes	sponge cake		
+kakestykke	baking	bakes	slice of cake		
+vaniljesukker	baking	ingr	vanilla sugar		
+rørebolle	baking	tools	mixing bowl		
+god bedring	phrases	wishes	get well soon	adult	
+gratulerer	phrases	wishes	congratulations	adult	
+ta det rolig	phrases	greet	take it easy	adult	
+kan jeg få regningen?	phrases	needs	can I have the bill?	adult	
+hyggelig å se deg	phrases	greet	nice to see you	adult	
+jeg liker det	phrases	feel	I like it	adult	
+jeg liker det ikke	phrases	feel	I don't like it	adult	
+hvordan sier man	phrases	lang	how do you say	adult	
+jeg har en datter	phrases	intro	I have a daughter	adult	
+jeg har en sønn	phrases	intro	I have a son	adult	
+jeg lærer norsk	phrases	intro	I am learning Norwegian	adult	
+la oss gå	phrases	kids	let's go	adult	
+ikke gjør det	phrases	kids	don't do that	adult	
+bra jobba	phrases	kids	good job	adult	
+er alt i orden?	phrases	feel	is everything okay?	adult	
+jeg har det travelt	phrases	needs	I'm in a hurry	adult	
+bad:tiss	kids	gear	pee (mild)	adult	
+spann	things	containers	bucket / pail		
+krukke	things	containers	jar		
+nøkkelring	things	personal	key ring		
+bilsete	things	parts	car seat		
+campingvogn	things	vehicles	caravan / camper trailer		
+sykkellås	things	parts	bike lock		
+snøscooter	things	vehicles	snowmobile		
+kleshenger	things	home	coat hanger		
+vase	things	home	vase		
+stekepanne	home	kjokken	frying pan		
+lenestol	home	mobler	armchair		
+det er greit	phrases	feel	it's okay / fine	adult	
+hva gjør du?	phrases	feel	what are you doing?	adult	
+hvor bor du?	phrases	intro	where do you live?	adult	
+hva er dette?	phrases	lang	what is this?	adult	
+jeg er sulten	phrases	needs	I am hungry	adult	
+jeg er tørst	phrases	needs	I am thirsty	adult	
+hvor gammel er du?	phrases	intro	how old are you?	adult	
+kan jeg få vann?	phrases	needs	can I have water?	adult	
+gavekort	shopping	price	gift card		
+handlenett	shopping	buy	reusable shopping bag		
+bytte	shopping	buy	to exchange / return	adult	
+kundeservice	shopping	shop	customer service	adult	
+vekslepenger	shopping	money	change (coins)	adult	
+pennal	school	supplies	pencil case		
+lærebok	school	supplies	textbook		
+foreldremøte	school	class	parent meeting	adult	
+skolebuss	school	class	school bus		
+matematikk	school	class	mathematics	adult	
+rangle	kids	gear	rattle		
+bæresele	kids	gear	baby carrier		
+dukkehus	kids	toys	dollhouse		
+lekebil	kids	toys	toy car		
+lekegrind	kids	gear	playpen		
+fyrstikker	outdoors	tur	matches		
+svømmevest	outdoors	vann	life jacket		
+padleåre	outdoors	vann	paddle		
+klikke	tech	program	to click	adult	
+ruter	tech	nett	router		
+gågate	places	town	pedestrian street	adult	
+vaskeri	places	shops	laundromat	adult	
+idrettshall	places	leisure	sports hall	adult	
+skidress	clothes	vaer	ski suit		
+bukseseler	clothes	tilbehor	suspenders		
+melis	baking	ingr	powdered sugar		
+glasur	baking	ingr	icing / glaze		
+bakepapir	baking	tools	baking paper		
+svigerforeldre	family	inlaw	parents-in-law	adult	
+søskenbarn	family	ext	cousin	adult	
+rådyr	animals	wild	roe deer		
+tommestokk	tools	meas	folding ruler		
+jeg tenker på deg	love	ord	I'm thinking of you	adult	
+ravn	animals	birds	raven		
+slegge	tools	hand	sledgehammer	adult	
+klubbe	tools	hand	mallet	adult	
+bor	tools	power	drill bit	adult	
+arbeidsbenk	tools	meas	workbench	adult	
+skruestikke	tools	meas	vise	adult	
+kubein	tools	hand	crowbar	adult	
+kniptang	tools	hand	pliers (cutting)	adult	
+vernebriller	tools	safe	safety glasses	adult	
+ørevern	tools	safe	ear protection	adult	
+limpistol	tools	power	glue gun	adult	
+loddebolt	tools	power	soldering iron	adult	
+hakke	tools	garden	pickaxe	adult	
+rasp	tools	hand	rasp (coarse file)	adult	
+stikksag	tools	power	jigsaw	adult	
+kosmos	space	stars	cosmos	adult	
+stjernetåke	space	stars	nebula	adult	
+atmosfære	space	phenom	atmosphere	adult	
+vektløshet	space	phenom	weightlessness	adult	
+astronom	space	people	astronomer	adult	
+observatorium	space	people	observatory	adult	
+romkapsel	space	craft	space capsule	adult	
+kosmonaut	space	people	cosmonaut	adult	
+romferge	space	craft	space shuttle	adult	
+dvergplanet	space	planets	dwarf planet	adult	
+julenek	jul	deco	Christmas sheaf for the birds	adult	yes
+juledag	jul	events	Christmas Day	adult	
+romjul	jul	events	days between Christmas and New Year	adult	yes
+kransekake	jul	food	ring cake (wreath cake)	adult	yes
+ønskeliste	jul	gifts	wish list	adult	
+julekule	jul	deco	Christmas ornament (bauble)	adult	
+julegran	jul	deco	Christmas tree (spruce)		
+julestjerne	jul	deco	poinsettia (Christmas star)	adult	
+sandkake	jul	food	sand cake (Christmas cookie)	adult	yes
+berlinerkrans	jul	food	Berliner wreath cookie	adult	yes
+peppernøtter	jul	food	little spiced cookies	adult	
+juleferie	jul	events	Christmas holiday	adult	
+slektstre	family	ext	family tree	adult	
+tremenning	family	ext	second cousin	adult	
+fosterbarn	family	step	foster child	adult	
+svigerfamilie	family	inlaw	in-laws (family)	adult	
+kjernefamilie	family	core	nuclear family	adult	
+oldebarn	family	grand	great-grandchild	adult	
+i like måte	phrases	greet	likewise	adult	
+samme til deg	phrases	greet	same to you	adult	
+bare hyggelig	phrases	greet	you're welcome	adult	
+garanti	shopping	price	warranty	adult	
+levering	shopping	buy	delivery	adult	
+kjærlighetsbrev	love	romantikk	love letter	adult	
+vifte	things	home	fan	adult	
+kalkulator	school	supplies	calculator	adult	
+håndsag	tools	hand	handsaw		
+baufil	tools	hand	hacksaw	adult	
+klohammer	tools	hand	claw hammer		
+gummihammer	tools	hand	rubber mallet	adult	
+rørtang	tools	hand	pipe wrench	adult	
+stjerneskrutrekker	tools	hand	Phillips screwdriver	adult	
+spikertrekker	tools	hand	nail puller	adult	
+stiftemaskin	tools	hand	stapler		
+sirkelsag	tools	power	circular saw	adult	
+kappsag	tools	power	miter saw	adult	
+båndsag	tools	power	band saw	adult	
+slagbor	tools	power	hammer drill	adult	
+varmepistol	tools	power	heat gun	adult	
+kompressor	tools	power	compressor	adult	
+veggplugg	tools	fix	wall plug	adult	
+hengsel	tools	fix	hinge		
+kabelbinder	tools	fix	cable tie	adult	
+nagle	tools	fix	rivet	adult	
+planke	tools	fix	plank		
+sement	tools	fix	cement	adult	
+betong	tools	fix	concrete		
+stål	tools	fix	steel	adult	
+jern	tools	fix	iron	adult	
+kitt	tools	paint	putty	adult	
+silikon	tools	paint	silicone	adult	
+lakk	tools	paint	varnish	adult	
+beis	tools	paint	wood stain	adult	
+malerrulle	tools	paint	paint roller		
+malerbøtte	tools	paint	paint bucket		
+sparkel	tools	paint	putty knife / filler	adult	
+snekkerblyant	tools	meas	carpenter's pencil	adult	
+stillas	tools	meas	scaffolding		
+verktøybelte	tools	meas	tool belt	adult	
+arbeidshansker	tools	safe	work gloves		
+vernehjelm	tools	safe	hard hat		
+støvmaske	tools	safe	dust mask	adult	
+sikkerhetssko	tools	safe	safety shoes	adult	
+hagesaks	tools	garden	garden shears	adult	
+greinsaks	tools	garden	loppers	adult	
+planteskje	tools	garden	trowel	adult	
+høygaffel	tools	garden	pitchfork	adult	
+ljå	tools	garden	scythe	adult	
+snøskuffe	tools	garden	snow shovel		
+hekksaks	tools	garden	hedge shears	adult	
+skuffe	tools	garden	shovel / scoop		
+nymåne	space	planets	new moon		
+månesigd	space	planets	crescent moon		
+månefase	space	planets	moon phase	adult	
+klode	space	planets	globe / planet		
+solvind	space	phenom	solar wind	adult	
+solutbrudd	space	phenom	solar flare	adult	
+solstorm	space	phenom	solar storm	adult	
+stråling	space	phenom	radiation	adult	
+mørk materie	space	phenom	dark matter	adult	
+lyshastighet	space	phenom	speed of light	adult	
+vakuum	space	phenom	vacuum	adult	
+tomrom	space	phenom	void / empty space	adult	
+uendelig	space	phenom	infinite	adult	
+solcelle	space	phenom	solar cell	adult	
+romfartøy	space	craft	spacecraft		
+landing	space	craft	landing	adult	
+rakettmotor	space	craft	rocket engine	adult	
+kontrollsenter	space	craft	control center	adult	
+oppdrag	space	craft	mission	adult	
+måneferd	space	craft	moon trip	adult	
+varmeskjold	space	craft	heat shield	adult	
+romsøppel	space	craft	space junk	adult	
+romfarer	space	people	space traveler	adult	
+romturist	space	people	space tourist	adult	
+astronomi	space	people	astronomy	adult	
+stjernekart	space	people	star chart	adult	
+planetarium	space	people	planetarium	adult	
+ufo	space	people	UFO		
+flygende tallerken	space	people	flying saucer		
+utenomjordisk	space	people	extraterrestrial	adult	
+Karlsvogna	space	stars	the Big Dipper	adult	
+Polarstjernen	space	stars	the North Star	adult	
+Orion	space	stars	Orion	adult	
+Sirius	space	stars	Sirius	adult	
+Halleys komet	space	stars	Halley's comet	adult	
+nattehimmel	space	stars	night sky		
+kretse	space	act	to orbit	adult	
+lande	space	act	to land		
+utforske	space	act	to explore	adult	
+tindre	space	act	to twinkle		
+funkle	space	act	to sparkle		
+blinke	space	act	to blink / flash		
+sveve	space	act	to float		
+skyte opp	space	act	to launch	adult	
+nullgravitasjon	space	act	zero gravity	adult	
+krumkake	jul	food	krumkake (rolled waffle cookie)		yes
+fattigmann	jul	food	fattigmann (fried diamond cookie)	adult	yes
+surkål	jul	food	sweet-sour cabbage	adult	yes
+rødkål	jul	food	red cabbage		
+juleskinke	jul	food	Christmas ham		
+klementin	jul	food	clementine		
+julebrus	jul	food	Christmas soda		yes
+sukkertøy	jul	food	candy		
+grankvist	jul	deco	spruce twig		
+mistelten	jul	deco	mistletoe		
+kristtorn	jul	deco	holly		
+krans	jul	deco	wreath		
+glitter	jul	deco	glitter		
+telys	jul	deco	tealight		
+kalenderlys	jul	deco	countdown candle		
+advent	jul	events	Advent	adult	
+lillejulaften	jul	events	Dec 23rd	adult	yes
+første juledag	jul	events	Christmas Day (1st)	adult	
+andre juledag	jul	events	Boxing Day (2nd Christmas Day)	adult	
+juletrefest	jul	events	Christmas tree party	adult	yes
+julestemning	jul	events	Christmas mood	adult	
+julegudstjeneste	jul	events	Christmas church service	adult	
+julenissen	jul	gifts	Santa Claus		
+nissen	jul	gifts	the gnome		yes
+Rudolf	jul	gifts	Rudolph		
+pakke inn	jul	acts	to wrap	adult	
+pynte	jul	acts	to decorate	adult	
+feire	jul	acts	to celebrate	adult	
+Jesusbarnet	jul	story	baby Jesus	adult	
+Maria	jul	story	Mary	adult	
+Josef	jul	story	Joseph	adult	
+Betlehem	jul	story	Bethlehem	adult	
+hyrde	jul	story	shepherd		
+de tre vise menn	jul	story	the three wise men	adult	
+stjernen i Betlehem	jul	story	star of Bethlehem	adult	
+juleevangeliet	jul	story	the Christmas gospel	adult	
+kirkeklokke	jul	story	church bell		
+nyttårsdag	jul	newyear	New Year's Day	adult	
+nyttårsfest	jul	newyear	New Year's party	adult	
+stjernekaster	jul	newyear	sparkler		
+midnatt	jul	newyear	midnight	adult	
+skål	jul	newyear	cheers	adult	
+nyttårsforsett	jul	newyear	New Year's resolution	adult	
+nyttårstale	jul	newyear	New Year's speech	adult	
+god dag	daily	greet	good day	adult	
+hei på deg	daily	greet	hi there	adult	
+ingen fare	daily	polite	no worries	adult	
+gjerne	daily	polite	gladly	adult	
+jeg vil ha	daily	talk	I want		
+jeg liker	daily	talk	I like	adult	
+kan jeg få?	daily	talk	can I have?	adult	
+oi!	daily	react	oh!		
+au!	daily	react	ouch!		
+æsj!	daily	react	yuck!		
+nam!	daily	react	yum!		
+hurra!	daily	react	hooray!		
+hysj	daily	react	shush		
+vær stille	daily	react	be quiet		
+spise frokost	daily	routine	eat breakfast		
+kveldsmat	daily	routine	evening meal		
+legge seg	daily	routine	go to bed		
+ta på	daily	routine	put on		
+dusje	daily	routine	to shower		
+skifte bleie	daily	routine	change a diaper		
+slå på lyset	daily	routine	turn on the light		
+til bords	daily	routine	to the table		
+kom inn	daily	cmds	come in		
+sett deg	daily	cmds	sit down		
+gi meg	daily	cmds	give me		
+pass opp	daily	cmds	watch out		
+hver dag	daily	time	every day	adult	
+av og til	daily	time	now and then	adult	
+som regel	daily	time	usually	adult	
+plutselig	daily	time	suddenly	adult	
+fortsatt	daily	time	still	adult	
+allerede	daily	time	already	adult	
+igjen	daily	time	again		
+fro	feelings	glad	cheerful / content	adult	
+munter	feelings	glad	cheerful / merry	adult	
+latter	feelings	glad	laughter	adult	
+entusiastisk	feelings	glad	enthusiastic	adult	
+spenning	feelings	glad	excitement / thrill	adult	
+forventning	feelings	glad	expectation	adult	
+stolthet	feelings	glad	pride	adult	
+ulykkelig	feelings	trist	unhappy	adult	
+deprimert	feelings	trist	depressed / down	adult	
+tårer	feelings	trist	tears		
+skuffelse	feelings	trist	disappointment	adult	
+ensomhet	feelings	trist	loneliness	adult	
+nedfor	feelings	trist	feeling down	adult	
+hjemlengsel	feelings	trist	homesickness	adult	
+rasende	feelings	sint	furious	adult	
+frustrert	feelings	sint	frustrated	adult	
+misunnelig	feelings	sint	envious	adult	
+gretten	feelings	sint	grumpy / cranky	adult	
+vrede	feelings	sint	wrath / rage	adult	
+irritasjon	feelings	sint	irritation	adult	
+hissig	feelings	sint	hot-tempered	adult	
+urolig	feelings	redd	uneasy / restless	adult	
+skremt	feelings	redd	frightened	adult	
+panikk	feelings	redd	panic	adult	
+redsel	feelings	redd	dread / terror	adult	
+engstelig	feelings	redd	anxious	adult	
+uro	feelings	redd	unrest / worry	adult	
+uhyggelig	feelings	redd	creepy / eerie	adult	
+kvalm	feelings	kropp	nauseous	adult	
+sløv	feelings	kropp	groggy / dull	adult	
+energisk	feelings	kropp	energetic	adult	
+uthvilt	feelings	kropp	well-rested	adult	
+rastløs	feelings	kropp	restless	adult	
+slapp	feelings	kropp	limp / slack	adult	
+søvnig	feelings	kropp	sleepy / drowsy	adult	
+nysgjerrig	feelings	sinn	curious	adult	
+skam	feelings	sinn	shame	adult	
+forlegen	feelings	sinn	awkward / embarrassed	adult	
+selvtillit	feelings	sinn	self-confidence	adult	
+humør	feelings	sinn	mood	adult	
+følelse	feelings	sinn	feeling	adult	
+hummer	food	kjott	lobster		
+kjøttdeig	food	kjott	ground meat	adult	
+kotelett	food	kjott	pork chop / cutlet		
+fiskepinner	food	kjott	fish sticks		
+blåskjell	food	kjott	mussels		
+blomkål	food	gront	cauliflower		
+kål	food	gront	cabbage		
+erter	food	gront	peas		
+bønner	food	gront	beans		
+spinat	food	gront	spinach		
+hvitløk	food	gront	garlic		
+paprika	food	gront	bell pepper		
+selleri	food	gront	celery		
+bringebær	food	frukt	raspberries		
+kirsebær	food	frukt	cherries		
+plomme	food	frukt	plum		
+ananas	food	frukt	pineapple		
+kiwi	food	frukt	kiwi		
+multe	food	frukt	cloudberry		yes
+fersken	food	frukt	peach		
+gulost	food	meieri	yellow cheese		
+fløte	food	meieri	cream		
+geitost	food	meieri	goat cheese		
+kesam	food	meieri	cottage cheese		
+loff	food	brod	white bread loaf		
+grovbrød	food	brod	whole-grain bread		
+rugbrød	food	brod	rye bread		
+baguett	food	brod	baguette		
+skolebrød	food	brod	custard bun		yes
+juice	food	drikke	juice		
+limonade	food	drikke	lemonade		
+mineralvann	food	drikke	sparkling water		
+sjokolademelk	food	drikke	chocolate milk		
+middag	food	retter	dinner	adult	
+omelett	food	retter	omelet		
+fårikål	food	retter	lamb and cabbage stew		yes
+spaghetti	food	retter	spaghetti		
+spillkonsoll	tech	enheter	game console		
+webkamera	tech	enheter	webcam		
+minnekort	tech	enheter	memory card		
+pekeskjerm	tech	enheter	touchscreen		
+multikontakt	tech	strom	power strip		
+forlengerledning	tech	strom	extension cord		
+powerbank	tech	strom	power bank		
+adapter	tech	strom	adapter		
+lenke	tech	nett	link	adult	
+chat	tech	nett	chat	adult	
+emoji	tech	nett	emoji	adult	
+strømme	tech	nett	to stream	adult	
+sosiale medier	tech	nett	social media	adult	
+videosamtale	tech	nett	video call	adult	
+innlegg	tech	nett	post	adult	
+nettadresse	tech	nett	web address	adult	
+kode	tech	program	code	adult	
+programmere	tech	program	to program	adult	
+innstillinger	tech	program	settings	adult	
+varsel	tech	program	notification	adult	
+slette	tech	program	to delete	adult	
+kopiere	tech	program	to copy	adult	
+logge inn	tech	sikkerhet	to log in	adult	
+logge ut	tech	sikkerhet	to log out	adult	
+brukernavn	tech	sikkerhet	username	adult	
+kryptering	tech	sikkerhet	encryption	adult	
+podkast	tech	media	podcast	adult	
+volum	tech	media	volume	adult	
+spilleliste	tech	media	playlist	adult	
+opptak	tech	media	recording	adult	
+animasjon	tech	media	animation	adult	
+serie	tech	media	TV series	adult	
+filme	tech	media	to film	adult	
+foto	tech	media	photo		
+lydbok	tech	media	audiobook		
+kamerat	love	venner	buddy / pal	adult	
+venninne	love	venner	female friend	adult	
+kompis	love	venner	buddy	adult	
+vennegjeng	love	venner	group of friends	adult	
+samhold	love	venner	solidarity / togetherness	adult	
+fellesskap	love	venner	community / fellowship	adult	
+besøk	love	venner	visit	adult	
+invitasjon	love	venner	invitation	adult	
+forelskelse	love	romantikk	crush / falling in love	adult	
+gifte seg	love	romantikk	to get married	adult	
+bryllupsreise	love	romantikk	honeymoon	adult	
+bryllupsdag	love	romantikk	wedding anniversary	adult	
+stevnemøte	love	romantikk	date	adult	
+romantisk	love	romantikk	romantic	adult	
+valentinsdag	love	romantikk	Valentine's Day	adult	
+ektepar	love	romantikk	married couple	adult	
+trøste	love	gester	to comfort	adult	
+vinke	love	gester	to wave		
+klappe	love	gester	to pat / clap		
+godnattkyss	love	gester	goodnight kiss		
+godnattklem	love	gester	goodnight hug		
+bry seg om	love	gester	to care about	adult	
+lytte	love	gester	to listen	adult	
+gratulere	love	gester	to congratulate	adult	
+ønske	love	gester	to wish	adult	
+kjærlig	love	folelser	loving / affectionate	adult	
+hengivenhet	love	folelser	devotion / affection	adult	
+ømhet	love	folelser	tenderness	adult	
+lengsel	love	folelser	longing	adult	
+nærhet	love	folelser	closeness	adult	
+trofast	love	folelser	faithful / loyal	adult	
+godhet	love	folelser	kindness / goodness	adult	
+medfølelse	love	folelser	compassion	adult	
+lojalitet	love	folelser	loyalty	adult	
+jeg liker deg	love	ord	I like you	adult	
+skatten min	love	ord	my treasure	adult	
+gullet mitt	love	ord	my little gold	adult	
+hjertet mitt	love	ord	my heart	adult	
+du betyr alt	love	ord	you mean everything	adult	
+takk for alt	love	ord	thanks for everything	adult	
+høflig	love	egenskaper	polite	adult	
+pålitelig	love	egenskaper	reliable	adult	
+grei	love	egenskaper	decent / easygoing	adult	
+flink	love	egenskaper	skilled / good at	adult	
+brettspill	kids	toys	board game		
+gyngehest	kids	toys	rocking horse		
+tøydyr	kids	toys	stuffed animal		
+leketog	kids	toys	toy train		
+lekekjøkken	kids	toys	play kitchen		
+spilledåse	kids	toys	music box		
+fløyte	kids	toys	whistle / flute		
+tromme	kids	toys	drum		
+sparkebil	kids	toys	ride-on car		
+krype	kids	move	to crawl		
+rulle	kids	move	to roll		
+fange	kids	move	to catch		
+sparke	kids	move	to kick		
+skli	kids	move	to slide		
+bygge	kids	move	to build		
+dytte	kids	move	to push		
+gjemme	kids	move	to hide		
+lete	kids	move	to look for		
+telle	kids	move	to count		
+hoppetau	kids	move	jump rope		
+male	kids	create	to paint		
+maleri	kids	create	painting		
+fest	kids	fun	party		
+moro	kids	fun	fun		
+vits	kids	fun	joke		
+prinsesse	kids	fun	princess		
+prins	kids	fun	prince		
+ridder	kids	fun	knight		
+fe	kids	fun	fairy		
+pirat	kids	fun	pirate		
+dinosaur	kids	fun	dinosaur		
+superhelt	kids	fun	superhero		
+tryllestav	kids	fun	magic wand		
+godnatthistorie	kids	fun	bedtime story		
+nattlys	kids	fun	night light		
+barnestol	kids	gear	high chair		
+vugge	kids	gear	cradle		
+barneseng	kids	gear	crib		
+potte	kids	gear	potty		
+partner	family	couple	partner	adult	
+gift	family	couple	married	adult	
+skilsmisse	family	couple	divorce	adult	
+enke	family	couple	widow	adult	
+enkemann	family	couple	widower	adult	
+par	family	couple	couple	adult	
+ekteskap	family	couple	marriage	adult	
+eks	family	couple	ex	adult	
+bonusbarn	family	step	stepchild (bonus child)	adult	
+bonuspappa	family	step	stepdad (bonus dad)	adult	
+bonusmamma	family	step	stepmom (bonus mom)	adult	
+stesønn	family	step	stepson	adult	
+stedatter	family	step	stepdaughter	adult	
+stebror	family	step	stepbrother	adult	
+stesøster	family	step	stepsister	adult	
+fostermor	family	step	foster mother	adult	
+fosterfar	family	step	foster father	adult	
+fosterforeldre	family	step	foster parents	adult	
+adopsjon	family	step	adoption	adult	
+gudbarn	family	step	godchild	adult	
+fadder	family	step	godparent / sponsor	adult	
+gudforeldre	family	step	godparents	adult	
+bonusfamilie	family	step	blended family	adult	
+familiemedlem	family	core	family member	adult	
+familiemiddag	family	core	family dinner	adult	
+enebarn	family	core	only child	adult	
+yngst	family	core	youngest	adult	
+eldst	family	core	oldest	adult	
+mellombarn	family	core	middle child	adult	
+førstefødte	family	core	firstborn	adult	
+trillinger	family	core	triplets	adult	
+farsdag	family	core	Father's Day	adult	
+morsdag	family	core	Mother's Day	adult	
+familieferie	family	core	family vacation	adult	
+foreldrepermisjon	family	core	parental leave	adult	
+barnetrygd	family	core	child benefit	adult	
+pårørende	family	core	next of kin	adult	
+familiebilde	family	core	family photo		
+søsterbarn	family	sib	sister's child	adult	
+storesøsken	family	sib	older siblings	adult	
+lillesøsken	family	sib	younger siblings	adult	
+oldeforeldre	family	grand	great-grandparents	adult	
+farbror	family	ext	uncle (dad's brother)	adult	
+kvinne	people	general	woman	adult	
+fremmed	people	general	stranger	adult	
+person	people	general	person	adult	
+publikum	people	general	audience	adult	
+ungdom	people	general	youth	adult	
+pensjonist	people	general	retiree	adult	
+innbygger	people	general	resident	adult	
+passasjer	people	general	passenger	adult	
+vert	people	general	host	adult	
+innvandrer	people	general	immigrant	adult	
+utlending	people	general	foreigner	adult	
+nordmann	people	general	Norwegian (man)	adult	
+amerikaner	people	general	American	adult	
+barnevakt	people	general	babysitter	adult	
+dagmamma	people	general	childminder	adult	
+frivillig	people	general	volunteer	adult	
+pasient	people	general	patient	adult	
+jordmor	people	public	midwife	adult	
+kirurg	people	public	surgeon	adult	
+apoteker	people	public	pharmacist	adult	
+helsesøster	people	public	school / health nurse	adult	
+ordfører	people	public	mayor	adult	
+statsminister	people	public	prime minister	adult	
+president	people	public	president	adult	
+minister	people	public	minister	adult	
+politimann	people	public	policeman	adult	
+vekter	people	public	security guard	adult	
+tollbetjent	people	public	customs officer	adult	
+redningsmann	people	public	rescuer	adult	
+sveiser	people	trades	welder	adult	
+gartner	people	trades	gardener		
+jeger	people	trades	hunter	adult	
+lærling	people	trades	apprentice	adult	
+arbeider	people	trades	worker	adult	
+håndverker	people	trades	craftsman	adult	
+bussjåfør	people	trades	bus driver		
+drosjesjåfør	people	trades	taxi driver	adult	
+rekkehus	places	home	townhouse		
+blokk	places	home	apartment block		
+bolig	places	home	home / dwelling	adult	
+hybel	places	home	rented room	adult	
+tomt	places	home	plot of land	adult	
+nabolag	places	home	neighborhood	adult	
+garasje	places	home	garage		
+enebolig	places	home	detached house		
+bondegård	places	home	farmhouse		
+bokhandel	places	shops	bookstore		
+blomsterbutikk	places	shops	flower shop		
+klesbutikk	places	shops	clothing store		
+skobutikk	places	shops	shoe store		
+fiskebutikk	places	shops	fish shop		
+Vinmonopolet	places	shops	state wine and liquor store	adult	yes
+lekebutikk	places	shops	toy store		
+frisørsalong	places	shops	hair salon		
+pub	places	shops	pub	adult	
+bar	places	shops	bar	adult	
+kantine	places	shops	canteen	adult	
+pizzeria	places	shops	pizzeria		
+marked	places	shops	market		
+bilverksted	places	shops	car repair shop		
+verksted	places	shops	workshop		
+lager	places	shops	warehouse	adult	
+dagligvarebutikk	places	shops	grocery store		
+universitet	places	public	university		
+ungdomsskole	places	public	middle school	adult	
+barneskole	places	public	elementary school		
+videregående	places	public	high school	adult	
+fengsel	places	public	prison		
+domstol	places	public	court	adult	
+ambassade	places	public	embassy		
+sykehjem	places	public	nursing home	adult	
+helsestasjon	places	public	child health clinic	adult	
+kommune	places	public	municipality	adult	
+kirkegård	places	public	cemetery		
+stortinget	places	public	the parliament		
+tannlegekontor	places	public	dentist's office		
+laboratorium	places	public	laboratory		
+moské	places	public	mosque		
+ungdomsklubb	places	public	youth club	adult	
+nasjonalpark	places	nature	national park		
+bre	places	nature	glacier		
+skap	things	home	cupboard / closet		
+benk	things	home	bench		
+ramme	things	home	frame		
+madrass	things	home	mattress		
+krakk	things	home	stool		
+sengetøy	things	home	bedding / sheets	adult	
+dørhåndtak	things	home	door handle		
+nøkkelhull	things	home	keyhole		
+søppelkasse	things	home	trash can		
+plakat	things	home	poster		
+flagg	things	home	flag		
+rake	things	home	rake		
+børste	things	home	brush		
+sjampo	things	home	shampoo		
+kontakt	things	home	electrical outlet / contact	adult	
+vogn	things	vehicles	cart / carriage		
+gravemaskin	things	vehicles	excavator		
+lokomotiv	things	vehicles	locomotive		
+løpehjul	things	vehicles	kick scooter		
+rullestol	things	vehicles	wheelchair	adult	
+flåte	things	vehicles	raft		
+motor	things	parts	engine		
+hjul	things	parts	wheel		
+pedal	things	parts	pedal		
+styre	things	parts	handlebars / steering		
+blinklys	things	parts	turn signal		
+bilbelte	things	parts	seat belt		
+vindusvisker	things	parts	windshield wiper		
+bensin	things	parts	gasoline	adult	
+nål	things	personal	needle		
+tråd	things	personal	thread		
+sikkerhetsnål	things	personal	safety pin		
+kleskrok	things	personal	coat hook		
+krus	things	containers	mug		
+sprayflaske	things	containers	spray bottle		
+brev	things	misc	letter	adult	
+konvolutt	things	misc	envelope		
+frimerke	things	misc	stamp (postage)		
+stempel	things	misc	stamp (rubber)		
+kjede	things	parts	chain		
+sykkelpumpe	things	parts	bike pump		
+bag	things	personal	bag		
+gulvlampe	things	home	floor lamp		
+esel	animals	farm	donkey		
+hvalp	animals	farm	puppy		
+kattunge	animals	farm	kitten		
+marsvin	animals	farm	guinea pig		
+rein	animals	wild	reindeer		
+gaupe	animals	wild	lynx		
+jerv	animals	wild	wolverine		
+flaggermus	animals	wild	bat		
+oter	animals	wild	otter		
+manet	animals	sea	jellyfish		
+sjøstjerne	animals	sea	starfish		
+hvalross	animals	sea	walrus		
+papegøye	animals	birds	parrot		
+påfugl	animals	birds	peacock		
+struts	animals	birds	ostrich		
+flamingo	animals	birds	flamingo		
+stork	animals	birds	stork		
+veps	animals	bugs	wasp		
+humle	animals	bugs	bumblebee		
+bille	animals	bugs	beetle		
+gresshoppe	animals	bugs	grasshopper		
+flått	animals	bugs	tick		
+gorilla	animals	zoo	gorilla		
+leopard	animals	zoo	leopard		
+gepard	animals	zoo	cheetah		
+øgle	animals	zoo	lizard		
+kameleon	animals	zoo	chameleon		
+hamster	animals	farm	hamster		
+ponni	animals	farm	pony		
+muldvarp	animals	wild	mole		
+villsvin	animals	wild	wild boar		
+spekkhogger	animals	sea	orca		
+reke	animals	sea	shrimp		
+sjøhest	animals	sea	seahorse		
+snøstorm	nature	weather	blizzard		
+skygge	nature	weather	shadow		
+midnattssol	nature	sky	midnight sun		
+tidevann	nature	water	tide		
+lava	nature	land	lava		
+plante	nature	plants	plant		
+bregne	nature	plants	fern		
+solsikke	nature	plants	sunflower		
+kløver	nature	plants	clover		
+duskregn	nature	weather	drizzle	adult	
+temperatur	nature	weather	temperature	adult	
+våt	nature	weather	wet	adult	
+tørr	nature	weather	dry	adult	
+skumring	nature	sky	twilight	adult	
+fossefall	nature	water	large waterfall	adult	
+tinning	body	head	temple	adult	
+bart	body	head	moustache		
+øyeeple	body	head	eyeball		
+melketann	body	head	baby tooth		
+ørelapp	body	head	earlobe		
+visdomstann	body	head	wisdom tooth	adult	
+smilehull	body	head	dimple		
+skulderblad	body	torso	shoulder blade		
+brystkasse	body	torso	chest cavity	adult	
+kroppsdel	body	torso	body part	adult	
+overkropp	body	torso	upper body	adult	
+underarm	body	arms	forearm		
+overarm	body	arms	upper arm		
+knyttneve	body	arms	fist		
+fingertupp	body	arms	fingertip		
+mellomfinger	body	arms	middle finger		
+fingeravtrykk	body	arms	fingerprint	adult	
+sål	body	legs	sole		
+kneskjell	body	legs	kneecap		
+stortå	body	legs	big toe		
+lilletå	body	legs	little toe		
+skinneben	body	legs	shin		
+lårbein	body	legs	thigh bone	adult	
+magesekk	body	inside	stomach	adult	
+spiserør	body	inside	esophagus	adult	
+blære	body	inside	bladder	adult	
+nerve	body	inside	nerve	adult	
+blodåre	body	inside	blood vessel	adult	
+organ	body	inside	organ	adult	
+syn	body	senses	sight	adult	
+hørsel	body	senses	hearing	adult	
+lukt	body	senses	smell	adult	
+smak	body	senses	taste	adult	
+berøring	body	senses	touch	adult	
+pust	body	senses	breath	adult	
+svette	body	senses	sweat	adult	
+tåre	body	senses	tear	adult	
+hårstrå	body	head	strand of hair	adult	
+mørkebrun	colors	shades	dark brown		
+lysebrun	colors	shades	light brown		
+mørkerød	colors	shades	dark red		
+vinrød	colors	shades	wine red		
+lysegul	colors	shades	light yellow		
+sennepsgul	colors	shades	mustard yellow		
+knallblå	colors	shades	bright blue		
+knallgrønn	colors	shades	bright green		
+mintgrønn	colors	shades	mint green		
+mørkelilla	colors	shades	dark purple		
+lyselilla	colors	shades	light purple		
+femkant	colors	shapes	pentagon		
+sekskant	colors	shapes	hexagon		
+åttekant	colors	shapes	octagon		
+kvadrat	colors	shapes	square (perfect)		
+halvsirkel	colors	shapes	semicircle		
+ellipse	colors	shapes	ellipse		
+trapes	colors	shapes	trapezoid		
+spiral	colors	shapes	spiral		
+sikksakk	colors	shapes	zigzag		
+prisme	colors	solids	prism		
+halvkule	colors	solids	hemisphere		
+flekk	colors	pattern	spot / stain		
+flekkete	colors	pattern	spotted		
+ensfarget	colors	pattern	one-colored	adult	
+blomstrete	colors	pattern	flowery		
+glatt	colors	look	smooth / slippery	adult	
+ru	colors	look	rough	adult	
+myk	colors	look	soft	adult	
+hard	colors	look	hard	adult	
+blank	colors	look	shiny	adult	
+matt	colors	look	matte	adult	
+skarp	colors	look	sharp	adult	
+tykk	colors	look	thick	adult	
+tynn	colors	look	thin	adult	
+fargelegge	colors	art	to color in		
+bronse	colors	basic	bronze	adult	
+kobber	colors	basic	copper	adult	
+sandfarget	colors	shades	sand-colored		
+khaki	colors	shades	khaki	adult	
+null	numbers	tall	zero	adult	
+fjorten	numbers	tall	fourteen	adult	
+seksten	numbers	tall	sixteen	adult	
+sytten	numbers	tall	seventeen	adult	
+atten	numbers	tall	eighteen	adult	
+nitten	numbers	tall	nineteen	adult	
+tjueen	numbers	tall	twenty-one	adult	
+tjuefem	numbers	tall	twenty-five	adult	
+tjuefire	numbers	tall	twenty-four	adult	
+milliard	numbers	tall	billion	adult	
+fjerde	numbers	rekke	fourth	adult	
+femte	numbers	rekke	fifth	adult	
+sjette	numbers	rekke	sixth	adult	
+sjuende	numbers	rekke	seventh	adult	
+åttende	numbers	rekke	eighth	adult	
+niende	numbers	rekke	ninth	adult	
+tiende	numbers	rekke	tenth	adult	
+neste	numbers	rekke	next	adult	
+forrige	numbers	rekke	previous	adult	
+mange	numbers	rekke	many	adult	
+noen	numbers	rekke	some	adult	
+mindre	numbers	rekke	less / smaller	adult	
+nok	numbers	rekke	enough	adult	
+begge	numbers	rekke	both	adult	
+ingen	numbers	rekke	none / nobody	adult	
+formiddag	numbers	klokke	late morning	adult	
+døgn	numbers	klokke	24 hours	adult	
+halvtime	numbers	klokke	half hour	adult	
+timeglass	numbers	klokke	hourglass		
+stoppeklokke	numbers	klokke	stopwatch		
+helg	numbers	tid	weekend	adult	
+dag	numbers	tid	day	adult	
+dato	numbers	tid	date	adult	
+tidlig	numbers	tid	early	adult	
+i kveld	numbers	tid	tonight	adult	
+i natt	numbers	tid	last night / tonight	adult	
+poncho	clothes	ytter	poncho		
+parkas	clothes	ytter	parka		
+anorakk	clothes	ytter	anorak		
+skinnjakke	clothes	ytter	leather jacket		
+trenchcoat	clothes	ytter	trench coat		
+bluse	clothes	topp	blouse		
+trøye	clothes	topp	top / jersey		
+body	clothes	topp	bodysuit		
+polotrøye	clothes	topp	polo shirt		
+fleecegenser	clothes	topp	fleece sweater		
+langermet	clothes	topp	long-sleeved	adult	
+kortermet	clothes	topp	short-sleeved	adult	
+jeans	clothes	bunn	jeans		
+joggebukse	clothes	bunn	sweatpants		
+leggings	clothes	bunn	leggings		
+boksershorts	clothes	bunn	boxer shorts		
+bh	clothes	bunn	bra	adult	
+nattkjole	clothes	bunn	nightgown		
+morgenkåpe	clothes	bunn	bathrobe		
+tennissko	clothes	fot	tennis shoes		
+fotballsko	clothes	fot	soccer cleats		
+skisko	clothes	fot	ski boots		
+høyhælte sko	clothes	fot	high heels		
+ballettsko	clothes	fot	ballet shoes		
+innesko	clothes	fot	indoor shoes		
+såle	clothes	fot	sole	adult	
+skolisse	clothes	fot	shoelace		
+balaklava	clothes	tilbehor	balaclava		
+buff	clothes	tilbehor	neck gaiter		
+øreklokker	clothes	tilbehor	earmuffs		
+smykke	clothes	tilbehor	jewelry		
+armbånd	clothes	tilbehor	bracelet		
+solhatt	clothes	tilbehor	sun hat		
+skyggelue	clothes	tilbehor	sun cap		
+brosje	clothes	tilbehor	brooch		
+bunad	clothes	tilbehor	bunad (folk costume)		yes
+sydvest	clothes	vaer	sou'wester hat		
+våtdrakt	clothes	vaer	wetsuit		
+truger	outdoors	vinter	snowshoes		
+skiheis	outdoors	vinter	ski lift		
+isfiske	outdoors	vinter	ice fishing		
+alpint	outdoors	vinter	alpine skiing	adult	
+slalåm	outdoors	vinter	slalom	adult	
+skiskyting	outdoors	vinter	biathlon	adult	
+ishall	outdoors	vinter	ice rink		
+skispor	outdoors	vinter	ski track		
+skismøring	outdoors	vinter	ski wax		
+isbane	outdoors	vinter	skating rink		
+pulk	outdoors	vinter	pulk (sled)		yes
+basseng	outdoors	vann	pool		
+dykking	outdoors	vann	diving	adult	
+surfing	outdoors	vann	surfing	adult	
+surfebrett	outdoors	vann	surfboard		
+fiskekrok	outdoors	vann	fishhook		
+fiskesnøre	outdoors	vann	fishing line		
+vannski	outdoors	vann	water skiing	adult	
+brygge	outdoors	vann	dock		
+livredder	outdoors	vann	lifeguard	adult	
+motorbåt	outdoors	vann	motorboat		
+årer	outdoors	vann	oars		
+lag	outdoors	ball	team	adult	
+kamp	outdoors	ball	match	adult	
+spiller	outdoors	ball	player	adult	
+keeper	outdoors	ball	goalkeeper	adult	
+badminton	outdoors	ball	badminton	adult	
+bordtennis	outdoors	ball	table tennis	adult	
+rugby	outdoors	ball	rugby	adult	
+baseball	outdoors	ball	baseball	adult	
+cricket	outdoors	ball	cricket	adult	
+bandy	outdoors	ball	bandy	adult	yes
+straffe	outdoors	ball	penalty	adult	
+turkart	outdoors	tur	hiking map		
+campingplass	outdoors	tur	campground		
+vandring	outdoors	tur	hiking	adult	
+nistepakke	outdoors	tur	packed lunch		
+rutsjebane	outdoors	lek	slide		
+klatrestativ	outdoors	lek	climbing frame		
+frisbee	outdoors	lek	frisbee		
+trehus	outdoors	lek	tree house		
+sandleker	outdoors	lek	sand toys		
+rom	home	rom	room	adult	
+plen	home	hage	lawn		
+gressklipper	home	hage	lawn mower		
+klesvask	home	hjelp	laundry	adult	
+gjesterom	home	rom	guest room	adult	
+sleiv	home	kjokken	ladle		
+blomsterbed	home	hage	flower bed		
+vaskekurv	home	hjelp	laundry basket		
+bryggers	home	rom	utility room	adult	
+hagestol	home	hage	garden chair		
+klesklype	home	hjelp	clothespin		
+brett	home	kjokken	tray		
+drivhus	home	hage	greenhouse		
+tørkestativ	home	hjelp	drying rack		
+entré	home	rom	entrance hall	adult	
+serviett	home	kjokken	napkin		
+oppvask	home	hjelp	dishes	adult	
+laken	home	mobler	sheet		
+mugge	home	kjokken	pitcher		
+vaskeklut	home	bad	washcloth		
+lysbryter	home	hus	light switch		
+rengjøring	home	hjelp	cleaning	adult	
+olje	baking	ingr	oil		
+hvetemel	baking	ingr	wheat flour	adult	
+rugmel	baking	ingr	rye flour	adult	
+havregryn	baking	ingr	rolled oats	adult	
+potetmel	baking	ingr	potato starch	adult	
+strøssel	baking	ingr	sprinkles		
+farin	baking	ingr	brown sugar	adult	
+eggehvite	baking	ingr	egg white	adult	
+eggeplomme	baking	ingr	egg yolk	adult	
+gelatin	baking	ingr	gelatin	adult	
+peanøtter	baking	ingr	peanuts		
+gjærdeig	baking	ingr	yeast dough (batter)	adult	
+mikser	baking	tools	mixer		
+sil	baking	tools	sieve / strainer		
+slikkepott	baking	tools	spatula		
+treskje	baking	tools	wooden spoon		
+rivjern	baking	tools	grater		
+kjøkkenmaskin	baking	tools	food processor / stand mixer	adult	
+springform	baking	tools	springform pan	adult	
+muffinsform	baking	tools	muffin tin	adult	
+oppskrift	baking	tools	recipe	adult	
+kokebok	baking	tools	cookbook		
+forkle	baking	tools	apron		
+kakerist	baking	tools	cooling rack	adult	
+gram	baking	measure	gram	adult	
+kilo	baking	measure	kilo	adult	
+liter	baking	measure	liter	adult	
+klype	baking	measure	a pinch	adult	
+porsjon	baking	measure	portion	adult	
+mengde	baking	measure	amount	adult	
+bløtkake	baking	bakes	cream sponge cake	adult	
+ostekake	baking	bakes	cheesecake		
+gulrotkake	baking	bakes	carrot cake		
+bursdagskake	baking	bakes	birthday cake		
+eplepai	baking	bakes	apple pie		
+smultring	baking	bakes	doughnut		
+wienerbrød	baking	bakes	Danish pastry	adult	
+skolebolle	baking	bakes	custard bun with coconut	adult	yes
+skillingsbolle	baking	bakes	Bergen cinnamon roll	adult	yes
+terte	baking	bakes	tart	adult	
+bakverk	baking	bakes	baked goods	adult	
+kringle	baking	bakes	pretzel-shaped pastry	adult	
+kaffebrød	baking	bakes	coffee bread	adult	
+på gjensyn	phrases	greet	until we meet again	adult	
+til i morgen	phrases	greet	until tomorrow	adult	
+vi snakkes	phrases	greet	talk to you later	adult	
+takk for i dag	phrases	greet	thanks for today	adult	
+takk for besøket	phrases	greet	thanks for the visit	adult	
+det gjør ingenting	phrases	greet	it doesn't matter	adult	
+hjertelig velkommen	phrases	greet	warmly welcome	adult	
+god jul!	phrases	wishes	merry Christmas!	adult	
+godt nytt år!	phrases	wishes	happy New Year!	adult	
+god påske!	phrases	wishes	happy Easter!	adult	
+god sommer!	phrases	wishes	have a good summer!	adult	
+god fornøyelse!	phrases	wishes	enjoy yourself!	adult	
+god appetitt!	phrases	wishes	enjoy your meal!	adult	
+lykke til med eksamen	phrases	wishes	good luck on the exam	adult	
+fint vær i dag	phrases	wishes	nice weather today	adult	
+jeg er fra …	phrases	intro	I am from …	adult	
+jeg bor i …	phrases	intro	I live in …	adult	
+jeg jobber som …	phrases	intro	I work as …	adult	
+jeg er amerikaner	phrases	intro	I am American	adult	
+jeg har to barn	phrases	intro	I have two kids	adult	
+dette er min sønn	phrases	intro	this is my son	adult	
+dette er min datter	phrases	intro	this is my daughter	adult	
+dette er min kone	phrases	intro	this is my wife	adult	
+hva jobber du med?	phrases	intro	what do you do for work?	adult	
+hvor mange barn har du?	phrases	intro	how many kids do you have?	adult	
+jeg skjønner ikke	phrases	lang	I don't get it	adult	
+jeg skjønner	phrases	lang	I understand	adult	
+hva mener du?	phrases	lang	what do you mean?	adult	
+kan du skrive det ned?	phrases	lang	can you write it down?	adult	
+kan du vise meg?	phrases	lang	can you show me?	adult	
+hva heter det på norsk?	phrases	lang	what is it called in Norwegian?	adult	
+hvordan staves det?	phrases	lang	how is it spelled?	adult	
+det stemmer	phrases	lang	that's right	adult	
+hvor langt er det?	phrases	needs	how far is it?	adult	
+hvilken vei?	phrases	needs	which way?	adult	
+jeg har gått meg bort	phrases	needs	I am lost	adult	
+ring en lege!	phrases	needs	call a doctor!	adult	
+har du …?	phrases	needs	do you have …?	adult	
+har dere …?	phrases	needs	do you (all) have …?	adult	
+jeg ser bare	phrases	needs	I'm just looking	adult	
+når åpner det?	phrases	needs	when does it open?	adult	
+når kommer bussen?	phrases	needs	when does the bus come?	adult	
+hvor mange?	phrases	needs	how many?	adult	
+et øyeblikk	phrases	needs	one moment	adult	
+bli	verbs	core	to become	adult	
+dra	verbs	core	to go / pull		
+la	verbs	core	to let	adult	
+burde	verbs	core	should	adult	
+tørre	verbs	core	to dare	adult	
+leve	verbs	core	to live (be alive)	adult	
+dø	verbs	core	to die	adult	
+rope	verbs	talk	to shout		
+hviske	verbs	talk	to whisper		
+love	verbs	talk	to promise	adult	
+lyve	verbs	talk	to lie (not truth)	adult	
+fortelle	verbs	talk	to tell	adult	
+hate	verbs	mind	to hate	adult	
+håpe	verbs	mind	to hope	adult	
+drømme	verbs	mind	to dream	adult	
+bestemme	verbs	mind	to decide	adult	
+velge	verbs	mind	to choose	adult	
+oppdage	verbs	mind	to discover	adult	
+passe	verbs	mind	to fit / suit	adult	
+trekke	verbs	move	to pull		
+bære	verbs	move	to carry		
+legge	verbs	move	to lay / put		
+sette	verbs	move	to set / place		
+holde	verbs	move	to hold		
+slå	verbs	move	to hit		
+klemme	verbs	move	to hug / squeeze		
+kysse	verbs	move	to kiss		
+spille	verbs	daily	to play (game/music)		
+vinne	verbs	daily	to win	adult	
+tape	verbs	daily	to lose (a game)	adult	
+feie	verbs	daily	to sweep		
+pusse	verbs	daily	to brush / polish		
+skjære	verbs	daily	to cut (slice)		
+forbi	travel	dir	past / by	adult	
+flyreise	travel	air	flight	adult	
+overnatting	travel	stay	overnight stay	adult	
+Går dette toget til …?	travel	phr	Does this train go to …?	adult	
+tilbake	travel	dir	back	adult	
+flytog	travel	transit	airport express train	adult	
+sikkerhetskontroll	travel	air	security check	adult	
+enkeltrom	travel	stay	single room	adult	
+Hvor lenge tar det?	travel	phr	How long does it take?	adult	
+ved siden av	travel	dir	next to	adult	
+fartsgrense	travel	road	speed limit	adult	
+hurtigbåt	travel	transit	express boat	adult	
+håndbagasje	travel	air	carry-on bag	adult	
+nøkkelkort	travel	stay	key card	adult	
+mellom	travel	dir	between	adult	
+ulykke	travel	road	accident	adult	
+billettautomat	travel	transit	ticket machine	adult	
+visum	travel	air	visa	adult	
+Har dere ledige rom?	travel	phr	Do you have free rooms?	adult	
+foran	travel	dir	in front of	adult	
+omvei	travel	road	detour	adult	
+månedskort	travel	transit	monthly pass	adult	
+mellomlanding	travel	air	layover	adult	
+vandrerhjem	travel	stay	hostel		
+Jeg har mistet bagasjen min	travel	phr	I lost my luggage	adult	
+adresse	travel	dir	address	adult	
+veiarbeid	travel	road	roadwork	adult	
+sete	travel	transit	seat		
+severdighet	travel	stay	sight / attraction	adult	
+Kan jeg parkere her?	travel	phr	Can I park here?	adult	
+retning	travel	dir	direction	adult	
+parkere	travel	road	to park	adult	
+spor	travel	transit	track / platform	adult	
+kreditkort	shopping	money	credit card	adult	
+gunstig	shopping	price	good value	adult	
+bærepose	shopping	buy	carrier bag	adult	
+Er det på tilbud?	shopping	phr	Is it on sale?	adult	
+minibank	shopping	money	ATM	adult	
+rimelig	shopping	price	affordable	adult	
+retur	shopping	buy	return	adult	
+Kan jeg prøve den?	shopping	phr	Can I try it on?	adult	
+Vipps	shopping	money	Vipps (mobile payment)	adult	yes
+billigere	shopping	price	cheaper	adult	
+handle	shopping	buy	to shop	adult	
+Jeg skal ha denne	shopping	phr	I'll have this one	adult	
+krone	shopping	money	krone		
+salg	shopping	price	sale	adult	
+Kan du pakke den inn?	shopping	phr	Can you wrap it?	adult	
+valuta	shopping	money	currency	adult	
+vare	shopping	price	item / product	adult	
+Har dere dette i en annen farge?	shopping	phr	Do you have this in another color?	adult	
+beløp	shopping	money	amount	adult	
+varer	shopping	price	goods	adult	
+leketøysbutikk	shopping	shop	toy store	adult	
+Beklager, vi har ikke det	shopping	phr	Sorry, we don't have it	adult	
+betaling	shopping	money	payment	adult	
+kvalitet	shopping	price	quality	adult	
+bruktbutikk	shopping	shop	second-hand shop	adult	
+Jeg vil gjerne bytte denne	shopping	phr	I'd like to exchange this	adult	
+moms	shopping	money	VAT	adult	
+merke	shopping	price	brand	adult	
+slakter	shopping	shop	butcher	adult	
+lån	shopping	money	loan	adult	
+kupong	shopping	price	coupon	adult	
+disk	shopping	shop	counter	adult	
+gjeld	shopping	money	debt	adult	
+medlemskort	shopping	price	membership card	adult	
+varehus	shopping	shop	department store	adult	
+rik	shopping	money	rich	adult	
+utsolgt	shopping	price	sold out	adult	
+fattig	shopping	money	poor	adult	
+på lager	shopping	price	in stock	adult	
+budsjett	shopping	money	budget	adult	
+vondt i halsen	health	sick	sore throat	adult	
+salve	health	meds	ointment	adult	
+akuttmottak	health	care	emergency room	adult	
+mosjon	health	healthy	exercise	adult	
+Det gjør vondt	health	phr	It hurts	adult	
+tett nese	health	sick	stuffy nose	adult	
+antibiotika	health	meds	antibiotics	adult	
+kosthold	health	healthy	diet	adult	
+Han har vondt i øret	health	phr	He has an earache	adult	
+nyse	health	sick	to sneeze	adult	
+dose	health	meds	dose	adult	
+helse	health	healthy	health	adult	
+Jeg må kaste opp	health	phr	I'm going to throw up	adult	
+bivirkning	health	meds	side effect	adult	
+barnelege	health	care	pediatrician	adult	
+yoga	health	healthy	yoga	adult	
+Hvor er apoteket?	health	phr	Where is the pharmacy?	adult	
+frysninger	health	sick	chills	adult	
+kapsel	health	meds	capsule	adult	
+venterom	health	care	waiting room	adult	
+håndsprit	health	healthy	hand sanitizer	adult	
+Jeg trenger en ambulanse	health	phr	I need an ambulance	adult	
+ørebetennelse	health	sick	ear infection	adult	
+øyedråper	health	meds	eye drops	adult	
+undersøkelse	health	care	examination	adult	
+gå tur	health	healthy	to go for a walk	adult	
+God bedring!	health	phr	Get well soon!	adult	
+vannkopper	health	sick	chickenpox	adult	
+febernedsettende	health	meds	fever reducer	adult	
+blodprøve	health	care	blood test	adult	
+massasje	health	healthy	massage	adult	
+Jeg føler meg bedre	health	phr	I feel better	adult	
+migrene	health	sick	migraine	adult	
+paracet	health	meds	Paracet (acetaminophen)	adult	
+diagnose	health	care	diagnosis	adult	
+perm	school	supplies	binder	adult	
+fag	school	class	subject	adult	
+undervise	school	learn	to teach	adult	
+fridag	school	work	day off	adult	
+stilling	school	career	position	adult	
+Gjør leksene dine!	school	phr	Do your homework!	adult	
+blyantspisser	school	supplies	pencil sharpener	adult	
+engelsk	school	class	English	adult	
+øve	school	learn	to practice	adult	
+permisjon	school	work	leave	adult	
+ledig stilling	school	career	job opening	adult	
+Rekk opp hånden	school	phr	Raise your hand	adult	
+ordbok	school	supplies	dictionary	adult	
+naturfag	school	class	science	adult	
+test	school	learn	test	adult	
+heltid	school	career	full-time	adult	
+Hva betyr dette?	school	phr	What does this mean?	adult	
+globus	school	supplies	globe		
+samfunnsfag	school	class	social studies	adult	
+bestå	school	learn	to pass	adult	
+arbeid	school	work	work	adult	
+deltid	school	career	part-time	adult	
+Hvordan staver du det?	school	phr	How do you spell that?	adult	
+atlas	school	supplies	atlas	adult	
+historie	school	class	history	adult	
+stryke	school	learn	to fail	adult	
+yrke	school	work	profession	adult	
+oppsigelse	school	career	resignation	adult	
+Hva er leksa?	school	phr	What's the homework?	adult	
+limstift	school	supplies	glue stick	adult	
+geografi	school	class	geography	adult	
+vikar	school	work	substitute	adult	
+pensjon	school	career	pension	adult	
+Jeg har møte nå	school	phr	I have a meeting now	adult	
+skriveblokk	school	supplies	notepad	adult	
+skolegård	school	class	schoolyard	adult	
+høyskole	school	learn	college	adult	
+lønnsøkning	school	career	raise	adult	
+Jeg jobber hjemmefra	school	phr	I work from home	adult	
+malebok	school	supplies	coloring book		
+bokstav	school	class	letter	adult	
+leder	business	office	manager / leader	adult	
+avdeling	business	office	department	adult	
+firma	business	office	company / firm	adult	
+skrivebord	business	office	desk	adult	
+kontorstol	business	office	office chair	adult	
+kopimaskin	business	office	copier	adult	
+agenda	business	meet	agenda	adult	
+prosjektor	business	meet	projector	adult	
+konferanse	business	meet	conference	adult	
+møterom	business	meet	meeting room	adult	
+innspill	business	meet	input / suggestion	adult	
+forslag	business	meet	proposal / suggestion	adult	
+beslutning	business	meet	decision	adult	
+oppsummering	business	meet	summary	adult	
+videresende	business	mail	to forward	adult	
+innboks	business	mail	inbox	adult	
+regneark	business	mail	spreadsheet	adult	
+dokument	business	mail	document	adult	
+signatur	business	mail	signature	adult	
+hilsen	business	mail	regards / greeting	adult	
+med vennlig hilsen	business	mail	kind regards	adult	
+ta kontakt	business	mail	get in touch	adult	
+regnskap	business	money	accounting	adult	
+faktura	business	money	invoice	adult	
+kostnad	business	money	cost	adult	
+utgift	business	money	expense	adult	
+inntekt	business	money	income	adult	
+fortjeneste	business	money	profit	adult	
+investering	business	money	investment	adult	
+rente	business	money	interest (on money)	adult	
+leverandør	business	deal	supplier	adult	
+produkt	business	deal	product	adult	
+tjeneste	business	deal	service	adult	
+konkurrent	business	deal	competitor	adult	
+klage	business	deal	complaint	adult	
+søke	business	career	to apply / to search	adult	
+jobbintervju	business	career	job interview	adult	
+erfaring	business	career	experience	adult	
+utdanning	business	career	education	adult	
+kompetanse	business	career	skills / competence	adult	
+sluttvederlag	business	career	severance pay	adult	
+praksis	business	career	internship / practice	adult	
+opplæring	business	career	training	adult	
+forfremmelse	business	career	promotion	adult	
+fellesferie	business	phrase	summer shutdown (July)	adult	yes
+dugnad	business	phrase	volunteer work day	adult	yes
+tillitskultur	business	phrase	trust culture	adult	yes
+fleksitid	business	phrase	flextime	adult	
+fri	business	phrase	off work / free	adult	
+arbeidsmiljø	business	office	work environment	adult	
+binders	business	office	paper clip	adult	
+kontorlandskap	business	office	open-plan office	adult	
+teamet	business	office	the team	adult	
+sak	business	meet	matter / issue	adult	
+diskusjon	business	meet	discussion	adult	
+ansvar	business	meet	responsibility	adult	
+plan	business	meet	plan	adult	
+tidsplan	business	meet	schedule / timeline	adult	
+status	business	meet	status	adult	
+tilbakemelding	business	meet	feedback	adult	
+samarbeid	business	meet	collaboration	adult	
+e-postadresse	business	mail	email address	adult	
+mottaker	business	mail	recipient	adult	
+avsender	business	mail	sender	adult	
+emne	business	mail	subject (of email)	adult	
+tilgang	business	mail	access	adult	
+oppdatere	business	mail	to update	adult	
+økonomi	business	money	economy / finances	adult	
+aksje	business	money	share / stock	adult	
+overføring	business	money	transfer	adult	
+refusjon	business	money	refund / reimbursement	adult	
+gevinst	business	money	gain / win	adult	
+verdi	business	money	value	adult	
+trekk	business	money	deduction	adult	
+utbytte	business	money	dividend / yield	adult	
+lønnsslipp	business	money	pay slip	adult	
+skattemelding	business	money	tax return	adult	
+vilkår	business	deal	terms and conditions	adult	
+fordel	business	deal	advantage	adult	
+ulempe	business	deal	disadvantage	adult	
+leveringstid	business	deal	delivery time	adult	
+forretning	business	deal	business / shop	adult	
+ordre	business	deal	order (sales)	adult	
+ansettelse	business	career	hiring / employment	adult	
+referanse	business	career	reference	adult	
+karriere	business	career	career	adult	
+prøvetid	business	career	probation period	adult	
+arbeidskontrakt	business	career	employment contract	adult	
+startdato	business	career	start date	adult	
+mentor	business	career	mentor	adult	
+kurs	business	career	course	adult	
+mulighet	business	career	opportunity	adult	
+god jobb	business	phrase	good job	adult	
+bra jobbet	business	phrase	well done	adult	
+det haster	business	phrase	it's urgent	adult	
+regn med meg	business	phrase	count me in	adult	
+har du et øyeblikk?	business	phrase	do you have a moment?	adult	
+jeg følger opp	business	phrase	I'll follow up	adult	
+å du hverandre	business	phrase	to use first names	adult	
+lunsjpause	business	phrase	lunch break	adult	
+greit	business	phrase	okay / fine	adult	
+i orden	business	phrase	in order / all good	adult	
+kort	describe	size	short	adult	
+høy	describe	size	tall / high	adult	
+lav	describe	size	low / short (height)	adult	
+bred	describe	size	wide / broad	adult	
+smal	describe	size	narrow	adult	
+dyp	describe	size	deep	adult	
+grunn	describe	size	shallow	adult	
+firkantet	describe	size	square	adult	
+skjev	describe	size	crooked	adult	
+kjempestor	describe	size	huge		
+bitteliten	describe	size	tiny		
+trang	describe	size	narrow / tight	adult	
+enorm	describe	size	enormous	adult	
+massiv	describe	size	massive / solid	adult	
+tom	describe	size	empty		
+full	describe	size	full		
+lett	describe	size	light / easy	adult	
+kompakt	describe	size	compact	adult	
+kjempeliten	describe	size	very small	adult	
+god	describe	quality	good	adult	
+dårlig	describe	quality	bad / poor	adult	
+bra	describe	quality	good / fine	adult	
+fin	describe	quality	nice / fine	adult	
+pen	describe	quality	pretty / neat	adult	
+stygg	describe	quality	ugly / naughty	adult	
+ny	describe	quality	new	adult	
+gammel	describe	quality	old	adult	
+ren	describe	quality	clean / pure	adult	
+skitten	describe	quality	dirty		
+slem	describe	quality	naughty / mean	adult	
+dyktig	describe	quality	skilled / good at	adult	
+vanskelig	describe	quality	difficult	adult	
+enkel	describe	quality	simple / easy	adult	
+viktig	describe	quality	important	adult	
+riktig	describe	quality	correct / right	adult	
+feil	describe	quality	wrong / mistake	adult	
+farlig	describe	quality	dangerous	adult	
+sikker	describe	quality	sure / safe	adult	
+spesiell	describe	quality	special	adult	
+vanlig	describe	quality	ordinary / usual	adult	
+rar	describe	quality	strange / odd	adult	
+spennende	describe	quality	exciting	adult	
+interessant	describe	quality	interesting	adult	
+nyttig	describe	quality	useful	adult	
+svak	describe	quality	weak	adult	
+sterk	describe	quality	strong / spicy	adult	
+lur	describe	quality	clever / sly	adult	
+dum	describe	quality	stupid / silly	adult	
+ledig	describe	quality	free / vacant	adult	
+kjølig	describe	touch	cool / chilly	adult	
+lunken	describe	touch	lukewarm	adult	
+fuktig	describe	touch	damp	adult	
+klissete	describe	touch	sticky	adult	
+støvete	describe	touch	dusty	adult	
+stikkende	describe	touch	prickly	adult	
+bløt	describe	touch	soft / soggy	adult	
+stiv	describe	touch	stiff	adult	
+skjør	describe	touch	fragile / brittle	adult	
+seig	describe	touch	chewy / tough	adult	
+sprø	describe	touch	crispy / crunchy	adult	
+mør	describe	touch	tender	adult	
+fet	describe	touch	fatty / greasy	adult	
+løs	describe	touch	loose	adult	
+fast	describe	touch	firm / solid	adult	
+iskald	describe	touch	ice-cold	adult	
+tung	describe	touch	heavy		
+hul	describe	touch	hollow	adult	
+krydret	describe	taste	spicy	adult	
+deilig	describe	taste	delicious	adult	
+lekker	describe	taste	tasty / nice	adult	
+fersk	describe	taste	fresh	adult	
+råtten	describe	taste	rotten	adult	
+stinkende	describe	taste	stinking	adult	
+rå	describe	taste	raw	adult	
+kokt	describe	taste	boiled	adult	
+stekt	describe	taste	fried	adult	
+bakt	describe	taste	baked	adult	
+frossen	describe	taste	frozen		
+saftig	describe	taste	juicy	adult	
+ekkel	describe	taste	gross / nasty	adult	
+eldre	describe	time	older	adult	
+moden	describe	time	ripe / mature	adult	
+umoden	describe	time	unripe	adult	
+rask	describe	time	fast / quick	adult	
+langsom	describe	time	slow	adult	
+treg	describe	time	slow / sluggish	adult	
+sen	describe	time	late	adult	
+daglig	describe	time	daily	adult	
+ukentlig	describe	time	weekly	adult	
+månedlig	describe	time	monthly	adult	
+årlig	describe	time	yearly	adult	
+gammeldags	describe	time	old-fashioned	adult	
+moderne	describe	time	modern	adult	
+evig	describe	time	eternal / forever	adult	
+ødelagt	describe	state	broken		
+knust	describe	state	smashed	adult	
+brukket	describe	state	fractured	adult	
+låst	describe	state	locked	adult	
+ulåst	describe	state	unlocked	adult	
+rotete	describe	state	messy		
+ryddig	describe	state	tidy	adult	
+synlig	describe	state	visible	adult	
+usynlig	describe	state	invisible	adult	
+jeg	small	pron	I	adult	
+du	small	pron	you (one person)	adult	
+han	small	pron	he	adult	
+hun	small	pron	she	adult	
+vi	small	pron	we	adult	
+dere	small	pron	you (all) / plural you	adult	
+de	small	pron	they	adult	
+meg	small	pron	me	adult	
+deg	small	pron	you (object) / to you	adult	
+ham	small	pron	him	adult	
+henne	small	pron	her	adult	
+oss	small	pron	us	adult	
+dem	small	pron	them	adult	
+seg	small	pron	oneself / himself / herself	adult	
+man	small	pron	one / you (in general)	adult	
+alle	small	pron	everyone / all	adult	
+hverandre	small	pron	each other	adult	
+min	small	poss	my / mine	adult	
+din	small	poss	your	adult	
+hans	small	poss	his	adult	
+hennes	small	poss	her / hers	adult	
+deres	small	poss	their / your (plural)	adult	
+sin	small	poss	his own / her own	adult	
+mitt	small	poss	my (neuter)	adult	
+ditt	small	poss	your (neuter)	adult	
+mine	small	poss	my (plural)	adult	
+i	small	prep	in	adult	
+til	small	prep	to	adult	
+fra	small	prep	from	adult	
+med	small	prep	with	adult	
+uten	small	prep	without	adult	
+for	small	prep	for	adult	
+om	small	prep	about / in (a time)	adult	
+over	small	prep	over / above	adult	
+under	small	prep	under	adult	
+ved	small	prep	at / by	adult	
+bak	small	prep	behind	adult	
+inni	small	prep	inside	adult	
+utenfor	small	prep	outside	adult	
+gjennom	small	prep	through	adult	
+etter	small	prep	after	adult	
+før	small	prep	before	adult	
+hos	small	prep	at (someone's place)	adult	
+rundt	small	prep	around	adult	
+blant	small	prep	among	adult	
+på	small	prep	on / at	adult	
+av	small	prep	of / off	adult	
+opp	small	prep	up	adult	
+ned	small	prep	down	adult	
+inn	small	prep	in (into)	adult	
+ut	small	prep	out	adult	
+bort	small	prep	away	adult	
+hva	small	q	what	adult	
+hvem	small	q	who	adult	
+hvor	small	q	where	adult	
+når	small	q	when	adult	
+hvorfor	small	q	why	adult	
+hvordan	small	q	how	adult	
+hvilken	small	q	which (one)	adult	
+hvilket	small	q	which (neuter)	adult	
+hvilke	small	q	which (plural)	adult	
+hvor mye	small	q	how much	adult	
+hvor mange	small	q	how many	adult	
+hvor gammel	small	q	how old	adult	
+hvor lenge	small	q	how long	adult	
+hvor ofte	small	q	how often	adult	
+og	small	conj	and	adult	
+men	small	conj	but	adult	
+eller	small	conj	or	adult	
+fordi	small	conj	because	adult	
+at	small	conj	that	adult	
+da	small	conj	then / when	adult	
+mens	small	conj	while	adult	
+så	small	conj	so / then	adult	
+derfor	small	conj	therefore	adult	
+selv om	small	conj	even though	adult	
+både	small	conj	both	adult	
+enten	small	conj	either	adult	
+verken	small	conj	neither	adult	
+ikke	small	adv	not	adult	
+også	small	adv	also	adult	
+bare	small	adv	just / only	adult	
+veldig	small	adv	very	adult	
+ganske	small	adv	quite	adult	
+nesten	small	adv	almost	adult	
+hit	small	adv	here (to)	adult	
+dit	small	adv	there (to)	adult	
+først	small	adv	first / at first	adult	
+heller	small	adv	rather	adult	
+faktisk	small	adv	actually	adult	
+virkelig	small	adv	really	adult	
+omtrent	small	adv	approximately	adult	
+ennå	small	adv	yet / still	adult	
+nettopp	small	adv	just now	adult	
+kun	small	adv	only	adult	
+ei	small	det	a / one (fem.)	adult	
+et	small	det	a / one (neuter)	adult	
+den	small	det	the / that (masc./fem.)	adult	
+det	small	det	it / that / the (neuter)	adult	
+litt	small	det	a little	adult	
+mye	small	det	much / a lot	adult	
+flere	small	det	several / more	adult	
+hver	small	det	each / every	adult	
+samme	small	det	same	adult	
+hele	small	det	whole / all of	adult	
+strikke	hobbies	handverk	to knit	adult	
+hekle	hobbies	handverk	to crochet	adult	
+sy	hobbies	handverk	to sew	adult	
+garn	hobbies	handverk	yarn		
+strikkepinne	hobbies	handverk	knitting needle		
+symaskin	hobbies	handverk	sewing machine		
+stoff	hobbies	handverk	fabric	adult	
+perle	hobbies	handverk	bead		
+brodere	hobbies	handverk	to embroider	adult	
+keramikk	hobbies	handverk	ceramics	adult	
+snekre	hobbies	handverk	to do carpentry	adult	
+trearbeid	hobbies	handverk	woodworking	adult	
+fotografere	hobbies	handverk	to photograph	adult	
+modellbygging	hobbies	handverk	model building	adult	
+origami	hobbies	handverk	origami	adult	
+kortstokk	hobbies	spill	deck of cards		
+sjakk	hobbies	spill	chess		
+spillkontroller	hobbies	spill	game controller		
+brikke	hobbies	spill	game piece		
+poeng	hobbies	spill	point / score	adult	
+fuske	hobbies	spill	to cheat	adult	
+sjakkmatt	hobbies	spill	checkmate	adult	
+bingo	hobbies	spill	bingo	adult	
+kryssord	hobbies	spill	crossword	adult	
+sudoku	hobbies	spill	sudoku	adult	
+domino	hobbies	spill	domino		
+yatzy	hobbies	spill	yahtzee-style dice game	adult	
+legoklosser	hobbies	spill	LEGO bricks		
+spillkveld	hobbies	spill	game night	adult	
+mobilspill	hobbies	spill	mobile game		
+kortspill	hobbies	spill	card game		
+sisten	hobbies	spill	tag (the game)		
+samle	hobbies	samling	to collect	adult	
+samlekort	hobbies	samling	trading card		
+antikvitet	hobbies	samling	antique	adult	
+loppemarked	hobbies	samling	flea market	adult	
+skjell	hobbies	samling	shell		
+plate	hobbies	samling	record		
+tegneserie	hobbies	samling	comic strip		
+roman	hobbies	samling	novel	adult	
+dikt	hobbies	samling	poem	adult	
+bokmerke	hobbies	samling	bookmark		
+kapittel	hobbies	samling	chapter	adult	
+krim	hobbies	samling	crime fiction	adult	
+bokklubb	hobbies	samling	book club	adult	
+dyrke	hobbies	hage	to grow (plants)	adult	
+kompost	hobbies	hage	compost	adult	
+ugress	hobbies	hage	weeds	adult	
+blomsterpotte	hobbies	hage	flower pot		
+høste	hobbies	hage	to harvest	adult	
+kolonihage	hobbies	hage	allotment garden	adult	
+høybed	hobbies	hage	raised bed		
+krydderurt	hobbies	hage	herb		
+bærbusk	hobbies	hage	berry bush		
+eplehage	hobbies	hage	orchard		
+gjødsel	hobbies	hage	fertilizer	adult	
+dyrke grønnsaker	hobbies	hage	to grow vegetables	adult	
+vanne	hobbies	hage	to water	adult	
+elte	hobbies	matlaging	to knead	adult	
+heve	hobbies	matlaging	to rise (dough)	adult	
+piske	hobbies	matlaging	to whip	adult	
+skrelle	hobbies	matlaging	to peel	adult	
+marinere	hobbies	matlaging	to marinate	adult	
+surdeig	hobbies	matlaging	sourdough		
+hjemmelaget	hobbies	matlaging	homemade	adult	
+smelte	hobbies	matlaging	to melt	adult	
+bålkos	hobbies	matlaging	cosy time by a campfire	adult	
+grillkveld	hobbies	matlaging	barbecue evening	adult	
+hobby	hobbies	uttrykk	hobby	adult	
+fritid	hobbies	uttrykk	free time	adult	
+tidsfordriv	hobbies	uttrykk	pastime	adult	
+hva gjør du på fritiden?	hobbies	uttrykk	what do you do in your free time?	adult	
+har du en hobby?	hobbies	uttrykk	do you have a hobby?	adult	
+jeg driver med ...	hobbies	uttrykk	I do / practise ...	adult	
+jeg samler på ...	hobbies	uttrykk	I collect ...	adult	
+skal vi spille et spill?	hobbies	uttrykk	shall we play a game?	adult	
+det er min tur	hobbies	uttrykk	it's my turn	adult	
+det er din tur	hobbies	uttrykk	it's your turn	adult	
+hvem vinner?	hobbies	uttrykk	who is winning?	adult	
+jeg gir meg ikke	hobbies	uttrykk	I won't give up	adult	
+prøv igjen	hobbies	uttrykk	try again	adult	
+det var gøy!	hobbies	uttrykk	that was fun!	adult	
+det er kjedelig	hobbies	uttrykk	it's boring	adult	
+jeg har lyst til å ...	hobbies	uttrykk	I feel like ...	adult	
+jeg er flink til å ...	hobbies	uttrykk	I'm good at ...	adult	
+la oss prøve	hobbies	uttrykk	let's try	adult	
+jeg liker å ...	hobbies	uttrykk	I like to ...	adult	
+jeg øver meg	hobbies	uttrykk	I'm practising	adult	
+prøve ut	hobbies	uttrykk	to try out	adult	
+bruke tid på	hobbies	uttrykk	to spend time on	adult	
+ha det gøy	hobbies	uttrykk	have fun	adult	
+det ble fint!	hobbies	uttrykk	it turned out nice!	adult	
+sløyd	hobbies	handverk	handicraft class	adult	
+strikkeoppskrift	hobbies	handverk	knitting pattern	adult	
+nøste	hobbies	handverk	ball of yarn		
+ullgarn	hobbies	handverk	wool yarn		
+gartnerbutikk	hobbies	hage	garden centre	adult	
+hagemøbel	hobbies	hage	garden furniture		
+bakebrett	hobbies	matlaging	baking tray		
+smultringer	hobbies	matlaging	doughnuts		
+boller	hobbies	matlaging	buns		
+piano	music	instrument	piano		
+fiolin	music	instrument	violin		
+trommer	music	instrument	drums		
+blokkfløyte	music	instrument	recorder		
+trompet	music	instrument	trumpet		
+saksofon	music	instrument	saxophone		
+harmonika	music	instrument	accordion		
+munnspill	music	instrument	harmonica		
+bass	music	instrument	bass guitar		
+cello	music	instrument	cello		
+klarinett	music	instrument	clarinet		
+hardingfele	music	instrument	Hardanger fiddle		yes
+ukulele	music	instrument	ukulele		
+elgitar	music	instrument	electric guitar		
+stemme	music	instrument	to tune / voice	adult	
+melodi	music	musikk	melody	adult	
+rytme	music	musikk	rhythm	adult	
+takt	music	musikk	beat / bar	adult	
+tone	music	musikk	note / tone	adult	
+akkord	music	musikk	chord	adult	
+noter	music	musikk	sheet music		
+låt	music	musikk	song / tune	adult	
+refreng	music	musikk	chorus	adult	
+vers	music	musikk	verse	adult	
+sangtekst	music	musikk	lyrics	adult	
+album	music	musikk	album		
+konsert	music	musikk	concert	adult	
+band	music	musikk	band	adult	
+orkester	music	musikk	orchestra	adult	
+dirigent	music	musikk	conductor	adult	
+scene	music	musikk	stage	adult	
+applaus	music	musikk	applause	adult	
+platespiller	music	musikk	record player		
+komponist	music	musikk	composer	adult	
+øvelse	music	musikk	practice	adult	
+festival	music	musikk	festival	adult	
+folkemusikk	music	musikk	folk music	adult	
+joik	music	musikk	joik (Sami song)	adult	yes
+korps	music	musikk	marching band	adult	
+danser	music	sang	dancer	adult	
+ballett	music	sang	ballet	adult	
+folkedans	music	sang	folk dance	adult	
+halling	music	sang	halling (folk dance)	adult	yes
+vals	music	sang	waltz	adult	
+kor	music	sang	choir	adult	
+nynne	music	sang	to hum	adult	
+tralle	music	sang	to sing along	adult	
+vuggevise	music	sang	lullaby	adult	
+regle	music	sang	nursery rhyme	adult	
+sangbok	music	sang	songbook		
+akvarell	music	kunst	watercolour		
+oljemaling	music	kunst	oil paint		
+skisse	music	kunst	sketch	adult	
+skissebok	music	kunst	sketchbook		
+lerret	music	kunst	canvas		
+staffeli	music	kunst	easel		
+palett	music	kunst	palette		
+kunst	music	kunst	art	adult	
+portrett	music	kunst	portrait	adult	
+landskap	music	kunst	landscape	adult	
+skulptur	music	kunst	sculpture		
+graffiti	music	kunst	graffiti	adult	
+mosaikk	music	kunst	mosaic		
+teater	music	teater	theatre	adult	
+skuespill	music	teater	play (drama)	adult	
+rolle	music	teater	role	adult	
+kulisse	music	teater	backdrop	adult	
+kostyme	music	teater	costume		
+forestilling	music	teater	performance	adult	
+regissør	music	teater	director	adult	
+manus	music	teater	script	adult	
+replikk	music	teater	line (spoken)	adult	
+premiere	music	teater	opening night	adult	
+popkorn	music	teater	popcorn		
+undertekst	music	teater	subtitle	adult	
+komedie	music	teater	comedy	adult	
+skrekkfilm	music	teater	horror film	adult	
+dokumentar	music	teater	documentary	adult	
+eventyrfilm	music	teater	adventure film	adult	
+musikal	music	teater	musical	adult	
+opera	music	teater	opera	adult	
+dukketeater	music	teater	puppet theatre		
+utstilling	music	museum	exhibition	adult	
+kunstmuseum	music	museum	art museum	adult	
+kunstgalleri	music	museum	art gallery	adult	
+galleri	music	museum	gallery	adult	
+omvisning	music	museum	guided tour	adult	
+guide	music	museum	guide	adult	
+audioguide	music	museum	audio guide	adult	
+statue	music	museum	statue		
+original	music	museum	original	adult	
+vikingskip	music	museum	Viking ship		
+Vikingskipshuset	music	museum	Viking Ship Museum	adult	yes
+Munchmuseet	music	museum	Munch Museum	adult	yes
+Nasjonalmuseet	music	museum	National Museum	adult	yes
+Frammuseet	music	museum	Fram Museum	adult	yes
+oldtid	music	museum	ancient times	adult	
+middelalder	music	museum	Middle Ages	adult	
+arkeolog	music	museum	archaeologist	adult	
+fossil	music	museum	fossil		
+kulturarv	music	museum	cultural heritage	adult	
+gratis inngang	music	museum	free entry	adult	
+åpningstid	music	museum	opening hours	adult	
+rustning	music	museum	armour		
+har dere ledig bord?	restaurant	bestilling	do you have a free table?	adult	
+et bord for to	restaurant	bestilling	a table for two	adult	
+et bord for fire	restaurant	bestilling	a table for four	adult	
+jeg har bestilt bord	restaurant	bestilling	I have booked a table	adult	
+kan jeg få menyen?	restaurant	bestilling	can I have the menu?	adult	
+hva anbefaler du?	restaurant	bestilling	what do you recommend?	adult	
+jeg vil gjerne ha	restaurant	bestilling	I would like to have	adult	
+jeg tar	restaurant	bestilling	I'll take	adult	
+kan vi få bestille?	restaurant	bestilling	can we order?	adult	
+vi er klare til å bestille	restaurant	bestilling	we are ready to order	adult	
+er det glutenfritt?	restaurant	bestilling	is it gluten-free?	adult	
+jeg er allergisk mot nøtter	restaurant	bestilling	I am allergic to nuts	adult	
+jeg spiser ikke kjøtt	restaurant	bestilling	I don't eat meat	adult	
+jeg er vegetarianer	restaurant	bestilling	I am a vegetarian	adult	
+uten løk	restaurant	bestilling	without onion	adult	
+med ekstra ost	restaurant	bestilling	with extra cheese	adult	
+en barnemeny	restaurant	bestilling	a kids' menu	adult	
+vi trenger en barnestol	restaurant	bestilling	we need a highchair	adult	
+kan jeg få litt mer vann?	restaurant	bestilling	can I have some more water?	adult	
+dagens rett	restaurant	bestilling	dish of the day	adult	
+spise her	restaurant	bestilling	eat here	adult	
+forrett	restaurant	meny	starter	adult	
+hovedrett	restaurant	meny	main course	adult	
+tilbehør	restaurant	meny	side dish / accompaniment	adult	
+dagens suppe	restaurant	meny	soup of the day	adult	
+dagens fisk	restaurant	meny	fish of the day	adult	
+pommes frites	restaurant	meny	french fries		
+biff	restaurant	meny	steak / beef		
+svinekotelett	restaurant	meny	pork chop		
+lammekotelett	restaurant	meny	lamb chop		
+kyllingfilet	restaurant	meny	chicken fillet		
+laksefilet	restaurant	meny	salmon fillet		
+fiskesuppe	restaurant	meny	fish soup	adult	
+fiskekaker	restaurant	meny	fish cakes		
+rømmegrøt	restaurant	meny	sour cream porridge		yes
+grillet	restaurant	meny	grilled	adult	
+røkt	restaurant	meny	smoked	adult	
+dressing	restaurant	meny	salad dressing	adult	
+krydder	restaurant	meny	spice / seasoning	adult	
+vinglass	restaurant	bord	wine glass		
+karaffel	restaurant	bord	carafe		
+saltbøsse	restaurant	bord	salt shaker		
+pepperkvern	restaurant	bord	pepper mill		
+brødkurv	restaurant	bord	bread basket		
+bordduk	restaurant	bord	tablecloth		
+sugerør	restaurant	bord	straw		
+spisepinner	restaurant	bord	chopsticks		
+tannstikker	restaurant	bord	toothpicks		
+flaskeåpner	restaurant	bord	bottle opener		
+korketrekker	restaurant	bord	corkscrew		
+kaffekanne	restaurant	bord	coffee pot		
+tekanne	restaurant	bord	teapot		
+kakefat	restaurant	bord	cake plate		
+serveringsfat	restaurant	bord	serving dish	adult	
+isbøtte	restaurant	bord	ice bucket		
+bordnummer	restaurant	bord	table number	adult	
+skjærebrett	restaurant	bord	cutting board		
+dessertskje	restaurant	bord	dessert spoon		
+regningen	restaurant	betaling	the bill	adult	
+kan vi få regningen?	restaurant	betaling	can we have the bill?	adult	
+kan jeg betale?	restaurant	betaling	can I pay?	adult	
+tar dere kort?	restaurant	betaling	do you take cards?	adult	
+kontant	restaurant	betaling	in cash	adult	
+kan jeg få kvittering?	restaurant	betaling	can I have a receipt?	adult	
+drikkepenger	restaurant	betaling	tip	adult	
+vi betaler hver for oss	restaurant	betaling	we pay separately	adult	
+kan vi dele regningen?	restaurant	betaling	can we split the bill?	adult	
+separat regning	restaurant	betaling	separate bill	adult	
+mva	restaurant	betaling	VAT	adult	
+behold resten	restaurant	betaling	keep the change	adult	
+kortterminal	restaurant	betaling	card reader		
+pin-kode	restaurant	betaling	PIN code	adult	
+stemmer	restaurant	betaling	that's right / keep it	adult	
+var alt bra?	restaurant	betaling	was everything good?	adult	
+maten var god	restaurant	betaling	the food was good	adult	
+ha en fin kveld	restaurant	betaling	have a nice evening	adult	
+det blir 280 kroner	restaurant	betaling	that will be 280 kroner	adult	
+summen	restaurant	betaling	the total	adult	
+på huset	restaurant	betaling	on the house	adult	
+en kaffe, takk	restaurant	kafe	a coffee, please	adult	
+svart kaffe	restaurant	kafe	black coffee		
+kaffe med melk	restaurant	kafe	coffee with milk	adult	
+cappuccino	restaurant	kafe	cappuccino		
+espresso	restaurant	kafe	espresso		
+latte	restaurant	kafe	latte		
+varm sjokolade	restaurant	kafe	hot chocolate		
+iste	restaurant	kafe	iced tea		
+smoothie	restaurant	kafe	smoothie		
+eplejuice	restaurant	kafe	apple juice		
+appelsinjuice	restaurant	kafe	orange juice		
+havremelk	restaurant	kafe	oat milk		
+soyamelk	restaurant	kafe	soy milk		
+melkeshake	restaurant	kafe	milkshake		
+croissant	restaurant	kafe	croissant		
+svele	restaurant	kafe	thick pancake		
+sandwich	restaurant	kafe	sandwich		
+ostesmørbrød	restaurant	kafe	cheese sandwich		
+skinkesmørbrød	restaurant	kafe	ham sandwich		
+softis	restaurant	kafe	soft ice cream		
+kuleis	restaurant	kafe	scoop of ice cream		
+boligblokk	city	bygninger	apartment block		
+skyskraper	city	bygninger	skyscraper		
+tårn	city	bygninger	tower		
+festning	city	bygninger	fortress		
+parkeringshus	city	bygninger	parking garage		
+lagerbygning	city	bygninger	warehouse		
+operahuset	city	bygninger	the opera house		
+kontorbygg	city	bygninger	office building		
+katedral	city	bygninger	cathedral		
+stavkirke	city	bygninger	stave church		yes
+fyrtårn	city	bygninger	lighthouse		
+silo	city	bygninger	silo		
+bensinpumpe	city	bygninger	petrol pump		
+fotgjengerfelt	city	gate	pedestrian crossing		
+lyskryss	city	gate	signalled junction		
+gatelykt	city	gate	street lamp		
+fontene	city	gate	fountain		
+veiskilt	city	gate	road sign		
+parkometer	city	gate	parking meter		
+sykkelsti	city	gate	bike path		
+sykkelstativ	city	gate	bike rack		
+gangvei	city	gate	footpath		
+kumlokk	city	gate	manhole cover		
+gatehjørne	city	gate	street corner	adult	
+torget	city	gate	the square		
+brannhydrant	city	gate	fire hydrant		
+trafikkskilt	city	gate	traffic sign		
+fartsdump	city	gate	speed bump		
+avkjørsel	city	gate	exit / slip road	adult	
+bom	city	gate	toll gate		
+sidegate	city	gate	side street		
+hageby	city	gate	garden suburb	adult	
+rødt lys	city	gate	red light	adult	
+grønt lys	city	gate	green light	adult	
+post	city	tjenester	mail	adult	
+kan jeg sende dette?	city	tjenester	can I send this?	adult	
+bankkonto	city	tjenester	bank account	adult	
+veksle penger	city	tjenester	change money	adult	
+lånekort	city	tjenester	library card		
+låne bøker	city	tjenester	borrow books	adult	
+levere tilbake	city	tjenester	return	adult	
+renseri	city	tjenester	dry cleaner	adult	
+skomaker	city	tjenester	shoemaker		
+nøkkelsmed	city	tjenester	locksmith	adult	
+kommunen	city	tjenester	the municipality	adult	
+informasjon	city	tjenester	information	adult	
+resirkulering	city	tjenester	recycling	adult	
+gjenbruksstasjon	city	tjenester	recycling centre	adult	
+panteautomat	city	tjenester	bottle return machine		
+offentlig toalett	city	tjenester	public toilet	adult	
+ta kølapp	city	tjenester	take a queue ticket	adult	
+helligdag	city	tjenester	public holiday	adult	
+politiet	city	tjenester	the police	adult	
+brannvesen	city	tjenester	fire brigade	adult	
+hente pakke	city	tjenester	collect a parcel	adult	
+hentepunkt	city	tjenester	pickup point	adult	
+taxi	city	transport	taxi		
+dagskort	city	transport	day pass	adult	
+kollektivtransport	city	transport	public transport	adult	
+bysykkel	city	transport	city bike		
+elsparkesykkel	city	transport	e-scooter		
+neste stopp	city	transport	next stop	adult	
+endestasjon	city	transport	last stop	adult	
+trykk på knappen	city	transport	press the button	adult	
+ståplass	city	transport	standing room	adult	
+reisekort	city	transport	travel card		
+rushtid	city	transport	rush hour	adult	
+sykkelfelt	city	transport	bike lane		
+trafikk	city	transport	traffic	adult	
+kø på veien	city	transport	traffic jam	adult	
+ta bussen	city	transport	take the bus	adult	
+flybuss	city	transport	airport bus		
+flytoget	city	transport	airport train		
+ekspressbuss	city	transport	express bus		
+nattbuss	city	transport	night bus		
+togbillett	city	transport	train ticket	adult	
+billettkontroll	city	transport	ticket check	adult	
+ankommer	city	transport	arrives	adult	
+bybane	city	transport	light rail		
+unnskyld, hvor er?	city	uttrykk	excuse me, where is...?	adult	
+hvordan kommer jeg til?	city	uttrykk	how do I get to...?	adult	
+det er i nærheten	city	uttrykk	it is nearby	adult	
+gå rett frem	city	uttrykk	go straight ahead	adult	
+ta til venstre	city	uttrykk	turn left	adult	
+ta til høyre	city	uttrykk	turn right	adult	
+andre gate til venstre	city	uttrykk	second street on the left	adult	
+over gaten	city	uttrykk	across the street	adult	
+på hjørnet	city	uttrykk	on the corner	adult	
+overfor	city	uttrykk	opposite	adult	
+midt i byen	city	uttrykk	in the middle of town	adult	
+når går neste buss?	city	uttrykk	when is the next bus?	adult	
+går denne bussen til sentrum?	city	uttrykk	does this bus go to the centre?	adult	
+hva koster billetten?	city	uttrykk	how much is the ticket?	adult	
+en billett til, takk	city	uttrykk	one ticket to, please	adult	
+hvilken plattform?	city	uttrykk	which platform?	adult	
+jeg skal til	city	uttrykk	I am going to	adult	
+hvor kan jeg kjøpe billett?	city	uttrykk	where can I buy a ticket?	adult	
+er dette riktig vei?	city	uttrykk	is this the right way?	adult	
+jeg leter etter	city	uttrykk	I am looking for	adult	
+er det trygt her?	city	uttrykk	is it safe here?	adult	
+jeg bor i byen	city	uttrykk	I live in the city	adult	
+nødnummer	emergency	nummer	emergency number	adult	
+giftsentral	emergency	nummer	poison centre	adult	
+redningsskøyte	emergency	nummer	rescue boat	adult	
+luftambulanse	emergency	nummer	air ambulance	adult	
+nødtelefon	emergency	nummer	emergency phone	adult	
+nødutgang	emergency	nummer	emergency exit		
+brannalarm	emergency	nummer	fire alarm		
+brannslokker	emergency	nummer	fire extinguisher		
+Røde Kors	emergency	nummer	Red Cross	adult	
+akutt	emergency	nummer	urgent	adult	
+nødsentral	emergency	nummer	emergency call centre	adult	
+lege på vakt	emergency	nummer	doctor on duty	adult	
+redningshelikopter	emergency	nummer	rescue helicopter		
+tilfluktsrom	emergency	nummer	public shelter	adult	
+sivilforsvaret	emergency	nummer	civil defence	adult	
+brannvakt	emergency	nummer	fire watch	adult	
+bilulykke	emergency	skade	car accident	adult	
+trafikkulykke	emergency	skade	traffic accident	adult	
+skadet	emergency	skade	injured	adult	
+nesebløde	emergency	skade	nosebleed		
+forstuing	emergency	skade	sprain	adult	
+forbrenning	emergency	skade	burn	adult	
+blåmerke	emergency	skade	bruise		
+kutt	emergency	skade	cut		
+skrubbsår	emergency	skade	graze		
+hjernerystelse	emergency	skade	concussion	adult	
+bevisstløs	emergency	skade	unconscious	adult	
+drukning	emergency	skade	drowning	adult	
+forgiftning	emergency	skade	poisoning	adult	
+hjerteinfarkt	emergency	skade	heart attack	adult	
+hjertestans	emergency	skade	cardiac arrest	adult	
+allergisk reaksjon	emergency	skade	allergic reaction	adult	
+frostskade	emergency	skade	frostbite	adult	
+insektstikk	emergency	skade	insect sting		
+bitt	emergency	skade	bite		
+knekke	emergency	skade	break (a bone)	adult	
+vitne	emergency	skade	witness	adult	
+ulykkessted	emergency	skade	accident site	adult	
+refleks	emergency	utstyr	reflector		
+sikkerhetsbelte	emergency	utstyr	seat belt		
+barnesete	emergency	utstyr	child seat		
+redningsvest	emergency	utstyr	life jacket		
+flytevest	emergency	utstyr	flotation vest		
+førstehjelpsskrin	emergency	utstyr	first aid kit		
+hodelykt	emergency	utstyr	headlamp		
+varseltrekant	emergency	utstyr	warning triangle		
+røykvarsler	emergency	utstyr	smoke alarm		
+brannteppe	emergency	utstyr	fire blanket		
+brodder	emergency	utstyr	ice grips		
+refleksbrikke	emergency	utstyr	reflector tag		
+trappegrind	emergency	utstyr	stair gate		
+snøkjetting	emergency	utstyr	snow chains		
+sele	emergency	utstyr	harness		
+barnesikring	emergency	utstyr	child lock	adult	
+varselskilt	emergency	utstyr	warning sign		
+sikkerhetsutstyr	emergency	utstyr	safety equipment	adult	
+fallskjerm	emergency	utstyr	parachute		
+sikkerhetsnett	emergency	utstyr	safety net	adult	
+farevarsel	emergency	vaer	hazard warning	adult	
+stormvarsel	emergency	vaer	storm warning	adult	
+gult nivå	emergency	vaer	yellow level	adult	
+oransje nivå	emergency	vaer	orange level	adult	
+rødt nivå	emergency	vaer	red level	adult	
+skred	emergency	vaer	avalanche or landslide	adult	
+snøskred	emergency	vaer	avalanche		
+jordskred	emergency	vaer	landslide	adult	
+steinsprang	emergency	vaer	rockfall	adult	
+oversvømmelse	emergency	vaer	flooding	adult	
+orkan	emergency	vaer	hurricane	adult	
+ekstremvær	emergency	vaer	extreme weather	adult	
+vindkast	emergency	vaer	gust	adult	
+svart is	emergency	vaer	black ice	adult	
+uvær	emergency	vaer	bad weather	adult	
+hetebølge	emergency	vaer	heatwave	adult	
+skogbrann	emergency	vaer	forest fire	adult	
+brannfare	emergency	vaer	fire danger	adult	
+flomfare	emergency	vaer	flood risk	adult	
+skredfare	emergency	vaer	avalanche danger	adult	
+evakuere	emergency	vaer	evacuate	adult	
+sirene	emergency	vaer	siren		
+Brann!	emergency	frase	Fire!	adult	
+Ring 112!	emergency	frase	Call 112!	adult	
+Ring 110!	emergency	frase	Call 110!	adult	
+Ring politiet!	emergency	frase	Call the police!	adult	
+Ring etter ambulanse!	emergency	frase	Call for an ambulance!	adult	
+Vi trenger en lege	emergency	frase	We need a doctor	adult	
+Det har skjedd en ulykke	emergency	frase	There has been an accident	adult	
+Det brenner!	emergency	frase	It is on fire!	adult	
+Han puster ikke	emergency	frase	He is not breathing	adult	
+Hun er bevisstløs	emergency	frase	She is unconscious	adult	
+Jeg har mistet barnet mitt	emergency	frase	I have lost my child	adult	
+Barnet mitt er borte	emergency	frase	My child is missing	adult	
+Jeg finner ikke barnet mitt	emergency	frase	I can not find my child	adult	
+Jeg har mistet lommeboken	emergency	frase	I have lost my wallet	adult	
+Jeg har mistet nøklene	emergency	frase	I have lost my keys	adult	
+Jeg har mistet telefonen	emergency	frase	I have lost my phone	adult	
+Jeg har blitt frastjålet	emergency	frase	I have been robbed	adult	
+Ta det med ro	emergency	frase	Stay calm	adult	
+Ikke få panikk	emergency	frase	Do not panic	adult	
+Jeg er skadet	emergency	frase	I am hurt	adult	
+Hvor er nærmeste sykehus?	emergency	frase	Where is the nearest hospital?	adult	
+Hvor er nærmeste legevakt?	emergency	frase	Where is the nearest out-of-hours clinic?	adult	
+fjernsyn	media	tv	television		
+kanal	media	tv	channel	adult	
+barneprogram	media	tv	children's programme	adult	
+reklame	media	tv	advert	adult	
+radiostasjon	media	tv	radio station	adult	
+sending	media	tv	broadcast	adult	
+direktesending	media	tv	live broadcast	adult	
+programleder	media	tv	presenter	adult	
+strømming	media	tv	streaming	adult	
+strømmetjeneste	media	tv	streaming service	adult	
+slå på	media	tv	turn on	adult	
+slå av	media	tv	turn off	adult	
+NRK	media	tv	Norwegian public broadcaster	adult	yes
+NRK Super	media	tv	NRK kids channel	adult	yes
+Dagsrevyen	media	tv	main evening news	adult	yes
+Melodi Grand Prix	media	tv	Eurovision qualifier	adult	yes
+sendetid	media	tv	air time	adult	
+repetisjon	media	tv	rerun	adult	
+tekstet	media	tv	subtitled	adult	
+barne-tv	media	tv	children's TV	adult	
+artikkel	media	avis	article	adult	
+overskrift	media	avis	headline	adult	
+forside	media	avis	front page	adult	
+nyhet	media	avis	news item	adult	
+nyheter	media	avis	news	adult	
+redaktør	media	avis	editor	adult	
+leserbrev	media	avis	letter to the editor	adult	
+kronikk	media	avis	opinion piece	adult	
+magasin	media	avis	magazine		
+ukeblad	media	avis	weekly magazine		
+annonse	media	avis	advertisement	adult	
+abonnement	media	avis	subscription	adult	
+avisbud	media	avis	paper deliverer	adult	
+nettavis	media	avis	online paper	adult	
+VG	media	avis	big tabloid	adult	yes
+Aftenposten	media	avis	Oslo newspaper	adult	yes
+Dagbladet	media	avis	tabloid newspaper	adult	yes
+pressemelding	media	avis	press release	adult	
+nyhetsbyrå	media	avis	news agency	adult	
+NTB	media	avis	Norwegian news agency	adult	yes
+faktasjekk	media	avis	fact check	adult	
+falske nyheter	media	avis	fake news	adult	
+søkemotor	media	nett	search engine	adult	
+laste ned	media	nett	download	adult	
+laste opp	media	nett	upload	adult	
+trådløst nett	media	nett	wifi	adult	
+følger	media	nett	follower	adult	
+profil	media	nett	profile	adult	
+profilbilde	media	nett	profile picture	adult	
+kommentar	media	nett	comment	adult	
+nettmobbing	media	nett	cyberbullying	adult	
+skjermtid	media	nett	screen time	adult	
+aldersgrense	media	nett	age limit	adult	
+foreldrekontroll	media	nett	parental control	adult	
+personvern	media	nett	privacy	adult	
+skrive ut	media	nett	print	adult	
+bakgrunn	media	nett	background	adult	
+værmelding	media	tema	weather forecast	adult	
+valg	media	tema	election	adult	
+stortingsvalg	media	tema	general election	adult	
+kommunevalg	media	tema	local election	adult	
+parti	media	tema	party	adult	
+regjering	media	tema	government	adult	
+storting	media	tema	parliament	adult	
+politikk	media	tema	politics	adult	
+kronprins	media	tema	crown prince	adult	
+kongehuset	media	tema	royal family	adult	
+børs	media	tema	stock exchange	adult	
+sport	media	tema	sport	adult	
+skihopping	media	tema	ski jumping	adult	
+resultat	media	tema	result	adult	
+seier	media	tema	victory	adult	
+tap	media	tema	loss	adult	
+OL	media	tema	Olympics	adult	
+VM	media	tema	World Cup or championship	adult	
+krig	media	tema	war	adult	
+fred	media	tema	peace	adult	
+streik	media	tema	strike	adult	
+demonstrasjon	media	tema	demonstration	adult	
+klimaendring	media	tema	climate change	adult	
+legge på	media	telefon	hang up	adult	
+opptatt	media	telefon	busy	adult	
+tekstmelding	media	telefon	text message	adult	
+sende melding	media	telefon	send a message	adult	
+talepost	media	telefon	voicemail	adult	
+ringetone	media	telefon	ringtone	adult	
+dekning	media	telefon	signal	adult	
+ingen dekning	media	telefon	no signal	adult	
+mobildata	media	telefon	mobile data	adult	
+simkort	media	telefon	SIM card		
+kontantkort	media	telefon	prepaid SIM	adult	
+tapt anrop	media	telefon	missed call	adult	
+anrop	media	telefon	call	adult	
+gruppechat	media	telefon	group chat	adult	
+Kan du ringe meg?	media	telefon	Can you call me?	adult	
+Jeg ringer deg senere	media	telefon	I will call you later	adult	
+Hallo, hvem er det?	media	telefon	Hello, who is this?	adult	
+Kan jeg få snakke med ...?	media	telefon	May I speak to ...?	adult	
+Linjen er dårlig	media	telefon	The line is bad	adult	
+Jeg hører deg ikke	media	telefon	I can not hear you	adult	
+Kan du sende meg en melding?	media	telefon	Can you text me?	adult	
+Send meg adressen	media	telefon	Send me the address	adult	
+Telefonen min er tom	media	telefon	My phone is dead	adult	
+bursdagsfest	holidays	bursdag	birthday party	adult	
+bursdagsgave	holidays	bursdag	birthday present		
+bursdagsbarn	holidays	bursdag	birthday child	adult	
+bursdagssang	holidays	bursdag	birthday song	adult	
+bursdagskort	holidays	bursdag	birthday card		
+bursdagsmiddag	holidays	bursdag	birthday dinner	adult	
+fødselsdag	holidays	bursdag	birthday (formal)	adult	
+kalas	holidays	bursdag	kids' party	adult	
+barnebursdag	holidays	bursdag	children's birthday	adult	
+fylle år	holidays	bursdag	to turn a year older	adult	
+bli fem år	holidays	bursdag	to turn five	adult	
+blåse ut lysene	holidays	bursdag	blow out the candles	adult	
+ønske seg noe	holidays	bursdag	wish for something	adult	
+gavepapir	holidays	bursdag	wrapping paper		
+konfetti	holidays	bursdag	confetti		
+serpentin	holidays	bursdag	paper streamer		
+festhatt	holidays	bursdag	party hat		
+stoleleken	holidays	bursdag	musical chairs	adult	
+brudepar	holidays	bryllup	bridal couple	adult	
+brudekjole	holidays	bryllup	wedding dress	adult	
+brudebukett	holidays	bryllup	bridal bouquet	adult	
+brudepike	holidays	bryllup	bridesmaid	adult	
+forlover	holidays	bryllup	best man / maid of honour	adult	
+bryllupsgave	holidays	bryllup	wedding gift	adult	
+bryllupsfest	holidays	bryllup	wedding party	adult	
+bryllupskake	holidays	bryllup	wedding cake		
+vielse	holidays	bryllup	wedding ceremony	adult	
+forlovelse	holidays	bryllup	engagement	adult	
+forlovelsesring	holidays	bryllup	engagement ring		
+kirkebryllup	holidays	bryllup	church wedding	adult	
+dåp	holidays	bryllup	baptism	adult	
+barnedåp	holidays	bryllup	christening	adult	
+døpe	holidays	bryllup	to baptise	adult	
+dåpskjole	holidays	bryllup	christening gown	adult	
+konfirmasjon	holidays	bryllup	confirmation	adult	
+konfirmant	holidays	bryllup	confirmand	adult	
+påske	holidays	paaske	Easter	adult	
+påskeegg	holidays	paaske	Easter egg		
+påskekylling	holidays	paaske	Easter chick		
+påskeharen	holidays	paaske	the Easter bunny		
+påskeferie	holidays	paaske	Easter break	adult	
+påskelilje	holidays	paaske	daffodil		
+påskepynt	holidays	paaske	Easter decorations	adult	
+påskefjær	holidays	paaske	Easter feathers	adult	yes
+påskeeggjakt	holidays	paaske	Easter egg hunt	adult	
+påskelunsj	holidays	paaske	Easter lunch	adult	
+påskekrim	holidays	paaske	Easter crime fiction	adult	yes
+påskeaften	holidays	paaske	Easter Saturday evening	adult	
+palmesøndag	holidays	paaske	Palm Sunday	adult	
+skjærtorsdag	holidays	paaske	Maundy Thursday	adult	
+langfredag	holidays	paaske	Good Friday	adult	
+første påskedag	holidays	paaske	Easter Sunday	adult	
+andre påskedag	holidays	paaske	Easter Monday	adult	
+glad påske	holidays	paaske	happy Easter	adult	
+syttende mai	holidays	mai17	17th of May	adult	yes
+nasjonaldag	holidays	mai17	national day	adult	
+flaggstang	holidays	mai17	flagpole		
+barnetog	holidays	mai17	children's parade	adult	
+skolekorps	holidays	mai17	school band	adult	
+rød, hvit og blå	holidays	mai17	red, white and blue	adult	
+hurra	holidays	mai17	hooray	adult	
+hipp hipp hurra	holidays	mai17	hip hip hooray	adult	
+nasjonalsang	holidays	mai17	national anthem	adult	
+grunnlov	holidays	mai17	constitution	adult	
+Eidsvoll	holidays	mai17	Eidsvoll (where the constitution was written)	adult	yes
+pølse i lompe	holidays	mai17	hot dog in potato flatbread		yes
+17. mai-frokost	holidays	mai17	17 May breakfast	adult	yes
+eggerøre	holidays	mai17	scrambled eggs		
+konkurranse	holidays	mai17	competition	adult	
+tautrekking	holidays	mai17	tug of war	adult	
+eggløp	holidays	mai17	egg-and-spoon race	adult	
+sankthans	holidays	nyttar	Midsummer / St John's	adult	
+sankthansaften	holidays	nyttar	Midsummer's Eve	adult	
+bålplass	holidays	nyttar	fire pit	adult	
+sankthansbål	holidays	nyttar	midsummer bonfire	adult	
+midtsommer	holidays	nyttar	midsummer	adult	
+blomsterkrans	holidays	nyttar	flower wreath		
+grillfest	holidays	nyttar	barbecue party	adult	
+sommerfest	holidays	nyttar	summer party	adult	
+sommeravslutning	holidays	nyttar	end-of-year party	adult	
+nyttårsfeiring	holidays	nyttar	New Year celebration	adult	
+klokka tolv	holidays	nyttar	twelve o'clock	adult	
+årsskifte	holidays	nyttar	turn of the year	adult	
+nyttårskonsert	holidays	nyttar	New Year concert	adult	
+feiring	holidays	nyttar	celebration	adult	
+hjertelig gratulerer	holidays	ønsker	heartfelt congratulations	adult	
+til lykke	holidays	ønsker	congratulations / good luck	adult	
+godt nyttår	holidays	ønsker	happy New Year	adult	
+god sommer	holidays	ønsker	have a good summer	adult	
+kos deg	holidays	ønsker	enjoy yourself	adult	
+kos dere	holidays	ønsker	enjoy yourselves (plural)	adult	
+god fest	holidays	ønsker	have a good party	adult	
+velbekomme	holidays	ønsker	you're welcome (for the meal)	adult	
+takk for en fin dag	holidays	ønsker	thanks for a lovely day	adult	
+gled deg	holidays	ønsker	look forward / enjoy	adult	
+jeg gleder meg	holidays	ønsker	I'm looking forward to it	adult	
+en fin feiring	holidays	ønsker	a nice celebration	adult	
+en stor klem	holidays	ønsker	a big hug	adult	
+glad i deg	holidays	ønsker	love you (warm)	adult	
+jeg synes at	talk	mening	I think that (opinion)	adult	
+etter min mening	talk	mening	in my opinion	adult	
+jeg tror at	talk	mening	I believe that	adult	
+personlig synes jeg	talk	mening	personally I think	adult	
+jeg mener at	talk	mening	I mean that / I hold that	adult	
+slik jeg ser det	talk	mening	the way I see it	adult	
+jeg ville sagt at	talk	mening	I would say that	adult	
+hva synes du?	talk	mening	what do you think?	adult	
+hva tenker du?	talk	mening	what are you thinking?	adult	
+jeg har ingen sterk mening	talk	mening	I have no strong opinion	adult	
+det kommer an på	talk	mening	it depends	adult	
+det er bare min mening	talk	mening	that's just my opinion	adult	
+jeg lurer på om	talk	mening	I wonder whether	adult	
+det virker som	talk	mening	it seems like	adult	
+det ser ut som	talk	mening	it looks like	adult	
+jeg antar at	talk	mening	I assume that	adult	
+så vidt jeg vet	talk	mening	as far as I know	adult	
+jeg er ganske sikker	talk	mening	I'm pretty sure	adult	
+jeg er ikke sikker	talk	mening	I'm not sure	adult	
+jeg vet ikke helt	talk	mening	I don't quite know	adult	
+jeg er enig	talk	enig	I agree	adult	
+jeg er helt enig	talk	enig	I completely agree	adult	
+jeg er ikke enig	talk	enig	I disagree	adult	
+det er jeg uenig i	talk	enig	I disagree with that	adult	
+du har rett	talk	enig	you're right	adult	
+det har du rett i	talk	enig	you're right about that	adult	
+der har du et poeng	talk	enig	you have a point there	adult	
+samme her	talk	enig	same here	adult	
+ikke egentlig	talk	enig	not really	adult	
+ikke akkurat	talk	enig	not exactly	adult	
+kanskje det	talk	enig	maybe so	adult	
+la oss være enige om å være uenige	talk	enig	let's agree to disagree	adult	
+det går fint	talk	enig	that works fine	adult	
+det er greit for meg	talk	enig	that's fine with me	adult	
+gjerne det	talk	enig	gladly	adult	
+det er en god idé	talk	enig	that's a good idea	adult	
+kan du hjelpe meg litt?	talk	hjelp	can you help me a bit?	adult	
+kan jeg spørre om noe?	talk	hjelp	can I ask something?	adult	
+kan du gjenta det?	talk	hjelp	can you repeat that?	adult	
+kan du snakke saktere?	talk	hjelp	can you speak slower?	adult	
+jeg skjønner ikke helt	talk	hjelp	I don't quite get it	adult	
+hvordan sier man det på norsk?	talk	hjelp	how do you say it in Norwegian?	adult	
+hvordan staver man det?	talk	hjelp	how do you spell it?	adult	
+kan du forklare?	talk	hjelp	can you explain?	adult	
+kan du si det på en annen måte?	talk	hjelp	can you say it another way?	adult	
+hvor finner jeg?	talk	hjelp	where do I find?	adult	
+kan jeg få låne?	talk	hjelp	can I borrow?	adult	
+trenger du hjelp?	talk	hjelp	do you need help?	adult	
+skal jeg hjelpe deg?	talk	hjelp	shall I help you?	adult	
+men egentlig	talk	bindeord	but actually	adult	
+dessuten	talk	bindeord	besides	adult	
+altså	talk	bindeord	so / that is	adult	
+likevel	talk	bindeord	still / nevertheless	adult	
+imidlertid	talk	bindeord	however	adult	
+for eksempel	talk	bindeord	for example	adult	
+først og fremst	talk	bindeord	first and foremost	adult	
+til slutt	talk	bindeord	finally	adult	
+til å begynne med	talk	bindeord	to begin with	adult	
+på den ene siden	talk	bindeord	on the one hand	adult	
+på den andre siden	talk	bindeord	on the other hand	adult	
+i tillegg	talk	bindeord	in addition	adult	
+i stedet	talk	bindeord	instead	adult	
+forresten	talk	bindeord	by the way	adult	
+uansett	talk	bindeord	anyway	adult	
+i hvert fall	talk	bindeord	at least / anyway	adult	
+tross alt	talk	bindeord	after all	adult	
+med andre ord	talk	bindeord	in other words	adult	
+kort sagt	talk	bindeord	in short	adult	
+hvis det passer	talk	hoflig	if it suits	adult	
+hvis det er greit	talk	hoflig	if that's okay	adult	
+ikke tenk på det	talk	hoflig	don't worry about it	adult	
+det er ikke så farlig	talk	hoflig	it's not a big deal	adult	
+jeg lurte på om	talk	hoflig	I was wondering if	adult	
+ville det vært greit om	talk	hoflig	would it be okay if	adult	
+er det mulig å	talk	hoflig	is it possible to	adult	
+jeg setter pris på det	talk	hoflig	I appreciate it	adult	
+så snilt av deg	talk	hoflig	how kind of you	adult	
+unnskyld at jeg forstyrrer	talk	hoflig	sorry to disturb	adult	
+etter deg	talk	hoflig	after you	adult	
+nokså	talk	hoflig	fairly	adult	
+hva har du gjort i dag?	talk	prat	what have you done today?	adult	
+hva driver du med?	talk	prat	what are you up to?	adult	
+hvor lenge har du bodd her?	talk	prat	how long have you lived here?	adult	
+har du barn?	talk	prat	do you have kids?	adult	
+har du planer?	talk	prat	do you have plans?	adult	
+hva gjør du i helgen?	talk	prat	what are you doing this weekend?	adult	
+hva liker du å gjøre?	talk	prat	what do you like to do?	adult	
+det høres hyggelig ut	talk	prat	that sounds nice	adult	
+å ja?	talk	prat	oh yes?	adult	
+virkelig?	talk	prat	really?	adult	
+er det sant?	talk	prat	is that true?	adult	
+fortell mer	talk	prat	tell me more	adult	
+og hva så?	talk	prat	and then what?	adult	
+hva med deg?	talk	prat	what about you?	adult	
+for en tilfeldighet	talk	prat	what a coincidence	adult	
+så fint	talk	prat	how nice	adult	
+så gøy	talk	prat	how fun	adult	
+jeg også	talk	prat	me too	adult	
+ikke jeg heller	talk	prat	me neither	adult	
+snakkes	talk	prat	talk later	adult	
+blande	cooking	kverb	mix	adult	
+helle	cooking	kverb	pour		
+krydre	cooking	kverb	season / spice	adult	
+grille	cooking	kverb	grill		
+småkoke	cooking	kverb	simmer	adult	
+drysse	cooking	kverb	sprinkle	adult	
+tine	cooking	kverb	thaw	adult	
+tilsette	cooking	kverb	add	adult	
+skylle	cooking	kverb	rinse		
+sile	cooking	kverb	strain	adult	
+smøre	cooking	kverb	spread / butter		
+brune	cooking	kverb	brown	adult	
+dampe	cooking	kverb	steam	adult	
+presse	cooking	kverb	squeeze / press		
+stappe	cooking	kverb	mash	adult	
+pensle	cooking	kverb	brush	adult	
+dryppe	cooking	kverb	drip		
+stekespade	cooking	kutstyr	spatula		
+ostehøvel	cooking	kutstyr	cheese slicer		
+potetskreller	cooking	kutstyr	potato peeler		
+dørslag	cooking	kutstyr	colander		
+kasserolle	cooking	kutstyr	saucepan		
+hermetikkåpner	cooking	kutstyr	can opener	adult	
+måleskje	cooking	kutstyr	measuring spoon		
+målebeger	cooking	kutstyr	measuring cup		
+stekeplate	cooking	kutstyr	baking tray		
+grytekluter	cooking	kutstyr	pot holders		
+stavmikser	cooking	kutstyr	stick blender		
+vaffeljern	cooking	kutstyr	waffle iron		
+trakt	cooking	kutstyr	funnel		
+morter	cooking	kutstyr	mortar		
+eggeklokke	cooking	kutstyr	egg timer		
+ingrediens	cooking	oppskr	ingredient	adult	
+dessert	cooking	oppskr	dessert	adult	
+saus	cooking	oppskr	sauce		
+fyll	cooking	oppskr	filling	adult	
+en klype	cooking	oppskr	a pinch	adult	
+en dæsj	cooking	oppskr	a dash	adult	
+forvarme	cooking	oppskr	preheat	adult	
+steketid	cooking	oppskr	cooking time	adult	
+tilberede	cooking	oppskr	prepare (food)	adult	
+la hvile	cooking	oppskr	let rest	adult	
+gyllen	cooking	oppskr	golden	adult	
+etter smak	cooking	oppskr	to taste	adult	
+rester	cooking	oppskr	leftovers	adult	
+meny	cooking	oppskr	menu	adult	
+servere	cooking	oppskr	serve	adult	
+grunnoppskrift	cooking	oppskr	basic recipe	adult	
+varme opp	cooking	oppskr	heat up	adult	
+kremet	cooking	smak	creamy	adult	
+bitter	cooking	smak	bitter	adult	
+mager	cooking	smak	lean	adult	
+gjennomstekt	cooking	smak	well done	adult	
+smakfull	cooking	smak	tasty / flavourful	adult	
+smaksløs	cooking	smak	tasteless	adult	
+vond	cooking	smak	bad (taste) / nasty	adult	
+bedervet	cooking	smak	spoiled	adult	
+lun	cooking	smak	lukewarm	adult	
+syrlig	cooking	smak	tart / sourish	adult	
+Hva skal vi ha til middag?	cooking	fras	What's for dinner?	adult	
+Maten er klar!	cooking	fras	Dinner is ready!	adult	
+Det lukter godt	cooking	fras	It smells good	adult	
+Det smaker deilig	cooking	fras	It tastes delicious	adult	
+Kan jeg få oppskriften?	cooking	fras	Can I have the recipe?	adult	
+Vil du smake?	cooking	fras	Do you want to taste?	adult	
+Pass på, det er varmt!	cooking	fras	Careful, it's hot!	adult	
+Det brenner seg	cooking	fras	It's burning	adult	
+Rør godt	cooking	fras	Stir well	adult	
+Skru ned varmen	cooking	fras	Turn the heat down	adult	
+Slå på ovnen	cooking	fras	Turn on the oven	adult	
+Er det ferdig?	cooking	fras	Is it done?	adult	
+Den trenger mer salt	cooking	fras	It needs more salt	adult	
+Det er for salt	cooking	fras	It is too salty	adult	
+Jeg lager middag	cooking	fras	I'm making dinner	adult	
+Kan jeg hjelpe til?	cooking	fras	Can I help?	adult	
+Hvor lenge skal det stå i ovnen?	cooking	fras	How long in the oven?	adult	
+Det koker over!	cooking	fras	It's boiling over!	adult	
+Ta det ut av ovnen	cooking	fras	Take it out of the oven	adult	
+slank	looks	kropp	slim	adult	
+kraftig	looks	kropp	sturdy / stocky	adult	
+atletisk	looks	kropp	athletic	adult	
+muskuløs	looks	kropp	muscular	adult	
+rank	looks	kropp	upright / slender	adult	
+veltrent	looks	kropp	fit / in shape	adult	
+høyde	looks	kropp	height	adult	
+kroppsbygning	looks	kropp	body build	adult	
+kort av vekst	looks	kropp	short in height	adult	
+pen figur	looks	kropp	nice figure	adult	
+myk og rund	looks	kropp	soft and round	adult	
+liten av vekst	looks	kropp	small in build	adult	
+blond	looks	hodet	blond	adult	
+rødhåret	looks	hodet	red-haired	adult	
+brunt hår	looks	hodet	brown hair	adult	
+mørkt hår	looks	hodet	dark hair	adult	
+lyst hår	looks	hodet	light hair	adult	
+langt hår	looks	hodet	long hair	adult	
+kort hår	looks	hodet	short hair	adult	
+krøllete	looks	hodet	curly	adult	
+hestehale	looks	hodet	ponytail		
+flette	looks	hodet	braid		
+skallet	looks	hodet	bald	adult	
+lugg	looks	hodet	fringe / bangs	adult	
+grått hår	looks	hodet	grey hair	adult	
+fregner	looks	hodet	freckles	adult	
+rynke	looks	hodet	wrinkle	adult	
+blå øyne	looks	hodet	blue eyes	adult	
+brune øyne	looks	hodet	brown eyes	adult	
+grønne øyne	looks	hodet	green eyes	adult	
+stil	looks	stil	style	adult	
+klassisk	looks	stil	classic	adult	
+elegant	looks	stil	elegant	adult	
+sporty	looks	stil	sporty	adult	
+øreringer	looks	stil	earrings		
+mønstret	looks	stil	patterned	adult	
+slitt	looks	stil	worn out	adult	
+trendy	looks	stil	trendy	adult	
+pent kledd	looks	stil	nicely dressed	adult	
+uniform	looks	stil	uniform		
+ung	looks	alder	young	adult	
+middelaldrende	looks	alder	middle-aged	adult	
+alder	looks	alder	age	adult	
+årgang	looks	alder	year group	adult	
+tiåring	looks	alder	ten-year-old	adult	
+femåring	looks	alder	five-year-old	adult	
+tjueårene	looks	alder	the twenties	adult	
+førtiårene	looks	alder	the forties	adult	
+årsgammel	looks	alder	a year old	adult	
+yngre	looks	alder	younger	adult	
+senior	looks	alder	senior	adult	
+jevnaldrende	looks	alder	same age	adult	
+voksenlivet	looks	alder	adulthood	adult	
+barndom	looks	alder	childhood	adult	
+lat	looks	person	lazy	adult	
+flittig	looks	person	hardworking	adult	
+streng	looks	person	strict	adult	
+klok	looks	person	wise	adult	
+sta	looks	person	stubborn	adult	
+grådig	looks	person	greedy	adult	
+livlig	looks	person	lively	adult	
+blid	looks	person	cheerful	adult	
+kreativ	looks	person	creative	adult	
+omsorgsfull	looks	person	caring	adult	
+stille	looks	person	quiet	adult	
+frekk	looks	person	cheeky / rude	adult	
+lunefull	looks	person	moody	adult	
+Hvordan ser han ut?	looks	beskr	What does he look like?	adult	
+Hvordan ser hun ut?	looks	beskr	What does she look like?	adult	
+Hun er høy og slank	looks	beskr	She is tall and slim	adult	
+Han har blondt hår	looks	beskr	He has blond hair	adult	
+Hun har blå øyne	looks	beskr	She has blue eyes	adult	
+Han ligner på faren sin	looks	beskr	He looks like his father	adult	
+Hun ligner på moren sin	looks	beskr	She looks like her mother	adult	
+Han bruker briller	looks	beskr	He wears glasses	adult	
+Hun har langt, mørkt hår	looks	beskr	She has long, dark hair	adult	
+Han er i førtiårene	looks	beskr	He is in his forties	adult	
+Han er ganske kort	looks	beskr	He is fairly short	adult	
+Hun virker snill	looks	beskr	She seems kind	adult	
+Hva slags person er han?	looks	beskr	What kind of person is he?	adult	
+Hun er veldig hyggelig	looks	beskr	She is very nice	adult	
+Jeg kjenner henne ikke igjen	looks	beskr	I don't recognise her	adult	
+Hun ser yngre ut	looks	beskr	She looks younger	adult	
+Han er midt i trettiårene	looks	beskr	He is in his mid-thirties	adult	
+potetstamper	cooking	kutstyr	potato masher		
+pizzakutter	cooking	kutstyr	pizza cutter		
+stilig	looks	stil	stylish	adult	
+tøff	looks	stil	cool / tough	adult	
+formell	looks	stil	formal	adult	
+uformell	looks	stil	informal	adult	
+sminke	looks	stil	make-up	adult	
+sosial	looks	person	sociable	adult	
+fortsette	verbs	core	continue	adult	
+prate	verbs	talk	chat	adult	
+frykte	verbs	mind	fear	adult	
+snurre	verbs	move	spin		
+kle på seg	verbs	daily	get dressed		
+fungere	verbs	core	work / function	adult	
+forklare	verbs	talk	explain	adult	
+planlegge	verbs	mind	plan	adult	
+svinge	verbs	move	turn / swing		
+kjemme	verbs	daily	comb		
+hende	verbs	core	happen	adult	
+foreslå	verbs	talk	suggest	adult	
+tvile	verbs	mind	doubt	adult	
+snike	verbs	move	sneak		
+låse	verbs	daily	lock		
+bety	verbs	core	mean	adult	
+anbefale	verbs	talk	recommend	adult	
+mene	verbs	mind	mean / think	adult	
+synke	verbs	move	sink		
+tømme	verbs	daily	empty		
+beholde	verbs	core	keep	adult	
+takke	verbs	talk	thank	adult	
+synes	verbs	mind	think / find	adult	
+flyte	verbs	move	float		
+fylle	verbs	daily	fill		
+mangle	verbs	core	lack / be missing	adult	
+unnskylde	verbs	talk	excuse / apologise	adult	
+forvente	verbs	mind	expect	adult	
+bøye	verbs	move	bend		
+lime	verbs	daily	glue		
+koste	verbs	core	cost	adult	
+beklage	verbs	talk	regret / be sorry	adult	
+gjette	verbs	mind	guess	adult	
+strekke	verbs	move	stretch		
+inneholde	verbs	core	contain	adult	
+hilse	verbs	talk	greet	adult	
+overraske	verbs	mind	surprise	adult	
+spasere	verbs	move	stroll	adult	
+selv takk	daily	polite	thanks, you too	adult	
+hvordan har du det	daily	talk	how are you	adult	
+morgenrutine	daily	routine	morning routine		
+stå stille	daily	cmds	stand still		
+oi	daily	react	oops / wow	adult	
+hver uke	daily	time	every week	adult	
+hva gjør du	daily	talk	what do you do	adult	
+leggetid	daily	routine	bedtime		
+hør etter	daily	cmds	listen		
+au	daily	react	ouch	adult	
+etterpå	daily	time	afterwards	adult	
+hvor kommer du fra	daily	talk	where are you from	adult	
+middagstid	daily	routine	dinner time		
+pass på	daily	cmds	watch out		
+uff	daily	react	ugh / oh dear	adult	
+tidligere	daily	time	earlier	adult	
+lenge siden sist	daily	greet	long time no see	adult	
+fint vær	daily	talk	nice weather	adult	
+tannpuss	daily	routine	tooth brushing		
+vær forsiktig	daily	cmds	be careful		
+huff	daily	react	yikes	adult	
+nylig	daily	time	recently	adult	
+kaldt i dag	daily	talk	cold today	adult	
+skolevei	daily	routine	way to school		
+ikke rør	daily	cmds	don't touch		
+å nei	daily	react	oh no	adult	
+straks	daily	time	in a moment	adult	
+adjø	daily	greet	farewell	adult	
+med glede	daily	polite	with pleasure	adult	
+hva jobber du med	daily	talk	what is your job	adult	
+lekser	daily	routine	homework	adult	
+la være	daily	cmds	leave it		
+velkommen hjem	phrases	greet	welcome home	adult	
+jeg heter	phrases	intro	my name is	adult	
+snakker du engelsk	phrases	lang	do you speak English	adult	
+hvor er toalettet	phrases	needs	where is the toilet	adult	
+det er dumt	phrases	feel	that is silly	adult	
+ikke løp	phrases	kids	don't run		
+det var hyggelig	phrases	greet	that was nice	adult	
+gratulerer med dagen	phrases	wishes	happy birthday	adult	
+jeg er fra	phrases	intro	I am from	adult	
+kan du gjenta	phrases	lang	can you repeat	adult	
+kan du hjelpe meg	phrases	needs	can you help me	adult	
+jeg er glad	phrases	feel	I am happy	adult	
+vær snill	phrases	kids	be kind / please		
+beklager forsinkelsen	phrases	greet	sorry for the delay	adult	
+jeg bor i	phrases	intro	I live in	adult	
+snakk langsommere	phrases	lang	speak more slowly	adult	
+hvor mye koster det	phrases	needs	how much does it cost	adult	
+jeg er lei meg	phrases	feel	I am sad / sorry	adult	
+flott	phrases	kids	great		
+ha en fin helg	phrases	greet	have a nice weekend	adult	
+god påske	phrases	wishes	happy Easter	adult	
+dette er mannen min	phrases	intro	this is my husband	adult	
+hva betyr det	phrases	lang	what does it mean	adult	
+jeg er sliten	phrases	needs	I am tired	adult	
+jeg er redd	phrases	feel	I am scared	adult	
+nå er det leggetid	phrases	kids	now it is bedtime		
+mange takk	phrases	greet	many thanks	adult	
+dette er kona mi	phrases	intro	this is my wife	adult	
+jeg forstår litt	phrases	lang	I understand a little	adult	
+jeg har mistet	phrases	needs	I have lost	adult	
+jeg er trøtt	phrases	feel	I am sleepy	adult	
+pusse tenna	phrases	kids	brush your teeth		
+takk skal du ha	phrases	greet	thank you	adult	
+dette er sønnen min	phrases	intro	this is my son	adult	
+kan du skrive det ned	phrases	lang	can you write it down	adult	
+hvor er apoteket	phrases	needs	where is the pharmacy	adult	
+kålrot	food	gront	swede	adult	
+tyttebær	food	frukt	lingonberry	adult	
+kvarg	food	meieri	quark	adult	
+makaroni	food	brod	macaroni		
+øl	food	drikke	beer	adult	
+storfekjøtt	food	kjott	beef	adult	
+rødbete	food	gront	beetroot	adult	
+solbær	food	frukt	blackcurrant	adult	
+skyr	food	meieri	skyr	adult	
+baguette	food	brod	baguette		
+lasagne	food	retter	lasagne		
+elgkjøtt	food	kjott	moose meat	adult	
+squash	food	gront	zucchini	adult	
+rips	food	frukt	redcurrant	adult	
+hvitost	food	meieri	white cheese	adult	
+tunfisk	food	kjott	tuna	adult	
+aubergine	food	gront	eggplant	adult	
+stikkelsbær	food	frukt	gooseberry	adult	
+parmesan	food	meieri	parmesan	adult	
+brødskive	food	brod	slice of bread		
+purre	food	gront	leek	adult	
+nektarin	food	frukt	nectarine	adult	
+mozzarella	food	meieri	mozzarella	adult	
+grøt	food	brod	porridge		
+kjøttboller	food	kjott	meatballs		
+reddik	food	gront	radish	adult	
+aprikos	food	frukt	apricot	adult	
+fetaost	food	meieri	feta cheese	adult	
+tortilla	food	brod	tortilla		
+bod	home	rom	storage room	adult	
+salongbord	home	mobler	coffee table		
+kjele	home	kjokken	pot		
+hårbørste	home	bad	hairbrush		
+skorstein	home	hus	chimney		
+hekk	home	hage	hedge		
+klut	home	hjelp	cloth		
+arbeidsrom	home	rom	study	adult	
+køyeseng	home	mobler	bunk bed		
+bestikk	home	kjokken	cutlery		
+balsam	home	bad	conditioner	adult	
+rekkverk	home	hus	railing		
+vaskemiddel	home	hjelp	detergent	adult	
+vaskerom	home	rom	laundry room	adult	
+pledd	home	mobler	throw blanket		
+deodorant	home	bad	deodorant	adult	
+kamin	home	hus	fireplace		
+vanningskanne	home	hage	watering can		
+søppelsekk	home	hjelp	rubbish bag		
+veranda	home	rom	porch		
+persienne	home	mobler	blind		
+fryser	home	kjokken	freezer		
+barberhøvel	home	bad	razor	adult	
+sikringsskap	home	hus	fuse box	adult	
+vedskjul	home	hage	woodshed	adult	
+trappeoppgang	home	rom	stairwell	adult	
+garderobe	home	mobler	wardrobe		
+badekåpe	home	bad	bathrobe		
+takrenne	home	hus	gutter	adult	
+uthus	home	hage	outbuilding	adult	
+tøyhenger	home	hjelp	coat hanger		
+lekerom	home	rom	playroom		
+putevar	home	mobler	pillowcase		
+badematte	home	bad	bath mat		
+tapet	home	hus	wallpaper		
+føll	animals	farm	foal		
+piggsvin	animals	wild	hedgehog		
+rokke	animals	sea	ray		
+trost	animals	birds	thrush		
+tusenbein	animals	bugs	centipede		
+sjimpanse	animals	zoo	chimpanzee		
+valp	animals	farm	puppy		
+mår	animals	wild	pine marten		
+nise	animals	sea	porpoise		
+meis	animals	birds	tit		
+meitemark	animals	bugs	earthworm		
+orangutang	animals	zoo	orangutan		
+undulat	animals	farm	budgie		
+ilder	animals	wild	polecat		
+kongekrabbe	animals	sea	king crab		
+rødstrupe	animals	birds	robin		
+øyenstikker	animals	bugs	dragonfly		
+koala	animals	zoo	koala		
+gullfisk	animals	farm	goldfish		
+moskusokse	animals	wild	musk ox		
+tare	animals	sea	kelp		
+svale	animals	birds	swallow		
+lus	animals	bugs	louse		
+lemur	animals	zoo	lemur		
+purke	animals	farm	sow		
+fjellrev	animals	wild	Arctic fox		
+korall	animals	sea	coral		
+trane	animals	birds	crane		
+loppe	animals	bugs	flea		
+jaguar	animals	zoo	jaguar		
+kje	animals	farm	kid goat		
+lemen	animals	wild	lemming		
+flyndre	animals	sea	flounder		
+gjøk	animals	birds	cuckoo		
+møll	animals	bugs	moth		
+hyene	animals	zoo	hyena		
+lama	animals	farm	llama		
+hermelin	animals	wild	stoat		
+uer	animals	sea	redfish		
+hauk	animals	birds	hawk		
+øyenbryn	body	head	eyebrow		
+korsrygg	body	torso	lower back		
+knoke	body	arms	knuckle		
+fotsåle	body	legs	sole		
+luftrør	body	inside	windpipe		
+lukte	body	senses	smell (verb)		
+bekken	body	torso	pelvis	adult	
+biceps	body	arms	biceps		
+vrist	body	legs	instep	adult	
+tykktarm	body	inside	large intestine	adult	
+puste	body	senses	breathe		
+øreflipp	body	head	earlobe		
+kragebein	body	torso	collarbone		
+håndtrykk	body	arms	handshake		
+leggmuskel	body	legs	calf muscle		
+tynntarm	body	inside	small intestine	adult	
+svelge	body	senses	swallow		
+hodebunn	body	head	scalp		
+mageknapp	body	torso	belly button		
+vante	body	arms	mitten		
+fotavtrykk	body	legs	footprint		
+brusk	body	inside	cartilage	adult	
+gjespe	body	senses	yawn		
+magemuskler	body	torso	abs		
+hanske	body	arms	glove		
+høyre fot	body	legs	right foot		
+sene	body	inside	tendon	adult	
+rape	body	senses	burp		
+rundt livet	body	torso	around the waist		
+tommel opp	body	arms	thumbs up		
+venstre fot	body	legs	left foot		
+fett	body	inside	fat		
+prompe	body	senses	toot / pass gas		
+hårfarge	body	head	hair colour		
+ryggsøyle	body	torso	backbone		
+gripe	body	arms	grab		
+høyre ben	body	legs	right leg		
+sørgmodig	feelings	trist	sorrowful	adult	
+mutt	feelings	sint	glum / sulky	adult	
+livredd	feelings	redd	terrified	adult	
+lykkelig	feelings	glad	happy (deeply)	adult	
+bedrøvet	feelings	trist	distressed	adult	
+mareritt	feelings	redd	nightmare	adult	
+døsig	feelings	kropp	drowsy	adult	
+tilfreds	feelings	glad	content	adult	
+fortvilet	feelings	trist	desperate	adult	
+krangle	feelings	sint	to quarrel	adult	
+skummel	feelings	redd	scary	adult	
+svett	feelings	kropp	sweaty	adult	
+tøysete	feelings	glad	silly	adult	
+motløs	feelings	trist	discouraged	adult	
+skjelle ut	feelings	sint	to scold	adult	
+fare	feelings	redd	danger	adult	
+sjenerøs	feelings	sinn	generous	adult	
+trass	feelings	sint	defiance	adult	
+lamslått	feelings	redd	stunned	adult	
+tankefull	feelings	sinn	thoughtful	adult	
+stakkars	feelings	trist	poor thing	adult	
+trassig	feelings	sint	defiant	adult	
+stresse	feelings	redd	to stress	adult	
+tungsindig	feelings	trist	gloomy	adult	
+furten	feelings	sint	sulking	adult	
+sjokk	feelings	redd	shock	adult	
+skjelve	feelings	kropp	to shiver	adult	
+plage	feelings	sint	to tease / bother	adult	
+rett frem	travel	dir	straight ahead	adult	
+forsinkelse	travel	transit	delay	adult	
+tollkontroll	travel	air	customs check	adult	
+camping	travel	stay	camping	adult	
+Jeg har gått meg vill	travel	phr	I am lost	adult	
+til venstre	travel	dir	to the left	adult	
+innstilt	travel	air	cancelled	adult	
+Hvor mye koster billetten?	travel	phr	How much is the ticket?	adult	
+til høyre	travel	dir	to the right	adult	
+stoppe	travel	road	to stop	adult	
+sitteplass	travel	transit	seat	adult	
+setebelte	travel	air	seatbelt		
+utflukt	travel	stay	excursion	adult	
+Går denne bussen til …?	travel	phr	Does this bus go to …?	adult	
+motsatt	travel	dir	opposite	adult	
+vikeplikt	travel	road	give way	adult	
+konduktør	travel	transit	conductor	adult	
+flyvertinne	travel	air	flight attendant	adult	
+suvenir	travel	stay	souvenir	adult	
+Jeg har en reservasjon	travel	phr	I have a reservation	adult	
+over veien	travel	dir	across the road	adult	
+bremse	travel	road	brake	adult	
+nattog	travel	transit	night train	adult	
+flytur	travel	air	flight	adult	
+utsjekking	travel	stay	check-out	adult	
+Kan du ta et bilde av oss?	travel	phr	Can you take a photo of us?	adult	
+gasspedal	travel	road	accelerator	adult	
+utland	travel	air	abroad	adult	
+avbestille	travel	stay	to cancel	adult	
+Hvilken plattform?	travel	phr	Which platform?	adult	
+fotgjenger	travel	dir	pedestrian	adult	
+utleiebil	travel	road	rental car	adult	
+rullebane	travel	air	runway		
+kampanje	shopping	price	promotion / campaign	adult	
+fiskehandel	shopping	shop	fishmonger	adult	
+returnere	shopping	buy	to return	adult	
+Har dere den i en annen størrelse?	shopping	phr	Do you have it in another size?	adult	
+kontaktløs	shopping	money	contactless	adult	
+totalpris	shopping	price	total price	adult	
+brukt	shopping	buy	second-hand	adult	
+Har du vekslepenger?	shopping	phr	Do you have change?	adult	
+pinkode	shopping	money	PIN code	adult	
+dyrere	shopping	price	more expensive	adult	
+vinmonopol	shopping	shop	wine monopoly	adult	yes
+levere	shopping	buy	to deliver	adult	
+Hvor er kassen?	shopping	phr	Where is the checkout?	adult	
+gebyr	shopping	money	fee	adult	
+prisforskjell	shopping	price	price difference	adult	
+jernvarehandel	shopping	shop	hardware store	adult	
+innpakning	shopping	buy	wrapping	adult	
+Når stenger butikken?	shopping	phr	When does the shop close?	adult	
+kredittkort	shopping	money	credit card		
+rabattkode	shopping	price	discount code	adult	
+sportsbutikk	shopping	shop	sports shop	adult	
+Kan jeg få rabatt?	shopping	phr	Can I get a discount?	adult	
+prislapp	shopping	price	price tag		
+gullsmed	shopping	shop	goldsmith	adult	
+emballasje	shopping	buy	packaging	adult	
+Jeg vil gjerne returnere denne	shopping	phr	I would like to return this	adult	
+saldo	shopping	money	balance	adult	
+ekstrapris	shopping	price	special price	adult	
+ostebutikk	shopping	shop	cheese shop	adult	
+bestilling	shopping	buy	order	adult	
+Har dere dette i blått?	shopping	phr	Do you have this in blue?	adult	
+inkludert	shopping	price	included	adult	
+Hvor mye blir det?	shopping	phr	How much does it come to?	adult	
+eksklusiv	shopping	price	excluding	adult	
+sår hals	health	sick	sore throat	adult	
+krykker	health	meds	crutches		
+henvisning	health	care	referral	adult	
+trene	health	healthy	to exercise	adult	
+Jeg føler meg dårlig	health	phr	I feel bad	adult	
+kvalme	health	sick	nausea	adult	
+kontaktlinser	health	meds	contact lenses		
+spesialist	health	care	specialist	adult	
+usunn	health	healthy	unhealthy	adult	
+astma	health	sick	asthma	adult	
+gips	health	meds	cast		
+behandling	health	care	treatment	adult	
+vitamin	health	healthy	vitamin	adult	
+Jeg er allergisk mot …	health	phr	I am allergic to …	adult	
+kløe	health	sick	itch	adult	
+nesedråper	health	meds	nose drops	adult	
+grønnsaker	health	healthy	vegetables	adult	
+Barnet har feber	health	phr	The child has a fever	adult	
+hevelse	health	sick	swelling	adult	
+reseptfri	health	meds	over the counter	adult	
+skadestue	health	care	emergency room	adult	
+Hvor gjør det vondt?	health	phr	Where does it hurt?	adult	
+vitamintilskudd	health	meds	vitamin supplement	adult	
+øyelege	health	care	eye doctor	adult	
+Jeg har tatt medisin	health	phr	I have taken medicine	adult	
+tran	health	meds	cod liver oil	adult	
+vaksinering	health	care	vaccination	adult	
+hygiene	health	healthy	hygiene	adult	
+Det går bedre	health	phr	It is getting better	adult	
+sykdom	health	sick	illness	adult	
+smertestillende tablett	health	meds	painkiller tablet	adult	
+ventetid	health	care	waiting time	adult	
+avslapning	health	healthy	relaxation	adult	
+Gjør det vondt?	health	phr	Does it hurt?	adult	
+tusjer	school	supplies	markers		
+matte	school	class	maths	adult	
+team	school	work	team	adult	
+Jeg skal på skolen	school	phr	I am going to school	adult	
+notatblokk	school	supplies	notepad		
+kunst og håndverk	school	class	arts and crafts	adult	
+veileder	school	career	advisor	adult	
+Har du gjort leksene?	school	phr	Have you done your homework?	adult	
+tegnepapir	school	supplies	drawing paper	adult	
+gym	school	class	PE	adult	
+pugge	school	learn	to cram	adult	
+tekniker	school	career	technician	adult	
+Jeg har møte	school	phr	I have a meeting	adult	
+gymtøy	school	supplies	PE clothes	adult	
+lesing	school	class	reading	adult	
+vurdering	school	learn	assessment	adult	
+Jeg har fri i dag	school	phr	I am off today	adult	
+drikkeflaske	school	supplies	water bottle		
+skriving	school	class	writing	adult	
+leksehjelp	school	learn	homework help	adult	
+lagerarbeider	school	career	warehouse worker	adult	
+Jeg tar ferie	school	phr	I am taking a holiday	adult	
+lesebok	school	supplies	reader	adult	
+SFO	school	class	after-school club	adult	
+innlevering	school	learn	handing in	adult	
+sikkerhetsvakt	school	career	security guard	adult	
+Skolen begynner klokken åtte	school	phr	School starts at eight	adult	
+tegneblokk	school	supplies	sketchbook	adult	
+vitnemål	school	class	diploma	adult	
+forelesning	school	learn	lecture	adult	
+konsulent	school	career	consultant	adult	
+Jeg studerer …	school	phr	I study …	adult	
+hullemaskin	school	supplies	hole punch	adult	
+whiteboard	school	class	whiteboard		
+fusk	school	learn	cheating	adult	
+analytiker	school	career	analyst	adult	
+brøk	numbers	tall	fraction	adult	
+ukedag	numbers	uke	day of the week	adult	
+kvart over	numbers	klokke	quarter past	adult	
+prosent	numbers	tall	percent	adult	
+hverdag	numbers	uke	weekday	adult	
+sommerferie	numbers	mnd	summer holiday	adult	
+kvart på	numbers	klokke	quarter to	adult	
+pluss	numbers	tall	plus	adult	
+mest	numbers	rekke	most	adult	
+i overmorgen	numbers	uke	day after tomorrow	adult	
+ti over	numbers	klokke	ten past	adult	
+minus	numbers	tall	minus	adult	
+minst	numbers	rekke	least	adult	
+i forgårs	numbers	uke	day before yesterday	adult	
+fem på	numbers	klokke	five to	adult	
+ganger	numbers	tall	times	adult	
+for mye	numbers	rekke	too much	adult	
+i helgen	numbers	uke	this weekend	adult	
+sent	numbers	klokke	late	adult	
+fremtid	numbers	tid	future	adult	
+delt på	numbers	tall	divided by	adult	
+for lite	numbers	rekke	too little	adult	
+forrige uke	numbers	uke	last week	adult	
+høstferie	numbers	mnd	autumn break	adult	
+presis	numbers	klokke	exactly	adult	
+fortid	numbers	tid	past	adult	
+lik	numbers	tall	equals	adult	
+neste uke	numbers	uke	next week	adult	
+i vår	numbers	mnd	this spring	adult	
