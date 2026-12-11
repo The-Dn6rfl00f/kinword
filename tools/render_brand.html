@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset="utf-8"><title>render brand…</title>
+<!-- Not part of the app. Renders the PNG icons, seasonal logos and share card from brand.js and posts them to a local receiver (scratchpad sink_png.py on 127.0.0.1:8766). -->
+<style>@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Figtree"; src: url(../fonts/figtree.woff2) format("woff2"); font-weight: 300 900; }
+body { font-family: Figtree; background: #222; color: #fff; }</style>
+<p style="font-family:Fraunces">Wordstave</p><p>Words for the whole family</p>
+<script src="../brand.js"></script>
+<script>
+(async () => {
+  await document.fonts.load('800 112px Fraunces'); await document.fonts.load('700 42px Figtree'); await document.fonts.ready;
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const png = async (src, w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); if (draw) await draw(x); else x.drawImage(await img(src), 0, 0, w, h); return c.toDataURL("image/png"); };
+  const out = {};
+  out["icon-192.png"] = await png(wsLogoURL("winter-night", { size: 192 }), 192, 192);
+  out["icon-512.png"] = await png(wsLogoURL("winter-night", { size: 512 }), 512, 512);
+  out["icon-512-maskable.png"] = await png(wsLogoURL("winter-night", { size: 512, square: true }), 512, 512);
+  for (const s of WS_SEASONS) out["logo/" + s + ".png"] = await png(wsLogoURL(s, { size: 256 }), 256, 256);
+  out["share.png"] = await png(null, 1200, 630, async x => {
+    const g = x.createLinearGradient(0, 0, 0, 630); g.addColorStop(0, "#2a2f7a"); g.addColorStop(1, "#0b0f2c"); x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
+    const a = x.createRadialGradient(300, 140, 10, 300, 140, 560); a.addColorStop(0, "rgba(62,224,161,.22)"); a.addColorStop(1, "rgba(62,224,161,0)"); x.fillStyle = a; x.fillRect(0, 0, 1200, 630);
+    x.save(); x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 44; x.shadowOffsetY = 18; x.drawImage(await img(wsLogoURL("winter-night", { size: 380 })), 80, 125, 380, 380); x.restore();
+    x.fillStyle = "#fff6e6"; x.font = "800 112px Fraunces"; x.fillText("Wordstave", 512, 300);
+    x.fillStyle = "#dfe5f7"; x.font = "700 42px Figtree"; x.fillText("Words for the whole family", 518, 370);
+    x.fillStyle = "#ffd166"; x.font = "700 26px Figtree, 'Yu Gothic', sans-serif"; x.fillText("Norsk · Français · Español · Deutsch · Italiano · 日本語", 518, 428);
+  });
+  await fetch("http://127.0.0.1:8766/", { method: "POST", mode: "no-cors", body: JSON.stringify(out) });
+  document.title = "rendered " + Object.keys(out).length;
+})().catch(e => document.title = "ERR " + e);
+</script>

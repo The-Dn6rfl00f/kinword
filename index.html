@@ -1060,6 +1060,19 @@
   .stone .emo, .be .emo { display: grid; place-items: center; width: 100%; height: 100%; font-size: 40px; line-height: 1; background: #fff7ea; }
   [data-theme="dark"] .stone .emo, [data-theme="dark"] .be .emo { background: #24304d; }
   #setList.grid-view .stone .emo { font-size: 28px; }
+
+  /* ===== v108 brand: new banner + Magnus on the snow ===== */
+  #hub .hub-art.ws-hero { height: auto !important; aspect-ratio: 400 / 230; border-radius: 0 0 30px 30px; box-shadow: 0 18px 40px -18px rgba(10,14,40,.7); }
+  .ws-tw { animation: wstw 3.2s ease-in-out infinite alternate; }
+  @keyframes wstw { from { opacity: .25; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ws-tw { animation: none; } }
+  .calm .ws-tw { animation: none; }
+  #hub .kw-bub rect { filter: drop-shadow(0 3px 4px rgba(5,8,30,.35)); }
+  #hub .hub-words { position: relative; padding: 16px 112px 4px 20px; min-height: 64px; }
+  #hub .hub-mag { position: absolute !important; right: 12px; top: -50px; width: 88px; height: 88px; z-index: 2; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+  #hub .hub-mag svg { width: 88px !important; height: 88px !important; }
+  #hub .hub-logo { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.5); }
+  .kw-brand img, .kw-mini { border-radius: 22%; }
 </style>
 
 
@@ -1530,6 +1543,7 @@
 <script src="say.js"></script>
 <script src="toons.js"></script>
 <script src="mascot.js"></script>
+<script src="brand.js"></script>
 <script src="alphabet.js"></script>
 <script src="grammar.js"></script>
 <script src="practice.js" defer></script>
@@ -2108,8 +2122,9 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
 /* Wordstave seasonal logos: the month picks the set, every page load picks one at random. */
 (function () {
   const m = new Date().getMonth(), S = m === 11 ? ["jul", "jul", "winter-night", "winter-dusk"] : m <= 1 ? ["winter-night", "winter-dusk"] : m <= 4 ? ["spring-day", "spring-dusk"] : m <= 7 ? ["summer-midnight-sun", "summer-day"] : m <= 10 ? ["autumn-dusk", "autumn-night"] : ["winter-night"];
-  const pick = "icons/logo/" + S[Math.floor(Math.random() * S.length)] + ".png";
-  const apply = () => document.querySelectorAll("img[data-kw]").forEach(i => { if (i.getAttribute("src") !== pick) i.src = pick; });
+  const season = S[Math.floor(Math.random() * S.length)];
+  const pick = window.wsLogoURL ? wsLogoURL(season, { size: 256 }) : "icons/logo/" + season + ".png";
+  const apply = () => document.querySelectorAll("img[data-kw]").forEach(i => { if (i.dataset.ks !== season) { i.src = pick; i.dataset.ks = season; } });
   apply(); new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
