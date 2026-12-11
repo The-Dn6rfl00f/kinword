@@ -1236,6 +1236,41 @@
   .kw-magnus summary { min-height: 48px; display: flex; align-items: center; font-weight: 800; cursor: pointer; }
   .kw-magnus .km-pic { display: block; width: 96px; margin: 2px auto 6px; }
   .kw-magnus p { font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+
+  /* ===== v123 DESIGN SYSTEM v2 (see vault: Wordstave - Design System v2) ===== */
+  body { font-variant-numeric: tabular-nums; }
+  /* type: the display serif only for screen titles and the big flashcard word; everything else in the clean sans */
+  #hub .hub-cont b, #hub .hub-goal b, .q-head b, .xp-r b, .hub-t b, .lvl b, .qs-btn b, .combo > b, .mode h2, .sh-top b, .wotd-t b, .hc-t b, .subhead b, .chap-h b, .hub-label, .label, .banner h2, .kw-brand b {
+    font-family: var(--font) !important; font-weight: 800 !important; letter-spacing: -0.01em; }
+  #hub .hub-goal b { font-size: 17px !important; line-height: 1.25; }
+  .mode h2 { font-size: 18px !important; } .hub-label { font-size: 13px !important; text-transform: uppercase; letter-spacing: .08em !important; color: var(--dim); }
+  .top h1, .hub-hero h1 { letter-spacing: -0.015em; }
+  .top p { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.3; }
+  /* surfaces: one calm card style, no side stripes */
+  #hub .hub-cont, #hub .hub-goal { border: 1px solid var(--glass-line) !important; border-left-width: 1px !important; border-radius: 20px !important; }
+  #hub .hub-goal .hub-go { background: color-mix(in srgb, var(--ink) 10%, transparent) !important; color: var(--ink) !important; box-shadow: none !important; border: 1px solid var(--glass-line) !important; }
+  /* color: the language accent for main controls; gold only for rewards */
+  .viewsw .on { background: var(--red) !important; color: #fff !important; }
+  .node .cnt { background: color-mix(in srgb, var(--ink) 9%, transparent) !important; color: var(--ink) !important; font-weight: 800; }
+  .node.done .cnt, .node .cnt.full { background: color-mix(in srgb, #f2b705 26%, transparent) !important; color: #f6c94a !important; }
+  .node b { overflow-wrap: anywhere; hyphens: auto; font-size: 14px; line-height: 1.2; }
+  .chjump { background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .chjump > * { background: var(--glass) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  /* flashcard: progress shows where you are; text-only pictures give way to the word */
+  .progress i { height: 6px !important; transition: background .2s; } .progress i.cur { background: var(--red) !important; }
+  #cardEmoji.textcard { display: none !important; }
+  #card:has(#cardEmoji.textcard) .no { font-size: clamp(44px, 13vw, 64px) !important; margin-top: 36px; }
+  #card:has(#cardEmoji.textcard) .speak { margin-bottom: 24px; }
+  /* study buddy sits below the buttons, never on them; hidden on short screens */
+  .buddy { bottom: calc(8px + env(safe-area-inset-bottom)) !important; right: 10px !important; transform: scale(.85); transform-origin: bottom right; }
+  @media (max-height: 760px) { .buddy { display: none !important; } }
+  /* floating Back: smaller, and it tucks away while you scroll down */
+  #fab { padding: 9px 16px 9px 12px !important; font-size: 15px !important; min-height: 44px; transition: transform .22s ease, opacity .22s ease; }
+  #fab.tuck { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { #fab { transition: none; } }
+  [data-motion="calm"] #fab { transition: none; }
+
+  #card .chips .chip { background: color-mix(in srgb, var(--red) 16%, transparent) !important; color: var(--ink) !important; border-color: color-mix(in srgb, var(--red) 35%, transparent) !important; opacity: 1 !important; }
 </style>
 
 
@@ -1516,7 +1551,7 @@
     <button class="btn pink" onclick="startAdult(null)">Start a mixed session<small>5 cards from every set (not bad words) · due words first</small></button>
     <button class="mode abc" onclick="openAlpha(false)"><span class="e">Aa</span><span><h2><span id="abcT">Alfabetet</span> <small>· The alphabet</small></h2><p id="abcP">All 29 letters, how to say them, and the letter teams like kj and skj.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="hubtools">
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="findBox" type="search" placeholder="Find any word (English or the language)" oninput="findWords(this.value)" autocomplete="off" aria-label="Find a word"></label>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="findBox" type="search" placeholder="Find a word" oninput="findWords(this.value)" autocomplete="off" aria-label="Find a word"></label>
       <div class="viewsw" role="group" aria-label="View"><button data-v="grid" onclick="setHubView('grid')">Grid</button><button data-v="map" onclick="setHubView('map')">Map</button></div>
     </div>
     <div id="findOut" class="hidden"></div>
@@ -1952,7 +1987,7 @@ function openHub() {
     const last = +(localStorage.getItem("ws.lastSeen") || 0), gap = last ? Math.floor((Date.now() - last) / 864e5) : 0;
     localStorage.setItem("ws.lastSeen", String(Date.now()));
     const back = gap >= 3 ? `<p class="qs-back">👋 Welcome back! No catching up needed. Five easy words and you're in.</p>` : "";
-    $("hubQuickStart").innerHTML = `${back}<button class="qs-btn" onclick="quickStart()"><span class="qs-play">▶</span><span><b>Just 2 minutes</b><small>5 cards in ${LM.name} · one tap, then stop if you like</small></span></button>`;
+    $("hubQuickStart").innerHTML = `${back}<button class="qs-btn" onclick="quickStart()"><span class="qs-play">▶</span><span><b>Just 2 minutes</b><small>5 cards in ${LM.name} · stop any time</small></span></button>`;
   }
   $("hubContinue").innerHTML = `<button class="hub-cont" style="--c:${HUB_LOOK[LANG][1]}" onclick="show('home')">
     <span class="ring" style="--p:${pct}"><span>${m.flag}</span></span>
@@ -2241,7 +2276,7 @@ function showCard() {
   $("card").className = "card " + (isNew ? "new" : "review");
   $("cardTag").className = "tag " + (isNew ? "new" : "review"); $("cardTag").textContent = isNew ? "NEW" : "REVIEW";
   $("cardSet").textContent = c.en;
-  $("cardEmoji").innerHTML = pic(current);
+  { const ph = pic(current); $("cardEmoji").innerHTML = ph; $("cardEmoji").classList.toggle("textcard", ph === card(current)); }
   const ph = photo(current);
   $("cardCredit").classList.toggle("hidden", !ph);
   if (ph) { $("cardCredit").textContent = "Photo: " + (ph.a ? ph.a + " · " : "") + (ph.l || "free license") + " · Wikimedia Commons"; $("cardCredit").href = ph.f ? (ph.w === "enwiki" ? "https://en.wikipedia.org/wiki/File:" : "https://commons.wikimedia.org/wiki/File:") + encodeURIComponent(ph.f.replace(/ /g, "_")) : "https://en.wikipedia.org/wiki/" + encodeURIComponent(ph.t.replace(/ /g, "_")); }
@@ -2260,7 +2295,7 @@ function showCard() {
   $("frontBtns").classList.remove("hidden");
   $("backBtns").classList.add("hidden");
   $("skipRow").classList.toggle("hidden", !isNew);
-  document.querySelectorAll("#prog i").forEach((b, i) => b.classList.toggle("on", i < qi));
+  document.querySelectorAll("#prog i").forEach((b, i) => { b.classList.toggle("on", i < qi); b.classList.toggle("cur", i === qi); });
   if (!enFirst && pref("auto") === "on") speak(current.no);
 }
 
@@ -2475,6 +2510,11 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.ser
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
+
+// v123: the floating Back button tucks away while you scroll down and comes back when you scroll up or reach the end
+(() => { let last = scrollY, tick = false;
+  addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { const f = document.getElementById("fab"), y = scrollY, end = innerHeight + y > document.documentElement.scrollHeight - 80;
+    if (f) f.classList.toggle("tuck", y > last + 4 && y > 120 && !end); if (f && (y < last - 4 || end || y < 120)) f.classList.remove("tuck"); last = y; tick = false; }); }, { passive: true }); })();
 </script>
 </body>
 </html>
