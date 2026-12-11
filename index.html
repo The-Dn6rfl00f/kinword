@@ -1224,6 +1224,12 @@
   .pg-set small { font-size: 12px; color: var(--dim); white-space: nowrap; }
   .pg-more { margin-top: 10px; } .pg-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
   .pg-empty { color: var(--dim); font-size: 14px; }
+
+  /* v121 feedback box: Magnus + text on top, Next button on its own row (was squeezing text to one word per line) */
+  .pfeed.good, .pfeed.bad { display: grid !important; grid-template-columns: 54px minmax(0, 1fr); align-items: start; gap: 8px 12px; }
+  .pfeed:not(:has(.pf-mag)) { grid-template-columns: minmax(0, 1fr); }
+  .pfeed > .btn { grid-column: 1 / -1; width: 100%; min-height: 48px; }
+  .pfeed .pf-txt { line-height: 1.35; overflow-wrap: anywhere; }
 </style>
 
 
