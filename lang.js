@@ -66,7 +66,7 @@ const LANG_META = {
   },
   ja: {
     flag: "🇯🇵", name: "日本語", en: "Japanese", title: "おうちで日本語", tagline: "Japanese for Parent &amp; Child", speech: "ja-JP", voiceRe: /^ja\b/i,
-    hello: "こんにちは", greet: { morning: ["おはようございます", "Good morning"], day: ["こんにちは", "Good afternoon"], evening: ["こんばんは", "Good evening"] },
+    hello: "こんにちは", logoHello: "やあ", greet: { morning: ["おはようございます", "Good morning"], day: ["こんにちは", "Good afternoon"], evening: ["こんばんは", "Good evening"] },
     goodjob: ["よくできました", "Well done"], right: "せいかい", notquite: "おしい", passed: "ごうかく", practice: "れんしゅう",
     levels: [["🌱", "種", "Seed"], ["🌿", "芽", "Sprout"], ["🌳", "木", "Tree"], ["🌸", "桜", "Cherry tree"]],
     chapters: { first: ["はじめの一歩", "First steps"], home: ["おうち", "At home"], out: ["おでかけ", "Out & about"], nature: ["しぜん", "Nature & seasons"], free: ["あそび", "Free time"], saga: ["むかしばなし", "Legends & history"], adult: ["おとなだけ", "Adults only"] },
