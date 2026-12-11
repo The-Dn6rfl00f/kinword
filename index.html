@@ -1174,6 +1174,19 @@
   .buddy-say { max-width: 170px; padding: 6px 10px; border-radius: 14px; background: #fffaf2; color: #1c1d2b; font: 800 12.5px var(--font); box-shadow: 0 6px 16px rgba(0,0,0,.22); opacity: 0; transform: translateX(6px); transition: .2s; }
   .buddy-say.on { opacity: 1; transform: none; }
   [data-motion="calm"] .buddy-pic.bob { animation: none; } [data-motion="calm"] .buddy-say { transition: none; }
+
+  /* ===== v117 polish: one bold action per screen, calmer secondary cards, tighter rhythm ===== */
+  #hub .hub-cont, #hub .hub-goal { background-image: var(--sheen) !important; box-shadow: 0 4px 14px rgba(0,0,0,.10) !important; }
+  #hub .hub-cont { border-left: 4px solid var(--c, var(--red)) !important; }
+  #hub .hub-goal { border-left: 4px solid #e0a526 !important; }
+  #hub .hub-hero h1 { font-size: 21px !important; letter-spacing: -.015em; }
+  #hub .qs-btn { margin: 14px 0 12px; }
+  #home .greet { margin-bottom: 10px; }
+  #home .btn.start { margin: 4px 0 14px; }
+  #home .hero .scene { max-height: 118px; }
+  .label, .hub-label { margin-top: 22px !important; }
+  .sgroup { border-radius: 22px; }
+  .sgroup h3 { letter-spacing: .02em; }
 </style>
 
 
@@ -1211,6 +1224,7 @@
       <button class="gear" onclick="show('settings')" aria-label="Settings"><svg class="ic"><use href="#i-gear"/></svg></button>
     </div>
     <div class="greet"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h2 id="greetNo">Hei!</h2><p id="greetEn">Hello! Ready for five new words?</p></div>
+    <button class="btn pink start" onclick="startAdult(null)">Start today's five<small>Mixed session · about 5 minutes</small></button>
 
     <div class="hero">
       <div class="bunad"></div>
@@ -1358,7 +1372,6 @@
       <div class="stats-note">"Known" means you got it right at least once. It only goes up.</div>
     </div>
 
-    <button class="btn pink start" onclick="startAdult(null)">Start today's five<small>Mixed session · about 5 minutes</small></button>
     <div id="xpBox"></div>
     <div id="homeQuests"></div>
     <div id="voiceNote" class="note warn hidden"></div>
@@ -1596,41 +1609,48 @@
   <!-- ============ SETTINGS ============ -->
   <section id="settings" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
-      <div><h1>Voice &amp; settings</h1><p>Saved on this phone only</p></div></div>
+      <div><h1>Settings</h1><p>Saved on this phone only</p></div></div>
     <div class="sgroup">
-      <h3>Look</h3>
-      <div class="checks" id="themePick"><button onclick="setTheme('auto')" data-t="auto"><i></i>Auto</button><button onclick="setTheme('light')" data-t="light"><i></i>Light</button><button onclick="setTheme('dark')" data-t="dark"><i></i>Dark</button></div>
-      <p class="shint">Auto follows your phone's light or dark setting.</p>
-    </div>
-    <div class="sgroup">
-      <h3>Practice</h3>
+      <h3>🎯 Learning</h3>
+      <div class="srow col"><span>Daily goal<small>Right answers a day: 10 is easy, 20 steady, 40 keen. Nothing is lost if you miss it.</small></span>
+        <div class="checks" data-pref="goal"><button data-v="10"><i></i>10</button><button data-v="20"><i></i>20</button><button data-v="40"><i></i>40</button></div></div>
       <div class="srow col"><span>Cards per session</span>
         <div class="checks" data-pref="size"><button data-v="5"><i></i>5</button><button data-v="10"><i></i>10</button><button data-v="20"><i></i>20</button></div></div>
       <div class="srow col"><span>Card direction<small>English first is harder and builds speaking.</small></span>
         <div class="checks" data-pref="dir"><button data-v="no"><i></i><span class="L-name">Norsk</span></button><button data-v="en"><i></i>English</button><button data-v="mix"><i></i>Mix</button></div></div>
     </div>
     <div class="sgroup">
-      <h3>Daily reminder</h3>
-      <button class="srow" onclick="openReminder()"><span>📅 Remind me every day<small>Adds a repeating event to your own calendar. Optional; delete it there any time.</small></span><b class="chev">›</b></button>
-    </div>
-    <div class="sgroup">
-      <h3>Sound &amp; display</h3>
-      <button class="srow tgrow" data-tg="auto" data-on="on" data-off="off" role="switch"><span>Play words out loud<small>Say each new card automatically.</small></span><b class="tg"></b></button>
-      <button class="srow tgrow" data-tg="guide" data-on="on" data-off="off" role="switch"><span>Sound guide<small>Shows "say: SKROO-trek-er" under words.</small></span><b class="tg"></b></button>
-      <button class="srow tgrow" data-tg="text" data-on="large" data-off="normal" role="switch"><span>Large text</span><b class="tg"></b></button>
-      <button class="srow tgrow" data-tg="focus" data-on="on" data-off="off" role="switch"><span>Focus mode<small>A calmer homepage: just your next step and today's goal. Great for ADHD brains.</small></span><b class="tg"></b></button>
-      <button class="srow tgrow" data-tg="buddy" data-on="on" data-off="off" role="switch"><span>Study buddy<small>Magnus sits with you during a round, quietly. Learning next to someone helps focus.</small></span><b class="tg"></b></button>
-      <button class="srow tgrow" data-tg="motion" data-on="calm" data-off="full" role="switch"><span>Calm motion<small>Turns off bounces, flips and confetti.</small></span><b class="tg"></b></button>
-    </div>
-    <div class="sgroup">
-      <h3>Voice</h3>
+      <h3>🔊 Sound</h3>
       <label for="voiceSel" class="slabel"><span class="L-en">Norwegian</span> voice</label>
       <select id="voiceSel" onchange="saveVoice()"></select>
       <label for="rate" class="slabel">Speed <b id="rateVal"></b><small>Child mode always speaks a bit slower.</small></label>
       <input type="range" id="rate" min="0.5" max="1.2" step="0.1" oninput="saveRate()">
       <button class="btn pink" onclick="speak(LM.sample)">Test the voice<small id="sampleTxt"></small></button>
+<button class="srow tgrow" data-tg="auto" data-on="on" data-off="off" role="switch"><span>Play words out loud<small>Say each new card automatically.</small></span><b class="tg"></b></button>
+<button class="srow tgrow" data-tg="guide" data-on="on" data-off="off" role="switch"><span>Sound guide<small>Shows "say: SKROO-trek-er" under words.</small></span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="sfx" data-on="on" data-off="off" role="switch"><span>Answer sounds<small>A soft chime when you're right, a gentle tone when not.</small></span><b class="tg"></b></button>
     </div>
     <div class="note warn"><b>No <span class="L-en">Norwegian</span> voice?</b> On Android (Samsung): <span id="voiceFix"></span></div>
+    <div class="sgroup">
+      <h3>🧘 Comfort</h3>
+      <div class="srow col"><span>Look<small>Auto follows your phone's light or dark setting.</small></span>
+<div class="checks" id="themePick"><button onclick="setTheme('auto')" data-t="auto"><i></i>Auto</button><button onclick="setTheme('light')" data-t="light"><i></i>Light</button><button onclick="setTheme('dark')" data-t="dark"><i></i>Dark</button></div></div>
+<button class="srow tgrow" data-tg="text" data-on="large" data-off="normal" role="switch"><span>Large text</span><b class="tg"></b></button>
+<button class="srow tgrow" data-tg="motion" data-on="calm" data-off="full" role="switch"><span>Calm motion<small>Turns off bounces, flips and confetti.</small></span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="haptic" data-on="on" data-off="off" role="switch"><span>Vibration<small>A tiny buzz on each answer (Android).</small></span><b class="tg"></b></button>
+<button class="srow tgrow" data-tg="focus" data-on="on" data-off="off" role="switch"><span>Focus mode<small>A calmer homepage: just your next step and today's goal. Great for ADHD brains.</small></span><b class="tg"></b></button>
+<button class="srow tgrow" data-tg="buddy" data-on="on" data-off="off" role="switch"><span>Study buddy<small>Magnus sits with you during a round, quietly. Learning next to someone helps focus.</small></span><b class="tg"></b></button>
+    </div>
+    <div class="sgroup">
+      <h3>📅 Daily reminder</h3>
+      <button class="srow" onclick="openReminder()"><span>Remind me every day<small>Adds a repeating event to your own calendar. Optional; delete it there any time.</small></span><b class="chev">›</b></button>
+    </div>
+    <div class="sgroup">
+      <h3>💾 Your progress</h3>
+      <button class="srow" onclick="backupProgress()"><span>Save a backup<small>No account means your progress lives on this phone. Keep a copy for a new phone.</small></span><b class="chev">›</b></button>
+      <button class="srow" onclick="$('restoreFile').click()"><span>Restore from a backup<small>Pick a Wordstave backup file.</small></span><b class="chev">›</b></button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreProgress(this)">
+    </div>
     <div class="kw-about"><div class="kw-brand"><img src="icons/icon-192.png" data-kw alt=""><span><b>Wordstave</b><small>Words for the whole family</small></span></div><p>One purchase, every language, forever. No account, no ads, no tracking. Made by a parent, for learning together.</p><p class="kw-story"><b>Why "Wordstave"?</b> Long ago, runes were carved on wooden staves, and in English a stave is also a verse of a song. Words worth keeping, carved together. <b>About our logo.</b> It's a <i>stabbur</i>, the little storehouse Norwegian farms raised on stone legs to keep their most precious things safe. Ours keeps words, so its door is a speech bubble, and the north star is for finding your way home. Look closely at the timber frame: the posts and crossed braces form the rune <b>ᛗ</b> (Mannaz), meaning "person" and "family". ᛗ is also the rune for M, for the boy this app was made for. The scene changes with the seasons, like a real farm.</p></div>
     <div class="kw-tip"><b>☕ Support Wordstave</b><p>Wordstave has no ads and no subscription. If it helps your family, a small tip keeps new languages coming.</p>
       <div class="tip-row">
@@ -1856,7 +1876,7 @@ function openHub() {
     <span class="ring" style="--p:${pct}"><span>${m.flag}</span></span>
     <span class="hc-t"><small>Pick up where you left off</small><b>${m.name} <i>· ${m.en}</i></b><em>${cur.known} words known${cur.due ? " · " + cur.due + " due today" : ""}</em></span>
     <span class="hub-go">Go ›</span></button>`;
-  const GOAL = 20; let tn = 0; try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"); tn = T.d === today() ? T.n : 0; } catch (e) {}
+  const GOAL = Number(pref("goal")) || 20; let tn = 0; try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"); tn = T.d === today() ? T.n : 0; } catch (e) {}
   const gp = Math.min(100, Math.round(100 * tn / GOAL)), done = tn >= GOAL;
   $("hubGoal").innerHTML = `<div class="hub-goal ${done ? "done" : ""}"><span class="ring g" style="--p:${gp}"><span>${done ? "✓" : tn}</span></span>
     <span class="hg-t"><small>Today's goal</small><b>${done ? m.goodjob[0] + "! Goal reached" : tn + " of " + GOAL + " right answers"}</b><em>${done ? "Anything more is a bonus. See you tomorrow." : "About 5 minutes. No pressure."}</em></span>
@@ -1926,7 +1946,7 @@ function applyTheme() {
 }
 function setTheme(m) { store.theme = m; save(); applyTheme(); }
 // ---------- PREFERENCES (small, all saved on the phone) ----------
-const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female", focus: "off", buddy: "on" };
+const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female", focus: "off", buddy: "on", goal: "20", sfx: "on", haptic: "on" };
 const pref = k => (store.prefs && store.prefs[k]) || PREF_DEFAULT[k];
 function applyPrefs() {
   document.querySelectorAll("[data-tg]").forEach(b => b.setAttribute("aria-checked", String(pref(b.dataset.tg) === b.dataset.on)));
@@ -2210,6 +2230,40 @@ function buddySet(pose, line) {
 }
 function buddyWatch() { clearTimeout(buddyIdle); buddyIdle = setTimeout(() => { if (curScreen === "adult") buddySet("think", BUDDY.idle[Math.floor(Math.random() * BUDDY.idle.length)]); }, 25000); }
 function buddyReact(how) { const L = how === "again" ? BUDDY.again : BUDDY.got; buddySet(how === "again" ? "hi" : "cheer", L[Math.floor(Math.random() * L.length)]); setTimeout(() => { if (curScreen === "adult") buddySet("think"); }, 1600); buddyWatch(); }
+
+// ---------- answer feedback: soft sounds + vibration (both optional) ----------
+let fxCtx = null;
+window.answerFx = function (ok) {
+  try { if (pref("haptic") === "on" && navigator.vibrate) navigator.vibrate(ok ? 18 : [30, 50, 30]); } catch (e) {}
+  if (pref("sfx") !== "on") return;
+  try {
+    fxCtx = fxCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = fxCtx.currentTime, notes = ok ? [880, 1318.5] : [330];
+    notes.forEach((f, i) => { const o = fxCtx.createOscillator(), g = fxCtx.createGain(); o.type = "sine"; o.frequency.value = f;
+      const s = now + i * 0.09; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(ok ? 0.08 : 0.06, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, s + (ok ? 0.22 : 0.3));
+      o.connect(g).connect(fxCtx.destination); o.start(s); o.stop(s + 0.35); });
+  } catch (e) {}
+};
+// ---------- backup and restore (no account, so the user keeps a file) ----------
+const BK_KEY = k => /^(norsk\.|hjem\.|ws\.)/.test(k);
+function backupProgress() {
+  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (BK_KEY(k)) data[k] = localStorage.getItem(k); }
+  const blob = new Blob([JSON.stringify({ app: "wordstave", v: 1, saved: new Date().toISOString(), data })], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wordstave-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function restoreProgress(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  if (f.size > 5e6) { alert("That file is too big to be a Wordstave backup."); inp.value = ""; return; }
+  f.text().then(txt => {
+    let j; try { j = JSON.parse(txt); } catch (e) { j = null; }
+    if (!j || j.app !== "wordstave" || typeof j.data !== "object" || !j.data) { alert("That isn't a Wordstave backup file."); return; }
+    const keys = Object.keys(j.data).filter(k => BK_KEY(k) && typeof j.data[k] === "string");
+    if (!keys.length) { alert("That backup is empty."); return; }
+    if (!confirm("Replace the progress on this phone with the backup from " + String(j.saved || "").slice(0, 10) + "?")) return;
+    keys.forEach(k => localStorage.setItem(k, j.data[k])); location.reload();
+  }).finally(() => { inp.value = ""; });
+}
 // a small, quiet "halfway" moment: no sound, gone in 2 seconds
 function halfCheer() {
   const lines = ["Halfway there!", "Nice, halfway!", "Half done. Keep the rhythm!"];

@@ -17,7 +17,7 @@
   let combo = 0;
   const rankOf = xp => { let i = 0; while (i + 1 < STEP.length && xp >= STEP[i + 1]) i++; return i; };
   window.gameHit = function (ok) {
-    const g = G();
+    const g = G(); if (window.answerFx) answerFx(ok);
     try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"), d = today(); if (ok) localStorage.setItem("hjem.today", JSON.stringify({ d, n: (T.d === d ? T.n : 0) + 1 })); } catch (e) {}
     if (!ok) { combo = 0; return; }
     combo++; const gain = 10 * Math.min(3, 1 + Math.floor(combo / 5));
@@ -67,7 +67,7 @@
     [[1, "first"], [10, "w10"], [50, "w50"], [100, "w100"], [500, "w500"], [1000, "w1000"]].forEach(([n, id]) => { if (k >= n) award(id); });
     const full = CATS.filter(c => { const ws = WORDS.filter(w => w.cat === c.id); return ws.length && ws.every(isKnown); }).length;
     if (full >= 1) award("set1"); if (full >= 5) award("set5");
-    try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"); if (T.n >= 20) { const g = store.goalDays = store.goalDays || []; if (!g.includes(T.d)) { g.push(T.d); save(); } if (g.length >= 3) award("goal3"); } } catch (e) {}
+    try { const T = JSON.parse(localStorage.getItem("hjem.today") || "{}"); if (T.n >= ((window.pref && Number(pref("goal"))) || 20)) { const g = store.goalDays = store.goalDays || []; if (!g.includes(T.d)) { g.push(T.d); save(); } if (g.length >= 3) award("goal3"); } } catch (e) {}
   }
   window.gameEvent = function (type, v) {
     const s = (store.gstat = store.gstat || {});
