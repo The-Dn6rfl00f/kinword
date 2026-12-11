@@ -24,7 +24,7 @@
     const before = rankOf(g.xp); g.xp += gain; g.best = Math.max(g.best, combo); save();
     toast(`+${gain}` + (combo >= 5 ? ` · combo ×${Math.min(3, 1 + Math.floor(combo / 5))} 🔥` : ""));
     if (rankOf(g.xp) > before) setTimeout(() => rankUp(rankOf(g.xp)), 600);
-    checkStickers(); gameEvent("combo", combo);
+    checkStickers(); gameEvent("combo", combo); gameEvent("right");
   };
   // ---------- rank-up: a full moment with Magnus ----------
   function rankUp(r) {
@@ -51,6 +51,7 @@
     ["explorer", "🧭", "Explorer", "Try all 5 practice games"],
     ["duel", "⚔️", "Duel winner", "Win a Duel"],
     ["goal3", "☀️", "Good days", "Reach the daily goal on 3 different days"],
+    ["quests", "🗺️", "Quest day", "Finish all 3 daily quests on one day"],
     ["rank3", "👑", "Rising", "Reach the third rank"],
   ];
   const ST = () => (store.stickers = store.stickers || {});
@@ -75,7 +76,53 @@
     if (type === "sentence") { s.sent = (s.sent || 0) + 1; save(); if (s.sent >= 10) award("sent10"); }
     if (type === "played") { s.played = [...new Set([...(s.played || []), v])]; save(); if (["cards", "match", "quiz", "build", "test"].every(x => s.played.includes(x))) award("explorer"); }
     if (type === "duel") award("duel");
+    questEvent(type, v);
   };
+
+  // ---------- daily mini-quests: 3 small, optional, refresh every day; nothing is lost if skipped ----------
+  const QUESTS = [ // id, emoji, text, goal, event (event:value)
+    ["hear", "🔊", "Tap 🔊 to hear 5 words", 5, "hear"],
+    ["right", "✅", "Get 10 answers right", 10, "right"],
+    ["round", "⏱️", "Finish one 2-minute round", 1, "session"],
+    ["match", "🖼️", "Finish a Picture match", 1, "finished:match"],
+    ["quiz", "❓", "Finish a Quiz", 1, "finished:quiz"],
+    ["build", "🧩", "Build 3 sentences", 3, "sentence"],
+    ["cards", "🃏", "Finish a Flashcards round", 1, "finished:cards"],
+    ["duel", "⚔️", "Play one Duel with someone", 1, "duelPlayed"],
+  ];
+  const dayKey = () => today();
+  // small seeded random (mulberry32): same picks all day, new picks each day
+  function questRand(d) { let a = (d * 0x9E3779B1) | 0; return n => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) % n; }; }
+  const rawPicks = d => { const r = questRand(d), easy = r(2) ? "hear" : "round", rest = QUESTS.map(z => z[0]).filter(id => id !== "hear" && id !== "round"); return [easy, rest.splice(r(rest.length), 1)[0], rest.splice(r(rest.length), 1)[0]]; };
+  const sameSet = (a, b) => a.slice().sort().join() === b.slice().sort().join();
+  window.questPicks = d => { const p = rawPicks(d); if (!sameSet(p, rawPicks(d - 1))) return p; // never the same three as yesterday
+    const others = QUESTS.map(z => z[0]).filter(id => id !== "hear" && id !== "round" && !p.includes(id)); p[2] = others[d % others.length]; return p; };
+  function questsToday() {
+    const d = dayKey(), q = store.quests;
+    if (q && q.d === d) return q;
+    // pick 3 by the date: always one easy (hear or round), then two others, never the same three two days running
+    const [easy, a, b] = questPicks(d);
+    store.quests = { d, ids: [easy, a, b], p: {}, done: [] }; save(); return store.quests;
+  }
+  function questEvent(type, v) {
+    const q = questsToday(), key = v != null && type === "finished" ? type + ":" + v : type; let changed = false;
+    q.ids.forEach(id => { const Q = QUESTS.find(z => z[0] === id); if (!Q || Q[4] !== key || q.done.includes(id)) return;
+      q.p[id] = (q.p[id] || 0) + 1; changed = true;
+      if (q.p[id] >= Q[3]) { q.done.push(id); const g2 = G(); g2.xp += 20; save();
+        setTimeout(() => { toast(`${Q[1]} Quest done! +20`, true); if (q.done.length === 3) { award("quests"); confetti(); } }, 700); } });
+    if (changed) { save(); drawQuests(); }
+  }
+  window.questEvent = questEvent;
+  window.questCard = function () {
+    const q = questsToday(), all = q.done.length === 3;
+    return `<div class="quests ${all ? "all" : ""}"><div class="q-head"><b>🗺️ Today's quests</b><small>${all ? "All done! See you tomorrow" : "Optional · new ones every day"}</small></div>
+      ${q.ids.map(id => { const Q = QUESTS.find(z => z[0] === id), n = Math.min(Q[3], q.p[id] || 0), ok = q.done.includes(id);
+        return `<div class="q-row ${ok ? "ok" : ""}"><span class="q-e">${ok ? "✓" : Q[1]}</span><span class="q-t">${Q[2]}<i><s style="width:${Math.round(100 * n / Q[3])}%"></s></i></span><small>${n}/${Q[3]}</small></div>`; }).join("")}</div>`;
+  };
+  function drawQuests() { ["hubQuests", "homeQuests"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = questCard(); }); }
+  window.drawQuests = drawQuests;
+  // count only taps on a hear button (not the automatic read-aloud)
+  document.addEventListener("click", e => { if (e.target.closest(".speak, .say-mini, .say-btn, [aria-label='Hear it'], [onclick^='speak(']")) questEvent("hear"); }, true);
   window.openStickers = function () {
     const got = ST(), n = STICKERS.filter(s => got[s[0]]).length;
     const o = document.createElement("div"); o.className = "celebrate";
@@ -217,7 +264,12 @@
       <div class="dreview"><h3>Words to practice</h3>${[0, 1].map(k => `<div><h4>${esc(D.names[k])}</h4>${missList(k)}</div>`).join("")}</div>
       <div class="row"><button class="btn ghost" onclick="openDuel()">New duel</button><button class="btn pink" onclick="startDuel()">Rematch</button></div></div>`;
     if (win >= 0) { confetti(); gameEvent("duel"); }
+    gameEvent("duelPlayed");
   }
   // game.js loads after Home is first drawn, so fill the points bar now
   const xb = document.getElementById("xpBox"); if (xb) xb.innerHTML = gameBar();
+})();
+(() => { // draw quests now and whenever the homepage or a language home is drawn
+  ["openHub", "drawHome"].forEach(n => { const f = window[n]; if (typeof f === "function") window[n] = function () { const r = f.apply(this, arguments); drawQuests(); return r; }; });
+  drawQuests();
 })();

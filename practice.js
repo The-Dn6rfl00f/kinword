@@ -79,6 +79,7 @@
   function finish() {
     const pct = Math.round(100 * S.right / S.rounds.length), pass = pct >= 80;
     if (window.gameEvent && S.right === S.rounds.length && S.rounds.length >= 6) gameEvent("perfect");
+    if (window.gameEvent) gameEvent("finished", S.act);
     $("pDots").innerHTML = S.rounds.map(() => `<i class="on"></i>`).join(""); $("pSub").textContent = "Done";
     $("pArea").innerHTML = `<div class="done"><div class="mascot-spot">${window.mascot ? mascot(pass ? "cheer" : "think", 110) : ""}</div><h2>${S.right} / ${S.rounds.length}</h2>
       <p>${pct}% · ${pass ? LM.passed + "! (Passed)" : LM.goodjob[0] + "! (" + LM.goodjob[1] + ".) Keep practicing."}</p>

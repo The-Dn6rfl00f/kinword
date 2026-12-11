@@ -1091,6 +1091,18 @@
   [data-focus="on"] #hub .install-card, [data-focus="on"] #hub #hubLive { display: none !important; }
   [data-focus="on"] #hub .hub-label { display: none; }
   [data-focus="on"] #hub .hub-label.keep { display: block; }
+
+  /* v111 daily mini-quests */
+  .quests { margin: 10px 0; padding: 12px 14px; border-radius: 20px; background: var(--card, rgba(255,255,255,.06)); border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+  .quests.all { border-color: color-mix(in srgb, #1f9d63 55%, transparent); }
+  .q-head { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; } .q-head b { font-family: var(--display); font-size: 17px; } .q-head small { color: var(--dim); font-size: 12px; font-weight: 700; }
+  .q-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+  .q-e { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: 17px; }
+  .q-row.ok .q-e { background: #1f9d63; color: #fff; font-weight: 900; }
+  .q-t { flex: 1; font-size: 14px; font-weight: 700; } .q-row.ok .q-t { opacity: .65; text-decoration: line-through; }
+  .q-t i { display: block; height: 5px; margin-top: 5px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; }
+  .q-t s { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #e0a526, #1f9d63); text-decoration: none; transition: width .4s; }
+  .q-row small { font-weight: 800; color: var(--dim); font-size: 12px; }
 </style>
 
 
@@ -1277,6 +1289,7 @@
 
     <button class="btn pink start" onclick="startAdult(null)">Start today's five<small>Mixed session · about 5 minutes</small></button>
     <div id="xpBox"></div>
+    <div id="homeQuests"></div>
     <div id="voiceNote" class="note warn hidden"></div>
 
     <div class="label">Modes</div>
@@ -1452,6 +1465,7 @@
     <div id="hubQuickStart"></div>
     <div id="hubContinue"></div>
     <div id="hubGoal"></div>
+    <div id="hubQuests"></div>
     <div class="hub-stats" id="hubStats"></div>
     <div class="install-card hidden" id="installCard"><span class="ii">⤓</span><span><b>Put it on your home screen</b><small>Opens like a real app, works offline</small></span><button onclick="doInstall()">Install</button></div>
     <p class="install-steps hidden" id="installSteps">In <b>Chrome</b>: tap <b>⋮</b> (top right) → <b>Install app</b> (or <b>Add to Home screen</b>) → <b>Install</b>. Wordstave then opens from its own icon, full screen, and works offline.</p>
@@ -2078,7 +2092,7 @@ function skipCard() {
   const c = queue[qi];
   if (!c.skipped) { c.skipped = true; queue.push(c); }
   qi++;
-  if (qi < queue.length) showCard(); else { $("doneMsg").textContent = `${sessionGot} of ${queue.length} got. You know ${known()} words now.`; show("adultDone"); confetti(); }
+  if (qi < queue.length) showCard(); else { $("doneMsg").textContent = `${sessionGot} of ${queue.length} got. You know ${known()} words now.`; show("adultDone"); confetti(); if (window.gameEvent) gameEvent("session"); }
 }
 function grade(how) {
   const p = prog(current) || { box: 0, due: today() };
@@ -2091,7 +2105,7 @@ function grade(how) {
   if (qi < queue.length) showCard();
   else {
     $("doneMsg").textContent = `${sessionGot} of ${queue.length} got. You know ${known()} words now.`;
-    show("adultDone"); confetti();
+    show("adultDone"); confetti(); if (window.gameEvent) gameEvent("session");
   }
 }
 function confetti() { if (pref("motion") === "calm") return;
