@@ -1078,6 +1078,19 @@
   #hub .hub-mag .mag-pop { left: auto; right: calc(100% + 4px); top: 34%; max-width: min(230px, calc(100vw - 130px)); text-align: center; transform: translate(6px, -50%); }
   #hub .hub-mag .mag-pop.on { transform: translate(0, -50%); }
   #hub .hub-mag .mag-pop::after { content: ""; position: absolute; right: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right: 0; border-left-color: #fffaf2; }
+
+  /* v110 ADHD-friendly: one-tap start, welcome back, focus mode, clear stop */
+  .qs-btn { display: flex; align-items: center; gap: 14px; width: 100%; margin: 12px 0 10px; padding: 14px 16px; border: 0; border-radius: 20px; text-align: left; cursor: pointer;
+    color: #fff; background: linear-gradient(135deg, #d7263d, #a3172b); box-shadow: 0 10px 24px rgba(215,38,61,.35), inset 0 1px 0 rgba(255,255,255,.25); font: inherit; }
+  .qs-btn b { display: block; font-family: var(--display); font-size: 21px; } .qs-btn small { display: block; opacity: .9; font-size: 13px; font-weight: 600; }
+  .qs-play { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.2); font-size: 20px; }
+  .qs-btn:active { transform: scale(.98); }
+  .qs-back { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; font-weight: 700; font-size: 14px; background: color-mix(in srgb, var(--amber, #e0a526) 18%, transparent); }
+  .stop-ok { font-weight: 700; font-size: 15px; line-height: 1.45; margin: 6px auto 12px; max-width: 320px; }
+  [data-focus="on"] #hub #hubStats, [data-focus="on"] #hub #hubWotd, [data-focus="on"] #hub #hubSoon, [data-focus="on"] #hub .hub-how, [data-focus="on"] #hub .hub-note,
+  [data-focus="on"] #hub .install-card, [data-focus="on"] #hub #hubLive { display: none !important; }
+  [data-focus="on"] #hub .hub-label { display: none; }
+  [data-focus="on"] #hub .hub-label.keep { display: block; }
 </style>
 
 
@@ -1436,12 +1449,13 @@
       </svg>
       <div class="hub-words"><div class="hub-mag" id="hubMag" role="button" tabindex="0" aria-label="Magnus the ram. Tap for a trick" onclick="magnusTrick(this, s => magnusPop(this, s), '', 84)"></div><h1>Words for the whole family</h1><p class="hub-magic">Every word is a little magic. Discover it together.</p></div>
     </div>
+    <div id="hubQuickStart"></div>
     <div id="hubContinue"></div>
     <div id="hubGoal"></div>
     <div class="hub-stats" id="hubStats"></div>
     <div class="install-card hidden" id="installCard"><span class="ii">⤓</span><span><b>Put it on your home screen</b><small>Opens like a real app, works offline</small></span><button onclick="doInstall()">Install</button></div>
     <p class="install-steps hidden" id="installSteps">In <b>Chrome</b>: tap <b>⋮</b> (top right) → <b>Install app</b> (or <b>Add to Home screen</b>) → <b>Install</b>. Wordstave then opens from its own icon, full screen, and works offline.</p>
-    <div class="hub-label">Play together</div>
+    <div class="hub-label keep">Play together</div>
     <div class="hub-quick" id="hubQuick"></div>
     <div class="hub-label">Word of the day</div>
     <div id="hubWotd"></div>
@@ -1469,7 +1483,8 @@
       <h2>Done. <span class="L-goodjob">Bra jobba</span>!</h2>
       <p id="doneMsg"></p>
       <p style="font-size:13px">"<span class="L-goodjob">Bra jobba</span>" = <span class="L-goodjobEn">good job</span>.</p>
-      <div class="row"><button class="btn ghost" onclick="openAdultHub()">Sets</button><button class="btn pink" onclick="startAdult(lastSet)">5 more</button></div>
+      <p class="stop-ok">✅ That counts. You can stop here: your words are saved and will come back when it's time.</p>
+      <div class="row"><button class="btn pink" onclick="openHub()">I'm done for now</button><button class="btn ghost" onclick="startAdult(lastSet)">One more round</button></div>
     </div>
   </section>
 
@@ -1511,6 +1526,7 @@
       <button class="srow tgrow" data-tg="auto" data-on="on" data-off="off" role="switch"><span>Play words out loud<small>Say each new card automatically.</small></span><b class="tg"></b></button>
       <button class="srow tgrow" data-tg="guide" data-on="on" data-off="off" role="switch"><span>Sound guide<small>Shows "say: SKROO-trek-er" under words.</small></span><b class="tg"></b></button>
       <button class="srow tgrow" data-tg="text" data-on="large" data-off="normal" role="switch"><span>Large text</span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="focus" data-on="on" data-off="off" role="switch"><span>Focus mode<small>A calmer homepage: just your next step and today's goal. Great for ADHD brains.</small></span><b class="tg"></b></button>
       <button class="srow tgrow" data-tg="motion" data-on="calm" data-off="full" role="switch"><span>Calm motion<small>Turns off bounces, flips and confetti.</small></span><b class="tg"></b></button>
     </div>
     <div class="sgroup">
@@ -1737,6 +1753,12 @@ function openHub() {
     return { known: pr.filter(p => p.box >= 1).length, due: pr.filter(p => p.due <= t0).length, xp: (s.game && s.game.xp) || 0, total: +localStorage.getItem("hjem.total." + id) || 0, started: pr.length > 0 }; };
   const ids = LANG_META_IDS(), S = Object.fromEntries(ids.map(id => [id, stat(id)])), m = LM, cur = S[LANG];
   const pct = cur.total ? Math.round(100 * cur.known / cur.total) : 0;
+  { // ADHD-friendly start: one tap, tiny round, no catch-up
+    const last = +(localStorage.getItem("ws.lastSeen") || 0), gap = last ? Math.floor((Date.now() - last) / 864e5) : 0;
+    localStorage.setItem("ws.lastSeen", String(Date.now()));
+    const back = gap >= 3 ? `<p class="qs-back">👋 Welcome back! No catching up needed. Five easy words and you're in.</p>` : "";
+    $("hubQuickStart").innerHTML = `${back}<button class="qs-btn" onclick="quickStart()"><span class="qs-play">▶</span><span><b>Just 2 minutes</b><small>5 cards in ${LM.name} · one tap, then stop if you like</small></span></button>`;
+  }
   $("hubContinue").innerHTML = `<button class="hub-cont" style="--c:${HUB_LOOK[LANG][1]}" onclick="show('home')">
     <span class="ring" style="--p:${pct}"><span>${m.flag}</span></span>
     <span class="hc-t"><small>Pick up where you left off</small><b>${m.name} <i>· ${m.en}</i></b><em>${cur.known} words known${cur.due ? " · " + cur.due + " due today" : ""}</em></span>
@@ -1811,12 +1833,12 @@ function applyTheme() {
 }
 function setTheme(m) { store.theme = m; save(); applyTheme(); }
 // ---------- PREFERENCES (small, all saved on the phone) ----------
-const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female" };
+const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female", focus: "off" };
 const pref = k => (store.prefs && store.prefs[k]) || PREF_DEFAULT[k];
 function applyPrefs() {
   document.querySelectorAll("[data-tg]").forEach(b => b.setAttribute("aria-checked", String(pref(b.dataset.tg) === b.dataset.on)));
   const d = document.documentElement;
-  d.dataset.text = pref("text"); d.dataset.motion = pref("motion"); d.dataset.guide = pref("guide");
+  d.dataset.text = pref("text"); d.dataset.motion = pref("motion"); d.dataset.guide = pref("guide"); d.dataset.focus = pref("focus");
   document.querySelectorAll("[data-pref]").forEach(g => g.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === pref(g.dataset.pref))));
   const n = pref("size");
   const sb = document.querySelector(".btn.start"); if (sb) sb.innerHTML = `Start today's ${n}<small>Mixed session · about ${Math.round(n * 0.8) + 1} minutes</small>`;
@@ -1991,6 +2013,11 @@ const CORE_PATH = [
 ];
 const coreKey = s => String(s || "").toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").replace(/^to\s+/, "").replace(/[!?.…,;:]+/g, "").replace(/\s+/g, " ").trim();
 const coreRank = (() => { const m = {}; CORE_PATH.forEach((e, i) => { const k = coreKey(e); if (!(k in m)) m[k] = i; }); return w => { const k = coreKey(w.en); if (k in m) return m[k]; const k2 = coreKey(String(w.en || "").split(/[\/,;]/)[0]); return k2 in m ? m[k2] : 9999; }; })();
+function quickStart() {
+  const keep = store.prefs && store.prefs.size; store.prefs = Object.assign({}, store.prefs, { size: "5" });
+  startAdult(null, null, "2-minute round");
+  if (keep) store.prefs.size = keep; else delete store.prefs.size;
+}
 function startAdult(setId, customPool, customTitle) {
   lastSet = setId;
   const pool = customPool || (setId ? WORDS.filter(w => w.cat === setId) : WORDS.filter(w => !cat(w.cat).adultOnly));
