@@ -1103,6 +1103,24 @@
   .q-t i { display: block; height: 5px; margin-top: 5px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; }
   .q-t s { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #e0a526, #1f9d63); text-decoration: none; transition: width .4s; }
   .q-row small { font-weight: 800; color: var(--dim); font-size: 12px; }
+
+  /* v112 more color: each language has its own accent (from its own culture), and the homepage uses a wider palette */
+  [data-lang="fr"] { --red: #2f4fb5; --red-d: #1d3380; }   /* bleu de France */
+  [data-lang="es"] { --red: #d81b78; --red-d: #93104f; }   /* rosa mexicano */
+  [data-lang="de"] { --red: #b7791f; --red-d: #7a4f10; }   /* Gold, as in the flag */
+  [data-lang="it"] { --red: #00897b; --red-d: #005b51; }   /* Mediterranean teal */
+  [data-lang="ja"] { --red: #7b3fa0; --red-d: #522868; }   /* murasaki, the classic Japanese purple */
+  [data-lang="pt"] { --red: #0284a8; --red-d: #015a73; }   /* Atlantic blue */
+  [data-lang="nl"] { --red: #ef6c00; --red-d: #a64b00; }   /* Dutch orange */
+  #hub .qs-btn { background: linear-gradient(135deg, #5b4bdb, #8e3fc4); box-shadow: 0 10px 24px rgba(91,75,219,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+  .hub-goal { background-image: var(--sheen), linear-gradient(135deg, rgba(224,165,38,.22), transparent 70%) !important; }
+  .hub-goal .ring.g { background: conic-gradient(#e0a526 calc(var(--p) * 1%), rgba(127,140,160,.25) 0); }
+  .hub-goal.done .ring.g > span { background: #e0a526; }
+  .hg-t small { color: #c98a0e; } [data-theme="dark"] .hg-t small { color: #f1c35e; }
+  .hub-goal .hub-go { background: linear-gradient(180deg, #f0b93f, #d18f12); box-shadow: 0 6px 16px rgba(224,165,38,.35); }
+  .quests { background-image: linear-gradient(135deg, rgba(91,75,219,.14), transparent 70%); }
+  .q-row.ok .q-e { background: #5b4bdb; }
+  .q-t s { background: linear-gradient(90deg, #0097a7, #5b4bdb); }
 </style>
 
 
@@ -1759,7 +1777,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#1f3a8a"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#c60b1e"], de: ["Castles, forests & Christmas markets", "#a3171d"], it: ["Piazzas, pasta & Tuscan hills", "#009246"], ja: ["Cherry blossoms, temples & Mount Fuji", "#bc002d"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#009c3b"], nl: ["Canals, bikes, tulips & windmills", "#ae1c28"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#2f4fb5"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#d81b78"], de: ["Castles, forests & Christmas markets", "#b7791f"], it: ["Piazzas, pasta & Tuscan hills", "#00897b"], ja: ["Cherry blossoms, temples & Mount Fuji", "#7b3fa0"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#0284a8"], nl: ["Canals, bikes, tulips & windmills", "#ef6c00"] };
 function openHub() {
   try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
   const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
@@ -1784,7 +1802,7 @@ function openHub() {
     <button class="hub-go" onclick="${done ? "openPractice()" : "show('home')"}">${done ? "More" : "Practice"} ›</button></div>`;
   const tot = ids.reduce((a, id) => a + S[id].known, 0), pts = ids.reduce((a, id) => a + S[id].xp, 0), started = ids.filter(id => S[id].started).length;
   $("hubStats").innerHTML = [[tot, "words known"], [pts, "points"], [started + " / " + ids.length, "languages started"]].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
-  $("hubQuick").innerHTML = [["⚔️", "Duel", "2 players", "openDuel()", "#c8102e"], ["🧒", "Child mode", "Tap & hear", "show('childCats')", "#e0a526"], ["🌳", "Practice", "Quizzes", "openPractice()", "#1f7a55"], ["🔤", "Alphabet", "Letters", "openAlpha(true)", "#6a4fc9"]]
+  $("hubQuick").innerHTML = [["⚔️", "Duel", "2 players", "openDuel()", "#e4572e"], ["🧒", "Child mode", "Tap & hear", "show('childCats')", "#e0a526"], ["🌳", "Practice", "Quizzes", "openPractice()", "#0097a7"], ["🔤", "Alphabet", "Letters", "openAlpha(true)", "#6a4fc9"]]
     .map(([e, n, s, f, c]) => `<button class="hq" style="--q:${c}" onclick="${f}"><span class="hq-e">${e}</span><b>${n}</b><small>${s}</small></button>`).join("");
   const pool = WORDS.filter(w => hasPicture(w) && forChild(w)), d = today(), w = pool.length ? pool[(d * 7919) % pool.length] : null;
   window.WOTD = w;
