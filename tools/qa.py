@@ -63,6 +63,20 @@ for L in live:
         for need in ("title:", "count:", "intro:", "letters:", "combos:"):
             if need not in blk: E(f"alphabet '{L}' is missing {need[:-1]} (the app crashes without it)")
     if L != "no" and f'"lang/{L}.js"' not in sw: E(f"lang/{L}.js is not cached in sw.js (would not work offline)")
+# authenticity: Norway-only words (template column norway_only) may only appear in another language when they
+# are genuinely part of that country's life too (reviewed 2026-12-11). Anything else is Norway passed off as local.
+import csv as _csv, glob
+_NO_ONLY = {r[0] for r in _csv.reader(io.open(os.path.join(APP, "tools", "lang-template", "words_en.tsv"), encoding="utf-8"), delimiter="\t") if len(r) > 5 and r[5] == "yes"}
+_LOCAL_OK = {"fr": {"medisterkaker", "sandkake", "surkål"}, "de": {"romjul", "nissen"}, "it": {"skolebrød"},
+  "ja": {"bunad", "skillingsbolle"}, "ro": {"medisterkaker", "kaviar", "bunad", "pulk"},
+  "ru": {"mørketid", "medisterkaker", "kaviar", "juletrefest", "multe", "bunad", "pulk", "bandy"}}
+for _f in sorted(glob.glob(os.path.join(APP, "lang", "*.js"))):
+    _L = os.path.basename(_f)[:-3]; _t = io.open(_f, encoding="utf-8").read()
+    try: _P = json.loads(_t[_t.index("{"):_t.rindex("}") + 1])
+    except Exception: continue
+    for _k in sorted(_NO_ONLY):
+        if (_P.get("words") or {}).get(_k) and _k not in _LOCAL_OK.get(_L, set()):
+            errs.append(f"{_L}: Norway-only word '{_k}' is taught as if it were local ({_P['words'][_k][0]}); null it in tr2/{_L}_9_fix.json or allow it in qa.py _LOCAL_OK")
 print("Also run: http://localhost:8765/tools/qa_app.html (title must say QA PASS)")
 print(f"QA: {len(errs)} errors, {len(warns)} warnings")
 for e in errs[:60]: print("  ERROR", e)
