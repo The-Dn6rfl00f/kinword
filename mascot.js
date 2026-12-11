@@ -10,7 +10,7 @@
       `<path d="M-3 -6 Q-10 -15 -21 -15 Q-34 -14 -36 -2" fill="none" stroke="${HORN2}" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>` +
       ridge.map(([x1, y1, x2, y2]) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#3a3a4a" stroke-width="1.6" stroke-linecap="round"/>`).join("") + `</g>`; };
   // Scarf in each country's own colors (main, stripe). Only Norway keeps a hat: the knit lue is everyday winter wear there.
-  const SCARF = { no: ["#d7263d", "#ffffff"], fr: ["#1f4fa8", "#ffffff"], es: ["#c60b1e", "#ffc400"], de: ["#1d1d1d", "#ffce00"], it: ["#008c45", "#ffffff"], ja: ["#ffffff", "#bc002d"], pt: ["#009b3a", "#fedf00"], nl: ["#ff7f00", "#21468b"], ro: ["#002b7f", "#fcd116"], ru: ["#b71c1c", "#f9a825"] };
+  const SCARF = { no: ["#d7263d", "#ffffff"], fr: ["#1f4fa8", "#ffffff"], es: ["#c60b1e", "#ffc400"], de: ["#1d1d1d", "#ffce00"], it: ["#008c45", "#ffffff"], ja: ["#ffffff", "#bc002d"], pt: ["#009b3a", "#fedf00"], nl: ["#ff7f00", "#21468b"], ro: ["#002b7f", "#fcd116"], ru: ["#b71c1c", "#f9a825"], sv: ["#006aa7", "#fecc00"], ko: ["#ffffff", "#cd2e3a"] };
   const HAT = {
     no: `<path d="M44 26 q20 -26 40 0z" fill="#c8102e"/><rect x="42" y="23" width="44" height="7" rx="3.5" fill="#fff"/><path d="M50 23 h28" stroke="#1f3a8a" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="64" cy="4" r="5.5" fill="#fff"/>`,
     ja: `<rect x="41" y="25" width="46" height="7" rx="3" fill="#fff" stroke="#e6e6ee"/><circle cx="64" cy="28.5" r="3.2" fill="#bc002d"/><path d="M86 28 l9 -4 M86 30 l8 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
@@ -24,6 +24,8 @@
     pride_it: `<g transform="translate(92 86)"><path d="M-7 -2 l7 18 l7 -18z" fill="#e0a85a" stroke="#b07a32" stroke-width="1.2"/><path d="M-4 3 l7 -4 M-2 8 l5 -3" stroke="#b07a32" stroke-width="1"/><circle cy="-6" r="7.5" fill="#f6c9d6"/><circle cx="-4" cy="-11" r="5.5" fill="#bfe3c0"/><circle cx="4" cy="-11" r="5.5" fill="#fff3c4"/></g>`,
     pride_pt: `<g transform="translate(92 88)"><circle r="10" fill="#fff" stroke="#2a2a2a" stroke-width="1.4"/><path d="M0 -4 l4 3 -1.5 4.5 h-5 l-1.5 -4.5z" fill="#2a2a2a"/><path d="M0 -4 v-6 M4 -1 l6 -2 M2.5 3.5 l4 5 M-2.5 3.5 l-4 5 M-4 -1 l-6 -2" stroke="#2a2a2a" stroke-width="1.2"/></g>`,
     pride_ro: `<g transform="translate(92 84)"><path d="M-8 -10 C-2 -4 2 -14 8 -8 C2 -2 -2 6 -8 0" stroke="#d32f2f" stroke-width="2.2" fill="none"/><path d="M-8 -6 C-2 0 2 -10 8 -4" stroke="#fff" stroke-width="2.2" fill="none"/><path d="M0 -2 v12" stroke="#d32f2f" stroke-width="1.4"/><path d="M0 10 c-5 -2 -6 4 0 8 c6 -4 5 -10 0 -8z" fill="#e53935" stroke="#2a2a2a" stroke-width=".8"/></g>`,
+    pride_sv: `<g transform="translate(92 84)"><path d="M-9 4 C-9 -4 -6 -8 -2 -8 L0 -14 C3 -14 5 -11 4 -8 C8 -8 10 -4 9 0 L9 10 H5 V4 H-5 V10 H-9Z" fill="#c62828" stroke="#2a2a2a" stroke-width=".8"/><path d="M-6 0 c2 -2 4 -2 6 0 M1 0 c2 -2 4 -2 6 0" stroke="#fecc00" stroke-width="1.2" fill="none"/><circle cx="1.5" cy="-10" r=".9" fill="#fff"/></g>`,
+    pride_ko: `<g transform="translate(92 82)"><rect x="-8" y="-12" width="16" height="20" fill="#fff" stroke="#2a2a2a" stroke-width=".9"/><circle cx="0" cy="-2" r="3.6" fill="#fdf3e4" stroke="#2a2a2a" stroke-width=".7"/><path d="M-8 -12 H8 V-8 H-8Z" fill="#cd2e3a"/><path d="M0 8 C-3 14 3 16 0 22" stroke="#2a2a2a" stroke-width=".8" fill="none"/></g>`,
     pride_ru: `<g transform="translate(92 84)"><path d="M0 -14 c-6 0 -8 5 -7 9 c-4 3 -5 9 -4 14 c1 5 5 8 11 8 c6 0 10 -3 11 -8 c1 -5 0 -11 -4 -14 c1 -4 -1 -9 -7 -9z" fill="#c62828" stroke="#2a2a2a" stroke-width="1"/><circle cx="0" cy="-7" r="4.2" fill="#f7dcc8" stroke="#2a2a2a" stroke-width=".8"/><path d="M-6 6 c3 3 9 3 12 0" stroke="#f9a825" stroke-width="2" fill="none"/><circle cx="0" cy="10" r="2.2" fill="#f9a825"/></g>`,
     pride_nl: `<g transform="translate(92 84)"><path d="M0 2 v18" stroke="#2f7d32" stroke-width="2.5"/><path d="M0 14 q-8 -2 -9 -9 q7 1 9 7z" fill="#3f9b45"/><path d="M-7 -8 q0 12 7 12 q7 0 7 -12 l-3.5 4 -3.5 -6 -3.5 6z" fill="#ff5a3c"/></g>`,
     pride_ja: `<g transform="translate(93 84)"><path d="M-15 -2 l13 -9 l3 13z" fill="#e8475f"/><path d="M15 -12 l-14 3 l1 11z" fill="#c41e3a"/><path d="M-2 -9 l3 11 l-6 8 z" fill="#a3172e"/><path d="M-15 -2 l-4 -7 l3 8z" fill="#c41e3a"/><path d="M1 2 l-5 8 h11z" fill="#ff8fa3"/></g>`,
@@ -105,10 +107,12 @@
     nl: [["Hup!", "Go!"], ["Goed zo!", "Well done!"], ["Lekker bezig!", "Doing great!"]],
     ja: [["がんばって！", "Do your best!"], ["すごい！", "Amazing!"], ["やったね！", "You did it!"]],
     ro: [["Hai!", "Come on!"], ["Bravo!", "Well done!"], ["Super!", "Great!"]],
-    ru: [["Давай!", "Come on!"], ["Молодец!", "Well done!"], ["Отлично!", "Excellent!"]]
+    ru: [["Давай!", "Come on!"], ["Молодец!", "Well done!"], ["Отлично!", "Excellent!"]],
+    sv: [["Heja!", "Go for it!"], ["Bra jobbat!", "Well done!"], ["Toppen!", "Great!"]],
+    ko: [["화이팅!", "You can do it!"], ["잘했어요!", "Well done!"], ["최고!", "The best!"]]
   };
   // what Magnus holds on each language's home screen, and why
-  const PRIDE = { no: "Norwegians love heart-shaped waffles (vafler)!", fr: "A fresh croissant from the boulangerie. Miam!", es: "The guitar is loved in Spain and Mexico alike.", de: "A warm Brezel from the bakery!", it: "Gelato! Italians take it very seriously.", pt: "Futebol! A big love in Brazil and Portugal alike.", nl: "Tulips! The Netherlands grows billions of them every spring.", ro: "A mărțișor! On 1 March Romanians give red-and-white charms to welcome spring.", ru: "A matryoshka! Little painted dolls that nest one inside another.", ja: "An origami crane (折り鶴): a wish for peace and luck." };
+  const PRIDE = { no: "Norwegians love heart-shaped waffles (vafler)!", fr: "A fresh croissant from the boulangerie. Miam!", es: "The guitar is loved in Spain and Mexico alike.", de: "A warm Brezel from the bakery!", it: "Gelato! Italians take it very seriously.", pt: "Futebol! A big love in Brazil and Portugal alike.", nl: "Tulips! The Netherlands grows billions of them every spring.", ro: "A mărțișor! On 1 March Romanians give red-and-white charms to welcome spring.", ru: "A matryoshka! Little painted dolls that nest one inside another.", sv: "A Dala horse! Painted red wooden horses from Dalarna are a Swedish favorite.", ko: "A Korean shield kite (방패연)! Families fly kites together at New Year.", ja: "An origami crane (折り鶴): a wish for peace and luck." };
   const curLang = () => (typeof LANG !== "undefined" && !(document.getElementById("hub") && !document.getElementById("hub").classList.contains("hidden"))) ? LANG : "";
   const propFor = spot => spot[1] || (CHEERS[curLang()] ? "pride_" + curLang() : "");
   const lineFor = (spot, el) => { if (spot[2] === true) return magnusTip(); const L = spot[2]; el && (el._k = ((el._k || 0) + 1) % L.length); return L[el ? el._k : 0]; };
@@ -148,11 +152,11 @@
 (function () {
   const calm = () => document.documentElement.dataset.motion === "calm" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = () => (typeof LANG !== "undefined" && document.getElementById("hub") && document.getElementById("hub").classList.contains("hidden")) ? LANG : "";
-  const HELLO = { "": "Hi!", no: "Hei!", fr: "Coucou !", es: "¡Hola!", de: "Hallo!", it: "Ciao!", ja: "やあ！", pt: "Oi!", nl: "Hoi!", ro: "Salut!", ru: "Привет!" };
+  const HELLO = { "": "Hi!", no: "Hei!", fr: "Coucou !", es: "¡Hola!", de: "Hallo!", it: "Ciao!", ja: "やあ！", pt: "Oi!", nl: "Hoi!", ro: "Salut!", ru: "Привет!", sv: "Hej!", ko: "안녕!" };
   const WORDS = { "": ["Hi!", "Hei", "Hola", "Bonjour", "Hallo", "Ciao", "こんにちは", "Olá", "Hej"],
     no: ["Hei", "ÆØÅ", "Heia!", "Takk", "Kos", "Ja!"], fr: ["Bonjour", "Merci", "Bravo", "Oui !", "Super"], es: ["¡Hola!", "Gracias", "¡Olé!", "Sí", "Ñ"],
     de: ["Hallo", "Danke", "Super", "Ja!", "ÄÖÜ"], it: ["Ciao", "Grazie", "Bravo", "Sì", "Bello"], ja: ["こんにちは", "ありがとう", "すごい", "はい", "あいう"],
-    pt: ["Olá", "Obrigado", "Oi", "Sim", "Ç"], nl: ["Hallo", "Dank je", "Hoi", "Ja!", "IJ"], ro: ["Bună", "Mulțumesc", "Salut", "Da!", "Ș"], ru: ["Привет", "Спасибо", "Да!", "Мир", "Ё"] };
+    pt: ["Olá", "Obrigado", "Oi", "Sim", "Ç"], nl: ["Hallo", "Dank je", "Hoi", "Ja!", "IJ"], ro: ["Bună", "Mulțumesc", "Salut", "Da!", "Ș"], ru: ["Привет", "Спасибо", "Да!", "Мир", "Ё"], sv: ["Hej", "Tack", "Hejsan", "Ja!", "Å"], ko: ["안녕", "감사해요", "네!", "한글", "ㄱ"] };
   const TRICKS = [
     { pose: "hi", cls: "m-wiggle", say: () => `${HELLO[L()] || "Hi!"} Nice to see you!`, ms: 1800 },
     { pose: "cheer", cls: "m-hop", say: () => "Jumping for joy!", ms: 1800 },
@@ -188,7 +192,7 @@
     if (special) {
       say("🎉 You found my secret trick! Look for my rune ᛗ, it means family.");
       burst(pic, WORDS[L()] || WORDS[""]);
-      if (typeof speak === "function" && L()) speak((({ no: "Hurra!", fr: "Hourra !", es: "¡Hurra!", de: "Hurra!", it: "Evviva!", ja: "ばんざい！", pt: "Viva!", nl: "Hoera!", ro: "Ura!", ru: "Ура!" })[L()]));
+      if (typeof speak === "function" && L()) speak((({ no: "Hurra!", fr: "Hourra !", es: "¡Hurra!", de: "Hurra!", it: "Evviva!", ja: "ばんざい！", pt: "Viva!", nl: "Hoera!", ro: "Ura!", ru: "Ура!", sv: "Hurra!", ko: "야호!" })[L()]));
     } else say(t.say());
     clearTimeout(pic._back); pic._back = setTimeout(() => { pic.innerHTML = mascot("hi", size, prop); }, t.ms + 200);
   };

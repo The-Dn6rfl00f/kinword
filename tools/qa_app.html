@@ -6,9 +6,9 @@
 <pre id="out">running…</pre>
 <script>
 // Each check: [level, message]. level "E" = must fix before shipping, "W" = look at it.
-const LANGS = ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru"];
+const LANGS = ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru", "sv", "ko"];
 // Real emergency numbers per country; any other emergency number in that language is wrong.
-const EMERGENCY = { no: ["112", "113", "110"], fr: ["112", "15", "17", "18"], es: ["112", "911"], de: ["112", "110"], it: ["112", "118", "113"], ja: ["110", "119"], pt: ["190", "192", "193", "112"], nl: ["112"] };
+const EMERGENCY = { no: ["112", "113", "110"], fr: ["112", "15", "17", "18"], es: ["112", "911"], de: ["112", "110"], it: ["112", "118", "113"], ja: ["110", "119"], ko: ["112", "119"], sv: ["112"], pt: ["190", "192", "193", "112"], nl: ["112"] };
 const CORE_MIN = 0.85, SET_MIN = 20, KID_MIN = 4;
 
 function checkLang(win, L) {
@@ -61,7 +61,7 @@ function checkLang(win, L) {
   }
   // 4. nothing from another culture left behind
   if (L !== "no") {
-    const nordic = WORDS.filter(w => /[æøå]/i.test(w.no) && !/^(ja|de)$/.test(L));
+    const nordic = WORDS.filter(w => (L === "sv" ? /[æø]/i : /[æøå]/i).test(w.no) && !/^(ja|de)$/.test(L));   // Swedish has its own å, never æ/ø
     if (nordic.length) E(`${nordic.length} words still look Norwegian, e.g. ${nordic.slice(0, 3).map(w => w.no).join(", ")}`);
     const norwayHook = WORDS.filter(w => /\bnorw(ay|egian)\b/i.test(w.hook || ""));
     if (norwayHook.length > 3) Wn(`${norwayHook.length} memory hooks mention Norway, e.g. "${norwayHook[0].hook}"`);
@@ -83,7 +83,7 @@ function checkLang(win, L) {
   const sents = WORDS.filter(w => w.cat === "sentences");
   if (sents.length < 100) E(`only ${sents.length} everyday sentences (need 100+)`);
   sents.filter(w => !/[.?!。？！]$/.test(String(w.no).trim())).slice(0, 3).forEach(w => E(`sentence without end punctuation: ${w.no}`));
-  WORDS.filter(w => w.tiles).forEach(w => { if (w.tiles.split("|").join("") !== w.no) E(`tiles don't rebuild the sentence: ${w.no}`); });
+  WORDS.filter(w => w.tiles).forEach(w => { const p = w.tiles.split("|"); if (p.join("") !== w.no && p.join(" ") !== w.no) E(`tiles don't rebuild the sentence: ${w.no}`); });
   if (L === "ja" && sents.some(w => !w.tiles)) E(`${sents.filter(w => !w.tiles).length} Japanese sentences have no hand-checked tiles`);
   // 6. the language's own setup exists
   ["greet", "levels", "chapters", "speech", "title", "motto"].forEach(k => { if (!LM[k]) E(`language setup missing '${k}'`); });

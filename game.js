@@ -9,10 +9,13 @@
     : LANG === "nl" ? ["Leerling", "Reiziger", "Dichter", "Meester", "Wijze", "Legende"]
     : LANG === "ro" ? ["Ucenic", "Călător", "Poet", "Maestru", "Înțelept", "Legendă"]
     : LANG === "ru" ? ["Ученик", "Путник", "Поэт", "Мастер", "Мудрец", "Легенда"]
+    : LANG === "sv" ? ["Lärling", "Vandrare", "Skald", "Mästare", "Vis", "Legend"]
+    : LANG === "ko" ? ["견습생", "나그네", "시인", "장인", "현자", "전설"]
     : ["Aprendiz", "Viajero", "Poeta", "Caballero", "Duque", "Rey"];
   const RANK_EN = LANG === "no" ? ["Apprentice", "Scout", "Poet", "Chieftain", "Earl", "King"]
+    : LANG === "sv" ? ["Apprentice", "Wanderer", "Skald (poet)", "Master", "Sage", "Legend"]
     : LANG === "ja" ? ["Apprentice", "Traveler", "Poet", "Samurai", "Feudal lord", "Shogun"]
-    : LANG === "pt" || LANG === "nl" || LANG === "ro" || LANG === "ru" ? ["Apprentice", "Traveler", "Poet", "Master", "Sage", "Legend"]
+    : LANG === "pt" || LANG === "nl" || LANG === "ro" || LANG === "ru" || LANG === "ko" ? ["Apprentice", "Traveler", "Poet", "Master", "Sage", "Legend"]
     : ["Apprentice", "Traveler", "Poet", "Knight", "Duke", "King"];
   const STEP = [0, 200, 600, 1500, 3500, 7000];
   const G = () => (store.game = store.game || { xp: 0, best: 0 });

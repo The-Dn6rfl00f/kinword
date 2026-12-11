@@ -8,7 +8,7 @@ const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return 
 // The four "I speak / I am learning / what is it called in / how do you say it in ___" phrases name the language being learned.
 const NO_ONLY_HOL = new Set(["mai17", "sankthans", "nyttaar"]);
 const LEARN_PHRASES = new Set(["jeg snakker litt norsk", "jeg lærer norsk", "hva heter det på norsk?", "hvordan sier man det på norsk?"]);
-function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru"]; }
+function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru", "sv", "ko"]; }
 
 // Everything about a language that isn't a word: names, voice, greetings, look and feel.
 const LANG_META = {
@@ -121,6 +121,28 @@ const LANG_META = {
     voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Русский (Россия)</b>.",
     soundGuide: "<li>Capital letters show the <b>stressed</b> syllable; unstressed <b>o</b> sounds like 'uh' · <b>ы</b> is a deep 'i' · <b>х</b> is the throaty 'kh' · <b>ь</b> softens the sound before it</li>",
     theme: "russian",
+  },
+  sv: {
+    flag: "🇸🇪", name: "Svenska", en: "Swedish", title: "Svenska Hemma", tagline: "Swedish for Parent &amp; Child", speech: "sv-SE", voiceRe: /^sv\b/i,
+    hello: "Hej", greet: { morning: ["God morgon", "Good morning"], day: ["God eftermiddag", "Good afternoon"], evening: ["God kväll", "Good evening"] },
+    goodjob: ["Bra jobbat", "Well done"], right: "Rätt", notquite: "Nästan", passed: "Klart", practice: "Öva",
+    levels: [["🌱", "Frö", "Seed"], ["🌿", "Grodd", "Sprout"], ["🌳", "Träd", "Tree"], ["🌼", "Midsommarblomster", "Midsummer flower"]],
+    chapters: { first: ["Första stegen", "First steps"], home: ["Hemma", "At home"], out: ["Ute i världen", "Out & about"], nature: ["Naturen", "Nature & seasons"], free: ["Fritid", "Free time"], saga: ["Sagor och historia", "Legends & history"], adult: ["Bara för vuxna", "Adults only"] },
+    motto: ["✿ Lagom är bäst ✿", "Just enough is best"], sample: "Hej! Jag pratar svenska.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Svenska (Sverige)</b>.",
+    soundGuide: "<li><b>å</b> is 'oh' · <b>ä</b> is 'eh' · <b>ö</b> is like the 'ur' in fur · <b>sj</b>, <b>stj</b> and <b>skj</b> make a breathy 'sh' · <b>k</b> and <b>tj</b> before e, i, y, ä, ö are a soft 'sh'</li>",
+    theme: "swedish",
+  },
+  ko: {
+    flag: "🇰🇷", name: "한국어", en: "Korean", title: "우리집 한국어", tagline: "Korean for Parent &amp; Child", speech: "ko-KR", voiceRe: /^ko\b/i,
+    hello: "안녕하세요", logoHello: "안녕", greet: { morning: ["좋은 아침이에요", "Good morning"], day: ["안녕하세요", "Hello"], evening: ["안녕하세요", "Good evening"] },
+    goodjob: ["잘했어요", "Well done"], right: "맞아요", notquite: "거의", passed: "통과", practice: "연습",
+    levels: [["🌱", "씨앗", "Seed"], ["🌿", "새싹", "Sprout"], ["🌳", "나무", "Tree"], ["🌺", "무궁화", "Rose of Sharon"]],
+    chapters: { first: ["첫걸음", "First steps"], home: ["집에서", "At home"], out: ["밖에서", "Out & about"], nature: ["자연", "Nature & seasons"], free: ["여가", "Free time"], saga: ["전설과 역사", "Legends & history"], adult: ["어른 전용", "Adults only"] },
+    motto: ["✿ 천 리 길도 한 걸음부터 ✿", "A thousand-mile road starts with one step"], sample: "안녕하세요! 저는 한국어를 해요.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>한국어 (대한민국)</b>.",
+    soundGuide: "<li>Hangul is read one block (syllable) at a time · <b>eo</b> is 'uh' as in up, <b>eu</b> is 'uh' with flat lips · doubled letters like <b>kk, tt, pp, ss, jj</b> are tense, with no puff of air · sounds change next to each other, and the guide shows the real sound</li>",
+    theme: "korean",
   },
 };
 const LM = LANG_META[LANG];

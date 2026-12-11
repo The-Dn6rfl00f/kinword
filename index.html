@@ -485,7 +485,7 @@
   .hub-note { color: var(--dim); font-size: 13.5px; line-height: 1.45; margin: 22px 4px 8px; text-align: center; }
   .logo[role="button"] { cursor: pointer; }
   /* ---- per-language looks ---- */
-  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ja"] .hero .scene.sc-ja, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ro"] .hero .scene.sc-ro, [data-lang="ru"] .hero .scene.sc-ru { display: block; }
+  .hero .scene { display: none; } [data-lang="no"] .hero .scene.sc-no, [data-lang="fr"] .hero .scene.sc-fr, [data-lang="es"] .hero .scene.sc-es, [data-lang="de"] .hero .scene.sc-de, [data-lang="it"] .hero .scene.sc-it, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ja"] .hero .scene.sc-ja, [data-lang="pt"] .hero .scene.sc-pt, [data-lang="nl"] .hero .scene.sc-nl, [data-lang="ro"] .hero .scene.sc-ro, [data-lang="ru"] .hero .scene.sc-ru, [data-lang="sv"] .hero .scene.sc-sv, [data-lang="ko"] .hero .scene.sc-ko { display: block; }
   [data-lang="fr"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; } [data-lang="es"] .brand::after { content: " ✦"; letter-spacing: 0; font-size: 14px; }
   [data-lang="fr"] .bunad { background: linear-gradient(90deg, #1f3a8a 0 33.3%, #fff 33.3% 66.6%, #e1262d 66.6%); }
   [data-lang="es"] .bunad { background: repeating-linear-gradient(90deg, #c60b1e 0 12px, #f1bf00 12px 24px); height: 12px; }
@@ -539,7 +539,7 @@
   @keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
   /* ---- each language's own decorative motif (no runes) ---- */
-  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "✦"; } [data-lang="es"] { --motif: "✺"; } [data-lang="de"] { --motif: "❖"; } [data-lang="it"] { --motif: "❦"; } [data-lang="ja"] { --motif: "❀"; }
+  :root { --motif: "✶"; } [data-lang="fr"] { --motif: "✦"; } [data-lang="es"] { --motif: "✺"; } [data-lang="de"] { --motif: "❖"; } [data-lang="it"] { --motif: "❦"; } [data-lang="ja"] { --motif: "❀"; } [data-lang="sv"] { --motif: "✿"; } [data-lang="ko"] { --motif: "❋"; }
   .dedic { text-align: center; margin: 40px 0 24px; line-height: 1.7; font-family: "Segoe UI Historic", "Noto Sans Runic", var(--font); font-size: 18px; color: var(--amber-d); letter-spacing: .14em; text-shadow: 0 0 12px rgba(233,185,73,.35); }
   .dedic span { display: block; font-family: var(--font); font-size: 12.5px; color: var(--dim); letter-spacing: .12em; }
   [data-theme="dark"] .dedic { color: var(--amber); }
@@ -1114,6 +1114,8 @@
   [data-lang="nl"] { --red: #ef6c00; --red-d: #a64b00; }   /* Dutch orange */
   [data-lang="ro"] { --red: #2e7d32; --red-d: #1b5e20; }   /* Carpathian forest green */
   [data-lang="ru"] { --red: #9c2b4a; --red-d: #6d1d33; }   /* rowan berry */
+  [data-lang="sv"] { --red: #006aa7; --red-d: #004a75; }   /* Swedish blue */
+  [data-lang="ko"] { --red: #c2552c; --red-d: #8a3a1a; }   /* dancheong vermilion */
   #hub .qs-btn { background: linear-gradient(135deg, #5b4bdb, #8e3fc4); box-shadow: 0 10px 24px rgba(91,75,219,.35), inset 0 1px 0 rgba(255,255,255,.25); }
   .hub-goal { background-image: var(--sheen), linear-gradient(135deg, rgba(224,165,38,.22), transparent 70%) !important; }
   .hub-goal .ring.g { background: conic-gradient(#e0a526 calc(var(--p) * 1%), rgba(127,140,160,.25) 0); }
@@ -1456,6 +1458,38 @@
         <g fill="#fff"><ellipse cx="160" cy="132" rx="6" ry="4"/><ellipse cx="176" cy="135" rx="6" ry="4"/><ellipse cx="190" cy="131" rx="5" ry="3.6"/></g>
         <g fill="#2a2a2a"><circle cx="155" cy="131" r="2"/><circle cx="171" cy="134" r="2"/><circle cx="186" cy="130" r="1.8"/></g>
       </svg>
+      <svg class="scene sc-sv" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="svsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5f0"/><stop offset="1" stop-color="#eef6fd"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#svsky)"/><circle cx="58" cy="30" r="12" fill="#ffe082"/>
+        <path d="M0 92 C60 78 120 86 180 80 S300 76 360 86 V150 H0Z" fill="#3f7a4a"/>
+        <path d="M0 112 C70 106 140 114 210 110 S320 106 360 110 V124 H0Z" fill="#5aa0d8"/>
+        <path d="M0 122 C80 116 170 126 250 120 S330 118 360 122 V150 H0Z" fill="#6fae58"/>
+        <g transform="translate(206 70)"><rect x="0" y="16" width="52" height="30" fill="#a3242f"/><path d="M-5 18 L26 0 L57 18Z" fill="#3a3a3a"/>
+          <rect x="0" y="16" width="3" height="30" fill="#fff"/><rect x="49" y="16" width="3" height="30" fill="#fff"/>
+          <rect x="21" y="28" width="10" height="18" fill="#fff"/><rect x="23" y="30" width="6" height="16" fill="#5a3a22"/>
+          <rect x="7" y="24" width="9" height="8" fill="#fff"/><rect x="8.5" y="25.5" width="6" height="5" fill="#ffd27a"/><rect x="36" y="24" width="9" height="8" fill="#fff"/><rect x="37.5" y="25.5" width="6" height="5" fill="#ffd27a"/></g>
+        <g transform="translate(120 74)"><path d="M0 0 V48" stroke="#5d7b3a" stroke-width="3"/><path d="M-14 10 H14" stroke="#5d7b3a" stroke-width="3"/>
+          <circle cx="-12" cy="18" r="6" fill="none" stroke="#6b9b45" stroke-width="3"/><circle cx="12" cy="18" r="6" fill="none" stroke="#6b9b45" stroke-width="3"/>
+          <path d="M0 -4 l3 4 h-6z" fill="#fecc00"/><path d="M-1 2 h2 v40 h-2z" fill="#fecc00" opacity=".5"/></g>
+        <g><rect x="290" y="62" width="4" height="46" fill="#f3f3f0"/><path d="M290 72 h4 M290 84 h4 M290 96 h4" stroke="#333" stroke-width="1"/><ellipse cx="292" cy="58" rx="14" ry="18" fill="#7cb342"/>
+          <rect x="314" y="70" width="3" height="38" fill="#f3f3f0"/><path d="M314 80 h3 M314 92 h3" stroke="#333" stroke-width="1"/><ellipse cx="315.5" cy="66" rx="11" ry="14" fill="#8bc34a"/></g>
+        <g fill="#fecc00"><circle cx="60" cy="132" r="2.4"/><circle cx="74" cy="136" r="2.4"/><circle cx="160" cy="134" r="2.4"/></g><g fill="#fff"><circle cx="66" cy="128" r="2"/><circle cx="170" cy="138" r="2"/><circle cx="84" cy="132" r="2"/></g>
+      </svg>
+      <svg class="scene sc-ko" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="kosky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9a8"/><stop offset=".7" stop-color="#fbe6cf"/><stop offset="1" stop-color="#fdf3e4"/></linearGradient></defs>
+        <rect width="360" height="150" fill="url(#kosky)"/><circle cx="290" cy="34" r="13" fill="#f4a261" opacity=".9"/>
+        <path d="M0 86 C40 60 80 54 120 72 C150 50 190 44 230 66 C270 48 320 50 360 72 V150 H0Z" fill="#9aa8b8" opacity=".75"/>
+        <path d="M0 104 C50 84 100 80 150 96 C200 80 260 78 360 96 V150 H0Z" fill="#6f8a73"/>
+        <path d="M0 122 C80 114 170 124 250 118 S330 116 360 120 V150 H0Z" fill="#b9a06b"/>
+        <g transform="translate(130 74)"><path d="M-14 16 C-4 12 10 4 50 4 C90 4 104 12 114 16 C100 14 90 18 50 18 C10 18 0 14 -14 16Z" fill="#3b3b44"/>
+          <path d="M-6 16 H106 V20 H-6Z" fill="#2c2c33"/><rect x="2" y="20" width="96" height="26" fill="#f3ead8"/>
+          <path d="M2 20 V46 M26 20 V46 M50 20 V46 M74 20 V46 M98 20 V46 M2 33 H98" stroke="#7a4b2a" stroke-width="2"/>
+          <rect x="-2" y="46" width="104" height="6" fill="#8a8178"/><rect x="40" y="28" width="20" height="18" fill="#c9a46a"/></g>
+        <g transform="translate(60 70)"><path d="M0 52 C2 36 -2 22 4 10" stroke="#5d3b22" stroke-width="4" fill="none"/><path d="M3 22 C-10 18 -16 10 -18 2 M4 14 C14 8 22 6 26 -2" stroke="#5d3b22" stroke-width="2" fill="none"/>
+          <g fill="#f57c00"><circle cx="-16" cy="4" r="3.6"/><circle cx="-6" cy="12" r="3.6"/><circle cx="16" cy="6" r="3.6"/><circle cx="24" cy="0" r="3.6"/><circle cx="6" cy="0" r="3.6"/></g></g>
+        <g transform="translate(250 30) rotate(-8)"><rect x="0" y="0" width="22" height="28" fill="#fff" stroke="#3b3b44" stroke-width="1.2"/><circle cx="11" cy="14" r="5" fill="#fdf3e4" stroke="#3b3b44" stroke-width="1"/>
+          <path d="M0 0 H22 V5 H0Z" fill="#cd2e3a"/><path d="M11 28 C6 40 16 46 10 58" stroke="#3b3b44" stroke-width="1" fill="none"/></g>
+      </svg>
       <svg class="scene sc-ru" viewBox="0 0 360 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs><linearGradient id="rusky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7fb8"/><stop offset=".7" stop-color="#f3c6c9"/><stop offset="1" stop-color="#fbe3d0"/></linearGradient></defs>
         <rect width="360" height="150" fill="url(#rusky)"/>
@@ -1720,7 +1754,7 @@
   <section id="childCats" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Home"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1>Child mode</h1><p>Pick a picture group</p></div></div>
-    <button class="mode abc kid" onclick="openAlpha(true)"><span class="e">ABC</span><span><h2>ABC</h2><p>Tap a letter, hear it, see a picture.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
+    <button class="mode abc kid" onclick="openAlpha(true)"><span class="e" id="abcBadge">ABC</span><span><h2 id="abcName">ABC</h2><p>Tap a letter, hear it, see a picture.</p></span><span class="go"><svg class="ic"><use href="#i-next"/></svg></span></button>
     <div class="grid" id="catGrid"></div>
   </section>
 
@@ -1942,7 +1976,7 @@ function saveVoice() { store.voice = $("voiceSel").value; save(); }
 function alphaEx(L) {
   const kid = alphaKid;
   // strip the article in every language (le/el/der/il/o/de/het…) and the (m)/(f) note, so "der Apfel" matches "Apfel"
-  const bare = s => s.toLowerCase().replace(/^(le |la |les |l'|l’|el |los |las |un |une |una |uno |der |die |das |ein |eine |il |lo |gli |i |o |a |os |as |de |het |een )/, "").replace(/ \((m|f|n)\)$/, "").trim();
+  const bare = s => s.toLowerCase().replace(/^(le |la |les |l'|l’|el |los |las |un |une |una |uno |der |die |das |ein |eine |il |lo |gli |i |o |a |os |as |de |het |een |ett |en )/, "").replace(/ \((m|f|n)\)$/, "").trim();
   const hira = s => String(s || "").replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   if (LANG === "ja") { for (const no of L[3]) { const w = WORDS.find(x => hira(x.kana || x.no) === hira(no)); if (w && (!kid || (forChild(w) && hasPicture(w)))) return w; }
     return WORDS.find(w => hira(w.kana || w.no).startsWith(L[0]) && hasPicture(w) && (!kid || forChild(w))) || null; }
@@ -1960,8 +1994,8 @@ function openAlpha(kid) {
   $("alphaGrid").className = "alpha-grid" + (kid ? " kid" : "");
   $("alphaGrid").innerHTML = A.letters.map((L, i) => {
     const w = alphaEx(L), rare = L[4] ? " rare" : "", nord = LANG === "no" && i >= 26 ? " nord" : "";
-    if (kid) return `<button class="atile${nord}" style="--h:${(i * 37) % 360}" onclick="alphaTap(${i})"><b>${L[0]}${LANG === "ja" ? "" : L[0].toLowerCase()}</b>${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
-    return `<button class="arow${rare}${nord}" onclick="alphaTap(${i})"><b class="al">${L[0]}<small>${LANG === "ja" ? (L[6] || "") : L[0].toLowerCase()}</small></b>
+    if (kid) return `<button class="atile${nord}" style="--h:${(i * 37) % 360}" onclick="alphaTap(${i})"><b>${L[0]}${(LANG === "ja" || LANG === "ko") ? "" : L[0].toLowerCase()}</b>${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
+    return `<button class="arow${rare}${nord}" onclick="alphaTap(${i})"><b class="al">${L[0]}<small>${(LANG === "ja" || LANG === "ko") ? (L[6] || "") : L[0].toLowerCase()}</small></b>
       <span class="ai"><span class="an">say: <b>${L[1]}</b></span><span class="as">${L[2]}</span>${w ? `<span class="aw">${w.no} · <i>${w.en.split(" / ")[0]}</i></span>` : ""}</span>
       ${w ? `<span class="ap">${pic(w)}</span>` : ""}</button>`;
   }).join("");
@@ -1974,7 +2008,7 @@ function alphaTap(i) {
   speak(L[5] || L[0], alphaKid ? .8 : undefined);
   if (w) setTimeout(() => speak(w.no, alphaKid ? .75 : undefined), 1100);
   if (!alphaKid) return;
-  $("alphaPopBody").innerHTML = `<div class="big-l">${L[0]}${LANG === "ja" ? "" : L[0].toLowerCase()}</div>${w ? `<div class="pop-pic">${pic(w)}</div><div class="pop-w">${w.no}</div><div class="pop-en">${w.en.split(" / ")[0]}</div>` : ""}`;
+  $("alphaPopBody").innerHTML = `<div class="big-l">${L[0]}${(LANG === "ja" || LANG === "ko") ? "" : L[0].toLowerCase()}</div>${w ? `<div class="pop-pic">${pic(w)}</div><div class="pop-w">${w.no}</div><div class="pop-en">${w.en.split(" / ")[0]}</div>` : ""}`;
   $("alphaPop").classList.remove("hidden");
 }
 
@@ -1994,7 +2028,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#2f4fb5"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#d81b78"], de: ["Castles, forests & Christmas markets", "#b7791f"], it: ["Piazzas, pasta & Tuscan hills", "#00897b"], ja: ["Cherry blossoms, temples & Mount Fuji", "#7b3fa0"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#0284a8"], nl: ["Canals, bikes, tulips & windmills", "#ef6c00"] , ro: ["Carpathians, painted monasteries & mărțișor", "#2e7d32"], ru: ["Birch forests, fairy tales & matryoshkas", "#9c2b4a"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#2f4fb5"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#d81b78"], de: ["Castles, forests & Christmas markets", "#b7791f"], it: ["Piazzas, pasta & Tuscan hills", "#00897b"], ja: ["Cherry blossoms, temples & Mount Fuji", "#7b3fa0"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#0284a8"], nl: ["Canals, bikes, tulips & windmills", "#ef6c00"] , ro: ["Carpathians, painted monasteries & mărțișor", "#2e7d32"], ru: ["Birch forests, fairy tales & matryoshkas", "#9c2b4a"], sv: ["Red cottages, midsummer & fika", "#006aa7"], ko: ["Hanok roofs, kites & kimchi", "#c2552c"] };
 function openHub() {
   try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
   const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
@@ -2072,6 +2106,8 @@ function openLangSheet() {
   requestAnimationFrame(() => s.classList.add("open"));
 }
 langPicker();
+// the Child-mode letters button uses the name children of that language use (가나다, АБВ, あいうえお), not always "ABC"
+{ const A = (typeof ALPHABET !== "undefined") && ALPHABET[LANG], k = A && A.kidTitle; if (k) { const b = $("abcBadge"), nm = $("abcName"); if (nm) nm.textContent = k; if (b) { b.textContent = k.slice(0, 3); b.style.fontSize = k.length > 3 ? "15px" : ""; } } }
 // ---------- THEME: auto / light / dark ----------
 const darkQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 function applyTheme() {

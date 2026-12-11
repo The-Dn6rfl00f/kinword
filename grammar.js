@@ -44,6 +44,21 @@ const GRAMMAR = {
   ]
 };
 GRAMMAR.pt = null; GRAMMAR.nl = null; // added with those languages
+GRAMMAR.sv = [
+  "<b>Two genders.</b> Nouns are <i>en</i> (en katt, a cat) or <i>ett</i> (ett hus, a house). Most are en; learn each word with its en or ett.",
+  "<b>\"The\" goes on the end.</b> katt → <i>katten</i> (the cat), hus → <i>huset</i> (the house).",
+  "<b>Verbs don't change for the person.</b> jag <i>är</i>, du <i>är</i>, vi <i>är</i>: I am, you are, we are.",
+  "<b>The verb comes second.</b> <i>I dag äter vi fisk</i>: today eat we fish. Questions start with the verb: <i>Äter du?</i>",
+  "<b>Polite is easy.</b> Use <i>du</i> (you) with everyone. Say <i>tack</i> often, and <i>tack för maten</i> after a meal."
+];
+GRAMMAR.ko = [
+  "<b>Blocks, not letters in a row.</b> Each syllable is one block: ㄱ + ㅏ = 가. Read block by block: 고양이 = go-yang-i (cat).",
+  "<b>The verb comes last.</b> 저는 사과를 먹어요: I an-apple eat. Small endings (particles) show who does what: 는/은 marks the topic, 를/을 the object.",
+  "<b>No \"a\" or \"the\", and often no \"I\" or \"you\".</b> 사과 is apple, an apple or the apple. If it's clear who you mean, leave the person out.",
+  "<b>Politeness lives in the ending.</b> 먹어요 (polite, everyday) vs 먹어 (casual, with family and friends). With adults you don't know, use the -요 form.",
+  "<b>Questions just rise.</b> 먹어요. (I eat.) → 먹어요? (Do you eat?) Same words, your voice goes up at the end."
+];
+
 function fillGrammar() {
   const g = GRAMMAR[LANG], box = document.getElementById("grammarBox");
   if (!box) return;

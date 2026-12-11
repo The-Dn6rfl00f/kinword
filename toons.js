@@ -20,7 +20,7 @@ const P = {
 };
 // French and Spanish families get their own look: darker hair, home-country colours (Norway stays blond with bunad red)
 if (typeof LANG !== "undefined" && LANG !== "no") {
-  const DK = LANG === "ja" ? "#1c1a1a" : "#3b2416", CH = LANG === "ja" ? "#2b2422" : LANG === "es" ? "#2e1c12" : "#5a3a22";
+  const DK = (LANG === "ja" || LANG === "ko") ? "#1c1a1a" : "#3b2416", CH = (LANG === "ja" || LANG === "ko") ? "#2b2422" : LANG === "es" ? "#2e1c12" : "#5a3a22";
   const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : LANG === "de" ? ["#2b2b2b", "#dd0000", "#ffce00", "#2b2b2b"] : LANG === "it" ? ["#009246", "#f4f5f0", "#ce2b37", "#009246"] : LANG === "ja" ? ["#bc002d", "#f4f1ea", "#1f3a5f", "#bc002d"] : LANG === "pt" ? ["#009b3a", "#fedf00", "#002776", "#009b3a"] : LANG === "nl" ? ["#ff7f00", "#f4f1ea", "#21468b", "#ff7f00"] : LANG === "ro" ? ["#f4f1ea", "#c62828", "#1a1a1a", "#c62828"] : LANG === "ru" ? ["#b71c1c", "#f9a825", "#1a1a1a", "#b71c1c"] : [RED, GOLD, RED, "#1f6b3a"];
   Object.values(P).forEach((o, i) => { if (o.hc === BL || o.hc === RH) o.hc = i % 2 ? DK : CH; if (o.sw && o.hc !== GR) o.sw = SW[i % SW.length]; });
 }
@@ -97,7 +97,7 @@ const person = (o) => {
   if (o.hair === "pig") s += `<circle cx="27" cy="52" r="7" fill="${o.hc}"/><circle cx="73" cy="52" r="7" fill="${o.hc}"/><circle cx="31" cy="47" r="2" fill="${RED}"/><circle cx="69" cy="47" r="2" fill="${RED}"/>`;
   if (o.hair && o.hair !== "none") s += `<path d="M31 42C30 25 41 21 50 21S70 25 69 42C66 33 59 30 50 30S35 33 31 42Z" fill="${o.hc}"/>`;
   if (o.hair === "long") s += `<path d="M31 42C31 30 40 25 47 25L40 36Z" fill="${o.hc}"/>`;
-  const bd = o.beard && !(typeof LANG !== "undefined" && LANG === "ja" && o.hat !== "viking");
+  const bd = o.beard && !(typeof LANG !== "undefined" && (LANG === "ja" || LANG === "ko") && o.hat !== "viking");
   if (bd) s += `<path d="M32 47C33 62 43 67 50 67S67 62 68 47C64 55 58 58 50 58S36 55 32 47Z" fill="${o.hc}"/>`;
   s += eyes + `<circle cx="38" cy="51" r="3.2" fill="#f4a5a0" opacity=".55"/><circle cx="62" cy="51" r="3.2" fill="#f4a5a0" opacity=".55"/>`;
   s += `<path d="M44 52Q50 57 56 52" stroke="${bd ? "#6b3a20" : DK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;

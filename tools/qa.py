@@ -23,7 +23,8 @@ for k, v in FX.get("add", {}).items():
     if not v.get("f"): E(f"audit photo '{k}' has no source file for its credit")
 # 3. language packs
 LANGS = [l[:-3] for l in os.listdir(os.path.join(APP, "lang")) if l.endswith(".js")]
-nordic = re.compile(r"[æøå]", re.I)
+NORDIC = re.compile(r"[æøå]", re.I)
+nordic_for = lambda l: re.compile(r"[æø]", re.I) if l == "sv" else NORDIC   # Swedish has å of its own, but never æ or ø
 for l in sorted(LANGS):
     t = R(f"lang/{l}.js"); Pk = json.loads(t[t.index("HJEM_PACK(") + 10:t.rindex(");")])
     for k, v in Pk.get("photos", {}).items():
@@ -31,13 +32,13 @@ for l in sorted(LANGS):
     for sid, v in Pk.get("sets", {}).items():
         name = v[0] if isinstance(v, list) else v
         if not name or not str(name).strip(): E(f"{l}: set '{sid}' has no name")
-        elif nordic.search(str(name)) and l not in ("no",): E(f"{l}: set '{sid}' name looks Norwegian: {name}")
+        elif nordic_for(l).search(str(name)) and l not in ("no",): E(f"{l}: set '{sid}' name looks Norwegian: {name}")
     seen = {}
     for wid, v in Pk.get("words", {}).items():
         if v is None: continue
         if len(v) < 3 or not all(isinstance(x, str) and x.strip() for x in v[:3]): E(f"{l}: word '{wid}' incomplete {v}"); continue
         if len(v[2]) > 130: W(f"{l}: long hook for '{wid}'")
-        if l != "ja" and nordic.search(v[0]) and l not in ("de",): W(f"{l}: '{wid}' -> '{v[0]}' contains æ/ø/å")
+        if l != "ja" and nordic_for(l).search(v[0]) and l not in ("de",): W(f"{l}: '{wid}' -> '{v[0]}' contains æ/ø/å")
     if l == "ja":
         kana = Pk.get("kana", {})
         kanji = re.compile(r"[\u4e00-\u9fff]")
@@ -69,7 +70,10 @@ import csv as _csv, glob
 _NO_ONLY = {r[0] for r in _csv.reader(io.open(os.path.join(APP, "tools", "lang-template", "words_en.tsv"), encoding="utf-8"), delimiter="\t") if len(r) > 5 and r[5] == "yes"}
 _LOCAL_OK = {"fr": {"medisterkaker", "sandkake", "surkål"}, "de": {"romjul", "nissen"}, "it": {"skolebrød"},
   "ja": {"bunad", "skillingsbolle"}, "ro": {"medisterkaker", "kaviar", "bunad", "pulk"},
-  "ru": {"mørketid", "medisterkaker", "kaviar", "juletrefest", "multe", "bunad", "pulk", "bandy"}}
+  "ru": {"mørketid", "medisterkaker", "kaviar", "juletrefest", "multe", "bunad", "pulk", "bandy"},
+  "sv": {"Melodi Grand Prix", "vinmonopol", "Vipps", "bandy", "bunad", "fattigmann", "fellesferie", "joik", "julebrus", "julebukk", "julenek",
+         "juletrefest", "kaviar", "kransekake", "lillejulaften", "lussekatt", "multe", "nissen", "pulk", "romjul", "sandkake", "skillingsbolle", "skolebrød"},
+  "ko": {"bunad", "pulk"}}
 for _f in sorted(glob.glob(os.path.join(APP, "lang", "*.js"))):
     _L = os.path.basename(_f)[:-3]; _t = io.open(_f, encoding="utf-8").read()
     try: _P = json.loads(_t[_t.index("{"):_t.rindex("}") + 1])

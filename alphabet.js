@@ -376,7 +376,7 @@ ALPHABET.ro = {
 };
 
 ALPHABET.ru = {
-  title: "Алфавит", en: "The Cyrillic alphabet", count: 33,
+  title: "Алфавит", en: "The Cyrillic alphabet", count: 33, kidTitle: "АБВ",
   intro: "Russian is written in the Cyrillic alphabet: 33 letters. Some look like English letters but sound different (В is 'v', Н is 'n', Р is 'r', С is 's'). Children learn them from the 'Букварь', their first reading book. Ъ and Ь have no sound of their own.",
   letters: [
     ["А", "a", "'ah' in father", ["арбуз", "автобус"]],
@@ -416,5 +416,82 @@ ALPHABET.ru = {
   combos: [
     ["ж ш ч щ", "sounds English writes with two letters", "щётка", "brush"], ["ё", "always stressed 'yo'", "ёж", "hedgehog"], ["-ого", "read 'ova', not 'oga'", "сегодня", "today"],
     ["ь", "soft sign: softens the letter before", "мать", "mother"], ["ъ", "hard sign: a tiny pause", "подъезд", "entrance"], ["unstressed о", "'uh'", "молоко", "milk"],
+  ],
+};
+
+ALPHABET.sv = {
+  title: "Alfabetet", en: "The alphabet", count: 29,
+  intro: "Swedish has 29 letters: the 26 you know, plus Å, Ä and Ö at the end. Swedish children sing the alphabet song and learn Å, Ä, Ö as letters of their own, not as A and O with marks. Q, W, X and Z show up only in borrowed words.",
+  letters: [
+    ["A", "ah", "long 'ah' in father", ["apa", "ananas", "äpple"]],
+    ["B", "beh", "like English b", ["banan", "bil", "boll"]],
+    ["C", "seh", "'s' before e, i, y; otherwise 'k'", ["cykel", "citron"]],
+    ["D", "deh", "like English d", ["docka", "dörr"]],
+    ["E", "eh", "long 'eh', like the e in 'they'", ["elefant", "ekorre"]],
+    ["F", "eff", "like English f", ["fisk", "fågel", "fjäril"]],
+    ["G", "geh", "'g'; before e, i, y, ä, ö it is a 'y' sound", ["gris", "glass", "gurka"]],
+    ["H", "haw", "like English h", ["hus", "hund", "häst"]],
+    ["I", "ee", "'ee' in see", ["igelkott"]],
+    ["J", "yee", "always 'y' as in yes", ["jordgubbe", "julgran"]],
+    ["K", "kaw", "'k'; before e, i, y, ä, ö it is a soft 'sh'", ["katt", "ko", "kanin"]],
+    ["L", "ell", "like English l", ["lejon", "lampa"]],
+    ["M", "emm", "like English m", ["mus", "mjölk", "måne"]],
+    ["N", "enn", "like English n", ["näsa", "nyckel"]],
+    ["O", "oo", "often 'oo' as in moon", ["orm", "ost"]],
+    ["P", "peh", "like English p", ["päron", "penna", "pingvin"]],
+    ["Q", "koo", "'k', only in borrowed words", ["quiz"], "rare"],
+    ["R", "err", "a tapped or rolled r", ["räv", "regn"]],
+    ["S", "ess", "like English s", ["sol", "säng", "sko"]],
+    ["T", "teh", "like English t", ["tåg", "tand", "tomat"]],
+    ["U", "uu", "'oo' with tightly rounded lips", ["uggla"]],
+    ["V", "veh", "like English v", ["vatten", "varg"]],
+    ["W", "dubbel-veh", "same as v, only in borrowed words", ["wienerbröd"], "rare"],
+    ["X", "eks", "'ks', only in borrowed words", ["xylofon"], "rare"],
+    ["Y", "yy", "'ee' with rounded lips", ["yxa"]],
+    ["Z", "säta", "'s', only in borrowed words", ["zebra"], "rare"],
+    ["Å", "oh", "'oh' as in more", ["åsna", "åska"]],
+    ["Ä", "eh", "'eh' as in bed", ["äpple", "älg", "ägg"]],
+    ["Ö", "ur", "like the 'ur' in fur, without the r", ["öra", "öga", "örn"]],
+  ],
+  combos: [
+    ["sj / stj / skj", "a breathy 'sh', made with rounded lips", "sju", "seven"], ["tj / k + e, i, y, ä, ö", "a soft 'sh' (like ch in cheese, softer)", "kyckling", "chicken"],
+    ["ng", "'ng' as in sing, never with a hard g", "sång", "song"], ["rs", "said as 'sh' in most of Sweden", "kors", "cross"],
+    ["g + e, i, y, ä, ö", "'y' as in yes", "göra", "to do"], ["double letters", "the vowel before them is short", "katt", "cat"],
+  ],
+};
+
+ALPHABET.ko = {
+  title: "한글", en: "Hangul", count: 24, kidTitle: "가나다",
+  intro: "Korean is written in Hangul: 14 basic consonants and 10 basic vowels, put together into blocks, one block per syllable (ㄱ + ㅏ = 가). Korean children learn the consonants in the order 가 나 다 라 마 바 사. A king and his scholars designed Hangul in 1443 so everyone could learn to read.",
+  letters: [
+    ["ㄱ", "기역", "'g' or 'k'", ["고양이", "기차", "가방"], "", "", "g/k"],
+    ["ㄴ", "니은", "'n'", ["나비", "눈"], "", "", "n"],
+    ["ㄷ", "디귿", "'d' or 't'", ["다리", "달", "돼지"], "", "", "d/t"],
+    ["ㄹ", "리을", "between 'r' and 'l'", ["로봇", "레몬"], "", "", "r/l"],
+    ["ㅁ", "미음", "'m'", ["모자", "물", "말"], "", "", "m"],
+    ["ㅂ", "비읍", "'b' or 'p'", ["바나나", "버스", "비"], "", "", "b/p"],
+    ["ㅅ", "시옷", "'s' (before ㅣ it is 'sh')", ["사과", "새", "수박"], "", "", "s"],
+    ["ㅇ", "이응", "silent at the start of a block, 'ng' at the end", ["오리", "우유", "아기"], "", "", "-/ng"],
+    ["ㅈ", "지읒", "'j'", ["자동차", "주스"], "", "", "j"],
+    ["ㅊ", "치읓", "'ch' with a puff of air", ["치즈", "책", "칫솔"], "", "", "ch"],
+    ["ㅋ", "키읔", "'k' with a puff of air", ["코", "케이크", "코끼리"], "", "", "k"],
+    ["ㅌ", "티읕", "'t' with a puff of air", ["토끼", "토마토", "트럭"], "", "", "t"],
+    ["ㅍ", "피읖", "'p' with a puff of air", ["포도", "피자", "펭귄"], "", "", "p"],
+    ["ㅎ", "히읗", "'h'", ["하마", "호랑이", "해"], "", "", "h"],
+    ["ㅏ", "아", "'a' as in father", ["아기", "아빠"], "", "", "a"],
+    ["ㅑ", "야", "'ya' as in yard", ["야구", "약"], "", "", "ya"],
+    ["ㅓ", "어", "'uh' as in up", ["어머니", "엄마"], "", "", "eo"],
+    ["ㅕ", "여", "'yuh' as in young", ["여우", "연필"], "", "", "yeo"],
+    ["ㅗ", "오", "'o' as in go", ["오리", "오이"], "", "", "o"],
+    ["ㅛ", "요", "'yo' as in yoga", ["요리", "요요"], "", "", "yo"],
+    ["ㅜ", "우", "'oo' as in moon", ["우유", "우산"], "", "", "u"],
+    ["ㅠ", "유", "'yoo' as in you", ["유리", "유령"], "", "", "yu"],
+    ["ㅡ", "으", "'uh' with flat, smiling lips", ["음악", "그림"], "", "", "eu"],
+    ["ㅣ", "이", "'ee' as in see", ["이", "이불"], "", "", "i"],
+  ],
+  combos: [
+    ["가 = ㄱ + ㅏ", "a block: consonant on the left, vowel on the right", "가방", "bag"], ["고 = ㄱ + ㅗ", "round vowels (ㅗ ㅜ ㅡ) go under the consonant", "고양이", "cat"],
+    ["받침 (bottom letter)", "a consonant under the block ends the syllable", "물", "water"], ["ㄲ ㄸ ㅃ ㅆ ㅉ", "doubled letters are tense: no puff of air", "토끼", "rabbit"],
+    ["ㅐ / ㅔ", "both say 'e' as in bed", "새", "bird"], ["ㅘ ㅝ", "two vowels blend: wa, wo", "사과", "apple"],
   ],
 };
