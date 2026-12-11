@@ -101,6 +101,15 @@ function checkLang(win, L) {
       s.textContent = `{ const bad = []; for (const [n, fn] of [["homepage", () => openHub()], ["language home", () => show("home")], ["adult sets", () => openAdultHub()], ["child sets", () => show("childCats")], ["practice", () => openPractice()], ["duel", () => openDuel()], ["alphabet", () => openAlpha(true)], ["settings", () => show("settings")]]) { try { fn(); const sec = document.querySelector("section:not(.hidden)"); const tiny = sec ? [...sec.querySelectorAll("button, summary")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 36 && !b.closest(".lang, .say-mini, svg"); }).map(b => (b.textContent || b.getAttribute("aria-label") || "?").trim().slice(0, 24)) : []; if (tiny.length) bad.push(n + ": " + tiny.length + " buttons under 36px tall (" + tiny.slice(0, 3).join(", ") + ")"); } catch (e) { bad.push(n + ": " + e.message); } } document.body.dataset.qascreens = JSON.stringify(bad); }`;
       D.body.appendChild(s); await new Promise(r => setTimeout(r, 300));
       JSON.parse(D.body.dataset.qascreens || '["screen check did not run"]').forEach(m => res.push(["E", "screen problem: " + m])); }
+    // sideways phone: the answer buttons must never cover the flashcard's word or sound guide (added v118)
+    { const ow = f.style.width, oh = f.style.height; f.style.width = "812px"; f.style.height = "375px"; await new Promise(r => setTimeout(r, 300));
+      const D = f.contentDocument, s = D.createElement("script");
+      s.textContent = `try { quickStart(); } catch (e) {}`; D.body.appendChild(s); await new Promise(r => setTimeout(r, 500));
+      const b = D.getElementById("frontBtns"), cov = [];
+      if (b && b.offsetParent) { const br = b.getBoundingClientRect();
+        D.querySelectorAll("#adult #card .no, #adult #card .sayit, #adult #card .speak").forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.bottom > br.top && r.top < br.bottom) cov.push(e.className); }); }
+      if (cov.length) res.push(["E", "sideways: answer buttons cover the card (" + cov.join(", ") + ")"]);
+      f.style.width = ow; f.style.height = oh; }
     errs.forEach(m => res.push(["E", "console error: " + m]));
     report[L] = res; f.remove();
   }

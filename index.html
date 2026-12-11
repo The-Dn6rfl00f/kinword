@@ -1187,6 +1187,12 @@
   .label, .hub-label { margin-top: 22px !important; }
   .sgroup { border-radius: 22px; }
   .sgroup h3 { letter-spacing: .02em; }
+
+  /* v118: sideways phones are short; pinned answer buttons would cover the card, so let them flow under it */
+  @media (orientation: landscape) and (max-height: 520px) {
+    #adult #frontBtns, #adult #backBtns, #adult #skipRow { position: static !important; box-shadow: none !important; }
+    .buddy { display: none !important; }
+  }
 </style>
 
 
