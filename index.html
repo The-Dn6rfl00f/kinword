@@ -1121,6 +1121,21 @@
   .quests { background-image: linear-gradient(135deg, rgba(91,75,219,.14), transparent 70%); }
   .q-row.ok .q-e { background: #5b4bdb; }
   .q-t s { background: linear-gradient(90deg, #0097a7, #5b4bdb); }
+
+  /* v113 calmer round: answer buttons stay in one place at the bottom, tap the card to reveal, halfway cheer */
+  #adult { padding-bottom: 8px; }
+  #adult #card { cursor: pointer; }
+  #adult #frontBtns, #adult #backBtns, #adult #skipRow { position: sticky; z-index: 6; margin: 0; padding: 8px; border-radius: 24px;
+    background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  #adult #frontBtns, #adult #backBtns { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  #adult #skipRow { bottom: calc(80px + env(safe-area-inset-bottom)); background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 0; }
+  #adult #frontBtns .btn, #adult #backBtns .btn { margin: 0; min-height: 58px; }
+  #adult #frontBtns .btn small { display: block; font-size: 11px; opacity: .8; font-weight: 700; }
+  .half-cheer { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 8px;
+    border-radius: 99px; background: #fffaf2; color: #1c1d2b; font-weight: 800; box-shadow: 0 10px 26px rgba(0,0,0,.25); animation: halfIn 2.2s ease both; pointer-events: none; }
+  .half-cheer svg { width: 40px !important; height: 40px !important; }
+  @keyframes halfIn { 0% { opacity: 0; transform: translate(-50%, -10px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -6px); } }
+  [data-motion="calm"] .half-cheer { animation: none; }
 </style>
 
 
@@ -1416,7 +1431,7 @@
         <div class="note spice hidden" id="cardNote" style="text-align:left"></div>
       </div>
     </div>
-    <div id="frontBtns" class="row"><button class="btn ghost skip" onclick="skipCard()">Skip</button><button class="btn pink" onclick="reveal()">Show meaning</button></div>
+    <div id="frontBtns" class="row"><button class="btn ghost skip" onclick="skipCard()">Skip</button><button class="btn pink" onclick="reveal()">Show meaning<small>or tap the card</small></button></div>
     <div id="backBtns" class="row hidden">
       <button class="btn orange" onclick="grade('again')">Again<small>next session</small></button>
       <button class="btn green" onclick="grade('got')">Got it<small id="gotWhen">comes back later</small></button>
@@ -1895,7 +1910,7 @@ function show(id) {
   if (sec && pref("motion") !== "calm") { sec.classList.remove("enter"); void sec.offsetWidth; sec.classList.add("enter"); }
   const back = popping && SCROLL[id] != null && ["adultHub", "childCats", "practice", "setView", "hub"].includes(id);
   window.scrollTo(0, back ? SCROLL[id] : 0);
-  $("fab").classList.toggle("hidden", id === "hub");
+  $("fab").classList.toggle("hidden", id === "hub" || id === "adult");
   if (!popping && id !== prev && id !== "hub") history.pushState({ nh: id }, "");
   curScreen = id;
 }
@@ -2072,7 +2087,9 @@ function startAdult(setId, customPool, customTitle) {
 function showCard() {
   current = queue[qi];
   const isNew = !prog(current), c = cat(current.cat);
-  $("sessSub").textContent = `Card ${qi + 1} of ${queue.length}`;
+  const left = queue.length - qi;
+  $("sessSub").textContent = `Card ${qi + 1} of ${queue.length} · ${left === 1 ? "last one!" : left + " to go"}`;
+  if (queue.length >= 4 && qi === Math.floor(queue.length / 2)) halfCheer();
   $("card").className = "card " + (isNew ? "new" : "review");
   $("cardTag").className = "tag " + (isNew ? "new" : "review"); $("cardTag").textContent = isNew ? "NEW" : "REVIEW";
   $("cardSet").textContent = c.en;
@@ -2098,6 +2115,15 @@ function showCard() {
   document.querySelectorAll("#prog i").forEach((b, i) => b.classList.toggle("on", i < qi));
   if (!enFirst && pref("auto") === "on") speak(current.no);
 }
+// a small, quiet "halfway" moment: no sound, gone in 2 seconds
+function halfCheer() {
+  const lines = ["Halfway there!", "Nice, halfway!", "Half done. Keep the rhythm!"];
+  const h = document.createElement("div"); h.className = "half-cheer";
+  h.innerHTML = `<span>${window.mascot ? mascot("cheer", 40) : "🐏"}</span><b>${lines[Math.floor(Math.random() * lines.length)]}</b>`;
+  document.body.appendChild(h); setTimeout(() => h.remove(), 2200);
+}
+// tap anywhere on the card to see the meaning (a bigger, easier target)
+document.addEventListener("click", e => { const c = e.target.closest("#adult #card"); if (!c || e.target.closest("button, a")) return; if (!$("frontBtns").classList.contains("hidden")) reveal(); });
 function reveal() {
   const card = $("card"); card.classList.remove("flip"); void card.offsetWidth; card.classList.add("flip");
   setTimeout(() => $("cardBack").classList.remove("hidden"), 170);
