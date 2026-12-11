@@ -72,6 +72,12 @@ function checkLang(win, L) {
   const okNum = EMERGENCY[L] || ["112"];
   WORDS.forEach(w => { const m = String(w.no + " " + (w.hook || "")).match(/\b(11\d|1[59]\d|15|17|18|911)\b/g); if (m && /(ring|call|ligue|chiama|ruf|appel|llama|bel|電話|番)/i.test(w.no + w.en)) m.forEach(n => { if (!okNum.includes(n)) E(`wrong emergency number ${n} in "${w.no}" (${w.en})`); }); });
   // 5a. Child mode: every child word shows a real picture, never a text card with the word written on it
+  // 4b. no Norwegian words drawn inside pictures (added v134: calendars showed LØR / SØN / I GÅR / MÅNED in Portuguese and every other language)
+  if (L !== "no" && W.pic) { const bad = new Set(), nord = L === "sv" ? /[æø]/i : /[æøå]/i;
+    WORDS.forEach(w => { const h = String(W.pic(w) || ""); (h.match(/<text[^>]*>[^<]*<\/text>/g) || []).forEach(x => { const s = x.replace(/<[^>]+>/g, "").trim();
+      const own = String(w.no).toUpperCase().replace(/^(LE |LA |EL |DER |DIE |DAS |IL |LO |O |A |DE |HET |EN |ETT )/, ""); if (s && own.startsWith(s.toUpperCase())) return;   // the learner's own word is fine (Swedish fredag, German Freitag)
+      if (nord.test(s) || /^(MAN|TIR|ONS|TOR|FRE|I DAG|I MORGEN|UKE)$/.test(s)) bad.add(w.no + " → " + s); }); });
+    if (bad.size) E(`${bad.size} pictures have Norwegian words drawn in, e.g. ${[...bad].slice(0, 3).join(", ")}`); }
   if (W.pic && W.card) { const tc = WORDS.filter(w => W.forChild(w) && W.pic(w) === W.card(w)); if (tc.length) E(`${tc.length} Child-mode words show a text card instead of a picture, e.g. ${tc.slice(0, 4).map(w => w.no).join(", ")}`); }
   // 5c. Child mode: no two words in one set show the same (or a look-alike) picture
   if (W.photo && W.toon) {

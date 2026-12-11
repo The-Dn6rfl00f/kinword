@@ -261,7 +261,10 @@ const O = {
   basket: `<path d="M16 44h68l-8 42H24z" fill="#c98a4b"/><path d="M16 44h68" stroke="#8a5a2b" stroke-width="4"/><path d="M30 50l4 32M44 50l2 32M58 50l-2 32M70 50l-4 32" stroke="#8a5a2b" stroke-width="2"/><circle cx="36" cy="38" r="8" fill="${RED}"/><rect x="48" y="26" width="16" height="16" rx="2" fill="${GOLD}"/>`,
   eye: `<path d="M8 50q42-40 84 0q-42 40-84 0z" fill="${WH}" stroke="${DK}" stroke-width="3"/><circle cx="50" cy="50" r="15" fill="#4f8fb8"/><circle cx="50" cy="50" r="7" fill="${DK}"/><circle cx="45" cy="45" r="3" fill="${WH}"/>`,
   ear: `<path d="M60 20c-22-4-34 12-32 30 1 10 8 14 10 22 2 10 14 14 20 4" fill="${SK}" stroke="${SK2}" stroke-width="3"/><path d="M50 36c-8 0-10 10-4 14 4 3 2 8-2 8" fill="none" stroke="${SK2}" stroke-width="3"/><path d="M72 36q8 14 0 28M80 28q14 22 0 44" stroke="#4a8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-  stop: `<path d="M34 10h32l24 24v32L66 90H34L10 66V34z" fill="${RED}" stroke="${WH}" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="${WH}">STOP</text>`,
+  // each country's real stop sign (v134): Brazil PARE, Korea 정지, Japan a red triangle with 止まれ; Europe and Russia say STOP
+  stop: (typeof LANG !== "undefined" && LANG === "ja")
+    ? `<path d="M10 16H90L50 88z" fill="#d62828" stroke="${WH}" stroke-width="4" stroke-linejoin="round"/><text x="50" y="44" text-anchor="middle" font-family="system-ui" font-size="17" font-weight="900" fill="${WH}">止まれ</text>`
+    : `<path d="M34 10h32l24 24v32L66 90H34L10 66V34z" fill="${RED}" stroke="${WH}" stroke-width="4"/><text x="50" y="58" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="${WH}">${({ pt: "PARE", ko: "정지" })[typeof LANG !== "undefined" ? LANG : ""] || "STOP"}</text>`,
   plus: `<circle cx="50" cy="50" r="36" fill="#4a8"/><path d="M50 30v40M30 50h40" stroke="${WH}" stroke-width="10" stroke-linecap="round"/>`,
   check: `<circle cx="50" cy="50" r="36" fill="#4a8"/><path d="M32 52l12 12 24-26" fill="none" stroke="${WH}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
   hand: `<path d="M36 90V48l-8-12c-3-5 3-9 7-5l7 9V18c0-6 8-6 8 0v22-28c0-6 8-6 8 0v28-22c0-6 8-6 8 0v24-14c0-6 8-6 8 0v34c0 14-10 28-24 28z" fill="${SK}" stroke="${SK2}" stroke-width="2.5"/>`,
@@ -413,10 +416,16 @@ const T = {
   "i dag": "d:I DAG:3", "i morgen": "d:I MORGEN:4", "i går": "d:I GÅR:2", uke: "d:UKE:all", måned: "d:MÅNED:month", år: "d:ÅR:year", time: "x:clock",
 };
 const KEEP_PHOTO = new Set(["konge", "dronning"]); // crown & tiara photos read better than a drawing
+// calendar labels in the learner's own language (v134: Portuguese and others showed Norwegian LØR / SØN / I GÅR / MÅNED)
+const NO_DAYS = ["MAN", "TIR", "ONS", "TOR", "FRE", "LØR", "SØN"];
+const calHead = (a, w) => { if (typeof LANG === "undefined" || LANG === "no" || !w) return a;
+  if (!NO_DAYS.includes(a)) return "";   // today / tomorrow / week / month / year: the drawing shows it, no Norwegian text
+  const s = String(w.no).replace(/^(le |la |el |der |die |das |il |lo |o |a |de |het |en |ett )/i, "").trim();
+  return /[\u3040-\u9fff\uac00-\ud7af]/.test(s) ? s[0] : s.slice(0, 3).toUpperCase(); };
 const render = (code, w) => { const [t, a, b] = code.split(":");
   switch (t) { case "p": return ppl(code.slice(2)); case "f": return face(code.slice(2)); case "b": return body(a); case "o": return obj(a);
     case "c": return a === "rainbow" ? rainbow() : col(a); case "s": return shp(a, typeof tone === "function" ? null : null); case "n": return num(a, b ? +b : 0);
-    case "d": return cal(a, b === "all" || b === "month" || b === "year" ? b : +b, a === "I MORGEN" ? `<path d="M60 80h14l-5-5M74 80l-5 5" stroke="#22385e" stroke-width="2.5" fill="none"/>` : a === "I GÅR" ? `<path d="M40 80H26l5-5M26 80l5 5" stroke="#22385e" stroke-width="2.5" fill="none"/>` : "");
+    case "d": return cal(calHead(a, w), b === "all" || b === "month" || b === "year" ? b : +b, a === "I MORGEN" ? `<path d="M60 80h14l-5-5M74 80l-5 5" stroke="#22385e" stroke-width="2.5" fill="none"/>` : a === "I GÅR" ? `<path d="M40 80H26l5-5M26 80l5 5" stroke="#22385e" stroke-width="2.5" fill="none"/>` : "");
     case "x": return clock(); case "k": return sky(a); case "w": return wx(a); case "g": return flag(a); }
   return null; };
 // ---------- clearer scenes for words a plain portrait can't show (2026-12-10) ----------
