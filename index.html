@@ -1136,6 +1136,28 @@
   .half-cheer svg { width: 40px !important; height: 40px !important; }
   @keyframes halfIn { 0% { opacity: 0; transform: translate(-50%, -10px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -6px); } }
   [data-motion="calm"] .half-cheer { animation: none; }
+
+  /* v114 calm pass on inner screens: bigger tap targets, readable counts, games first in Practice */
+  .chjump button, .pchip, .pchips-more { min-height: 44px; }
+  .pchips-more { padding-inline: 16px; }
+  details > summary { min-height: 44px; display: flex; align-items: center; }
+  #adultHub .node small, #adultHub .node i, #adultHub .cnt { font-size: 12.5px !important; }
+  #duel small { font-size: 12.5px; }
+  .pset { margin: 14px 0 6px; border-radius: 20px; padding: 0 14px; background: var(--card, rgba(255,255,255,.06)); border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+  .pset > summary { list-style: none; cursor: pointer; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 10px 0; }
+  .pset > summary::-webkit-details-marker { display: none; }
+  .pset > summary::after { position: absolute; right: 16px; }
+  .pset { position: relative; }
+  .pset-k { font-weight: 900; font-size: 15px; }
+  .pset .pinfo { margin: 0; font-size: 13px; color: var(--dim); font-weight: 700; }
+  .pset[open] { padding-bottom: 12px; }
+
+  [onclick^="setHubView"] { min-height: 44px; } .kw-part { min-height: 44px; }
+  .btn small, .btn.start small { font-size: 12.5px; } .ring small, .stat small, .hstat small { font-size: 12px; }
+
+  section:not(#hub):not(#adult) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); } /* room so the floating Back never hides the last item */
+
+  .hub-go, .install-card button, .install-card .btn { min-height: 40px; }
 </style>
 
 
@@ -1443,14 +1465,15 @@
   <section id="practice" class="hidden">
     <div class="top"><button class="back" onclick="show('home')" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
       <div><h1 class="L-practice">Øving</h1><p>Practice games</p></div></div>
-    <div class="label">Level</div>
-    <div class="lvls" id="lvlPick"></div>
-    <div class="label">Words from</div>
-    <div class="pchips pfold" id="setPick"></div>
-    <button class="pchips-more" onclick="const s=$('setPick');s.classList.toggle('pfold');this.textContent=s.classList.contains('pfold')?'Show all sets':'Show fewer'">Show all sets</button>
-    <p class="pinfo" id="poolInfo"></p>
-    <div class="label">Activity</div>
+    <div class="label">Pick a game</div>
     <div id="actList"></div>
+    <details class="pset"><summary><span class="pset-k">⚙️ Level &amp; words</span><span class="pinfo" id="poolInfo"></span></summary>
+      <div class="label">Level</div>
+      <div class="lvls" id="lvlPick"></div>
+      <div class="label">Words from</div>
+      <div class="pchips pfold" id="setPick"></div>
+      <button class="pchips-more" onclick="const s=$('setPick');s.classList.toggle('pfold');this.textContent=s.classList.contains('pfold')?'Show all sets':'Show fewer'">Show all sets</button>
+    </details>
   </section>
   <section id="pplay" class="hidden">
     <div class="top"><button class="back" onclick="openPractice()" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>

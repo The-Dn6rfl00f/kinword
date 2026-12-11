@@ -98,9 +98,9 @@ function checkLang(win, L) {
     try { res = checkLang(f.contentWindow, L); } catch (e) { res = [["E", "check crashed: " + e.message]]; }
     // open every main screen; any crash is an error (added v109 after the homepage broke for new languages)
     { const D = f.contentDocument, s = D.createElement("script");
-      s.textContent = `{ const bad = []; for (const [n, fn] of [["homepage", () => openHub()], ["language home", () => show("home")], ["adult sets", () => openAdultHub()], ["child sets", () => show("childCats")], ["practice", () => openPractice()], ["duel", () => openDuel()], ["alphabet", () => openAlpha(true)], ["settings", () => show("settings")]]) { try { fn(); } catch (e) { bad.push(n + ": " + e.message); } } document.body.dataset.qascreens = JSON.stringify(bad); }`;
+      s.textContent = `{ const bad = []; for (const [n, fn] of [["homepage", () => openHub()], ["language home", () => show("home")], ["adult sets", () => openAdultHub()], ["child sets", () => show("childCats")], ["practice", () => openPractice()], ["duel", () => openDuel()], ["alphabet", () => openAlpha(true)], ["settings", () => show("settings")]]) { try { fn(); const sec = document.querySelector("section:not(.hidden)"); const tiny = sec ? [...sec.querySelectorAll("button, summary")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 36 && !b.closest(".lang, .say-mini, svg"); }).map(b => (b.textContent || b.getAttribute("aria-label") || "?").trim().slice(0, 24)) : []; if (tiny.length) bad.push(n + ": " + tiny.length + " buttons under 36px tall (" + tiny.slice(0, 3).join(", ") + ")"); } catch (e) { bad.push(n + ": " + e.message); } } document.body.dataset.qascreens = JSON.stringify(bad); }`;
       D.body.appendChild(s); await new Promise(r => setTimeout(r, 300));
-      JSON.parse(D.body.dataset.qascreens || '["screen check did not run"]').forEach(m => res.push(["E", "screen crashed: " + m])); }
+      JSON.parse(D.body.dataset.qascreens || '["screen check did not run"]').forEach(m => res.push(["E", "screen problem: " + m])); }
     errs.forEach(m => res.push(["E", "console error: " + m]));
     report[L] = res; f.remove();
   }
