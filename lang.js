@@ -5,7 +5,7 @@
 // Pictures stay tied to the base word (w.src), so every language reuses the same checked photos and cartoons.
 
 const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return LANG_META_IDS().includes(l) ? l : "no"; } catch (e) { return "no"; } })();
-function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja"]; }
+function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja", "pt", "nl"]; }
 
 // Everything about a language that isn't a word: names, voice, greetings, look and feel.
 const LANG_META = {

@@ -96,6 +96,11 @@ function checkLang(win, L) {
     await new Promise(r => setTimeout(r, 1800));
     let res;
     try { res = checkLang(f.contentWindow, L); } catch (e) { res = [["E", "check crashed: " + e.message]]; }
+    // open every main screen; any crash is an error (added v109 after the homepage broke for new languages)
+    { const D = f.contentDocument, s = D.createElement("script");
+      s.textContent = `{ const bad = []; for (const [n, fn] of [["homepage", () => openHub()], ["language home", () => show("home")], ["adult sets", () => openAdultHub()], ["child sets", () => show("childCats")], ["practice", () => openPractice()], ["duel", () => openDuel()], ["alphabet", () => openAlpha(true)], ["settings", () => show("settings")]]) { try { fn(); } catch (e) { bad.push(n + ": " + e.message); } } document.body.dataset.qascreens = JSON.stringify(bad); }`;
+      D.body.appendChild(s); await new Promise(r => setTimeout(r, 300));
+      JSON.parse(D.body.dataset.qascreens || '["screen check did not run"]').forEach(m => res.push(["E", "screen crashed: " + m])); }
     errs.forEach(m => res.push(["E", "console error: " + m]));
     report[L] = res; f.remove();
   }

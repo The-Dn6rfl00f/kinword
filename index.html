@@ -1073,6 +1073,11 @@
   #hub .hub-mag svg { width: 88px !important; height: 88px !important; }
   #hub .hub-logo { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 4px 12px -4px rgba(0,0,0,.5); }
   .kw-brand img, .kw-mini { border-radius: 22%; }
+
+  /* v109: homepage Magnus sits at the right edge, so his bubble opens to the LEFT and wraps */
+  #hub .hub-mag .mag-pop { left: auto; right: calc(100% + 4px); top: 34%; max-width: min(230px, calc(100vw - 130px)); text-align: center; transform: translate(6px, -50%); }
+  #hub .hub-mag .mag-pop.on { transform: translate(0, -50%); }
+  #hub .hub-mag .mag-pop::after { content: ""; position: absolute; right: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right: 0; border-left-color: #fffaf2; }
 </style>
 
 
@@ -1646,7 +1651,9 @@ function refreshVoices() {
 }
 function voiceNote(html) { $("voiceNote").innerHTML = html; $("voiceNote").classList.toggle("hidden", !html); }
 // Mexico's everyday word, shown under Spain's (Spanish pack only)
-function mxLine(w) { return w && w.mx ? `<span class="mx" title="In Mexico">🇲🇽 <b>${w.mx[0]}</b> · ${w.mx[1]}</span>` : ""; }
+// a second country's everyday word: Mexico for Spanish, Portugal for (Brazilian) Portuguese
+const VARIANT = { es: ["🇲🇽", "In Mexico"], pt: ["🇵🇹", "In Portugal"] };
+function mxLine(w) { if (!w || !w.mx) return ""; const v = VARIANT[LANG] || ["🌍", "Also said"]; return `<span class="mx" title="${v[1]}">${v[0]} <b>${w.mx[0]}</b>${w.mx[1] ? " · " + w.mx[1] : ""}</span>`; }
 let lastSpoken = "", lastAt = 0;
 function slowToast() { let el = document.getElementById("slowToast"); if (!el) { el = document.createElement("div"); el.id = "slowToast"; el.className = "slow-toast"; document.body.appendChild(el); }
   el.textContent = "🐢 Slow"; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1100); }
@@ -1722,7 +1729,7 @@ function alphaTap(i) {
 })();
 
 // ---------- HUB: the main homepage that holds every language ----------
-const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#1f3a8a"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#c60b1e"], de: ["Castles, forests & Christmas markets", "#a3171d"], it: ["Piazzas, pasta & Tuscan hills", "#009246"], ja: ["Cherry blossoms, temples & Mount Fuji", "#bc002d"] };
+const HUB_LOOK = { no: ["Fjords, folk art & northern lights", "#c8102e"], fr: ["Tricolore, cafés & châteaux", "#1f3a8a"], es: ["Spain & Mexico: plazas, tapas & everyday words", "#c60b1e"], de: ["Castles, forests & Christmas markets", "#a3171d"], it: ["Piazzas, pasta & Tuscan hills", "#009246"], ja: ["Cherry blossoms, temples & Mount Fuji", "#bc002d"], pt: ["Brazil & Portugal: beaches, samba & pastéis", "#009c3b"], nl: ["Canals, bikes, tulips & windmills", "#ae1c28"] };
 function openHub() {
   try { localStorage.setItem("hjem.total." + LANG, String(WORDS.length)); } catch (e) {}
   const read = id => { try { return JSON.parse(localStorage.getItem(id === "no" ? "norsk.v1" : "hjem." + id + ".v1")) || {}; } catch (e) { return {}; } };
@@ -1767,7 +1774,7 @@ async function doInstall() { if (!installEvt) { const s = $("installSteps"); if 
 $("installNote").innerHTML = standalone() ? "" : "<b>Home-screen shortcut:</b> in Chrome tap <b>⋮</b> (top right) → <b>Install app</b> (or <b>Add to Home screen</b>) → <b>Install</b>. It then opens full screen like a normal app, works offline and updates by itself.";
 // ---------- LANGUAGE PICKER (on every page; more languages coming) ----------
 const LANGS = [["no", "🇳🇴", "Norsk", "Norwegian"], ["fr", "🇫🇷", "Français", "French"], ["es", "🇪🇸", "Español", "Spanish"], ["de", "🇩🇪", "Deutsch", "German"],
-  ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇵🇹", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
+  ["it", "🇮🇹", "Italiano", "Italian"], ["pt", "🇧🇷", "Português", "Portuguese"], ["nl", "🇳🇱", "Nederlands", "Dutch"], ["sv", "🇸🇪", "Svenska", "Swedish"],
   ["ja", "🇯🇵", "日本語", "Japanese"], ["ko", "🇰🇷", "한국어", "Korean"], ["zh", "🇨🇳", "中文", "Chinese"],
   ["ru", "🇷🇺", "Русский", "Russian"], ["hi", "🇮🇳", "हिन्दी", "Hindi"]];
 const isLive = id => LANG_META_IDS().includes(id);
