@@ -6,6 +6,7 @@
 
 const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return LANG_META_IDS().includes(l) ? l : "no"; } catch (e) { return "no"; } })();
 // The four "I speak / I am learning / what is it called in / how do you say it in ___" phrases name the language being learned.
+const NO_ONLY_HOL = new Set(["mai17", "sankthans", "nyttaar"]);
 const LEARN_PHRASES = new Set(["jeg snakker litt norsk", "jeg lærer norsk", "hva heter det på norsk?", "hvordan sier man det på norsk?"]);
 function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru"]; }
 
@@ -138,12 +139,16 @@ function HJEM_PACK(P) {
   const keep = [];
   WORDS.forEach(w => {
     if (CULT.has(w.cat)) return;
+    if (w.cat === "holidays" && NO_ONLY_HOL.has(w.sub)) return;      // 17th of May, Midsummer and New Year are Norway's; each language brings its own
     const t = P.words[w.id];
     if (!t) return;                                   // no natural word in this language: skip it
     w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; if (LEARN_PHRASES.has(w.src)) w.en = w.en.replace(/Norwegian/g, LANG_META[LANG].en); if (P.mx && P.mx[w.src]) w.mx = P.mx[w.src]; keep.push(w); // a Norwegian person stays Norwegian
   });
   // country-specific Christmas words join the jul set; culture sets replace the Norse ones
   (P.christmas || []).forEach((c, i) => keep.push({ id: LANG + ":jul:" + i, cat: "jul", sub: "local", no: c[0], en: c[1], say: c[2], hook: c[3], noChild: !c[5] }));
+  // this language's own holidays: one folder per holiday, with clear emoji pictures for the Child side
+  const HOL = P.holidays || { folders: [] };
+  HOL.folders.forEach(f => f.words.forEach((c, i) => keep.push({ id: LANG + ":hol:" + f.id + ":" + i, cat: "holidays", sub: "h-" + f.id, no: c[0], en: c[1], say: c[2], hook: c[3], e: c[4] || "🎉", clearEmoji: !!c[4], noChild: !c[5] })));
   (P.culture || []).forEach(s => s.words.forEach((c, i) => keep.push({ id: LANG + ":" + s.id + ":" + i, cat: s.id, sub: c[0], no: c[1], en: c[2], say: c[3], hook: c[4], noChild: s.child === false })));
   (P.bad || []).forEach((c, i) => keep.push({ id: LANG + ":bad:" + i, cat: "bad", sub: c[0] === "strong" ? "strong" : c[0] === "medium" ? "insult" : "mild", no: c[1], en: c[2], say: c[3], hook: c[4], level: c[0] === "strong" ? 3 : c[0] === "medium" ? 2 : 1, noChild: true }));
   // two Norwegian words can share one translation: teach each word only once per set
@@ -164,6 +169,8 @@ function HJEM_PACK(P) {
   Object.keys(SUBS).forEach(k => { if (["gods", "vikings", "creatures"].includes(k)) delete SUBS[k]; });
   Object.entries(P.subs || {}).forEach(([cid, m]) => (SUBS[cid] || []).forEach(s => { if (m[s.id]) s.no = m[s.id]; }));
   if (P.christmas && P.christmas.length && SUBS.jul) SUBS.jul.unshift({ id: "local", no: P.christmasSub ? P.christmasSub[0] : "Traditions", en: P.christmasSub ? P.christmasSub[1] : "Local traditions" });
+  if (SUBS.holidays) SUBS.holidays = HOL.folders.map(f => ({ id: "h-" + f.id, no: f.name[0], en: f.name[1], e: f.e })).concat(SUBS.holidays.filter(s => !NO_ONLY_HOL.has(s.id)));
+  { const c = CATS.find(c => c.id === "holidays"); if (c) { if (HOL.set) { c.no = HOL.set[0]; c.desc = HOL.set[1]; } else c.desc = "Birthdays, weddings and party wishes."; } }
   (P.culture || []).forEach(s => { SUBS[s.id] = s.subs.map(([id, no, en]) => ({ id, no, en })); });
   // keep only groups that still have words in this language
   Object.keys(SUBS).forEach(k => { const used = new Set(WORDS.filter(w => w.cat === k).map(w => w.sub)); SUBS[k] = SUBS[k].filter(s => used.has(s.id)); });
