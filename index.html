@@ -1602,7 +1602,14 @@ const catIcon = c => { const w = WORDS.find(x => (x.src || x.no) === COVER[c.id]
     if (p) return `<img class="ph cov" src="${p.u}" alt="" loading="lazy" onerror="this.remove()">`; }
   return `<span class="emo">${c.e}</span>`; };
 const banner = (c, count) => `<span class="be" style="--c:${tone(c.id)}">${catIcon(c)}</span><span><h2>${c.no} <span>· ${c.en}</span></h2><p>${c.desc}</p><span class="count">${count}</span></span>`;
-const forChild = w => (!w.noChild || (window.KID_OK && KID_OK.has(w.src || w.no))) && !cat(w.cat).adultOnly && !cat(w.cat).noChild && hasPicture(w);
+// kidOff: words whose picture looks the same as another Child word in the set (keeps the simpler word; QA 2026-12-10)
+const KID_OFF = new Set((window.PIC_FIX && PIC_FIX.kidOff) || []);
+const kidBase = w => (!w.noChild || (window.KID_OK && KID_OK.has(w.src || w.no))) && !cat(w.cat).adultOnly && !cat(w.cat).noChild && hasPicture(w) && !KID_OFF.has(w.src || w.no);
+// a toddler can't tell two words apart if they show the same picture: keep the first (simplest) word in each set, hide the rest from Child mode
+const picKey = w => { const p = photo(w); if (p) return p.f ? "p:" + String(p.f).replace(/\.[a-z]+$/i, "").replace(/[^a-z]/gi, "").toLowerCase() : "u:" + p.u; const t = toon(w); if (t) return "t:" + t; return w.svg ? "d:" + w.svg : w.clearEmoji ? "e:" + w.e : ""; };
+let KID_DUP = null, KID_DUP_AT = "";
+const kidDup = () => { const at = LANG + ":" + WORDS.length; if (KID_DUP && KID_DUP_AT === at) return KID_DUP; const seen = new Set(), dup = new Set(); WORDS.forEach(w => { if (!kidBase(w)) return; const k = picKey(w); if (!k) return; const s = w.cat + "|" + k; if (seen.has(s)) dup.add(w); else seen.add(s); }); KID_DUP = dup; KID_DUP_AT = at; return dup; };
+const forChild = w => kidBase(w) && !kidDup().has(w);
 const known = () => WORDS.filter(isKnown).length;
 
 // ---------- SPEECH (the phone's own Norwegian voice) ----------

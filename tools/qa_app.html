@@ -14,13 +14,13 @@ const CORE_MIN = 0.85, SET_MIN = 20, KID_MIN = 4;
 function checkLang(win, L) {
   const out = [], E = m => out.push(["E", m]), Wn = m => out.push(["W", m]);
   // CSP forbids eval, so add an inline script inside the app that copies its top-level values out
-  const names = ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card"];
+  const names = ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card", "photo", "toon"];
   const s = win.document.createElement("script");
   s.textContent = "window.__qa = {" + names.map(n => `${n}: (typeof ${n} !== "undefined" ? ${n} : undefined)`).join(",") + "};";
   win.document.body.appendChild(s);
   const G = n => (win.__qa || {})[n];
   const W = { document: win.document };
-  ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card"].forEach(n => W[n] = G(n));
+  ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card", "photo", "toon"].forEach(n => W[n] = G(n));
   const { WORDS, CATS, LM } = W;
   if (!WORDS || !WORDS.length) { E("no words loaded"); return out; }
   // 1. beginner path: most beginner words exist, and a brand-new learner starts with them
@@ -61,6 +61,12 @@ function checkLang(win, L) {
   WORDS.forEach(w => { const m = String(w.no + " " + (w.hook || "")).match(/\b(11\d|1[59]\d|15|17|18|911)\b/g); if (m && /(ring|call|ligue|chiama|ruf|appel|llama|bel|電話|番)/i.test(w.no + w.en)) m.forEach(n => { if (!okNum.includes(n)) E(`wrong emergency number ${n} in "${w.no}" (${w.en})`); }); });
   // 5a. Child mode: every child word shows a real picture, never a text card with the word written on it
   if (W.pic && W.card) { const tc = WORDS.filter(w => W.forChild(w) && W.pic(w) === W.card(w)); if (tc.length) E(`${tc.length} Child-mode words show a text card instead of a picture, e.g. ${tc.slice(0, 4).map(w => w.no).join(", ")}`); }
+  // 5c. Child mode: no two words in one set show the same (or a look-alike) picture
+  if (W.photo && W.toon) {
+    const key = w => { const p = W.photo(w); if (p) return p.f ? "p:" + String(p.f).replace(/\.[a-z]+$/i, "").replace(/[^a-z]/gi, "").toLowerCase() : "u:" + p.u; const t = W.toon(w); if (t) return "t:" + t; return w.svg ? "d:" + w.svg : w.clearEmoji ? "e:" + w.e : ""; };
+    CATS.forEach(c => { const m = {}; WORDS.filter(w => w.cat === c.id && W.forChild(w)).forEach(w => { const k = key(w); if (k) (m[k] = m[k] || []).push(w.no); });
+      Object.values(m).filter(a => a.length > 1).forEach(a => E(`Child set '${c.id}': same picture for ${a.join(" / ")}`)); });
+  }
   // 5b. real sentences for Build a sentence: the everyday set exists, and Japanese tiles rebuild the sentence
   const sents = WORDS.filter(w => w.cat === "sentences");
   if (sents.length < 100) E(`only ${sents.length} everyday sentences (need 100+)`);
