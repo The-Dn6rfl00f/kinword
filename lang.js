@@ -170,7 +170,7 @@ function HJEM_PACK(P) {
   Object.entries(P.subs || {}).forEach(([cid, m]) => (SUBS[cid] || []).forEach(s => { if (m[s.id]) s.no = m[s.id]; }));
   if (P.christmas && P.christmas.length && SUBS.jul) SUBS.jul.unshift({ id: "local", no: P.christmasSub ? P.christmasSub[0] : "Traditions", en: P.christmasSub ? P.christmasSub[1] : "Local traditions" });
   if (SUBS.holidays) SUBS.holidays = HOL.folders.map(f => ({ id: "h-" + f.id, no: f.name[0], en: f.name[1], e: f.e })).concat(SUBS.holidays.filter(s => !NO_ONLY_HOL.has(s.id)));
-  { const c = CATS.find(c => c.id === "holidays"); if (c) { if (HOL.set) { c.no = HOL.set[0]; c.desc = HOL.set[1]; } else c.desc = "Birthdays, weddings and party wishes."; } }
+  { const c = CATS.find(c => c.id === "holidays"); if (c) { if (HOL.set) { c.no = HOL.set[0]; c.desc = HOL.set[1].replace(/^Holidays: */i, ""); } else c.desc = "Birthdays, weddings and party wishes."; } }
   (P.culture || []).forEach(s => { SUBS[s.id] = s.subs.map(([id, no, en]) => ({ id, no, en })); });
   // keep only groups that still have words in this language
   Object.keys(SUBS).forEach(k => { const used = new Set(WORDS.filter(w => w.cat === k).map(w => w.sub)); SUBS[k] = SUBS[k].filter(s => used.has(s.id)); });

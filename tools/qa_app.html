@@ -23,6 +23,13 @@ function checkLang(win, L) {
   ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card", "photo", "toon"].forEach(n => W[n] = G(n));
   const { WORDS, CATS, LM } = W;
   if (!WORDS || !WORDS.length) { E("no words loaded"); return out; }
+  // holidays: every language has its own (non-Norwegian) holiday folders, and little ones get enough pictures (added 2026-12-11)
+  { const H = WORDS.filter(w => w.cat === "holidays"), own = new Set(H.filter(w => String(w.sub).startsWith("h-")).map(w => w.sub));
+    const isNo = !(LM && LM.en && LM.en !== "Norwegian");
+    if (!isNo && own.size < 4) E(`holidays: only ${own.size} own holiday folders`);
+    if (!isNo && H.some(w => ["mai17", "sankthans", "nyttaar"].includes(w.sub))) E("holidays: Norway's days are showing in this language");
+    if (H.some(w => /påske|easter|baptis|christening|confirmation|church/i.test(w.en + " " + (w.src || "")))) E("holidays: a religious word is in the Holidays set");
+    const kids = H.filter(w => W.forChild(w)).length; if (kids < 20) E(`holidays: only ${kids} Child pictures`); }
   // learner phrases name the language being learned; nationality words stay about Norway (added 2026-12-11)
   if (LM && LM.en && LM.en !== "Norwegian") {
     for (const id of ["jeg snakker litt norsk", "jeg lærer norsk", "hva heter det på norsk?", "hvordan sier man det på norsk?"]) {
