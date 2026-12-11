@@ -6,7 +6,7 @@
 <pre id="out">running…</pre>
 <script>
 // Each check: [level, message]. level "E" = must fix before shipping, "W" = look at it.
-const LANGS = ["no", "fr", "es", "de", "it", "ja", "pt", "nl"];
+const LANGS = ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru"];
 // Real emergency numbers per country; any other emergency number in that language is wrong.
 const EMERGENCY = { no: ["112", "113", "110"], fr: ["112", "15", "17", "18"], es: ["112", "911"], de: ["112", "110"], it: ["112", "118", "113"], ja: ["110", "119"], pt: ["190", "192", "193", "112"], nl: ["112"] };
 const CORE_MIN = 0.85, SET_MIN = 20, KID_MIN = 4;
@@ -23,6 +23,11 @@ function checkLang(win, L) {
   ["WORDS", "CATS", "LM", "CORE_PATH", "coreRank", "cat", "sayOf", "forChild", "ALPHABET", "mascot", "HJEM_HUB", "pic", "card", "photo", "toon"].forEach(n => W[n] = G(n));
   const { WORDS, CATS, LM } = W;
   if (!WORDS || !WORDS.length) { E("no words loaded"); return out; }
+  // learner phrases name the language being learned; nationality words stay about Norway (added 2026-12-11)
+  if (LM && LM.en && LM.en !== "Norwegian") {
+    for (const id of ["jeg snakker litt norsk", "jeg lærer norsk", "hva heter det på norsk?", "hvordan sier man det på norsk?"]) {
+      const w = WORDS.find(x => x.src === id); if (w && !w.en.includes(LM.en)) E(`"${w.en}" should name ${LM.en}: ${w.no}`); }
+    const nm = WORDS.find(x => x.src === "nordmann"); if (nm && !/Norwegian/.test(nm.en)) E(`"nordmann" English became "${nm.en}"`); }
   // 1. beginner path: most beginner words exist, and a brand-new learner starts with them
   if (W.CORE_PATH && W.coreRank) {
     const have = W.CORE_PATH.filter((e, i) => WORDS.some(w => W.coreRank(w) === i)).length;
@@ -110,6 +115,20 @@ function checkLang(win, L) {
         D.querySelectorAll("#adult #card .no, #adult #card .sayit, #adult #card .speak").forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.bottom > br.top && r.top < br.bottom) cov.push(e.className); }); }
       if (cov.length) res.push(["E", "sideways: answer buttons cover the card (" + cov.join(", ") + ")"]);
       f.style.width = ow; f.style.height = oh; }
+    // practice feedback box: after an answer the explanation must stay readable, not squeezed beside Magnus and Next (added v121)
+    { const D = f.contentDocument, s = D.createElement("script");
+      s.textContent = `try { openPractice(); startAct("quiz"); } catch (e) {}`; D.body.appendChild(s); await new Promise(r => setTimeout(r, 600));
+      const opt = [...D.querySelectorAll("#pplay button")].filter(b => b.offsetParent && !/Back|Next/.test(b.textContent)).pop();
+      if (opt) { opt.click(); await new Promise(r => setTimeout(r, 400)); }
+      const tx = D.querySelector("#pFeed .pf-txt"), nb = D.querySelector("#pFeed > .btn");
+      if (tx && nb) { const a = tx.getBoundingClientRect(), b = nb.getBoundingClientRect();
+        if (a.width < 180) res.push(["E", "practice feedback text is squeezed to " + Math.round(a.width) + "px wide"]);
+        if (b.top < a.bottom - 1 && b.left < a.right) res.push(["E", "practice Next button covers the feedback text"]); } }
+    // no Norwegian UI words on game menus of other languages (added v127: match levels showed Lett/Middels/Vanskelig everywhere)
+    if (L !== "no") { const D = f.contentDocument, s = D.createElement("script");
+      s.textContent = `try { openPractice(); startAct("match"); } catch (e) {}`; D.body.appendChild(s); await new Promise(r => setTimeout(r, 500));
+      const txt = (D.querySelector("#pplay") || D.body).innerText, nw = (txt.match(/\b(Lett|Middels|Vanskelig|Riktig|Feil|Neste)\b/g) || []);
+      if (nw.length) res.push(["E", "Norwegian UI words on the " + L + " game screen: " + [...new Set(nw)].join(", ")]); }
     errs.forEach(m => res.push(["E", "console error: " + m]));
     report[L] = res; f.remove();
   }

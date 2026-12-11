@@ -21,7 +21,7 @@ const P = {
 // French and Spanish families get their own look: darker hair, home-country colours (Norway stays blond with bunad red)
 if (typeof LANG !== "undefined" && LANG !== "no") {
   const DK = LANG === "ja" ? "#1c1a1a" : "#3b2416", CH = LANG === "ja" ? "#2b2422" : LANG === "es" ? "#2e1c12" : "#5a3a22";
-  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : LANG === "de" ? ["#2b2b2b", "#dd0000", "#ffce00", "#2b2b2b"] : LANG === "it" ? ["#009246", "#f4f5f0", "#ce2b37", "#009246"] : LANG === "ja" ? ["#bc002d", "#f4f1ea", "#1f3a5f", "#bc002d"] : LANG === "pt" ? ["#009b3a", "#fedf00", "#002776", "#009b3a"] : LANG === "nl" ? ["#ff7f00", "#f4f1ea", "#21468b", "#ff7f00"] : [RED, GOLD, RED, "#1f6b3a"];
+  const SW = LANG === "fr" ? [NAVY, RED, "#f4f1ea", NAVY] : LANG === "de" ? ["#2b2b2b", "#dd0000", "#ffce00", "#2b2b2b"] : LANG === "it" ? ["#009246", "#f4f5f0", "#ce2b37", "#009246"] : LANG === "ja" ? ["#bc002d", "#f4f1ea", "#1f3a5f", "#bc002d"] : LANG === "pt" ? ["#009b3a", "#fedf00", "#002776", "#009b3a"] : LANG === "nl" ? ["#ff7f00", "#f4f1ea", "#21468b", "#ff7f00"] : LANG === "ro" ? ["#f4f1ea", "#c62828", "#1a1a1a", "#c62828"] : LANG === "ru" ? ["#b71c1c", "#f9a825", "#1a1a1a", "#b71c1c"] : [RED, GOLD, RED, "#1f6b3a"];
   Object.values(P).forEach((o, i) => { if (o.hc === BL || o.hc === RH) o.hc = i % 2 ? DK : CH; if (o.sw && o.hc !== GR) o.sw = SW[i % SW.length]; });
 }
 const band = sw => { if (typeof LANG !== "undefined" && LANG !== "no") return ""; const d = sw === RED ? NAVY : RED; let s = `<path d="M20 80H80L82 87H18Z" fill="${WH}"/>`;

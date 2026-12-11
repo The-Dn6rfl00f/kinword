@@ -5,7 +5,9 @@
 // Pictures stay tied to the base word (w.src), so every language reuses the same checked photos and cartoons.
 
 const LANG = (() => { try { const l = localStorage.getItem("hjem.lang"); return LANG_META_IDS().includes(l) ? l : "no"; } catch (e) { return "no"; } })();
-function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja", "pt", "nl"]; }
+// The four "I speak / I am learning / what is it called in / how do you say it in ___" phrases name the language being learned.
+const LEARN_PHRASES = new Set(["jeg snakker litt norsk", "jeg lærer norsk", "hva heter det på norsk?", "hvordan sier man det på norsk?"]);
+function LANG_META_IDS() { return ["no", "fr", "es", "de", "it", "ja", "pt", "nl", "ro", "ru"]; }
 
 // Everything about a language that isn't a word: names, voice, greetings, look and feel.
 const LANG_META = {
@@ -97,6 +99,28 @@ const LANG_META = {
     soundGuide: "<li><b>kh</b> is the throaty Dutch g/ch, like Scottish loch · <b>ui</b> is like \"ow\" with rounded lips · <b>ij</b> and <b>ei</b> sound like \"eye\" · <b>oe</b> is \"oo\"</li>",
     theme: "dutch",
   },
+  ro: {
+    flag: "🇷🇴", name: "Română", en: "Romanian", title: "Română Acasă", tagline: "Romanian for Parent &amp; Child", speech: "ro-RO", voiceRe: /^ro\b/i,
+    hello: "Bună", greet: { morning: ["Bună dimineața", "Good morning"], day: ["Bună ziua", "Good afternoon"], evening: ["Bună seara", "Good evening"] },
+    goodjob: ["Bravo", "Well done"], right: "Corect", notquite: "Aproape", passed: "Reușit", practice: "Exersează",
+    levels: [["🌱", "Sămânță", "Seed"], ["🌿", "Mlădiță", "Sprout"], ["🌳", "Copac", "Tree"], ["🌻", "Floarea-soarelui", "Sunflower"]],
+    chapters: { first: ["Primii pași", "First steps"], home: ["Acasă", "At home"], out: ["Prin lume", "Out & about"], nature: ["Natura", "Nature & seasons"], free: ["Timp liber", "Free time"], saga: ["Legende și istorie", "Legends & history"], adult: ["Doar pentru adulți", "Adults only"] },
+    motto: ["✿ Acasă e cel mai bine ✿", "Home is best"], sample: "Bună! Eu vorbesc românește.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Română (România)</b>.",
+    soundGuide: "<li><b>ă</b> is a soft 'uh' · <b>â</b> and <b>î</b> are a deeper 'uh' from the throat · <b>ș</b> is 'sh' · <b>ț</b> is 'ts' · <b>ce/ci</b> = 'che/chee', <b>che/chi</b> = 'ke/kee'</li>",
+    theme: "romanian",
+  },
+  ru: {
+    flag: "🇷🇺", name: "Русский", en: "Russian", title: "Русский дома", tagline: "Russian for Parent &amp; Child", speech: "ru-RU", voiceRe: /^ru\b/i,
+    hello: "Привет", greet: { morning: ["Доброе утро", "Good morning"], day: ["Добрый день", "Good afternoon"], evening: ["Добрый вечер", "Good evening"] },
+    goodjob: ["Молодец", "Well done"], right: "Верно", notquite: "Почти", passed: "Сдано", practice: "Практика",
+    levels: [["🌱", "Семечко", "Seed"], ["🌿", "Росток", "Sprout"], ["🌳", "Дерево", "Tree"], ["🌳", "Берёза", "Birch tree"]],
+    chapters: { first: ["Первые шаги", "First steps"], home: ["Дома", "At home"], out: ["В городе", "Out & about"], nature: ["Природа", "Nature & seasons"], free: ["Свободное время", "Free time"], saga: ["Сказки и история", "Fairy tales & history"], adult: ["Только для взрослых", "Adults only"] },
+    motto: ["✿ В гостях хорошо, а дома лучше ✿", "Visiting is nice, but home is better"], sample: "Привет! Я говорю по-русски.",
+    voiceFix: "Settings → General management → Text-to-speech → pick <b>Google</b> → ⚙️ → Install voice data → <b>Русский (Россия)</b>.",
+    soundGuide: "<li>Capital letters show the <b>stressed</b> syllable; unstressed <b>o</b> sounds like 'uh' · <b>ы</b> is a deep 'i' · <b>х</b> is the throaty 'kh' · <b>ь</b> softens the sound before it</li>",
+    theme: "russian",
+  },
 };
 const LM = LANG_META[LANG];
 document.documentElement.lang = LANG === "no" ? "nb" : LANG;
@@ -116,7 +140,7 @@ function HJEM_PACK(P) {
     if (CULT.has(w.cat)) return;
     const t = P.words[w.id];
     if (!t) return;                                   // no natural word in this language: skip it
-    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; if (!/norw|norv|noru|ノルウェー/i.test(t[0])) w.en = w.en.replace(/Norwegian/g, LANG_META[LANG].en); if (P.mx && P.mx[w.src]) w.mx = P.mx[w.src]; keep.push(w); // a Norwegian person stays Norwegian
+    w.src = w.no; w.no = t[0]; w.say = t[1]; w.hook = t[2] || ""; if (LEARN_PHRASES.has(w.src)) w.en = w.en.replace(/Norwegian/g, LANG_META[LANG].en); if (P.mx && P.mx[w.src]) w.mx = P.mx[w.src]; keep.push(w); // a Norwegian person stays Norwegian
   });
   // country-specific Christmas words join the jul set; culture sets replace the Norse ones
   (P.christmas || []).forEach((c, i) => keep.push({ id: LANG + ":jul:" + i, cat: "jul", sub: "local", no: c[0], en: c[1], say: c[2], hook: c[3], noChild: !c[5] }));

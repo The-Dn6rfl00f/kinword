@@ -51,6 +51,18 @@ for l in sorted(LANGS):
 idx = R("index.html")
 if "CORE_PATH" not in idx: E("beginner path (CORE_PATH) missing from index.html")
 if not os.path.exists(os.path.join(APP, "tools", "qa_app.html")): E("tools/qa_app.html (per-language learning QA) is missing")
+# 4b. every live language is checked, has a pack, an alphabet and is cached offline (added v119: the in-app QA list had fallen behind)
+live = re.findall(r'"([a-z]{2})"', re.search(r"function LANG_META_IDS\(\) \{ return (\[[^\]]*\])", R("lang.js")).group(1))
+qa_l = re.findall(r'"([a-z]{2})"', re.search(r"const LANGS = (\[[^\]]*\])", R("tools/qa_app.html")).group(1))
+alpha = R("alphabet.js")
+for L in live:
+    if L not in qa_l: E(f"language '{L}' is live but not in tools/qa_app.html LANGS (it would never be checked)")
+    if f"ALPHABET.{L} = " not in alpha and L != "no": E(f"language '{L}' has no alphabet in alphabet.js")
+    if f"ALPHABET.{L} = " in alpha:
+        blk = alpha[alpha.index(f"ALPHABET.{L} = "):]; blk = blk[:blk.find("\nALPHABET.", 5) if blk.find("\nALPHABET.", 5) > 0 else None]
+        for need in ("title:", "count:", "intro:", "letters:", "combos:"):
+            if need not in blk: E(f"alphabet '{L}' is missing {need[:-1]} (the app crashes without it)")
+    if L != "no" and f'"lang/{L}.js"' not in sw: E(f"lang/{L}.js is not cached in sw.js (would not work offline)")
 print("Also run: http://localhost:8765/tools/qa_app.html (title must say QA PASS)")
 print(f"QA: {len(errs)} errors, {len(warns)} warnings")
 for e in errs[:60]: print("  ERROR", e)
