@@ -1165,6 +1165,15 @@
   .rem-time { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0 6px; font-weight: 800; }
   .rem-time input { font: 800 20px var(--font); padding: 8px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: var(--bg); color: var(--ink); min-height: 44px; }
   .srow .chev { font-size: 22px; color: var(--dim); }
+
+  /* v116 study buddy: small, silent, bottom-right above the answer buttons */
+  .buddy { position: fixed; right: max(10px, calc(50vw - 260px)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 7; display: flex; align-items: center; gap: 6px; pointer-events: none; }
+  .buddy-pic svg { width: 56px !important; height: 56px !important; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+  .buddy-pic.bob { animation: buddyBob .6s ease; }
+  @keyframes buddyBob { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+  .buddy-say { max-width: 170px; padding: 6px 10px; border-radius: 14px; background: #fffaf2; color: #1c1d2b; font: 800 12.5px var(--font); box-shadow: 0 6px 16px rgba(0,0,0,.22); opacity: 0; transform: translateX(6px); transition: .2s; }
+  .buddy-say.on { opacity: 1; transform: none; }
+  [data-motion="calm"] .buddy-pic.bob { animation: none; } [data-motion="calm"] .buddy-say { transition: none; }
 </style>
 
 
@@ -1466,6 +1475,7 @@
       <button class="btn green" onclick="grade('got')">Got it<small id="gotWhen">comes back later</small></button>
     </div>
     <div id="skipRow" class="row hidden"><button class="btn ghost" onclick="grade('know')">I already know this one</button></div>
+    <div class="buddy hidden" id="buddy" aria-hidden="true"><span class="buddy-say" id="buddySay"></span><span class="buddy-pic" id="buddyPic"></span></div>
   </section>
 
   <!-- ============ ADULT: done ============ -->
@@ -1609,6 +1619,7 @@
       <button class="srow tgrow" data-tg="guide" data-on="on" data-off="off" role="switch"><span>Sound guide<small>Shows "say: SKROO-trek-er" under words.</small></span><b class="tg"></b></button>
       <button class="srow tgrow" data-tg="text" data-on="large" data-off="normal" role="switch"><span>Large text</span><b class="tg"></b></button>
       <button class="srow tgrow" data-tg="focus" data-on="on" data-off="off" role="switch"><span>Focus mode<small>A calmer homepage: just your next step and today's goal. Great for ADHD brains.</small></span><b class="tg"></b></button>
+      <button class="srow tgrow" data-tg="buddy" data-on="on" data-off="off" role="switch"><span>Study buddy<small>Magnus sits with you during a round, quietly. Learning next to someone helps focus.</small></span><b class="tg"></b></button>
       <button class="srow tgrow" data-tg="motion" data-on="calm" data-off="full" role="switch"><span>Calm motion<small>Turns off bounces, flips and confetti.</small></span><b class="tg"></b></button>
     </div>
     <div class="sgroup">
@@ -1915,7 +1926,7 @@ function applyTheme() {
 }
 function setTheme(m) { store.theme = m; save(); applyTheme(); }
 // ---------- PREFERENCES (small, all saved on the phone) ----------
-const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female", focus: "off" };
+const PREF_DEFAULT = { size: "5", dir: "no", auto: "on", guide: "on", text: "normal", motion: "full", gender: "female", focus: "off", buddy: "on" };
 const pref = k => (store.prefs && store.prefs[k]) || PREF_DEFAULT[k];
 function applyPrefs() {
   document.querySelectorAll("[data-tg]").forEach(b => b.setAttribute("aria-checked", String(pref(b.dataset.tg) === b.dataset.on)));
@@ -2117,7 +2128,7 @@ function startAdult(setId, customPool, customTitle) {
   const c = setId ? cat(setId) : null;
   $("sessTitle").textContent = customTitle || (c ? c.no : "Mixed session");
   $("prog").innerHTML = queue.map(() => "<i></i>").join("");
-  show("adult"); showCard();
+  show("adult"); showCard(); buddySet("think"); buddyWatch();
 }
 function showCard() {
   current = queue[qi];
@@ -2181,6 +2192,24 @@ function openReminder() {
   o.onclick = e => { if (e.target === o || e.target.closest("[data-close]")) o.remove(); };
   document.body.appendChild(o);
 }
+
+// ---------- study buddy (body doubling): Magnus sits with you during a round; small, silent, calm ----------
+let buddyIdle = 0;
+const BUDDY = {
+  got: ["Nice!", "Got it!", "Yes!", "Good one."],
+  again: ["We'll see it again soon.", "No rush, it comes back.", "Tricky one. Next time!"],
+  idle: ["Take your time.", "I'm right here.", "Tap the card when you're ready."],
+};
+function buddySet(pose, line) {
+  const b = $("buddy"); if (!b) return;
+  const on = pref("buddy") === "on" && window.mascot; b.classList.toggle("hidden", !on); if (!on) return;
+  $("buddyPic").innerHTML = mascot(pose, 56);
+  const s = $("buddySay"); s.textContent = line || ""; s.classList.toggle("on", !!line);
+  if (line) { clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove("on"), 2200); }
+  const pic = $("buddyPic"); pic.classList.remove("bob"); void pic.offsetWidth; if (line) pic.classList.add("bob");
+}
+function buddyWatch() { clearTimeout(buddyIdle); buddyIdle = setTimeout(() => { if (curScreen === "adult") buddySet("think", BUDDY.idle[Math.floor(Math.random() * BUDDY.idle.length)]); }, 25000); }
+function buddyReact(how) { const L = how === "again" ? BUDDY.again : BUDDY.got; buddySet(how === "again" ? "hi" : "cheer", L[Math.floor(Math.random() * L.length)]); setTimeout(() => { if (curScreen === "adult") buddySet("think"); }, 1600); buddyWatch(); }
 // a small, quiet "halfway" moment: no sound, gone in 2 seconds
 function halfCheer() {
   const lines = ["Halfway there!", "Nice, halfway!", "Half done. Keep the rhythm!"];
@@ -2205,6 +2234,7 @@ function skipCard() {
   if (qi < queue.length) showCard(); else { $("doneMsg").textContent = `${sessionGot} of ${queue.length} got. You know ${known()} words now.`; show("adultDone"); confetti(); if (window.gameEvent) gameEvent("session"); }
 }
 function grade(how) {
+  buddyReact(how);
   const p = prog(current) || { box: 0, due: today() };
   if (how === "know") p.box = 4;
   else if (how === "got") { p.box = Math.min(4, p.box + 1); sessionGot++; if (window.gameHit) gameHit(true); }
